@@ -1,0 +1,989 @@
+{
+  "code": "ADPU4341",
+  "libCode": "ADPU434103",
+  "name": "Teori Organisasi",
+  "sks": 3,
+  "authors": "Drs. Agus Joko Purwanto, M.Si.",
+  "exam": {
+    "n": 50,
+    "minutes": 60,
+    "calc": false
+  },
+  "modules": {
+    "1": "Pentingnya Mempelajari Teori Organisasi",
+    "2": "Sejarah Teori Organisasi",
+    "3": "Struktur Organisasi",
+    "4": "Lingkungan Organisasi",
+    "5": "Teknologi",
+    "6": "Strategi",
+    "7": "Organisasi, Kekuasaan, dan Konflik",
+    "8": "Budaya Organisasi",
+    "9": "Organisasi yang Belajar"
+  },
+  "questions": [
+    {
+      "id": "TO-001",
+      "type": "single",
+      "mod": 1,
+      "kb": 1,
+      "topic": "Konsep organisasi",
+      "diff": 1,
+      "q": "Secara singkat, organisasi adalah ...",
+      "opts": [
+        "kesatuan sosial yang dikoordinasikan, memiliki tujuan, batas, dan keterikatan antaranggota",
+        "kumpulan orang tanpa tujuan",
+        "gedung tempat bekerja",
+        "struktur yang tidak berubah",
+        "perusahaan yang mencari laba saja"
+      ],
+      "ans": 0,
+      "exp": "Organisasi adalah kesatuan sosial yang dikoordinasikan, bertujuan, berbatas, dan anggotanya saling terikat.",
+      "src": "Modul 1 KB 1, Rangkuman (hlm. 1.13)"
+    },
+    {
+      "id": "TO-002",
+      "type": "single",
+      "mod": 1,
+      "kb": 1,
+      "topic": "Konsep organisasi",
+      "diff": 2,
+      "q": "Perbedaan sudut pandang terhadap komponen organisasi memunculkan dua perspektif dalam menelaah organisasi, yaitu ...",
+      "opts": [
+        "mikro dan makro",
+        "formal dan informal",
+        "publik dan privat",
+        "klasik dan modern",
+        "vertikal dan horizontal"
+      ],
+      "ans": 0,
+      "exp": "Organisasi dapat ditelaah dari perspektif mikro dan makro.",
+      "src": "Modul 1 KB 1, Rangkuman (hlm. 1.13)"
+    },
+    {
+      "id": "TO-003",
+      "type": "single",
+      "mod": 1,
+      "kb": 2,
+      "topic": "Daur hidup organisasi",
+      "diff": 2,
+      "q": "Menurut metafora yang dibahas modul, organisasi diumpamakan seperti ...",
+      "opts": [
+        "organisme yang lahir, tumbuh, menurun, dan mati",
+        "mesin yang tidak pernah rusak",
+        "pasar bebas",
+        "gedung bertingkat",
+        "jaringan listrik"
+      ],
+      "ans": 0,
+      "exp": "Metafora organisme: organisasi lahir, tumbuh, berkembang, menurun, dan mati.",
+      "src": "Modul 1 KB 2, Rangkuman (hlm. 1.23)"
+    },
+    {
+      "id": "TO-004",
+      "type": "single",
+      "mod": 1,
+      "kb": 2,
+      "topic": "Daur hidup organisasi",
+      "diff": 2,
+      "q": "Tahap daur hidup ketika kegiatan berulang mulai diformalkan dan prosedur mengambil alih kebebasan disebut tahap ...",
+      "opts": [
+        "kewiraswastaan",
+        "kebersamaan",
+        "formalisasi dan kontrol",
+        "perluasan",
+        "kemunduran"
+      ],
+      "ans": 2,
+      "exp": "Pada tahap formalisasi dan kontrol, kegiatan diformalkan, prosedur menggantikan kebebasan, dan struktur menjadi formal.",
+      "src": "Modul 1 KB 2, Rangkuman (hlm. 1.23)"
+    },
+    {
+      "id": "TO-005",
+      "type": "cause",
+      "mod": 1,
+      "kb": 2,
+      "topic": "Daur hidup organisasi",
+      "diff": 3,
+      "stmt": "Menurut Larry Greiner, organisasi yang tumbuh dengan kreativitas akan menghadapi krisis kepemimpinan.",
+      "reason": "Greiner berpendapat pertumbuhan organisasi selalu disertai krisis dalam organisasi.",
+      "ans": 0,
+      "exp": "Keduanya benar dan berhubungan: tesis Greiner menyatakan setiap tahap pertumbuhan diikuti krisis; tahap kreativitas memunculkan krisis kepemimpinan.",
+      "src": "Modul 1 KB 2, Rangkuman (hlm. 1.23)"
+    },
+    {
+      "id": "TO-006",
+      "type": "single",
+      "mod": 2,
+      "kb": 1,
+      "topic": "Sejarah teori organisasi",
+      "diff": 2,
+      "q": "Sejarah teori organisasi bermula dari karya ...",
+      "opts": [
+        "Adam Smith, An Inquiry into the Nature and Causes of the Wealth of Nations",
+        "Max Weber tentang kepemimpinan karismatik",
+        "Peter Senge, The Fifth Discipline",
+        "Michael Porter tentang strategi bersaing",
+        "Edgar Schein tentang budaya"
+      ],
+      "ans": 0,
+      "exp": "Karya Adam Smith menjadi tonggak awal karena menyediakan kerangka pengetahuan organisasi pada zamannya.",
+      "src": "Modul 2, Pendahuluan (hlm. 2.3)"
+    },
+    {
+      "id": "TO-007",
+      "type": "single",
+      "mod": 2,
+      "kb": 1,
+      "topic": "Birokrasi Weber",
+      "diff": 2,
+      "q": "Hasil kajian Max Weber tentang organisasi dikenal dengan nama ...",
+      "opts": [
+        "birokrasi tipe ideal",
+        "manajemen ilmiah",
+        "hubungan manusiawi",
+        "teori kontingensi",
+        "organisasi pembelajar"
+      ],
+      "ans": 0,
+      "exp": "Weber mengemukakan birokrasi tipe ideal yang dibangun di atas pengetahuan, kemampuan, dan rasionalitas.",
+      "src": "Modul 2 KB 1 (hlm. 2.5)"
+    },
+    {
+      "id": "TO-008",
+      "type": "multiple",
+      "mod": 2,
+      "kb": 1,
+      "topic": "Birokrasi Weber",
+      "diff": 2,
+      "q": "Manakah yang termasuk ciri pokok struktur birokrasi Weber? (pilih semua yang benar)",
+      "opts": [
+        "Pembagian tugas berdasarkan spesialisasi",
+        "Prinsip hierarki dan delegasi wewenang",
+        "Tugas diatur sistem peraturan yang abstrak dan konsisten",
+        "Keputusan bergantung pada selera pemilik modal"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Weber justru mengkritik keputusan yang bergantung pada pemilik modal dan pilih kasih.",
+      "src": "Modul 2 KB 1 (hlm. 2.5)"
+    },
+    {
+      "id": "TO-009",
+      "type": "single",
+      "mod": 2,
+      "kb": 1,
+      "topic": "Birokrasi Weber",
+      "diff": 3,
+      "q": "Ungkapan \"sine ira et studio\" dalam birokrasi Weber berarti pejabat menjalankan tugas secara ...",
+      "opts": [
+        "formal dan tidak bersifat pribadi",
+        "penuh emosi",
+        "sesuai kehendak atasan semata",
+        "tanpa aturan tertulis",
+        "berdasarkan hubungan keluarga"
+      ],
+      "ans": 0,
+      "exp": "Sine ira et studio: formal dan impersonal, tanpa perasaan pribadi.",
+      "src": "Modul 2 KB 1 (hlm. 2.5)"
+    },
+    {
+      "id": "TO-010",
+      "type": "single",
+      "mod": 3,
+      "kb": 1,
+      "topic": "Desain organisasi",
+      "diff": 2,
+      "q": "Menurut pandangan kontingensi, desain organisasi yang baik adalah desain yang ...",
+      "opts": [
+        "sesuai dengan karakteristik lingkungan",
+        "sama untuk semua organisasi",
+        "selalu sangat sentralistis",
+        "tidak pernah berubah",
+        "meniru organisasi terbesar"
+      ],
+      "ans": 0,
+      "exp": "Pandangan kontingensi: desain yang baik sesuai dengan lingkungan, sehingga organisasi harus terus menyesuaikan diri.",
+      "src": "Modul 3 KB 1, Rangkuman (hlm. 3.15)"
+    },
+    {
+      "id": "TO-011",
+      "type": "single",
+      "mod": 3,
+      "kb": 1,
+      "topic": "Desain organisasi",
+      "diff": 2,
+      "q": "Diferensiasi dalam desain organisasi dibedakan menjadi tiga, yaitu ...",
+      "opts": [
+        "spasial, vertikal, dan horizontal",
+        "formal, informal, dan campuran",
+        "mekanis, organis, dan matriks",
+        "lini, staf, dan fungsional",
+        "mikro, meso, dan makro"
+      ],
+      "ans": 0,
+      "exp": "Tiga jenis diferensiasi: spasial, vertikal, dan horizontal.",
+      "src": "Modul 3 KB 1, Rangkuman (hlm. 3.15)"
+    },
+    {
+      "id": "TO-012",
+      "type": "cause",
+      "mod": 3,
+      "kb": 1,
+      "topic": "Desain organisasi",
+      "diff": 2,
+      "stmt": "Setelah diferensiasi, organisasi membutuhkan mekanisme integrasi.",
+      "reason": "Bagian-bagian hasil diferensiasi harus dikoordinasikan ke arah pencapaian tujuan organisasi.",
+      "ans": 0,
+      "exp": "Keduanya benar dan berhubungan.",
+      "src": "Modul 3 KB 1, Rangkuman (hlm. 3.15)"
+    },
+    {
+      "id": "TO-013",
+      "type": "combo",
+      "mod": 3,
+      "kb": 1,
+      "topic": "Desain organisasi",
+      "diff": 3,
+      "q": "Konsep dasar dalam mendesain organisasi menurut modul meliputi ...",
+      "stmts": [
+        "Menyeimbangkan diferensiasi dan integrasi",
+        "Menyeimbangkan sentralisasi dan desentralisasi",
+        "Menyeimbangkan standardisasi dan mutual adjustment",
+        "Memilih antara struktur organis dan mekanis"
+      ],
+      "comboOpts": [
+        "1, 2, dan 3",
+        "1 dan 3",
+        "2 dan 4",
+        "4 saja",
+        "1, 2, 3, dan 4"
+      ],
+      "ans": 4,
+      "exp": "Lima konsep dasar: keempat pernyataan ditambah mengoordinasikan organisasi formal dan informal.",
+      "src": "Modul 3 KB 1, Rangkuman (hlm. 3.15)"
+    },
+    {
+      "id": "TO-014",
+      "type": "single",
+      "mod": 4,
+      "kb": 1,
+      "topic": "Lingkungan organisasi",
+      "diff": 2,
+      "q": "Lingkungan yang mengacu pada konstituens organisasi dan berpengaruh langsung terhadap operasi organisasi disebut lingkungan ...",
+      "opts": [
+        "umum",
+        "khusus",
+        "internal",
+        "makro",
+        "global"
+      ],
+      "ans": 1,
+      "exp": "Lingkungan umum berpengaruh tidak langsung; lingkungan khusus (konstituens) berpengaruh langsung.",
+      "src": "Modul 4 KB 1, Rangkuman (hlm. 4.19)"
+    },
+    {
+      "id": "TO-015",
+      "type": "single",
+      "mod": 4,
+      "kb": 1,
+      "topic": "Lingkungan organisasi",
+      "diff": 2,
+      "q": "Unit yang dibentuk organisasi untuk meredam pengaruh lingkungan agar tidak mengganggu operasi inti disebut ...",
+      "opts": [
+        "buffer units",
+        "core units",
+        "task force",
+        "matrix units",
+        "shadow units"
+      ],
+      "ans": 0,
+      "exp": "Buffer units melindungi operasi inti dari tekanan lingkungan.",
+      "src": "Modul 4 KB 1, Rangkuman (hlm. 4.19)"
+    },
+    {
+      "id": "TO-016",
+      "type": "cause",
+      "mod": 4,
+      "kb": 1,
+      "topic": "Lingkungan organisasi",
+      "diff": 2,
+      "stmt": "Organisasi dalam lingkungan yang sangat kompleks menghadapi ketidakpastian yang tinggi.",
+      "reason": "Semakin tinggi kompleksitas lingkungan, semakin tinggi pula ketidakpastian organisasi.",
+      "ans": 0,
+      "exp": "Keduanya benar dan alasan menjelaskan pernyataan.",
+      "src": "Modul 4 KB 1, Rangkuman (hlm. 4.19)"
+    },
+    {
+      "id": "TO-017",
+      "type": "analysis",
+      "mod": 4,
+      "kb": 2,
+      "topic": "Strategi mengelola lingkungan",
+      "diff": 3,
+      "q": "Tentukan apakah setiap strategi berikut termasuk strategi INTERNAL (B) atau bukan (S).",
+      "stmts": [
+        "Buffering",
+        "Kooptasi (cooptation)",
+        "Smoothing",
+        "Lobi (lobbying)"
+      ],
+      "ans": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "exp": "Strategi internal: pilihan domain, rekrutmen, pengamatan lingkungan, buffering, rationing, smoothing. Kooptasi dan lobi adalah strategi eksternal.",
+      "src": "Modul 4 KB 2, Rangkuman (hlm. 4.47)"
+    },
+    {
+      "id": "TO-018",
+      "type": "single",
+      "mod": 4,
+      "kb": 2,
+      "topic": "Strategi mengelola lingkungan",
+      "diff": 2,
+      "q": "Strategi Porter agar organisasi bertahan dan memimpin di lingkungan dinamis adalah ...",
+      "opts": [
+        "keunggulan biaya, diferensiasi, dan fokus",
+        "kooptasi, koalisi, dan lobi",
+        "buffering, rationing, dan smoothing",
+        "merger, akuisisi, dan likuidasi",
+        "sentralisasi, formalisasi, dan standardisasi"
+      ],
+      "ans": 0,
+      "exp": "Porter menawarkan strategi keunggulan biaya, diferensiasi, dan fokus.",
+      "src": "Modul 4 KB 2, Rangkuman (hlm. 4.47)"
+    },
+    {
+      "id": "TO-019",
+      "type": "single",
+      "mod": 5,
+      "kb": 1,
+      "topic": "Teknologi",
+      "diff": 1,
+      "q": "Teknologi dalam organisasi didefinisikan sebagai ...",
+      "opts": [
+        "semua perangkat lunak dan keras untuk mengubah input menjadi output",
+        "komputer saja",
+        "mesin produksi saja",
+        "internet",
+        "sistem keuangan"
+      ],
+      "ans": 0,
+      "exp": "Teknologi mencakup perangkat lunak (pengetahuan, keahlian, metode, strategi) dan perangkat keras (mesin, komputer, material).",
+      "src": "Modul 5 KB 1, Rangkuman (hlm. 5.9)"
+    },
+    {
+      "id": "TO-020",
+      "type": "multiple",
+      "mod": 5,
+      "kb": 1,
+      "topic": "Teknologi",
+      "diff": 2,
+      "q": "Manakah yang termasuk perangkat lunak teknologi menurut modul? (pilih semua yang benar)",
+      "opts": [
+        "Pengetahuan",
+        "Keahlian",
+        "Metode kerja",
+        "Mesin produksi"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Perangkat lunak: pengetahuan, keahlian, metode kerja, strategi. Mesin produksi adalah perangkat keras.",
+      "src": "Modul 5 KB 1, Rangkuman (hlm. 5.9)"
+    },
+    {
+      "id": "TO-021",
+      "type": "single",
+      "mod": 5,
+      "kb": 2,
+      "topic": "Teknologi informasi",
+      "diff": 2,
+      "q": "Para teoretisi organisasi meyakini bahwa adopsi teknologi akan memengaruhi ...",
+      "opts": [
+        "struktur organisasi",
+        "warna logo",
+        "lokasi kantor pusat",
+        "jumlah pemegang saham",
+        "nama organisasi"
+      ],
+      "ans": 0,
+      "exp": "Adopsi teknologi memengaruhi struktur organisasi.",
+      "src": "Modul 5 KB 2, Rangkuman (hlm. 5.37)"
+    },
+    {
+      "id": "TO-022",
+      "type": "single",
+      "mod": 6,
+      "kb": 1,
+      "topic": "Strategi dan tujuan",
+      "diff": 2,
+      "q": "Tiga komponen yang tidak terpisahkan ketika membahas strategi organisasi adalah ...",
+      "opts": [
+        "tujuan, strategi, dan lingkungan",
+        "modal, tenaga kerja, dan mesin",
+        "visi, logo, dan slogan",
+        "atasan, bawahan, dan pelanggan",
+        "input, proses, dan output"
+      ],
+      "ans": 0,
+      "exp": "Tujuan, strategi, dan lingkungan saling terkait; tujuan dan lingkungan menentukan pilihan strategi.",
+      "src": "Modul 6 KB 1 (hlm. 6.5)"
+    },
+    {
+      "id": "TO-023",
+      "type": "cause",
+      "mod": 6,
+      "kb": 1,
+      "topic": "Strategi dan tujuan",
+      "diff": 2,
+      "stmt": "Tujuan dan lingkungan menentukan pilihan strategi organisasi.",
+      "reason": "Tujuan merujuk pada hasil akhir, sedangkan strategi merujuk pada cara mencapainya.",
+      "ans": 0,
+      "exp": "Keduanya benar dan berhubungan.",
+      "src": "Modul 6 KB 1 (hlm. 6.5)"
+    },
+    {
+      "id": "TO-024",
+      "type": "single",
+      "mod": 7,
+      "kb": 1,
+      "topic": "Politik dan kekuasaan",
+      "diff": 2,
+      "q": "Permainan politik dalam organisasi terjadi karena manusia memiliki keterbatasan untuk sepenuhnya rasional, yang disebut ...",
+      "opts": [
+        "bounded rationality",
+        "perfect rationality",
+        "groupthink",
+        "span of control",
+        "economies of scale"
+      ],
+      "ans": 0,
+      "exp": "Kondisi bounded rationality membuat politik organisasi umum terjadi.",
+      "src": "Modul 7 KB 1, Rangkuman (hlm. 7.12)"
+    },
+    {
+      "id": "TO-025",
+      "type": "single",
+      "mod": 7,
+      "kb": 1,
+      "topic": "Politik dan kekuasaan",
+      "diff": 3,
+      "q": "Perbedaan kekuasaan (power) dan kewenangan (authority) menurut modul adalah ...",
+      "opts": [
+        "kewenangan dilegitimasi bila mengejar sasaran kolektif; kekuasaan berhubungan dengan kepatuhan",
+        "keduanya sama persis",
+        "kekuasaan selalu berdasarkan konsensus",
+        "kewenangan tidak memerlukan legitimasi",
+        "kekuasaan hanya dimiliki pimpinan puncak"
+      ],
+      "ans": 0,
+      "exp": "Kewenangan berhubungan dengan konsensus kelompok; kekuasaan dapat mengejar sasaran pribadi dan berhubungan dengan kepatuhan.",
+      "src": "Modul 7 KB 1, Rangkuman (hlm. 7.12)"
+    },
+    {
+      "id": "TO-026",
+      "type": "multiple",
+      "mod": 7,
+      "kb": 2,
+      "topic": "Sumber kekuasaan",
+      "diff": 2,
+      "q": "Manakah yang termasuk sumber kekuasaan? (pilih semua yang benar)",
+      "opts": [
+        "Reward power",
+        "Coercive power",
+        "Expert power",
+        "Budget power"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Sumber kekuasaan: reward, coercive, legitimate, referent, dan expert power.",
+      "src": "Modul 7 KB 2, Rangkuman (hlm. 7.24)"
+    },
+    {
+      "id": "TO-027",
+      "type": "single",
+      "mod": 7,
+      "kb": 2,
+      "topic": "Sumber kekuasaan",
+      "diff": 2,
+      "q": "Menurut Daft, sumber kekuasaan pegawai bawahan adalah ...",
+      "opts": [
+        "kemampuan personalitas dan keahlian teknis",
+        "posisi dalam hierarki puncak",
+        "kendali anggaran",
+        "hak veto",
+        "kepemilikan saham"
+      ],
+      "ans": 0,
+      "exp": "Kekuasaan bawahan bersumber dari kemampuan personalitas dan keahlian teknisnya.",
+      "src": "Modul 7 KB 2, Rangkuman (hlm. 7.24)"
+    },
+    {
+      "id": "TO-028",
+      "type": "analysis",
+      "mod": 7,
+      "kb": 2,
+      "topic": "Sumber kekuasaan",
+      "diff": 3,
+      "q": "Tentukan benar (B) atau salah (S) tentang alat pengendali kekuasaan dalam organisasi.",
+      "stmts": [
+        "Penggunaan teknologi non-rutin",
+        "Formalisasi yang tinggi",
+        "Sentralisasi rendah",
+        "Struktur organisasi organis"
+      ],
+      "ans": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "exp": "Alat pengendali kekuasaan mencakup formalisasi yang rendah, bukan tinggi.",
+      "src": "Modul 7 KB 2, Rangkuman (hlm. 7.24)"
+    },
+    {
+      "id": "TO-029",
+      "type": "single",
+      "mod": 8,
+      "kb": 1,
+      "topic": "Budaya organisasi",
+      "diff": 2,
+      "q": "Menurut Schein, tingkatan budaya organisasi yang tampak di permukaan adalah ...",
+      "opts": [
+        "artifacts",
+        "espoused values",
+        "basic assumptions",
+        "norma",
+        "filosofi"
+      ],
+      "ans": 0,
+      "exp": "Tiga tingkatan Schein: artifacts (tampak), espoused values, dan basic assumptions (tidak dapat diamati).",
+      "src": "Modul 8 KB 1, Rangkuman (hlm. 8.13)"
+    },
+    {
+      "id": "TO-030",
+      "type": "single",
+      "mod": 8,
+      "kb": 1,
+      "topic": "Budaya organisasi",
+      "diff": 2,
+      "q": "Menurut Luthans, budaya organisasi memiliki ... karakteristik.",
+      "opts": [
+        "enam",
+        "tiga",
+        "empat",
+        "lima",
+        "tujuh"
+      ],
+      "ans": 0,
+      "exp": "Enam karakteristik: keteraturan perilaku, norma, nilai dominan, filosofi, aturan, dan iklim organisasi.",
+      "src": "Modul 8 KB 1, Rangkuman (hlm. 8.13)"
+    },
+    {
+      "id": "TO-031",
+      "type": "cause",
+      "mod": 8,
+      "kb": 1,
+      "topic": "Budaya organisasi",
+      "diff": 2,
+      "stmt": "Norma, nilai, dan filosofi organisasi hanya dapat dilihat melalui perilaku, aturan, peralatan, dan iklim yang tampak.",
+      "reason": "Norma, nilai, dan filosofi tidak tampak langsung di permukaan.",
+      "ans": 0,
+      "exp": "Keduanya benar dan berhubungan.",
+      "src": "Modul 8 KB 1, Rangkuman (hlm. 8.13)"
+    },
+    {
+      "id": "TO-032",
+      "type": "single",
+      "mod": 9,
+      "kb": 1,
+      "topic": "Organisasi yang belajar",
+      "diff": 2,
+      "q": "Sumber daya utama masyarakat informasional adalah ...",
+      "opts": [
+        "pengetahuan",
+        "tanah",
+        "mesin",
+        "modal fisik",
+        "tenaga otot"
+      ],
+      "ans": 0,
+      "exp": "Sumber daya utama masyarakat informasional: pengetahuan, informasi, kepemilikan intelektual, dan pengalaman; pengetahuan yang utama.",
+      "src": "Modul 9 KB 1, Rangkuman (hlm. 9.26)"
+    },
+    {
+      "id": "TO-033",
+      "type": "multiple",
+      "mod": 9,
+      "kb": 1,
+      "topic": "Organisasi yang belajar",
+      "diff": 2,
+      "q": "Tiga tema utama dalam lingkungan dinamis yang mendorong masyarakat informasional adalah ... (pilih semua yang benar)",
+      "opts": [
+        "Desentralisasi",
+        "Otonomi individu",
+        "Harmoni",
+        "Sentralisasi penuh"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Tiga tema utama: desentralisasi, otonomi individu, dan harmoni.",
+      "src": "Modul 9 KB 1, Rangkuman (hlm. 9.26)"
+    },
+    {
+      "id": "TO-034",
+      "type": "single",
+      "mod": 9,
+      "kb": 1,
+      "topic": "Organisasi yang belajar",
+      "diff": 2,
+      "q": "Tingkatan belajar dalam organisasi meliputi belajar pada tingkat ...",
+      "opts": [
+        "individu, kelompok, dan organisasi",
+        "pimpinan saja",
+        "pelanggan dan pemasok",
+        "nasional dan internasional",
+        "formal dan informal"
+      ],
+      "ans": 0,
+      "exp": "Pengetahuan diciptakan oleh individu, kelompok, dan organisasi.",
+      "src": "Modul 9 KB 1, Rangkuman (hlm. 9.26)"
+    },
+    {
+      "id": "TO-E01",
+      "type": "essay",
+      "mod": 4,
+      "kb": 2,
+      "topic": "Strategi mengelola lingkungan",
+      "diff": 3,
+      "q": "Jelaskan perbedaan strategi internal dan eksternal untuk mengelola tekanan lingkungan organisasi, masing-masing dengan dua contoh.",
+      "rubric": [
+        "Strategi internal: organisasi mengubah dirinya agar sesuai lingkungan",
+        "Contoh internal: pilihan domain, rekrutmen, pengamatan lingkungan, buffering, rationing, smoothing",
+        "Strategi eksternal: organisasi mengintervensi lingkungan agar menerima organisasi",
+        "Contoh eksternal: iklan, kontrak, kooptasi, koalisi, lobi, penyebaran geografis"
+      ],
+      "model": "Strategi internal dilakukan dengan mengubah bagian dalam organisasi agar sesuai dengan perubahan lingkungan, misalnya buffering (membentuk unit peredam) dan smoothing. Strategi eksternal dilakukan dengan mengintervensi lingkungan agar menerima organisasi, misalnya kooptasi (merangkul pihak berpengaruh) dan lobi.",
+      "src": "Modul 4 KB 2, Rangkuman (hlm. 4.47)"
+    },
+    {
+      "id": "TO-035",
+      "type": "single",
+      "mod": 1,
+      "kb": 3,
+      "topic": "Efektivitas organisasi",
+      "diff": 2,
+      "q": "Dari 29 kriteria efektivitas yang dirangkum Campbell, Robbins menyusun tiga pendekatan utama untuk mengukur efektivitas organisasi yang dibahas pada modul, yaitu pendekatan ...",
+      "opts": [
+        "pencapaian tujuan, sistem, dan konstituensi strategis",
+        "klasik, neoklasik, dan perilaku",
+        "produk, geografis, dan pasar",
+        "fungsional, divisional, dan matriks",
+        "sentralisasi, desentralisasi, dan formalisasi"
+      ],
+      "ans": 0,
+      "exp": "Dari 29 kriteria Campbell, modul menjelaskan tiga pendekatan pengukuran efektivitas yang dipakai: pencapaian tujuan, sistem, dan konstituensi strategis.",
+      "src": "Modul 1 KB 3 (hlm. 1.31)"
+    },
+    {
+      "id": "TO-036",
+      "type": "single",
+      "mod": 2,
+      "kb": 1,
+      "topic": "Aliran perilaku (behavioral school)",
+      "diff": 2,
+      "q": "Aliran perilaku (behavioral school) muncul untuk melengkapi kekurangan aliran klasik, terutama karena aliran klasik ...",
+      "opts": [
+        "menganggap faktor manusia konstan dan tidak berubah perilakunya",
+        "terlalu menekankan motivasi dan kepemimpinan",
+        "mengabaikan struktur dan pembagian tugas",
+        "hanya membahas organisasi sebagai sistem terbuka",
+        "tidak memiliki dasar teori sosiologi"
+      ],
+      "ans": 0,
+      "exp": "Aliran klasik dianggap memandang faktor manusia sebagai sesuatu yang konstan; aliran perilaku mengisi kekurangan itu dengan berfokus pada perilaku manusia dalam organisasi.",
+      "src": "Modul 2 KB 1 (hlm. 2.9)"
+    },
+    {
+      "id": "TO-037",
+      "type": "single",
+      "mod": 2,
+      "kb": 2,
+      "topic": "Aliran kontemporer: teori sistem",
+      "diff": 2,
+      "q": "Pandangan tentang teori sistem-sistem umum (general systems theory) yang menjadi dasar Aliran Sistem dalam memahami organisasi, pada modul ini dikemukakan oleh ...",
+      "opts": [
+        "Kenneth Boulding dan von Bertalanffy",
+        "Max Weber dan Henri Fayol",
+        "Mintzberg dan Jones",
+        "Kaplan dan Norton",
+        "French dan Raven"
+      ],
+      "ans": 0,
+      "exp": "Teori sistem-sistem umum dalam Aliran Kontemporer dibahas melalui pandangan Kenneth Boulding dan von Bertalanffy.",
+      "src": "Modul 2 KB 2 (hlm. 2.21)"
+    },
+    {
+      "id": "TO-038",
+      "type": "multiple",
+      "mod": 3,
+      "kb": 1,
+      "topic": "Lima bagian dasar organisasi (Mintzberg)",
+      "diff": 2,
+      "q": "Menurut Mintzberg, manakah yang termasuk bagian dasar struktur organisasi? (pilih semua yang benar)",
+      "opts": [
+        "Strategic apex",
+        "Middle line",
+        "Operating core",
+        "Core competence"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Lima bagian dasar Mintzberg: strategic apex, middle line, operating core, technostructure, dan support staff. Core competence bukan bagian struktur, melainkan konsep keunggulan sumber daya (Modul 6).",
+      "src": "Modul 3 KB 1 (hlm. 3.29)"
+    },
+    {
+      "id": "TO-039",
+      "type": "single",
+      "mod": 3,
+      "kb": 1,
+      "topic": "Desain struktur sederhana",
+      "diff": 2,
+      "q": "Desain struktur sederhana paling cocok digunakan pada organisasi yang ...",
+      "opts": [
+        "berukuran kecil, berada di lingkungan dinamis, dan memerlukan inovasi tinggi",
+        "berukuran besar dengan lingkungan stabil dan teknologi rutin",
+        "memiliki banyak divisi produk yang tersebar secara geografis",
+        "menggunakan teknologi produksi massal berskala besar",
+        "memerlukan formalisasi dan standardisasi tinggi"
+      ],
+      "ans": 0,
+      "exp": "Struktur sederhana cocok untuk organisasi kecil yang berada pada lingkungan dinamis dan memerlukan inovasi tinggi, berbeda dengan birokrasi mesin yang cocok untuk lingkungan stabil dan teknologi rutin.",
+      "src": "Modul 3 KB 1 (hlm. 3.37)"
+    },
+    {
+      "id": "TO-040",
+      "type": "cause",
+      "mod": 4,
+      "kb": 2,
+      "topic": "Teori Ketergantungan Sumber Daya",
+      "diff": 3,
+      "stmt": "Menurut Teori Ketergantungan Sumber Daya, organisasi yang paling efektif adalah organisasi yang mampu meminimalkan ketergantungannya terhadap lingkungan.",
+      "reason": "Semakin kecil ketergantungan organisasi pada sumber daya eksternal, semakin besar kendali organisasi atas kelangsungan hidupnya sendiri.",
+      "ans": 0,
+      "exp": "Keduanya benar dan berhubungan: Teori Ketergantungan Sumber Daya menilai efektivitas dari kemampuan organisasi meminimalkan ketergantungan pada lingkungan, karena itu memperbesar kendali organisasi atas sumber dayanya.",
+      "src": "Modul 4 KB 2 (hlm. 4.37)"
+    },
+    {
+      "id": "TO-041",
+      "type": "single",
+      "mod": 5,
+      "kb": 1,
+      "topic": "Strategi menghadapi lingkungan",
+      "diff": 2,
+      "q": "Sebuah organisasi menempatkan mantan pejabat pemerintah sebagai salah satu direkturnya agar lebih mudah mendapat dukungan dan akses. Strategi menghadapi lingkungan ini disebut ...",
+      "opts": [
+        "kooptasi",
+        "smoothing",
+        "buffering",
+        "merger",
+        "diferensiasi produk"
+      ],
+      "ans": 0,
+      "exp": "Kooptasi adalah strategi menyerap unsur dari lingkungan eksternal (misalnya tokoh berpengaruh) ke dalam kepemimpinan organisasi untuk mengurangi ancaman lingkungan.",
+      "src": "Modul 5 KB 1 (hlm. 5.4)"
+    },
+    {
+      "id": "TO-042",
+      "type": "single",
+      "mod": 5,
+      "kb": 1,
+      "topic": "Strategi generik Porter",
+      "diff": 2,
+      "q": "Sebuah organisasi melakukan efisiensi besar-besaran untuk menekan biaya operasionalnya agar dapat menjual produk lebih murah dari pesaing. Menurut Porter, ini termasuk strategi ...",
+      "opts": [
+        "mencapai keunggulan biaya",
+        "diferensiasi",
+        "fokus",
+        "kooptasi",
+        "aliansi strategis"
+      ],
+      "ans": 0,
+      "exp": "Strategi generik Porter mencakup keunggulan biaya (cost leadership), diferensiasi, dan fokus; efisiensi untuk menekan biaya operasional termasuk strategi keunggulan biaya.",
+      "src": "Modul 5 KB 1 (hlm. 5.4)"
+    },
+    {
+      "id": "TO-043",
+      "type": "analysis",
+      "mod": 5,
+      "kb": 2,
+      "topic": "Tipe teknologi Thompson",
+      "diff": 3,
+      "q": "Pasangkan setiap pernyataan tentang tipe teknologi Thompson berikut: benar (B) atau salah (S)?",
+      "stmts": [
+        "Mediating technology berkaitan dengan tingkat ketergantungan yang digabungkan (pooled interdependence)",
+        "Thompson mengklasifikasikan teknologi menjadi mediating, long-linked, dan intensive technology",
+        "Woodward adalah tokoh yang memperkenalkan klasifikasi teknologi Thompson",
+        "Tingkat ketergantungan antarunit yang rendah membuat unit cenderung dispesialisasi dan bekerja mandiri"
+      ],
+      "ans": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "exp": "Thompson mengklasifikasikan teknologi menjadi mediating (pooled interdependence), long-linked, dan intensive technology. Woodward adalah tokoh lain yang meneliti dampak teknologi terhadap struktur, bukan pencetus klasifikasi Thompson.",
+      "src": "Modul 5 KB 2 (hlm. 5.25)"
+    },
+    {
+      "id": "TO-044",
+      "type": "single",
+      "mod": 6,
+      "kb": 1,
+      "topic": "Core competence",
+      "diff": 2,
+      "q": "Agar sumber daya fungsional dan sumber daya organisasi dapat menjadi core competence yang mendorong keunggulan kompetitif, sumber daya tersebut harus bersifat ...",
+      "opts": [
+        "unik dan sulit ditiru pesaing",
+        "murah dan mudah digantikan",
+        "umum dan dimiliki semua organisasi sejenis",
+        "bersifat sementara",
+        "tidak berkaitan dengan strategi organisasi"
+      ],
+      "ans": 0,
+      "exp": "Core competence terbentuk saat sumber daya fungsional dan organisasi bersifat unik serta sulit ditiru, sehingga mendukung keunggulan kompetitif.",
+      "src": "Modul 6 KB 1 (hlm. 6.11)"
+    },
+    {
+      "id": "TO-045",
+      "type": "combo",
+      "mod": 6,
+      "kb": 1,
+      "topic": "Tingkatan perencanaan dan strategi",
+      "diff": 2,
+      "q": "Menurut Jones dkk., tingkatan perencanaan dalam organisasi yang disinergikan dengan tingkatan strategi meliputi ...",
+      "stmts": [
+        "Tingkat korporasi",
+        "Tingkat bisnis",
+        "Tingkat fungsional",
+        "Tingkat individu"
+      ],
+      "comboOpts": [
+        "1, 2, dan 3",
+        "1 dan 2",
+        "2 dan 3",
+        "1, 2, 3, dan 4",
+        "4 saja"
+      ],
+      "ans": 0,
+      "exp": "Tingkatan perencanaan dan strategi menurut Jones dkk. mencakup tingkat korporasi, bisnis, dan fungsional; tidak ada tingkat individu dalam kerangka ini.",
+      "src": "Modul 6 KB 1 (hlm. 6.32)"
+    },
+    {
+      "id": "TO-046",
+      "type": "single",
+      "mod": 6,
+      "kb": 3,
+      "topic": "Perspektif strategi: aliran desain",
+      "diff": 2,
+      "q": "Menurut aliran desain (the design school) dalam perspektif strategi, strategi yang efektif adalah strategi yang ...",
+      "opts": [
+        "berhasil mempertemukan kemampuan internal organisasi dengan peluang eksternal",
+        "disusun tanpa memperhatikan kondisi lingkungan eksternal",
+        "hanya didasarkan pada intuisi pemimpin",
+        "ditentukan sepenuhnya oleh tekanan politik internal",
+        "diformulasikan hanya pada tingkat fungsional"
+      ],
+      "ans": 0,
+      "exp": "Aliran desain menilai strategi efektif sebagai strategi yang mempertemukan kemampuan internal dengan peluang eksternal, disusun lewat analisis data internal dan eksternal.",
+      "src": "Modul 6 KB 3 (hlm. 6.39)"
+    },
+    {
+      "id": "TO-047",
+      "type": "single",
+      "mod": 6,
+      "kb": 3,
+      "topic": "Balanced Scorecard",
+      "diff": 2,
+      "q": "Salah satu rujukan utama modul dalam membahas faktor penghambat penerapan strategi dan cara mengatasinya adalah buku karya ...",
+      "opts": [
+        "Robert S. Kaplan dan David P. Norton (The Balanced Scorecard)",
+        "Henry Mintzberg (Strategy Safari)",
+        "Michael Porter (Competitive Strategy)",
+        "Max Weber (Economy and Society)",
+        "Jones dan Weber (Organizational Theory)"
+      ],
+      "ans": 0,
+      "exp": "Pembahasan faktor penghambat penerapan strategi dan Balanced Scorecard pada Kegiatan Belajar 3 merujuk pada buku The Balanced Scorecard karya Kaplan dan Norton.",
+      "src": "Modul 6 KB 3 (hlm. 6.39)"
+    },
+    {
+      "id": "TO-048",
+      "type": "single",
+      "mod": 7,
+      "kb": 2,
+      "topic": "Sumber kekuasaan dalam organisasi",
+      "diff": 2,
+      "q": "Seorang Ketua Yayasan merasa kekuasaannya kuat bukan hanya karena jabatan strukturalnya, tetapi juga karena hubungan kekerabatannya dengan pejabat tinggi di sebuah departemen. Modul menjelaskan hal ini sebagai ilustrasi dari pembahasan tentang ...",
+      "opts": [
+        "sumber kekuasaan dalam organisasi",
+        "teori ketergantungan sumber daya",
+        "struktur matriks",
+        "teori biaya transaksi",
+        "balanced scorecard"
+      ],
+      "ans": 0,
+      "exp": "Contoh Ketua Yayasan dipakai modul untuk mengantarkan pembahasan sumber-sumber kekuasaan dalam organisasi pada Kegiatan Belajar 2 Modul 7.",
+      "src": "Modul 7 KB 2 (hlm. 7.26)"
+    },
+    {
+      "id": "TO-049",
+      "type": "single",
+      "mod": 8,
+      "kb": 1,
+      "topic": "Core values dan budaya organisasi",
+      "diff": 2,
+      "q": "Contoh Bank Niaga dalam modul, dengan enam core values-nya (adaptability, enthusiasm, services, integrity, influence, action), digunakan untuk menjelaskan bahwa budaya organisasi dibangun dengan cara ...",
+      "opts": [
+        "menciptakan tujuan, kemudian merumuskan nilai-nilai inti yang membentuk budaya organisasi",
+        "menyalin budaya organisasi lain tanpa penyesuaian",
+        "menghilangkan seluruh nilai lama secara mendadak",
+        "hanya mengandalkan aturan tertulis tanpa sosialisasi",
+        "membiarkan budaya terbentuk tanpa arahan pimpinan"
+      ],
+      "ans": 0,
+      "exp": "Contoh Bank Niaga dan beberapa perusahaan lain menunjukkan budaya organisasi dibangun dari penciptaan tujuan lalu nilai-nilai inti (core values) yang membentuk budaya.",
+      "src": "Modul 8 KB 1 (hlm. 8.22)"
+    },
+    {
+      "id": "TO-050",
+      "type": "cause",
+      "mod": 8,
+      "kb": 1,
+      "topic": "Budaya organisasi dan nilai inti",
+      "diff": 2,
+      "stmt": "Budaya organisasi yang kuat umumnya ditopang oleh core values yang jelas dan konsisten disosialisasikan kepada anggotanya.",
+      "reason": "Nilai-nilai inti yang dipahami bersama membantu menyatukan arah perilaku anggota organisasi menuju tujuan yang sama.",
+      "ans": 0,
+      "exp": "Keduanya benar dan berhubungan: modul menunjukkan bahwa core values yang jelas dan dikomunikasikan membentuk budaya organisasi yang kuat karena menyatukan arah perilaku anggota.",
+      "src": "Modul 8 KB 1 (hlm. 8.22)"
+    }
+  ]
+}

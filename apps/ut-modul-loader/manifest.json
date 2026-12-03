@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "UT Modul Loader",
+  "version": "0.2.0",
+  "description": "Ambil teks modul BMP yang Anda buka di reader Perpustakaan Digital UT, dengan akun mahasiswa Anda sendiri, untuk bahan belajar.",
+  "permissions": ["storage", "unlimitedStorage", "webNavigation"],
+  "host_permissions": ["https://univterbuka.kotobee.com/*"],
+  "background": { "service_worker": "background.js" },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "UT Modul Loader",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://univterbuka.kotobee.com/*"],
+      "js": ["extractor.js", "content.js", "crawler.js"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

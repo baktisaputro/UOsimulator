@@ -1,0 +1,994 @@
+{
+  "code": "ADBI4441",
+  "libCode": "ADBI444102",
+  "name": "Praktik Bisnis di Indonesia",
+  "sks": 2,
+  "authors": "Drs. H. Bambang Hermanto, M.Si.; Mas Rasmini, S.E., M.Si.",
+  "exam": {
+    "n": 50,
+    "minutes": 60,
+    "calc": false
+  },
+  "modules": {
+    "1": "Konsep Sistem Ekonomi Indonesia",
+    "2": "Konsep dan Praktik Bisnis",
+    "3": "Penanaman Modal Dalam Negeri",
+    "4": "Penanaman Modal Asing",
+    "5": "Dunia Industri dan Perdagangan",
+    "6": "Lembaga Keuangan",
+    "7": "Kebijakan Ekonomi Indonesia",
+    "8": "Kewirausahaan dan Peran Pelaku Bisnis di Indonesia",
+    "9": "Kasus-Kasus Praktik Bisnis di Indonesia"
+  },
+  "questions": [
+    {
+      "id": "PB-001",
+      "type": "single",
+      "mod": 1,
+      "kb": 2,
+      "topic": "Struktur ekonomi",
+      "diff": 1,
+      "q": "Tiga struktur ekonomi yang dikenal selama ini adalah ...",
+      "opts": [
+        "agraris, industrial, dan jasa-jasa",
+        "kapitalis, sosialis, dan campuran",
+        "primer, sekunder, dan tersier saja",
+        "pasar, komando, dan tradisional",
+        "lokal, regional, dan global"
+      ],
+      "ans": 0,
+      "exp": "Struktur ekonomi: agraris, industrial, dan jasa-jasa.",
+      "src": "Modul 1, Rangkuman (hlm. 1.39)"
+    },
+    {
+      "id": "PB-002",
+      "type": "single",
+      "mod": 1,
+      "kb": 2,
+      "topic": "Struktur ekonomi",
+      "diff": 2,
+      "q": "Suatu struktur ekonomi disebut agraris apabila ...",
+      "opts": [
+        "lebih dari 50% penduduk bermata pencaharian di bidang agraris",
+        "ekspor utamanya hasil tambang",
+        "sektor jasa menyumbang PDB terbesar",
+        "pemerintah menguasai seluruh lahan",
+        "seluruh penduduk tinggal di kota"
+      ],
+      "ans": 0,
+      "exp": "Patokan struktur ekonomi adalah jumlah penduduk menurut mata pencaharian; lebih dari 50% di bidang agraris berarti struktur agraris.",
+      "src": "Modul 1, Rangkuman (hlm. 1.39)"
+    },
+    {
+      "id": "PB-003",
+      "type": "cause",
+      "mod": 1,
+      "kb": 2,
+      "topic": "Struktur ekonomi",
+      "diff": 2,
+      "stmt": "Menurut modul, struktur ekonomi Indonesia masih menunjukkan ciri struktur agraris.",
+      "reason": "Sekitar dua pertiga penduduk masih mencari nafkah dari bidang pertanian.",
+      "ans": 0,
+      "exp": "Keduanya benar menurut modul dan alasan menjelaskan pernyataan.",
+      "src": "Modul 1, Rangkuman (hlm. 1.39)"
+    },
+    {
+      "id": "PB-004",
+      "type": "single",
+      "mod": 1,
+      "kb": 2,
+      "topic": "Sistem ekonomi",
+      "diff": 2,
+      "q": "Dipandang dengan teori sistem, sistem ekonomi terdiri atas sejumlah subsistem yang disebut ...",
+      "opts": [
+        "lembaga atau pranata ekonomi (economic institutions)",
+        "faktor produksi",
+        "sektor rumah tangga",
+        "neraca pembayaran",
+        "indeks harga"
+      ],
+      "ans": 0,
+      "exp": "Subsistem sistem ekonomi lazim disebut lembaga atau pranata ekonomi.",
+      "src": "Modul 1, Rangkuman (hlm. 1.39)"
+    },
+    {
+      "id": "PB-005",
+      "type": "single",
+      "mod": 2,
+      "kb": 1,
+      "topic": "Teori bisnis",
+      "diff": 1,
+      "q": "Menurut Griffin dan Ebert, bisnis adalah ...",
+      "opts": [
+        "organisasi yang menyediakan barang atau jasa dengan maksud mendapatkan laba",
+        "lembaga nirlaba yang melayani masyarakat",
+        "kegiatan pemerintah dalam memungut pajak",
+        "organisasi sosial tanpa risiko",
+        "kegiatan konsumsi rumah tangga"
+      ],
+      "ans": 0,
+      "exp": "Griffin dan Ebert: bisnis adalah organisasi yang menyediakan barang/jasa untuk mendapatkan laba; laba adalah imbalan atas risiko pemilik.",
+      "src": "Modul 2 KB 1 (hlm. 2.4)"
+    },
+    {
+      "id": "PB-006",
+      "type": "multiple",
+      "mod": 2,
+      "kb": 2,
+      "topic": "Praktik bisnis",
+      "diff": 2,
+      "q": "Modul 2 membahas praktik bisnis di Indonesia dari perspektif ... (pilih semua yang benar)",
+      "opts": [
+        "Hukum",
+        "Politik",
+        "Sosial",
+        "Astronomi"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Perspektif yang dibahas: hukum, politik, sosial, serta agama dan budaya.",
+      "src": "Modul 2, Pendahuluan (hlm. 2.3)"
+    },
+    {
+      "id": "PB-007",
+      "type": "cause",
+      "mod": 2,
+      "kb": 1,
+      "topic": "Teori bisnis",
+      "diff": 2,
+      "stmt": "Laba merupakan imbalan bagi pemilik bisnis.",
+      "reason": "Pemilik menanggung risiko ketika menginvestasikan uang dan waktunya.",
+      "ans": 0,
+      "exp": "Keduanya benar dan berhubungan menurut definisi Griffin dan Ebert.",
+      "src": "Modul 2 KB 1 (hlm. 2.4)"
+    },
+    {
+      "id": "PB-008",
+      "type": "single",
+      "mod": 3,
+      "kb": 1,
+      "topic": "PMDN",
+      "diff": 2,
+      "q": "Menurut modul, pada masa ekonomi berjaya dengan pertumbuhan rata-rata sekitar 7,5 persen, kalkulasi proyek investasi mudah dilakukan karena ...",
+      "opts": [
+        "kepastian berusaha tinggi dan risiko kegagalan rendah",
+        "suku bunga nol",
+        "tidak ada pajak",
+        "impor dilarang total",
+        "perizinan sangat terdesentralisasi"
+      ],
+      "ans": 0,
+      "exp": "Kepastian berusaha tinggi dan risiko rendah memudahkan kalkulasi proyek; perizinan saat itu justru sentralistis.",
+      "src": "Modul 3, Rangkuman (hlm. 3.24)"
+    },
+    {
+      "id": "PB-009",
+      "type": "analysis",
+      "mod": 3,
+      "kb": 1,
+      "topic": "PMDN",
+      "diff": 2,
+      "q": "Tentukan benar (B) atau salah (S) menurut modul.",
+      "stmts": [
+        "Sebelum krisis (1985–1997), proporsi PMDN jauh lebih besar daripada PMA.",
+        "Perkembangan PMDN pasca krisis 1997/1998 lebih baik daripada masa Orde Baru.",
+        "Sistem perizinan investasi pada masa itu ditangani secara sentralistis."
+      ],
+      "ans": [
+        true,
+        false,
+        true
+      ],
+      "exp": "Modul menyebut perkembangan PMDN masa Orde Baru jauh lebih baik daripada pasca krisis.",
+      "src": "Modul 3, Rangkuman (hlm. 3.24)"
+    },
+    {
+      "id": "PB-010",
+      "type": "single",
+      "mod": 3,
+      "kb": 2,
+      "topic": "PMDN",
+      "diff": 2,
+      "q": "Tantangan era reformasi yang disebut modul adalah mesin pertumbuhan ekonomi berbasis ... belum mampu tumbuh berkelanjutan.",
+      "opts": [
+        "perluasan kapasitas terpasang industri",
+        "ekspor jasa digital",
+        "pariwisata",
+        "pertanian organik",
+        "ekonomi kreatif"
+      ],
+      "ans": 0,
+      "exp": "Mesin pertumbuhan berbasis perluasan kapasitas terpasang industri belum mampu tumbuh berkelanjutan.",
+      "src": "Modul 3, Rangkuman (hlm. 3.24)"
+    },
+    {
+      "id": "PB-011",
+      "type": "single",
+      "mod": 4,
+      "kb": 1,
+      "topic": "PMA",
+      "diff": 2,
+      "q": "Menurut modul, sumber inisiatif terciptanya rekor arus FDI pada tahun 2005 adalah ...",
+      "opts": [
+        "permintaan konsumen dari negara-negara maju",
+        "kebijakan proteksionis",
+        "penurunan harga minyak",
+        "krisis keuangan",
+        "bantuan luar negeri"
+      ],
+      "ans": 0,
+      "exp": "Permintaan konsumen negara maju menjadi sumber inisiatif rekor arus FDI 2005.",
+      "src": "Modul 4, Rangkuman (hlm. 4.23)"
+    },
+    {
+      "id": "PB-012",
+      "type": "single",
+      "mod": 4,
+      "kb": 1,
+      "topic": "PMA",
+      "diff": 2,
+      "q": "Menurut modul, kesempatan bisnis global yang semakin terbuka masih didominasi oleh ...",
+      "opts": [
+        "perusahaan multinasional (MNC)",
+        "UMKM",
+        "koperasi",
+        "BUMN",
+        "lembaga swadaya masyarakat"
+      ],
+      "ans": 0,
+      "exp": "Peluang bisnis global masih didominasi perusahaan MNC.",
+      "src": "Modul 4, Rangkuman (hlm. 4.23)"
+    },
+    {
+      "id": "PB-013",
+      "type": "cause",
+      "mod": 4,
+      "kb": 2,
+      "topic": "PMA",
+      "diff": 2,
+      "stmt": "Kehadiran FDI secara umum memberi manfaat bagi negara penerima dan mitra bisnis lokal.",
+      "reason": "PMA pernah menjadi primadona mitra pembangunan saat pertumbuhan ekonomi Indonesia di atas 7% per tahun.",
+      "ans": 1,
+      "exp": "Keduanya benar, tetapi alasan adalah fakta sejarah yang tidak menjelaskan mengapa FDI bermanfaat.",
+      "src": "Modul 4, Rangkuman (hlm. 4.23)"
+    },
+    {
+      "id": "PB-014",
+      "type": "single",
+      "mod": 5,
+      "kb": 1,
+      "topic": "Industri",
+      "diff": 1,
+      "q": "Industri yang bahan bakunya diambil langsung dari alam sekitar disebut industri ...",
+      "opts": [
+        "ekstraktif",
+        "non-ekstraktif",
+        "fasilitatif",
+        "rumah tangga",
+        "jasa"
+      ],
+      "ans": 0,
+      "exp": "Industri ekstraktif mengambil bahan baku langsung dari alam (pertanian, perikanan, pertambangan). Non-ekstraktif mendapat bahan baku dari tempat lain.",
+      "src": "Modul 5 KB 1 (hlm. 5.4)"
+    },
+    {
+      "id": "PB-015",
+      "type": "single",
+      "mod": 5,
+      "kb": 1,
+      "topic": "Industri",
+      "diff": 2,
+      "q": "Industri didefinisikan sebagai kegiatan pengolahan bahan mentah atau setengah jadi menjadi barang jadi yang memiliki ...",
+      "opts": [
+        "nilai tambah untuk mendapatkan keuntungan",
+        "nilai yang lebih rendah",
+        "harga tetap",
+        "izin impor",
+        "sertifikat ekspor"
+      ],
+      "ans": 0,
+      "exp": "Industri menghasilkan nilai tambah; perakitan dan reparasi juga termasuk industri, dan hasilnya bisa berupa jasa.",
+      "src": "Modul 5 KB 1 (hlm. 5.4)"
+    },
+    {
+      "id": "PB-016",
+      "type": "multiple",
+      "mod": 5,
+      "kb": 2,
+      "topic": "Perdagangan internasional",
+      "diff": 2,
+      "q": "Topik perdagangan internasional yang dibahas di Modul 5 meliputi ... (pilih semua yang benar)",
+      "opts": [
+        "Faktor pendorong perdagangan internasional",
+        "Blok perdagangan",
+        "Hambatan perdagangan internasional Indonesia",
+        "Kebijakan suku bunga kredit rumah"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Modul 5 KB 2 membahas pengertian, faktor pendorong, peranan perdagangan internasional, blok perdagangan, serta kondisi dan hambatannya.",
+      "src": "Modul 5, Pendahuluan (hlm. 5.3)"
+    },
+    {
+      "id": "PB-017",
+      "type": "single",
+      "mod": 6,
+      "kb": 1,
+      "topic": "Lembaga keuangan bank",
+      "diff": 1,
+      "q": "Menurut UU No. 7 Tahun 1992, lembaga keuangan bank terdiri atas ...",
+      "opts": [
+        "bank umum dan BPR",
+        "bank sentral dan bank swasta",
+        "bank syariah dan bank konvensional",
+        "bank pemerintah dan bank asing",
+        "bank devisa dan nondevisa"
+      ],
+      "ans": 0,
+      "exp": "Lembaga keuangan bank terdiri atas Bank Umum dan Bank Perkreditan Rakyat (BPR).",
+      "src": "Modul 6 KB 1, Rangkuman (hlm. 6.20)"
+    },
+    {
+      "id": "PB-018",
+      "type": "single",
+      "mod": 6,
+      "kb": 1,
+      "topic": "Lembaga keuangan bank",
+      "diff": 2,
+      "q": "Kata bank berasal dari bahasa Italia banca yang berarti ...",
+      "opts": [
+        "tempat penukaran uang",
+        "tempat menyimpan emas",
+        "pinjaman",
+        "pasar",
+        "kas negara"
+      ],
+      "ans": 0,
+      "exp": "Banca berarti tempat penukaran uang.",
+      "src": "Modul 6 KB 1, Rangkuman (hlm. 6.20)"
+    },
+    {
+      "id": "PB-019",
+      "type": "cause",
+      "mod": 6,
+      "kb": 1,
+      "topic": "Lembaga keuangan bank",
+      "diff": 2,
+      "stmt": "Bank umum dan BPR memiliki fungsi dasar yang sama.",
+      "reason": "Keduanya merupakan alat intermediasi dari pihak kelebihan dana kepada pihak kekurangan dana.",
+      "ans": 0,
+      "exp": "Keduanya benar dan berhubungan.",
+      "src": "Modul 6 KB 1, Rangkuman (hlm. 6.20)"
+    },
+    {
+      "id": "PB-020",
+      "type": "single",
+      "mod": 6,
+      "kb": 1,
+      "topic": "Lembaga keuangan bank",
+      "diff": 2,
+      "q": "Bank umum sering disebut ...",
+      "opts": [
+        "commercial bank",
+        "central bank",
+        "rural bank",
+        "investment fund",
+        "pawnshop"
+      ],
+      "ans": 0,
+      "exp": "Bank umum memberikan seluruh jasa perbankan dan sering disebut bank komersial.",
+      "src": "Modul 6 KB 1, Rangkuman (hlm. 6.20)"
+    },
+    {
+      "id": "PB-021",
+      "type": "single",
+      "mod": 7,
+      "kb": 1,
+      "topic": "Kebijakan fiskal",
+      "diff": 1,
+      "q": "Kebijakan pemerintah di bidang anggaran belanja negara untuk memengaruhi perekonomian disebut kebijakan ...",
+      "opts": [
+        "fiskal",
+        "moneter",
+        "perdagangan",
+        "industri",
+        "kurs"
+      ],
+      "ans": 0,
+      "exp": "Kebijakan fiskal memengaruhi perekonomian melalui APBN.",
+      "src": "Modul 7 KB 1, Rangkuman (hlm. 7.10)"
+    },
+    {
+      "id": "PB-022",
+      "type": "single",
+      "mod": 7,
+      "kb": 1,
+      "topic": "Kebijakan fiskal",
+      "diff": 2,
+      "q": "Anggaran defisit (deficit budget) identik dengan kebijakan fiskal ...",
+      "opts": [
+        "ekspansif",
+        "kontraktif",
+        "berimbang",
+        "moneter ketat",
+        "netral"
+      ],
+      "ans": 0,
+      "exp": "Anggaran defisit = fiskal ekspansif; anggaran surplus = fiskal kontraktif; selain itu ada anggaran berimbang.",
+      "src": "Modul 7 KB 1, Rangkuman (hlm. 7.10)"
+    },
+    {
+      "id": "PB-023",
+      "type": "multiple",
+      "mod": 7,
+      "kb": 1,
+      "topic": "Kebijakan fiskal",
+      "diff": 3,
+      "q": "Variabel yang diubah pemerintah dalam kebijakan fiskal untuk memengaruhi pendapatan nasional dan kesempatan kerja adalah ... (pilih semua yang benar)",
+      "opts": [
+        "Pengeluaran konsumsi pemerintah (G)",
+        "Transfer pemerintah (Tr)",
+        "Pajak (Tx)",
+        "Jumlah uang beredar"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Fiskal mengubah G, Tr, dan Tx. Jumlah uang beredar adalah sasaran kebijakan moneter.",
+      "src": "Modul 7 KB 1, Rangkuman (hlm. 7.10)"
+    },
+    {
+      "id": "PB-024",
+      "type": "single",
+      "mod": 7,
+      "kb": 2,
+      "topic": "Kebijakan moneter",
+      "diff": 1,
+      "q": "Kebijakan moneter mengendalikan ekonomi makro melalui pengaturan ...",
+      "opts": [
+        "jumlah uang yang beredar",
+        "belanja pemerintah",
+        "tarif pajak",
+        "upah minimum",
+        "kuota impor"
+      ],
+      "ans": 0,
+      "exp": "Kebijakan moneter mengatur jumlah uang beredar demi stabilitas harga dan peningkatan output.",
+      "src": "Modul 7 KB 2, Rangkuman (hlm. 7.20)"
+    },
+    {
+      "id": "PB-025",
+      "type": "combo",
+      "mod": 7,
+      "kb": 2,
+      "topic": "Kebijakan moneter",
+      "diff": 2,
+      "q": "Instrumen kebijakan moneter menurut modul adalah ...",
+      "stmts": [
+        "Operasi pasar terbuka",
+        "Fasilitas diskonto",
+        "Rasio cadangan wajib",
+        "Imbauan moral"
+      ],
+      "comboOpts": [
+        "1, 2, dan 3",
+        "1 dan 3",
+        "2 dan 4",
+        "4 saja",
+        "1, 2, 3, dan 4"
+      ],
+      "ans": 4,
+      "exp": "Keempatnya merupakan instrumen kebijakan moneter.",
+      "src": "Modul 7 KB 2, Rangkuman (hlm. 7.20)"
+    },
+    {
+      "id": "PB-026",
+      "type": "single",
+      "mod": 7,
+      "kb": 2,
+      "topic": "Kebijakan moneter",
+      "diff": 2,
+      "q": "Kebijakan moneter berupa pengawasan dan imbauan bank sentral kepada perbankan termasuk kebijakan moneter ...",
+      "opts": [
+        "kualitatif",
+        "kuantitatif",
+        "ekspansif",
+        "fiskal",
+        "struktural"
+      ],
+      "ans": 0,
+      "exp": "Kuantitatif: campur tangan langsung bank sentral; kualitatif: pengawasan dan imbauan.",
+      "src": "Modul 7 KB 2, Rangkuman (hlm. 7.20)"
+    },
+    {
+      "id": "PB-027",
+      "type": "single",
+      "mod": 8,
+      "kb": 1,
+      "topic": "Kewirausahaan",
+      "diff": 2,
+      "q": "Menurut Joseph Schumpeter (1934), wirausahawan adalah ...",
+      "opts": [
+        "inovator yang mengimplementasikan perubahan di pasar melalui kombinasi baru",
+        "pegawai negeri yang taat aturan",
+        "investor pasif",
+        "pedagang perantara saja",
+        "konsumen yang rasional"
+      ],
+      "ans": 0,
+      "exp": "Schumpeter memandang wirausahawan sebagai inovator yang membawa kombinasi baru ke pasar.",
+      "src": "Modul 8 KB 1, Rangkuman (hlm. 8.19)"
+    },
+    {
+      "id": "PB-028",
+      "type": "multiple",
+      "mod": 8,
+      "kb": 1,
+      "topic": "Kewirausahaan",
+      "diff": 2,
+      "q": "Bentuk kombinasi baru menurut Schumpeter meliputi ... (pilih semua yang benar)",
+      "opts": [
+        "Memperkenalkan produk baru",
+        "Memperkenalkan metode produksi baru",
+        "Membuka pasar baru",
+        "Meniru produk pesaing tanpa perubahan"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Kombinasi baru: produk baru, metode produksi baru, pasar baru, sumber pasokan baru, organisasi baru.",
+      "src": "Modul 8 KB 1, Rangkuman (hlm. 8.19)"
+    },
+    {
+      "id": "PB-029",
+      "type": "single",
+      "mod": 8,
+      "kb": 1,
+      "topic": "Kewirausahaan",
+      "diff": 2,
+      "q": "Fungsi business plan bagi wirausaha menurut modul adalah ...",
+      "opts": [
+        "mengarahkan, mengontrol, mengevaluasi usaha, serta menarik modal investor",
+        "menggantikan laporan pajak",
+        "menghapus risiko usaha",
+        "menetapkan harga pasar",
+        "mengurus izin impor"
+      ],
+      "ans": 0,
+      "exp": "Business plan mengarahkan, mengontrol, dan mengevaluasi usaha serta membantu menarik investor.",
+      "src": "Modul 8 KB 1, Rangkuman (hlm. 8.19)"
+    },
+    {
+      "id": "PB-030",
+      "type": "single",
+      "mod": 8,
+      "kb": 2,
+      "topic": "Pelaku bisnis",
+      "diff": 1,
+      "q": "UMKM diatur dalam ...",
+      "opts": [
+        "UU No. 20 Tahun 2008",
+        "UU No. 7 Tahun 1992",
+        "UU No. 40 Tahun 2007",
+        "UU No. 25 Tahun 2007",
+        "UU No. 8 Tahun 1999"
+      ],
+      "ans": 0,
+      "exp": "UMKM diatur dalam UU No. 20 Tahun 2008 tentang Usaha Mikro, Kecil, dan Menengah.",
+      "src": "Modul 8 KB 2, Rangkuman (hlm. 8.37)"
+    },
+    {
+      "id": "PB-031",
+      "type": "single",
+      "mod": 8,
+      "kb": 2,
+      "topic": "Pelaku bisnis",
+      "diff": 2,
+      "q": "Berdasarkan Inpres No. 7 Tahun 1967, perusahaan negara disederhanakan menjadi ...",
+      "opts": [
+        "perjan, perum, dan persero",
+        "PT, CV, dan firma",
+        "koperasi, yayasan, dan persero",
+        "BUMD, BUMS, dan BUMN",
+        "holding, anak, dan cucu perusahaan"
+      ],
+      "ans": 0,
+      "exp": "Perusahaan negara diubah menjadi perusahaan jawatan (perjan), perusahaan umum (perum), dan perusahaan perseroan (persero).",
+      "src": "Modul 8 KB 2, Rangkuman (hlm. 8.37)"
+    },
+    {
+      "id": "PB-032",
+      "type": "cause",
+      "mod": 8,
+      "kb": 2,
+      "topic": "Pelaku bisnis",
+      "diff": 3,
+      "stmt": "Bidang usaha yang diberikan kepada swasta adalah sumber daya ekonomi yang tidak vital dan tidak menguasai hajat hidup orang banyak.",
+      "reason": "Hal ini didasarkan pada Pasal 33 UUD 1945.",
+      "ans": 0,
+      "exp": "Keduanya benar dan berhubungan menurut modul.",
+      "src": "Modul 8 KB 2, Rangkuman (hlm. 8.37)"
+    },
+    {
+      "id": "PB-033",
+      "type": "single",
+      "mod": 9,
+      "kb": 2,
+      "topic": "Investasi emas",
+      "diff": 2,
+      "q": "Menurut modul, salah satu keuntungan investasi emas adalah ...",
+      "opts": [
+        "nilainya cenderung stabil dan dianggap tidak terpengaruh inflasi",
+        "harganya selalu turun setiap tahun",
+        "tidak bisa dijual kembali",
+        "dipatok dalam rupiah sehingga bebas kurs",
+        "tidak dapat dijadikan perhiasan"
+      ],
+      "ans": 0,
+      "exp": "Emas cenderung stabil, dianggap bebas efek inflasi, jarang turun, dan berguna untuk diversifikasi.",
+      "src": "Modul 9 KB 2, Rangkuman (hlm. 9.20)"
+    },
+    {
+      "id": "PB-034",
+      "type": "analysis",
+      "mod": 9,
+      "kb": 2,
+      "topic": "Investasi emas",
+      "diff": 2,
+      "q": "Tentukan benar (B) atau salah (S).",
+      "stmts": [
+        "Investasi emas dapat dilakukan dalam bentuk paper asset seperti saham perusahaan tambang emas.",
+        "Kontrak emas di bursa berjangka termasuk produk derivatif.",
+        "Kenaikan nilai dolar AS pasti merugikan pemilik emas."
+      ],
+      "ans": [
+        true,
+        true,
+        false
+      ],
+      "exp": "Karena harga emas dipatok dalam dolar AS, kenaikan dolar justru dapat memberi keuntungan ganda.",
+      "src": "Modul 9 KB 2, Rangkuman (hlm. 9.20)"
+    },
+    {
+      "id": "PB-E01",
+      "type": "essay",
+      "mod": 7,
+      "kb": 1,
+      "topic": "Kebijakan fiskal",
+      "diff": 3,
+      "q": "Bandingkan kebijakan fiskal dan kebijakan moneter dari segi pengertian, pelaksana, dan instrumennya.",
+      "rubric": [
+        "Fiskal: kebijakan anggaran pemerintah (APBN) untuk memengaruhi perekonomian",
+        "Instrumen fiskal: pengeluaran pemerintah, transfer, pajak; politik anggaran defisit/surplus/berimbang",
+        "Moneter: pengaturan jumlah uang beredar untuk stabilitas harga dan output",
+        "Instrumen moneter: operasi pasar terbuka, fasilitas diskonto, cadangan wajib, imbauan moral"
+      ],
+      "model": "Kebijakan fiskal adalah tindakan pemerintah melalui APBN untuk memengaruhi perekonomian dengan mengubah pengeluaran (G), transfer (Tr), dan pajak (Tx); bentuknya anggaran defisit (ekspansif), surplus (kontraktif), atau berimbang. Kebijakan moneter dijalankan bank sentral dengan mengatur jumlah uang beredar demi stabilitas harga dan output, melalui operasi pasar terbuka, fasilitas diskonto, rasio cadangan wajib, dan imbauan moral.",
+      "src": "Modul 7 KB 1–2, Rangkuman"
+    },
+    {
+      "id": "PB-035",
+      "type": "single",
+      "mod": 1,
+      "kb": 1,
+      "topic": "Sejarah pemikiran sistem ekonomi",
+      "diff": 2,
+      "q": "Pemikiran kaum klasik yang menyerahkan pertumbuhan perekonomian makro kepada mekanisme pasar, dengan peran pemerintah terbatas pada penegakan hukum, keamanan, dan infrastruktur, menginspirasi lahirnya ...",
+      "opts": [
+        "Washington Consensus",
+        "Dekrit Presiden 5 Juli 1959",
+        "Deklarasi Ekonomi (Dekon)",
+        "Revolusi Industri",
+        "Pancasila dan UUD 1945"
+      ],
+      "ans": 0,
+      "exp": "Pemikiran kaum klasik yang mengutamakan pasar dan membatasi peran pemerintah pada penegakan hukum, keamanan, dan infrastruktur menginspirasi Washington Consensus.",
+      "src": "Modul 1 KB 1 (hlm. 1.16)"
+    },
+    {
+      "id": "PB-036",
+      "type": "single",
+      "mod": 1,
+      "kb": 2,
+      "topic": "Sejarah perekonomian Indonesia",
+      "diff": 3,
+      "q": "Devaluasi yang dilakukan pemerintah pada 13 Desember 1965 menjadikan uang senilai Rp 1.000 menjadi Rp 1, namun di masyarakat uang rupiah baru hanya dihargai ...",
+      "opts": [
+        "10 kali lipat lebih tinggi dari seharusnya",
+        "sama persis dengan ketentuan resmi",
+        "1000 kali lipat sesuai ketentuan",
+        "tidak berubah nilainya",
+        "lebih rendah dari ketentuan resmi"
+      ],
+      "ans": 0,
+      "exp": "Secara resmi uang rupiah baru seharusnya dihargai 1000 kali uang lama, tetapi di masyarakat hanya dihargai 10 kali lipat lebih tinggi, menimbulkan kesenjangan nilai.",
+      "src": "Modul 1 KB 2 (hlm. 1.40)"
+    },
+    {
+      "id": "PB-037",
+      "type": "single",
+      "mod": 2,
+      "kb": 2,
+      "topic": "Praktik bisnis perspektif hukum",
+      "diff": 2,
+      "q": "Undang-undang yang menjadi dasar hukum larangan praktik monopoli dan persaingan usaha tidak sehat di Indonesia, yang dibahas pada praktik bisnis dari perspektif hukum, adalah ...",
+      "opts": [
+        "UU No. 5 Tahun 1999",
+        "UU No. 25 Tahun 2007",
+        "UU No. 40 Tahun 2007",
+        "UU No. 20 Tahun 2008",
+        "UU No. 7 Tahun 2014"
+      ],
+      "ans": 0,
+      "exp": "Praktik bisnis dari perspektif hukum pada modul merujuk pada UU No. 5 Tahun 1999 tentang Larangan Praktik Monopoli dan Persaingan Usaha Tidak Sehat.",
+      "src": "Modul 2 KB 2 (hlm. 2.18)"
+    },
+    {
+      "id": "PB-038",
+      "type": "multiple",
+      "mod": 2,
+      "kb": 1,
+      "topic": "Teori dan konsep bisnis",
+      "diff": 2,
+      "q": "Modul 2 membahas konsep bisnis yang mencakup hal-hal berikut. (pilih semua yang benar)",
+      "opts": [
+        "Teori bisnis",
+        "Konsep bisnis yang diterapkan dalam dunia usaha/wirausaha",
+        "Praktik bisnis dari berbagai perspektif (hukum, politik, sosial, agama, budaya)",
+        "Teori ketergantungan sumber daya"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Modul 2 mencakup teori bisnis, konsep bisnis dalam dunia usaha, serta praktik bisnis dari perspektif hukum, politik, sosial, agama, dan budaya. Teori ketergantungan sumber daya bukan bagian modul ini.",
+      "src": "Modul 2 KB 1 (hlm. 2.13)"
+    },
+    {
+      "id": "PB-039",
+      "type": "single",
+      "mod": 2,
+      "kb": 2,
+      "topic": "Praktik bisnis perspektif agama",
+      "diff": 3,
+      "q": "Ahli agama Islam yang menurut modul menyatakan bahwa ajaran Islam sangat mendorong kebebasan melakukan aktivitas ekonomi sepanjang tidak bertentangan dengan aturan agama adalah ...",
+      "opts": [
+        "Ibn Khaldun",
+        "Ibn al-Qayyim al-Jauziyyah",
+        "Ibn Taimiyyah",
+        "Max Weber",
+        "Adam Smith"
+      ],
+      "ans": 0,
+      "exp": "Modul menyebut Ibn Khaldun sebagai ahli yang menyatakan ajaran Islam mendorong kebebasan aktivitas ekonomi selama tidak bertentangan dengan aturan agama.",
+      "src": "Modul 2 KB 2 (hlm. 3.3)"
+    },
+    {
+      "id": "PB-040",
+      "type": "single",
+      "mod": 3,
+      "kb": 2,
+      "topic": "Strategi pengembangan industri andalan",
+      "diff": 2,
+      "q": "Menurut Perroux, sebagai pionir konsep 'polarized development', industri andalan (leading/key industry) di suatu daerah memiliki ciri ...",
+      "opts": [
+        "keterkaitan erat dengan sektor kegiatan ekonomi lain di daerah sehingga mendorong pola pembangunan terpolarisasi",
+        "tidak memiliki hubungan dengan sektor ekonomi lain di daerah",
+        "hanya berorientasi pada pasar dalam negeri",
+        "selalu berupa industri jasa keuangan",
+        "harus dikelola langsung oleh pemerintah pusat"
+      ],
+      "ans": 0,
+      "exp": "Menurut Perroux, leading industry memiliki keterkaitan erat dengan sektor ekonomi lain di daerah sehingga mendorong pola pembangunan yang terpolarisasi.",
+      "src": "Modul 3 KB 2 (hlm. 3.27)"
+    },
+    {
+      "id": "PB-041",
+      "type": "combo",
+      "mod": 3,
+      "kb": 2,
+      "topic": "Industri andalan daerah",
+      "diff": 2,
+      "q": "Berdasarkan modul, pasangan industri andalan dan daerahnya yang disebutkan sebagai contoh adalah ...",
+      "stmts": [
+        "LNG untuk Aceh",
+        "Pariwisata dan perhotelan untuk Bali",
+        "Perbankan/lembaga keuangan untuk DKI Jakarta",
+        "Pertambangan batu bara untuk Papua"
+      ],
+      "comboOpts": [
+        "1, 2, dan 3",
+        "1 dan 4",
+        "2 dan 3",
+        "4 saja",
+        "1, 2, 3, dan 4"
+      ],
+      "ans": 0,
+      "exp": "Contoh modul: LNG untuk Aceh, migas dan kelapa sawit untuk Riau, pariwisata/perhotelan untuk Bali, tekstil untuk Jawa Barat, dan perbankan untuk DKI Jakarta. Pertambangan batu bara Papua tidak disebutkan sebagai contoh.",
+      "src": "Modul 3 KB 2 (hlm. 3.27)"
+    },
+    {
+      "id": "PB-042",
+      "type": "single",
+      "mod": 3,
+      "kb": 2,
+      "topic": "Metode seleksi industri andalan",
+      "diff": 3,
+      "q": "Metode yang disebut modul untuk menyeleksi industri andalan yang memiliki daya saing, sebagaimana dianalisis oleh Brodjonegoro (1999), adalah ...",
+      "opts": [
+        "Revealed Comparative Advantage (RCA)",
+        "Balanced Scorecard",
+        "SWOT Analysis",
+        "Analisis Input-Output",
+        "Analisis Cost-Benefit"
+      ],
+      "ans": 0,
+      "exp": "Modul menyebut metode Revealed Comparative Advantage (RCA), sebagaimana dianalisis oleh Brodjonegoro (1999), untuk menyeleksi industri andalan yang berdaya saing.",
+      "src": "Modul 3 KB 2 (hlm. 3.27)"
+    },
+    {
+      "id": "PB-043",
+      "type": "single",
+      "mod": 4,
+      "kb": 1,
+      "topic": "Fasilitas perpajakan PMA",
+      "diff": 2,
+      "q": "Berdasarkan ketentuan yang dibahas modul, perusahaan modal asing dapat memperoleh pembebasan pajak perseroan atas keuntungan untuk jangka waktu tertentu yang tidak melebihi ...",
+      "opts": [
+        "5 tahun sejak mulai berproduksi",
+        "1 tahun sejak mulai berproduksi",
+        "10 tahun sejak mulai berproduksi",
+        "20 tahun sejak mulai berproduksi",
+        "tidak ada batas waktu"
+      ],
+      "ans": 0,
+      "exp": "Modul menjelaskan pembebasan pajak perseroan atas keuntungan untuk jangka waktu tertentu yang tidak melebihi 5 tahun sejak usaha mulai berproduksi.",
+      "src": "Modul 4 KB 1 (hlm. 4.16)"
+    },
+    {
+      "id": "PB-044",
+      "type": "cause",
+      "mod": 4,
+      "kb": 2,
+      "topic": "Perkembangan PMA global",
+      "diff": 3,
+      "stmt": "Arus masuk Foreign Direct Investment (FDI) dunia meningkat dari 441,7 miliar dolar AS pada 2003 menjadi 573,2 miliar dolar AS pada 2005.",
+      "reason": "Permintaan konsumen dari negara-negara maju menjadi sumber inisiatif terciptanya rekor arus FDI pada tahun 2005.",
+      "ans": 0,
+      "exp": "Keduanya benar dan berhubungan: modul mencatat peningkatan FDI dari 441,7 miliar dolar AS (2003) menjadi 573,2 miliar dolar AS (2005), didorong oleh permintaan konsumen negara maju.",
+      "src": "Modul 4 KB 2 (hlm. 4.22)"
+    },
+    {
+      "id": "PB-045",
+      "type": "multiple",
+      "mod": 4,
+      "kb": 2,
+      "topic": "Iklim investasi PMA",
+      "diff": 2,
+      "q": "Menurut modul, upaya meningkatkan iklim investasi yang positif bagi PMA di antaranya mencakup. (pilih semua yang benar)",
+      "opts": [
+        "Memberikan kepastian hukum atas peraturan di tingkat pusat dan daerah",
+        "Memelihara keamanan dari potensi gangguan kriminalitas terhadap aset perusahaan",
+        "Memberikan kemudahan pelayanan investor (perizinan, imigrasi, kepabeanan, perpajakan)",
+        "Membatasi seluruh investasi asing hanya pada sektor jasa keuangan"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Upaya iklim investasi positif menurut modul: kepastian hukum, keamanan aset, kemudahan pelayanan investor, insentif investasi, dan iklim ketenagakerjaan yang kondusif — bukan membatasi investasi hanya pada sektor jasa keuangan.",
+      "src": "Modul 4 KB 2 (hlm. 4.28)"
+    },
+    {
+      "id": "PB-046",
+      "type": "single",
+      "mod": 5,
+      "kb": 1,
+      "topic": "Jenis-jenis industri",
+      "diff": 2,
+      "q": "Industri yang bahan bakunya diambil langsung dari alam sekitar, seperti pertanian, perkebunan, dan pertambangan, menurut modul disebut industri ...",
+      "opts": [
+        "ekstraktif",
+        "non-ekstraktif",
+        "fasilitatif",
+        "substitusi impor",
+        "manufaktur"
+      ],
+      "ans": 0,
+      "exp": "Industri ekstraktif adalah industri yang bahan bakunya diambil langsung dari alam sekitar, misalnya pertanian, perkebunan, perhutanan, perikanan, dan pertambangan.",
+      "src": "Modul 5 KB 1 (hlm. 5.31)"
+    },
+    {
+      "id": "PB-047",
+      "type": "single",
+      "mod": 5,
+      "kb": 1,
+      "topic": "Sejarah industri Indonesia",
+      "diff": 3,
+      "q": "Pada dekade 1980-an, investasi asing di sektor industri manufaktur masuk secara besar-besaran ke Indonesia, umumnya merupakan hasil relokasi dari negara-negara industri maju dan negara industri baru. Contoh negara asal relokasi tersebut menurut modul adalah ...",
+      "opts": [
+        "Jepang, Amerika Serikat, dan Korea Selatan",
+        "Brasil, Meksiko, dan Argentina",
+        "India, Pakistan, dan Bangladesh",
+        "Mesir, Arab Saudi, dan Uni Emirat Arab",
+        "Rusia dan negara-negara Eropa Timur"
+      ],
+      "ans": 0,
+      "exp": "Modul menyebut relokasi industri pada dekade 1980-an berasal dari negara industri maju seperti Jepang, Amerika Serikat, dan negara Eropa Barat, serta negara industri baru seperti Korea Selatan dan Taiwan.",
+      "src": "Modul 5 KB 1 (hlm. 5.40)"
+    },
+    {
+      "id": "PB-048",
+      "type": "analysis",
+      "mod": 5,
+      "kb": 1,
+      "topic": "Fokus pengembangan industri prioritas 2010-2014",
+      "diff": 2,
+      "q": "Tentukan benar (B) atau salah (S) menurut modul mengenai fokus pengembangan industri prioritas 2010–2014.",
+      "stmts": [
+        "Industri padat karya meliputi industri tekstil, alas kaki, dan furnitur",
+        "Industri berbasis sumber daya alam meliputi hilir kelapa sawit, karet, dan kakao",
+        "Industri pertumbuhan tinggi meliputi otomotif, elektronika, dan telematika",
+        "Seluruh prioritas industri difokuskan hanya di pulau Jawa"
+      ],
+      "ans": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "exp": "Fokus pengembangan 2010–2014 mencakup industri padat karya, berbasis SDA, dan pertumbuhan tinggi sebagaimana disebutkan; salah satu tujuannya justru mendorong penyebaran industri keluar pulau Jawa, bukan memusatkannya di Jawa.",
+      "src": "Modul 5 KB 1 (hlm. 5.22)"
+    },
+    {
+      "id": "PB-049",
+      "type": "single",
+      "mod": 6,
+      "kb": 1,
+      "topic": "Lembaga keuangan",
+      "diff": 2,
+      "q": "Lembaga yang kegiatan utamanya mengumpulkan dan menyalurkan dana dari pihak unit surplus kepada pihak unit defisit disebut ...",
+      "opts": [
+        "lembaga keuangan",
+        "unit produksi",
+        "badan usaha milik negara",
+        "koperasi simpan pinjam",
+        "lembaga penjamin simpanan"
+      ],
+      "ans": 0,
+      "exp": "Lembaga keuangan adalah lembaga yang kegiatan utamanya mengumpulkan dan menyalurkan dana dari pihak unit surplus kepada pihak unit defisit.",
+      "src": "Modul 6 KB 1 (hlm. 6.22)"
+    },
+    {
+      "id": "PB-050",
+      "type": "single",
+      "mod": 6,
+      "kb": 1,
+      "topic": "Perdagangan internasional",
+      "diff": 2,
+      "q": "Perpindahan modal antarnegara melalui investasi asing dari luar negeri ke dalam negeri, sebagai salah satu bentuk kegiatan perdagangan internasional yang dibahas modul, disebut ...",
+      "opts": [
+        "transfer of capital",
+        "transfer of goods and services",
+        "transfer of technology",
+        "transfer of labor",
+        "transfer of knowledge"
+      ],
+      "ans": 0,
+      "exp": "Modul menyebut tiga bentuk kegiatan perdagangan internasional: transfer of goods and services, transfer of capital (perpindahan modal lewat investasi asing), dan perpindahan tenaga kerja.",
+      "src": "Modul 6 KB 1 (hlm. 6.4)"
+    }
+  ]
+}

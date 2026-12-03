@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>UT Modul Loader</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icons/icon32.png" alt="" width="28" height="28">
+    <div class="brand"><b>UT Modul Loader</b><span id="sub">Memeriksa tab…</span></div>
+    <button class="lib" id="lib" title="Buka halaman Library Perpustakaan Digital UT">Library</button>
+    <span class="dot" id="dot" title="Status"></span>
+  </header>
+  <nav class="tabs" id="tabs">
+    <button data-tab="main" aria-selected="true">Modul</button>
+    <button data-tab="saved" aria-selected="false">Tersimpan</button>
+    <button data-tab="diag" aria-selected="false">Diagnostik</button>
+  </nav>
+  <main id="view"></main>
+  <script src="popup.js"></script>
+</body>
+</html>
