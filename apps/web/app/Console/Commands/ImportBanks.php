@@ -6,6 +6,7 @@ use App\Models\Course;
 use App\Models\Question;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Impor bank soal format simulator (data/*.json) ke database.
@@ -44,10 +45,17 @@ class ImportBanks extends Command
         return self::SUCCESS;
     }
 
-    /** @return array{0:int,1:int} jumlah soal baru dan diperbarui */
-    public static function importBank(array $bank, string $statusForNew, ?string $libCode = null, ?int $authorId = null): array
+    /** @return array{0:int,1:int,2:int} jumlah soal baru, diperbarui, dilewati */
+    public static function importBank(array $bank, string $statusForNew, ?string $libCode = null, ?int $authorId = null, bool $updateExisting = true): array
     {
-        return DB::transaction(function () use ($bank, $statusForNew, $libCode, $authorId) {
+        return DB::transaction(function () use ($bank, $statusForNew, $libCode, $authorId, $updateExisting) {
+            if (! $updateExisting) {
+                // Penyusun: hanya menambah soal ke MK yang sudah ada; data MK & modul tidak diubah.
+                $course = Course::where('code', $bank['code'])->first()
+                    ?? throw ValidationException::withMessages(['file' => "Mata kuliah {$bank['code']} belum ada. Minta admin membuatnya dulu."]);
+
+                return self::importQuestions($course, $bank, $statusForNew, $authorId, false);
+            }
             $course = Course::updateOrCreate(['code' => $bank['code']], array_filter([
                 'lib_code' => $bank['libCode'] ?? $libCode,
                 'name' => $bank['name'],
@@ -60,20 +68,28 @@ class ImportBanks extends Command
             foreach ($bank['modules'] ?? [] as $no => $title) {
                 $course->modules()->updateOrCreate(['number' => (int) $no], ['title' => $title]);
             }
-            $new = $upd = 0;
-            foreach ($bank['questions'] as $q) {
-                $attrs = Question::attributesFromSimulator($q);
-                $existing = $course->questions()->where('ext_id', $attrs['ext_id'])->first();
-                if ($existing) {
-                    $existing->update($attrs);
-                    $upd++;
-                } else {
-                    $course->questions()->create($attrs + ['status' => $statusForNew, 'author_id' => $authorId]);
-                    $new++;
-                }
-            }
 
-            return [$new, $upd];
+            return self::importQuestions($course, $bank, $statusForNew, $authorId, true);
         });
+    }
+
+    private static function importQuestions(Course $course, array $bank, string $statusForNew, ?int $authorId, bool $updateExisting): array
+    {
+        $new = $upd = $skip = 0;
+        foreach ($bank['questions'] as $q) {
+            $attrs = Question::attributesFromSimulator($q);
+            $existing = $course->questions()->where('ext_id', $attrs['ext_id'])->first();
+            if ($existing && ! $updateExisting) {
+                $skip++;
+            } elseif ($existing) {
+                $existing->update($attrs);
+                $upd++;
+            } else {
+                $course->questions()->create($attrs + ['status' => $statusForNew, 'author_id' => $authorId]);
+                $new++;
+            }
+        }
+
+        return [$new, $upd, $skip];
     }
 }
