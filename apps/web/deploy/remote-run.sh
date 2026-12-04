@@ -30,7 +30,7 @@ chmod -R u+rwX "$APP/storage" "$APP/bootstrap/cache"
 art migrate --force || { echo "GAGAL migrate"; touch "$D/done-$REV"; exit 1; }
 # Bank soal awal hanya diimpor saat instalasi pertama (impor ulang akan menimpa suntingan penyusun).
 [ $FIRST = 1 ] && art uo:import-banks
-[ -s "$D/role" ] && { while read -r email role; do art uo:role "$email" "$role"; done < "$D/role"; rm -f "$D/role"; }
+[ -s "$D/role" ] && { while read -r email role newemail; do art uo:role "$email" "$role" ${newemail:+--new-email="$newemail"}; done < "$D/role"; rm -f "$D/role"; }
 art optimize:clear; art config:cache; art route:cache; art view:cache; art filament:optimize || true
 # cPanel memaksa docroot subdomain di dalam public_html. Docroot itu berisi file milik cPanel
 # (.well-known untuk AutoSSL, php.ini, .user.ini, blok ini di .htaccess) yang harus dipertahankan.

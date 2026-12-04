@@ -3,7 +3,7 @@
 # Kredensial dibaca dari ~/.config/uosim/deploy.env (di luar repo). Pemakaian:
 #   deploy/cpanel-deploy.sh setup   # sekali: buat database + subdomain
 #   deploy/cpanel-deploy.sh         # build + unggah + pasang
-#   deploy/cpanel-deploy.sh role <email> <mahasiswa|penyusun|admin>
+#   deploy/cpanel-deploy.sh role <email> <mahasiswa|penyusun|admin> [email-baru]
 set -euo pipefail
 CFG=~/.config/uosim; CP="$CFG/cp.sh"; source "$CFG/deploy.env"
 WEB="$(cd "$(dirname "$0")/.." && pwd)"; U="$CPANEL_USER"; H="/home/$U"
@@ -32,7 +32,7 @@ setup)
   ;;
 deploy)
   [ -n "${DB_PASSWORD:-}" ] || { echo "Jalankan 'setup' dulu."; exit 1; }
-  "$WEB/deploy/build.sh"; Z=$(ls -t "$WEB"/build/uosim-*.zip | head -1); REV=$(basename "$Z" .zip | sed 's/^uosim-//')
+  "$WEB/deploy/build.sh"; Z=$(ls -t "$WEB"/build/uosim-*.zip | head -1); REV=$(basename "$Z" .zip | sed 's/^uosim-//')-$(date +%Y%m%d%H%M%S)  # unik per deploy, agar rilis/perubahan peran ulang tetap dijalankan
   TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT; chmod 700 "$TMP"
   echo "$REV" > "$TMP/REV"
   cat > "$TMP/env" <<ENV
@@ -73,5 +73,5 @@ ENV
   "$CP" uapi Fileman/get_file_content dir="$D" file="run-$REV.log" | python3 -c "import sys,json;print((json.load(sys.stdin).get('data') or {}).get('content','(log tidak ada)'))"
   ;;
 role)
-  F=$(mktemp); printf '%s %s\n' "$2" "$3" > "$F"; ROLE_FILE="$F" "$0" deploy; rm -f "$F" ;;
+  F=$(mktemp); printf '%s %s %s\n' "$2" "$3" "${4:-}" > "$F"; ROLE_FILE="$F" "$0" deploy; rm -f "$F" ;;
 esac
