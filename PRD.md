@@ -1,6 +1,6 @@
 # PRD — UO Platform
 
-**Status:** Living document — Simulator inti sudah berjalan (6 MK), roadmap berikutnya belum dieksekusi.
+**Status:** Living document — Simulator inti sudah berjalan (6 MK). Admin Dashboard masih di tahap scope/rencana, belum dibangun.
 **Terakhir diperbarui:** 2026-12-04
 
 ## 1. Latar Belakang
@@ -46,6 +46,33 @@ Dua komponen yang saling terhubung dalam satu monorepo:
 
 **Fitur:** pemilihan modul per buku, progres pengambilan (badge toolbar + ring di popup), penyimpanan lokal per buku, ekspor ke Markdown, tombol pintas ke halaman Library UT.
 
+### 4.3 Admin Dashboard — belum dibangun (rencana/scope)
+
+**Status:** belum ada implementasi sama sekali. Bagian ini mendefinisikan scope-nya sebelum masuk desain/build, supaya pembagiannya jelas sejak awal dan tidak melanggar §5.
+
+**Dikelola dari sini:**
+
+- **Konten / bank soal**
+  - CRUD soal per MK (tambah/edit/hapus/duplikat), per modul & KB.
+  - Antrean review soal baru dari kontributor — approve/reject sebelum masuk bank resmi (prasyarat: model kontributor di §6-A berjalan).
+  - Validasi otomatis struktur soal (id unik, indeks jawaban valid per tipe, field wajib terisi — setara script `/tmp/val.py` yang masih dijalankan manual sekarang) ditampilkan sebagai status di UI.
+  - Metadata MK: jumlah soal target, format ujian (waktu, jumlah soal, ada/tidaknya hitungan), ambang nilai minimum per MK bila berbeda-beda.
+
+- **Mahasiswa / pengguna** (relevan begitu arah SaaS di §6-B berjalan)
+  - Daftar pengguna dan status enrolment per MK — dasar untuk gating akses simulasi sesuai MK yang memang mereka ambil.
+  - Lihat histori & skor pengguna untuk keperluan dukungan (bukan untuk mengintip/membocorkan jawaban orang lain).
+  - Kelola kontributor: siapa yang punya hak submit soal baru.
+
+- **Operasional**
+  - Statistik pemakaian: MK mana paling sering disimulasikan, soal mana yang paling sering dijawab salah (berguna juga untuk tahu KB mana yang bank soalnya perlu ditambah).
+  - Audit log perubahan bank soal: siapa mengubah apa, kapan.
+
+**Secara eksplisit TIDAK ada di dashboard admin** (biar konsisten dengan §5):
+  - Tidak ada fitur melihat atau menyimpan teks modul (BMP) mentah.
+  - Tidak ada tombol "fetch modul" otomatis dari dashboard. Pengambilan modul untuk authoring tetap lewat `ut-modul-loader`, satu sesi login per pembaca, di luar dashboard ini.
+
+**Akses:** role admin terpisah dari role mahasiswa/kontributor; perubahan pada bank soal lewat dashboard sebaiknya tercatat di audit log di atas, bukan langsung overwrite file JSON secara diam-diam seperti alur manual yang dipakai sekarang.
+
 ## 5. Batasan Keras (Non-Negotiable)
 
 Ini bukan preferensi desain — ini syarat yang tidak boleh dilanggar oleh fitur apa pun ke depannya, termasuk oleh AI assistant yang melanjutkan pengembangan:
@@ -66,9 +93,11 @@ Belum diputuskan arah mana yang dikerjakan lebih dulu:
 - **(A) Alat authoring**: percepat `ut-modul-loader` dan alur pembuatan soal dari teks yang diekstrak, supaya menambah MK baru atau menggenapkan bank soal existing (lihat §4.1) lebih cepat.
 - **(B) Skema SaaS**: rancang database (akun mahasiswa terpisah dari akun UT, enrolment MK, bank soal, histori per pengguna) + alur "pilih MK → langsung simulasi" dengan gating akses per mahasiswa.
 - **(C) Rotasi & remedial**: aktifkan di UI mode rotasi soal acak tiap sesi dan mode remedial berbasis histori (logic dasarnya sudah ada di `buildPack()`).
+- **(D) Admin Dashboard**: bangun sesuai scope §4.3. Logisnya menyusul setelah (A) atau bersamaan dengan (B), karena fitur CRUD bank soal & review kontributor baru benar-benar perlu begitu penyusunan soal tidak lagi dikerjakan manual lewat script sekali-jalan seperti sekarang.
 
 ## 7. Kriteria Sukses
 
 - Mahasiswa bisa menyelesaikan simulasi penuh untuk 6 MK dengan soal yang relevan dan rujukan modul yang bisa ditelusuri ulang.
-- Tidak ada satu pun fitur yang melanggar §5.
+- Tidak ada satu pun fitur yang melanggar §5 — termasuk di Admin Dashboard.
 - Histori pengerjaan tersimpan dan bisa diakses lintas device oleh mahasiswa yang sama.
+- Begitu Admin Dashboard ada: perubahan bank soal lewat dashboard selalu tercatat di audit log, dan tidak ada jalur di dashboard yang menyimpan/menampilkan teks modul mentah.
