@@ -27,6 +27,7 @@ button{cursor:pointer}
 .top .brand{font-weight:700;font-size:18px;letter-spacing:.2px;background:none;border:0;color:inherit;padding:6px 0}
 .top .crumb{opacity:.85;font-size:15px}
 .top .sp{flex:1}
+[hidden]{display:none!important}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
 .top .btn{background:transparent;color:var(--onBlue);border-color:rgba(255,255,255,.55)}
 .top .btn.pri{background:var(--onBlue);color:var(--blueBg);border-color:var(--onBlue)}
@@ -235,6 +236,78 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
 .ctaBand .btn{min-height:50px;padding:12px 26px;font-size:16px}
 .ctaBand .btn.pri{background:#fff;color:var(--blueBg);border-color:#fff}
 .landFoot{text-align:center;color:var(--mute);font-size:13px;padding:28px 0 8px}
+
+/* ===== Penyegaran UI (pola dari kuis interaktif: tombol "bisa ditekan", warna per pilihan, aksi utama jelas) ===== */
+:root{--press:#0c2a66;--o0:#1f5fd1;--o1:#0b8a7f;--o2:#c77700;--o3:#c0306b;--o4:#7a3fc4}
+.btn{font-weight:600;border-radius:12px;box-shadow:0 3px 0 var(--line)}
+.btn.pri{box-shadow:0 4px 0 var(--press)}
+.btn.warn{box-shadow:0 3px 0 #c99a00}
+.btn:disabled{box-shadow:none}
+.top .btn{box-shadow:none}
+.card{border-radius:16px}
+.opt{border-radius:14px;border-width:2px;box-shadow:0 3px 0 var(--line);padding:13px 14px;font-size:16.5px}
+.opt .l{width:32px;height:32px;border:0;background:var(--oc,var(--o0));color:#fff;font-size:15px;border-radius:10px}
+.opt.sq .l{border-radius:8px}
+.opt.o0{--oc:var(--o0)}.opt.o1{--oc:var(--o1)}.opt.o2{--oc:var(--o2)}.opt.o3{--oc:var(--o3)}.opt.o4{--oc:var(--o4)}
+.opt:not(:disabled):hover{border-color:var(--oc,var(--blue))}
+.opt[aria-pressed=true]{border-color:var(--oc,var(--blue));background:color-mix(in srgb,var(--oc,var(--blue)) 10%,var(--card));box-shadow:0 3px 0 var(--oc,var(--blue))}
+.opt[aria-pressed=true] .l{background:var(--oc,var(--blue))}
+.opt.good{box-shadow:0 3px 0 var(--green)}.opt.good .l{background:var(--green)}
+.opt.bad{box-shadow:0 3px 0 var(--red)}.opt.bad .l{background:var(--red)}
+.opt.dim{opacity:.55}
+.opt.good,.opt.good[aria-pressed=true]{border-color:var(--green);background:var(--greenBg);box-shadow:0 3px 0 var(--green)}
+.opt.bad,.opt.bad[aria-pressed=true]{border-color:var(--red);background:var(--redBg);box-shadow:0 3px 0 var(--red)}
+.opt.good .l,.opt.good[aria-pressed=true] .l{background:var(--green)}.opt.bad .l,.opt.bad[aria-pressed=true] .l{background:var(--red)}
+.tfrow{border-radius:14px;border-width:2px}
+.tfrow .bs button{border-radius:10px;box-shadow:0 3px 0 var(--line)}
+.tfrow .bs button[aria-pressed=true]{box-shadow:0 3px 0 var(--press)}
+.mode{border-radius:14px;box-shadow:0 3px 0 var(--line)}
+.mode[aria-pressed=true]{box-shadow:0 3px 0 var(--blue),inset 0 0 0 1px var(--blue)}
+.prog{height:6px}
+@media(prefers-reduced-motion:no-preference){
+ .btn:not(:disabled):active,.opt:not(:disabled):active,.mode:not(:disabled):active,.tfrow .bs button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+ .btn.pri:not(:disabled):active{box-shadow:0 2px 0 var(--press)}
+ .fbx{animation:pop .32s cubic-bezier(.2,.9,.3,1.3) both}
+ @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+}
+/* umpan balik mode Belajar */
+.fbx{border-radius:14px;padding:14px 16px;margin-top:14px;border:2px solid}
+.fbx.good{background:var(--greenBg);border-color:var(--green)}.fbx.bad{background:var(--redBg);border-color:var(--red)}
+.fbx .t{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;margin-bottom:6px}
+.fbx.good .t{color:var(--green)}.fbx.bad .t{color:var(--red)}
+.fbx .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:16px;flex:none}
+.fbx.good .ic{background:var(--green)}.fbx.bad .ic{background:var(--red)}
+.streak{margin-left:auto;font-size:13px;font-weight:700;background:var(--yellow);color:#1b1b1b;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.fbx .src{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+/* menu akun ringkas */
+.menu{position:relative}
+.menu summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 6px 4px 4px;border-radius:99px;background:rgba(255,255,255,.12)}
+.menu summary::-webkit-details-marker{display:none}
+.menu .av{width:32px;height:32px;border-radius:50%;background:var(--yellow);color:#1b1b1b;display:grid;place-items:center;font-weight:700}
+.menu .nm{font-size:15px;max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu .dd{position:absolute;right:0;top:calc(100% + 8px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px;min-width:200px;box-shadow:0 14px 34px rgba(10,20,50,.18);z-index:20;display:grid}
+.menu .dd a,.menu .dd button{display:block;text-align:left;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none;background:none;border:0;opacity:1}
+.menu .dd a:hover,.menu .dd button:hover{background:var(--bg);text-decoration:none}
+/* beranda */
+.hello{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.cov{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.cov .track{height:8px;border-radius:6px;background:var(--grey);overflow:hidden}
+.cov .track>div{height:100%;background:var(--blue);border-radius:6px}
+.course .top2{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.chip-score{font:600 13px "IBM Plex Mono",monospace;padding:2px 9px;border-radius:99px;background:var(--grey)}
+.chip-score.ok{background:var(--greenBg);color:var(--green)}.chip-score.mid{background:var(--yellowBg);color:#7a5600}.chip-score.low{background:var(--redBg);color:var(--red)}
+/* HP: header satu baris, navigasi soal menempel di bawah */
+@media(max-width:600px){
+ .course .typemix{display:none}
+ .top .crumb{display:none}
+ .menu .nm{display:none}
+ .timer{font-size:18px;padding:6px 10px}
+ .exam .qnav{position:fixed;left:0;right:0;bottom:0;z-index:15;margin:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(10,20,50,.08);flex-wrap:nowrap}
+ .exam .qnav .btn{flex:0 0 auto;padding:10px 12px}
+ .exam .qnav #next,.exam .qnav #check{flex:1 1 auto}
+ .exam .qnav .lbl{display:none}
+ body.examing main{padding-bottom:110px}
+}
 </style>
 </head>
 <body>
@@ -391,7 +464,7 @@ let dbStarted=false;
 function go(r){if(PUB&&r.v!=='landing'){location.href=PUB.links.register+(r.code?'?mk='+encodeURIComponent(r.code):'');return}S.route=r;if(r.v!=='landing'&&!dbStarted){dbStarted=true;initDb()}render();window.scrollTo(0,0)}
 $('#home').onclick=()=>go({v:PUB?'landing':'home'});
 $('#navCta').onclick=()=>go({v:'home'});
-function render(){const v=S.route.v;stopTimer();timerEl.hidden=true;$('#prog').hidden=v!=='exam';if(v!=='exam')lastPos=-1;
+function render(){const v=S.route.v;document.body.classList.toggle('examing',v==='exam');stopTimer();timerEl.hidden=true;$('#prog').hidden=v!=='exam';if(v!=='exam')lastPos=-1;
   $('#navlinks').hidden=v!=='landing';$('#navCta').hidden=v!=='landing';$('#navLogin').hidden=!(PUB&&v==='landing');
   if(v==='landing')return vLanding();if(v==='home')return vHome();if(v==='setup')return vSetup();if(v==='exam')return vExam();if(v==='result')return vResult()}
 
@@ -500,15 +573,17 @@ function vHome(){crumb.textContent='Administrasi Bisnis · Semester 5';
   const banner=a?`<div class="banner"><div><b>Sesi ${esc(MODES[a.mode].t)} ${esc(a.code)} belum selesai.</b><br><span class="note">${Object.keys(a.answers).length} dari ${a.qids.length} soal terjawab${a.deadlineAt?' · sisa waktu tetap berjalan':''}.</span></div><span class="sp"></span><button class="btn pri" id="resume">Lanjutkan sesi</button></div>`:'';
   const cards=S.courses.map(c=>{const B=bank(c.code);const h=S.history.filter(x=>x.code===c.code);const last=h[0];const st=B?qStats(c.code):null;
     const nObj=B?B.questions.filter(q=>q.type!=='essay').length:0,nEs=B?B.questions.length-nObj:0;
-    return `<article class="card course"><span class="code">${esc(c.libCode)}</span><span class="name">${esc(B?B.name:(c.name||'Bank soal sedang disusun'))}</span>
+    const lv=last?(last.score>=target()?'ok':last.score>=minOf(c.code)?'mid':'low'):'';
+    return `<article class="card course"><div class="top2"><span class="code">${esc(c.code)}</span>${last?`<span class="chip-score ${lv}" title="Nilai terakhir">${last.score}</span>`:''}</div><span class="name">${esc(B?B.name:(c.name||'Bank soal sedang disusun'))}</span>
     <span class="meta">${B?`${nObj} soal objektif · ${nEs} esai · ${Object.keys(B.modules).length} modul`:'BMP tersedia di Perpustakaan Digital UT'}</span>
     ${B?`<span class="meta">Format simulasi: <b>${fmtOf(c.code).n} soal · ${fmtOf(c.code).minutes} menit</b>${fmtOf(c.code).calc?' · banyak hitungan':''}${minOf(c.code)!==MIN_UAS?` · batas minimal <b>${minOf(c.code)}%</b>`:''}</span><span class="typemix">${[...new Set(B.questions.map(q=>q.type))].map(chip).join('')}</span>`:''}
     ${last?`<span class="meta">Terakhir: <b>${last.score}</b> (${esc(MODES[last.mode].t)}, ${new Date(last.at).toLocaleDateString('id-ID')})</span>`:''}
-    ${st&&st.sessions?`<span class="meta">Sudah muncul <b>${st.seenCount}/${st.objTotal}</b> soal${st.review.length?` · <b style="color:var(--red)">${st.review.length} perlu diulang</b>`:' · tidak ada yang perlu diulang'}</span>`:''}
-    <span>${B?'<span class="pill ok">Siap dipakai</span>':'<span class="pill">Menyusul</span>'}</span>
+    ${st?`<div class="cov"><span>Sudah muncul <b>${st.seenCount}/${st.objTotal}</b> soal${st.review.length?` · <b style="color:var(--red)">${st.review.length} perlu diulang</b>`:''}</span><div class="track"><div style="width:${st.objTotal?Math.round(st.seenCount/st.objTotal*100):0}%"></div></div></div>`:''}
+    ${B?'':'<span><span class="pill">Menyusul</span></span>'}
     <div class="act">${B?`<button class="btn pri" data-start="${esc(c.code)}">Mulai simulasi</button>`:''}${st&&st.review.length?`<button class="btn" data-rem="${esc(c.code)}">Remedial (${st.review.length})</button>`:''}</div></article>`}).join('');
   const hist=S.history.slice(0,8);
-  app.innerHTML=`${banner}<h1>Simulasi ujian dari BMP Anda</h1><p class="lead">Pilih mata kuliah, lalu kerjakan dalam mode Ujian, Belajar, atau Evaluasi. Soal disusun dari Buku Materi Pokok di Perpustakaan Digital UT dan setiap pembahasan menunjuk ke modul, kegiatan belajar, dan halaman sumbernya.</p>
+  const first=API&&API.user&&API.user.name?API.user.name.trim().split(/\s+/)[0]:'';
+  app.innerHTML=`${banner}<h1>${first?`Halo, ${esc(first)}. Siap latihan?`:'Simulasi ujian dari BMP Anda'}</h1><p class="lead">Pilih mata kuliah, lalu kerjakan dalam mode Ujian, Belajar, atau Evaluasi. Setiap pembahasan menunjuk ke modul, kegiatan belajar, dan halaman BMP sumbernya.</p>
   ${S.courses.length?`<div class="grid">${cards}</div>`:`<div class="empty">Belum ada mata kuliah yang Anda pilih. ${API&&API.links.courses?`<a href="${esc(API.links.courses)}">Pilih mata kuliah</a>`:''}</div>`}
   <h2>Ambang nilai</h2><div class="card rise"><div class="form" style="margin-top:0;align-items:end">
    <div><b>Batas minimal UAS: 30% benar</b> (kecuali MK yang menampilkan batas lain).<br><span class="note">Nilai tutorial (Tuton/TTM/tugas) baru ikut dihitung ke nilai akhir jika jawaban UAS minimal 30% benar. Di bawah itu, nilai akhir hanya dari UAS.</span></div>
@@ -568,24 +643,25 @@ function vExam(){const s=S.active;if(!s)return go({v:'home'});
   const B=bank(s.code);crumb.textContent=`${B.code} · ${MODES[s.mode].t}`;startTimer();
   const id=s.qids[s.pos],q=qById(s.code,id),a=s.answers[id];
   const locked=s.mode==='belajar'&&s.checked[id];
+  const instant=s.mode==='belajar'&&['single','combo','cause'].includes(q.type); /* satu ketukan = jawab + periksa */
   let body='';
   if(q.type==='cause')body=`<div class="ce"><div><b>Pernyataan.</b> ${esc(q.stmt)}</div><div><b>Alasan.</b> ${esc(q.reason)}</div></div>`;
   else body=`<p class="qtext">${esc(q.q)}</p>`;
   if(q.stmts&&q.type==='combo')body+=`<ol class="stmts">${q.stmts.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`;
   let opts='';
-  const cls=i=>{if(!locked)return'';const right=q.type==='multiple'?q.ans.includes(i):q.ans===i;const mine=q.type==='multiple'?(a||[]).includes(i):a===i;return right?'good':mine?'bad':''};
+  const cls=i=>{if(!locked)return'';const right=q.type==='multiple'?q.ans.includes(i):q.ans===i;const mine=q.type==='multiple'?(a||[]).includes(i):a===i;return right?'good':mine?'bad':'dim'};
   if(q.type==='single'||q.type==='multiple'){const ord=s.order[id];
-    opts=ord.map((oi,k)=>{const on=q.type==='multiple'?(a||[]).includes(oi):a===oi;return`<button class="opt ${q.type==='multiple'?'sq':''} ${cls(oi)}" data-o="${oi}" aria-pressed="${on}" ${locked?'disabled':''}><span class="l">${L[k]}</span><span>${esc(q.opts[oi])}</span></button>`}).join('');
+    opts=ord.map((oi,k)=>{const on=q.type==='multiple'?(a||[]).includes(oi):a===oi;return`<button class="opt o${k%5} ${q.type==='multiple'?'sq':''} ${cls(oi)}" data-o="${oi}" aria-pressed="${on}" ${locked?'disabled':''}><span class="l">${L[k]}</span><span>${esc(q.opts[oi])}</span></button>`}).join('');
   }
   else if(q.type==='combo'||q.type==='cause'){const list=q.type==='combo'?q.comboOpts:CAUSE;
-    opts=list.map((t,i)=>`<button class="opt ${cls(i)}" data-o="${i}" aria-pressed="${a===i}" ${locked?'disabled':''}><span class="l">${L[i]}</span><span>${esc(t)}</span></button>`).join('')}
+    opts=list.map((t,i)=>`<button class="opt o${i%5} ${cls(i)}" data-o="${i}" aria-pressed="${a===i}" ${locked?'disabled':''}><span class="l">${L[i]}</span><span>${esc(t)}</span></button>`).join('')}
   else if(q.type==='analysis'){const v=a||q.stmts.map(()=>null);
     opts=`<div class="tf">${q.stmts.map((t,i)=>`<div class="tfrow ${locked?(v[i]===q.ans[i]?'good':'bad'):''}"><span>${i+1}. ${esc(t)}</span><span class="bs"><button data-tf="${i}" data-b="1" aria-pressed="${v[i]===true}" ${locked?'disabled':''}>B</button><button data-tf="${i}" data-b="0" aria-pressed="${v[i]===false}" ${locked?'disabled':''}>S</button></span></div>`).join('')}</div>`}
   else if(q.type==='essay'){opts=`<textarea id="essay" placeholder="Tulis jawaban Anda di sini" ${locked?'readonly':''}>${esc(a||'')}</textarea>`}
   let fb='';
   if(locked){if(q.type==='essay'){const sc=s.essay[id]||q.rubric.map(()=>false);
       fb=`<div class="fb info"><b>Jawaban model.</b> ${esc(q.model)}<p style="margin:10px 0 6px"><b>Nilai sendiri dengan rubrik</b> (centang poin yang sudah ada di jawaban Anda):</p>${q.rubric.map((r,i)=>`<label class="chk" style="margin-bottom:6px"><input type="checkbox" data-rb="${i}" ${sc[i]?'checked':''}> ${esc(r)}</label>`).join('')}<span class="src">Rujukan: ${esc(q.src)} · Nilai esai dari penilaian mandiri, tandai untuk ditinjau bila ragu.</span></div>`}
-    else{const ok=isCorrect(q,a);fb=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Benar.':isAnswered(q,a)?'Belum tepat.':'Belum dijawab.'}</b> ${esc(q.exp)}<span class="src">Rujukan: ${esc(q.src)}</span></div>`}}
+    else{const ok=isCorrect(q,a),st=s.streak||0;fb=`<div class="fbx ${ok?'good':'bad'}" role="status"><div class="t"><span class="ic">${ok?'✓':'✕'}</span>${ok?'Benar!':isAnswered(q,a)?'Belum tepat':'Belum dijawab'}${ok&&st>=2?`<span class="streak">${st} benar beruntun</span>`:''}</div>${!ok?`<div style="margin-bottom:6px"><b>Kunci:</b> ${esc(keyText(q,s.order[id]))}</div>`:''}${esc(q.exp)}<span class="src">Rujukan: ${esc(q.src)}</span></div>`}}
   const n=s.qids.length,answered=s.qids.filter(x=>isAnswered(qById(s.code,x),s.answers[x])).length,flagged=s.qids.filter(x=>s.flags[x]).length;
   const moved=s.pos!==lastPos,dirBack=s.pos<lastPos;lastPos=s.pos;
   $('#prog').hidden=false;$('#prog>div').style.width=(answered/n*100)+'%';
@@ -593,10 +669,10 @@ function vExam(){const s=S.active;if(!s)return go({v:'home'});
    <div class="qhead"><b style="color:var(--ink);font-size:16px">Soal ${s.pos+1} <span class="note">/ ${n}</span></b>${badge(q.type)}<span class="pill">M${q.mod} KB${q.kb} · ${esc(q.topic)}</span></div>
    <div class="how t-${q.type}"><span>${TYPES[q.type].how}</span></div>
    ${body}${opts}${fb}
-   <div class="qnav"><button class="btn" id="prev" ${s.pos===0?'disabled':''}>Sebelumnya</button>
-   <button class="btn ${s.flags[id]?'warn':''}" id="flag" aria-pressed="${!!s.flags[id]}">${s.flags[id]?'Ditandai':'Tandai untuk ditinjau'}</button>
-   ${s.mode==='belajar'&&!locked?'<button class="btn pri" id="check">Periksa jawaban</button>':''}
-   <span class="sp"></span><button class="btn ${s.pos===n-1?'pri':''}" id="next">${s.pos===n-1?'Selesai':'Berikutnya'}</button></div>
+   <div class="qnav"><button class="btn" id="prev" aria-label="Sebelumnya" ${s.pos===0?'disabled':''}>‹<span class="lbl"> Sebelumnya</span></button>
+   <button class="btn ${s.flags[id]?'warn':''}" id="flag" aria-pressed="${!!s.flags[id]}" aria-label="Tandai untuk ditinjau">⚑<span class="lbl"> ${s.flags[id]?'Ditandai':'Tandai'}</span></button>
+   <span class="sp"></span>
+   ${s.mode==='belajar'&&!locked&&!instant?'<button class="btn pri" id="check">Periksa</button>':''}<button class="btn ${s.mode==='belajar'&&!locked&&!instant?'':'pri'}" id="next">${s.pos===n-1?'Selesai':'Berikutnya ›'}</button></div>
   </section>
   <aside class="card lju"><h3>Lembar jawaban</h3>
    <div class="counts"><span>Terjawab <b>${answered}</b></span><span>Kosong <b>${n-answered}</b></span><span>Ditandai <b>${flagged}</b></span></div>
@@ -604,7 +680,8 @@ function vExam(){const s=S.active;if(!s)return go({v:'home'});
    <div class="legend"><span><i style="background:var(--blueBg)"></i>Aktif</span><span><i style="background:var(--green)"></i>Dijawab</span><span><i style="background:var(--grey);border:1px solid var(--line)"></i>Kosong</span><span><i style="background:var(--yellow)"></i>Ditandai</span></div>
    <button class="btn pri" id="submit" style="width:100%;margin-top:14px">Kumpulkan</button>
    <p class="note">Jawaban tersimpan otomatis. Muat ulang halaman tidak mengulang timer.</p></aside></div>`;
-  const set=v=>{s.answers[id]=v;saveActive();vExam()};
+  const markChecked=()=>{showFb=true;s.checked[id]=true;s.streak=isCorrect(q,s.answers[id])?(s.streak||0)+1:0};
+  const set=v=>{s.answers[id]=v;if(instant)markChecked();saveActive();vExam()};
   app.querySelectorAll('.opt[data-o]').forEach(b=>b.onclick=()=>{const o=+b.dataset.o;
     if(q.type==='multiple'){const cur=new Set(a||[]);cur.has(o)?cur.delete(o):cur.add(o);set([...cur])}else set(o)});
   app.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{const v=[...(a||q.stmts.map(()=>null))];v[+b.dataset.tf]=b.dataset.b==='1';set(v)});
@@ -612,10 +689,12 @@ function vExam(){const s=S.active;if(!s)return go({v:'home'});
   app.querySelectorAll('[data-rb]').forEach(c=>c.onchange=()=>{const sc=[...(s.essay[id]||q.rubric.map(()=>false))];sc[+c.dataset.rb]=c.checked;s.essay[id]=sc;saveActive()});
   app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{s.pos=+b.dataset.j;saveActive();vExam()});
   $('#prev').onclick=()=>{s.pos--;saveActive();vExam()};
-  $('#next').onclick=()=>{if(s.pos<n-1){s.pos++;saveActive();vExam()}else confirmSubmit()};
+  const nx=$('#next');if(nx)nx.onclick=()=>{if(s.pos<n-1){s.pos++;saveActive();vExam()}else confirmSubmit()};
   $('#flag').onclick=()=>{s.flags[id]=!s.flags[id];if(!s.flags[id])delete s.flags[id];saveActive();vExam()};
-  const ck=$('#check');if(ck)ck.onclick=()=>{s.checked[id]=true;saveActive();vExam()};
-  $('#submit').onclick=confirmSubmit}
+  const ck=$('#check');if(ck)ck.onclick=()=>{markChecked();saveActive();vExam()};
+  $('#submit').onclick=confirmSubmit;
+  if(showFb){showFb=false;const f=$('.fbx,.fb');if(f)f.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+let showFb=false;
 function confirmSubmit(){const s=S.active,n=s.qids.length;const ans=s.qids.filter(x=>isAnswered(qById(s.code,x),s.answers[x])).length,fl=s.qids.filter(x=>s.flags[x]).length;
   dlg.innerHTML=`<h2 style="margin-top:0">Kumpulkan jawaban?</h2><p>Terjawab <b>${ans}</b> · Belum dijawab <b>${n-ans}</b> · Ditandai <b>${fl}</b></p><p class="note">Pengumpulan bersifat final. Soal yang tidak dijawab bernilai 0 dan tetap dihitung.</p><div class="qnav"><button class="btn" id="dno">Kembali ke soal</button><span class="sp"></span><button class="btn pri" id="dyes">Kumpulkan</button></div>`;
   dlg.showModal();$('#dno').onclick=()=>dlg.close();$('#dyes').onclick=()=>{dlg.close();finishSession()}}
@@ -665,7 +744,9 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id);if(!h)return go(
 
 /* ---------- akun (mode server) ---------- */
 if(API){const n=$('#acct');n.hidden=false;const L2=API.links||{};
-  n.innerHTML=`<span>${esc(API.user.name)}</span>${L2.courses?`<a href="${esc(L2.courses)}">Mata kuliah</a>`:''}${L2.admin?`<a href="${esc(L2.admin)}">Panel penyusun</a>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}`}
+  const nm=API.user.name||'Akun';
+  n.innerHTML=`<details class="menu"><summary aria-label="Menu akun"><span class="av">${esc(nm.trim().charAt(0).toUpperCase())}</span><span class="nm">${esc(nm)}</span></summary><div class="dd">${L2.courses?`<a href="${esc(L2.courses)}">Pilih mata kuliah</a>`:''}${L2.admin?`<a href="${esc(L2.admin)}">Panel admin</a>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}</div></details>`;
+  const m=n.querySelector('.menu');document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))m.open=false})}
 
 /* ---------- mulai ---------- */
 /* Laporkan error ke server (mode server) supaya penyebab kegagalan di perangkat pengguna bisa dilacak. */
