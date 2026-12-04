@@ -28,6 +28,7 @@ button{cursor:pointer}
 .top .crumb{opacity:.85;font-size:15px}
 .top .sp{flex:1}
 .timer{font:500 22px/1 "IBM Plex Mono",monospace;background:rgba(255,255,255,.14);padding:8px 12px;border-radius:8px;white-space:nowrap}
+.acct{display:flex;gap:14px;align-items:center;font-size:15px}.acct a,.acct button{color:inherit;background:none;border:0;padding:6px 0;text-decoration:none;opacity:.9;cursor:pointer}.acct a:hover,.acct button:hover{opacity:1;text-decoration:underline}
 .timer.low{background:var(--yellow);color:#1b1b1b}
 main{max-width:1180px;margin:0 auto;padding:24px max(4vw,16px) 64px}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
@@ -175,6 +176,7 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
   <span class="crumb" id="crumb"></span>
   <span class="sp"></span>
   <span class="timer" id="timer" hidden></span>
+  <nav class="acct" id="acct" hidden></nav>
 </header>
 <div class="prog" id="prog" hidden><div></div></div>
 <main id="app"><p class="lead">Memuat bank soal…</p></main>
@@ -209,10 +211,17 @@ const local={get(k){try{const v=localStorage.getItem('uosim:'+k);return v?JSON.p
   set(k,v){try{localStorage.setItem('uosim:'+k,JSON.stringify(v))}catch(e){mem[k]=v}},
   del(k){try{localStorage.removeItem('uosim:'+k)}catch(e){delete mem[k]}}};
 let col=null;let storeNote='Riwayat disimpan di browser ini.';
+/* Mode server (dibuka lewat aplikasi Laravel): data dari API, riwayat & sesi aktif disimpan per akun.
+   Di mode ini riwayat/sesi TIDAK disimpan ke localStorage, supaya tidak bocor antar-akun di perangkat bersama. */
+const API=window.UO_API||null;
+async function api(method,path,body){const r=await fetch(API.api+path,{method,credentials:'same-origin',headers:{'Accept':'application/json','Content-Type':'application/json','X-CSRF-TOKEN':API.csrf,'X-Requested-With':'XMLHttpRequest'},body:body?JSON.stringify(body):undefined});
+  if(r.status===401||r.status===419){location.reload();throw new Error('sesi berakhir')}
+  if(!r.ok)throw new Error('HTTP '+r.status);return r.status===204?null:r.json()}
+function syncFail(){storeNote='Gagal menyimpan ke server. Periksa koneksi; jawaban sesi berjalan tetap tersimpan di halaman ini.';const n=document.getElementById('storeNote');if(n)n.textContent=storeNote}
 const queue={};
 function dbWrite(id,fn){const prev=queue[id]||Promise.resolve();const p=prev.then(fn).catch(()=>{});queue[id]=p;return p}
 async function initDb(){
-  if(!window.claude||!window.claude.use)return;
+  if(API||!window.claude||!window.claude.use)return;
   try{const db=await window.claude.use('db');const user=await window.claude.use('user');
     if(!db||!user)return;const uid=await user.id();if(!uid)return;
     col=db.collection('data/users/'+uid);
@@ -227,13 +236,15 @@ async function initDb(){
 }
 function mergeHist(a,b){const m=new Map();for(const h of [...a,...b])m.set(h.id,h);return [...m.values()].sort((x,y)=>y.at-x.at)}
 let saveT=null;
-function saveActive(now){local.set('active',S.active);clearTimeout(saveT);
-  const go=()=>{if(!col)return;const s=S.active;dbWrite('active',()=>s?col.doc('active').set({s}):col.doc('active').delete())};
+function saveActive(now){if(!API)local.set('active',S.active);clearTimeout(saveT);
+  const go=()=>{if(API){const s=S.active;dbWrite('active',()=>(s?api('PUT','/active',{s}):api('DELETE','/active')).catch(syncFail));return}if(!col)return;const s=S.active;dbWrite('active',()=>s?col.doc('active').set({s}):col.doc('active').delete())};
   if(now)go();else saveT=setTimeout(go,700)}
-function addHistory(h){S.history=[h,...S.history];local.set('history',S.history.slice(0,200));if(col)dbWrite(h.id,()=>col.doc(h.id).set(h))}
+function addHistory(h){S.history=[h,...S.history];if(API){dbWrite(h.id,()=>api('POST','/attempts',{h}).catch(syncFail));return}local.set('history',S.history.slice(0,200));if(col)dbWrite(h.id,()=>col.doc(h.id).set(h))}
 
 /* ---------- data ---------- */
 async function loadData(){
+  if(API){const d=await api('GET','/bootstrap');S.courses=d.courses;S.banks=d.banks||{};S.history=d.history||[];S.active=d.active||null;
+    storeNote='Riwayat tersimpan di akun Anda dan bisa dibuka dari perangkat lain.';return}
   S.courses=await fetch('data/courses.json').then(r=>r.json());
   for(const c of S.courses)if(c.file){try{S.banks[c.code]=await fetch(c.file).then(r=>r.json())}catch(e){}}
   S.history=local.get('history')||[];S.active=local.get('active');
@@ -315,12 +326,12 @@ function vHome(){crumb.textContent='Administrasi Bisnis · Semester 5';
     <div class="act">${B?`<button class="btn pri" data-start="${esc(c.code)}">Mulai simulasi</button>`:''}${st&&st.review.length?`<button class="btn" data-rem="${esc(c.code)}">Remedial (${st.review.length})</button>`:''}</div></article>`}).join('');
   const hist=S.history.slice(0,8);
   app.innerHTML=`${banner}<h1>Simulasi ujian dari BMP Anda</h1><p class="lead">Pilih mata kuliah, lalu kerjakan dalam mode Ujian, Belajar, atau Evaluasi. Soal disusun dari Buku Materi Pokok di Perpustakaan Digital UT dan setiap pembahasan menunjuk ke modul, kegiatan belajar, dan halaman sumbernya.</p>
-  <div class="grid">${cards}</div>
+  ${S.courses.length?`<div class="grid">${cards}</div>`:`<div class="empty">Belum ada mata kuliah yang Anda pilih. ${API&&API.links.courses?`<a href="${esc(API.links.courses)}">Pilih mata kuliah</a>`:''}</div>`}
   <h2>Ambang nilai</h2><div class="card rise"><div class="form" style="margin-top:0;align-items:end">
    <div><b>Batas minimal UAS: 30% benar.</b><br><span class="note">Nilai tutorial (Tuton/TTM/tugas) baru ikut dihitung ke nilai akhir jika jawaban UAS minimal 30% benar. Di bawah itu, nilai akhir hanya dari UAS.</span></div>
    <label class="f">Target nilai pribadi<input type="number" id="tgt" min="31" max="100" value="${target()}"><small>Dipakai sebagai garis "aman" di halaman hasil. Ubah sesuai target Anda.</small></label></div></div>
   <h2>Riwayat</h2>${hist.length?`<div class="card scroll"><table><thead><tr><th>Tanggal</th><th>Mata kuliah</th><th>Mode</th><th class="num">Benar</th><th class="num">Nilai</th><th></th></tr></thead><tbody>${hist.map(h=>`<tr><td>${new Date(h.at).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}</td><td>${esc(h.code)}</td><td>${esc(MODES[h.mode].t)}</td><td class="num">${h.correct}/${h.total}</td><td class="num"><b>${h.score}</b></td><td><button class="btn" data-res="${esc(h.id)}">Lihat</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Belum ada sesi. Hasil setiap simulasi akan muncul di sini.</div>'}
-  <p class="note">${esc(storeNote)}</p>`;
+  <p class="note" id="storeNote">${esc(storeNote)}</p>`;
   const tg=$('#tgt');tg.onchange=()=>{const v=Math.max(31,Math.min(100,+tg.value||60));tg.value=v;local.set('target',v)};
   app.querySelectorAll('.course').forEach((e,i)=>{e.classList.add('rise');e.style.animationDelay=(i*40)+'ms'});
   app.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>go({v:'setup',code:b.dataset.start}));
@@ -468,6 +479,10 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id);if(!h)return go(
   $('#hm').onclick=()=>go({v:'home'});$('#again').onclick=()=>go({v:'setup',code:h.code});
   $('#rem').onclick=()=>{const qs=h.wrongIds;const now=Date.now();const order={};qs.forEach(id=>{const q=qById(h.code,id);if(q.type==='single'||q.type==='multiple')order[id]=shuffle(q.opts.map((_,i)=>i))});
     S.active={id:'s'+now,code:h.code,mode:'belajar',qids:shuffle(qs),order,answers:{},flags:{},checked:{},essay:{},pos:0,startedAt:now,deadlineAt:null,status:'active'};saveActive(true);go({v:'exam'})}}
+
+/* ---------- akun (mode server) ---------- */
+if(API){const n=$('#acct');n.hidden=false;const L2=API.links||{};
+  n.innerHTML=`<span>${esc(API.user.name)}</span>${L2.courses?`<a href="${esc(L2.courses)}">Mata kuliah</a>`:''}${L2.admin?`<a href="${esc(L2.admin)}">Panel penyusun</a>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}`}
 
 /* ---------- mulai ---------- */
 (async()=>{try{await loadData()}catch(e){app.innerHTML='<div class="empty">Bank soal gagal dimuat. Muat ulang halaman.</div>';return}

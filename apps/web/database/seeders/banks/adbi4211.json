@@ -1,0 +1,1040 @@
+{
+ "code": "ADBI4211",
+ "libCode": "ADBI421103",
+ "name": "Manajemen Risiko dan Asuransi",
+ "sks": 3,
+ "authors": "Dr. Suryanto, S.E., M.Si.",
+ "exam": {
+  "n": 50,
+  "minutes": 60,
+  "calc": false
+ },
+ "modules": {
+  "1": "Ketidakpastian dan Risiko",
+  "2": "Manajemen Risiko",
+  "3": "Risiko Keuangan dan Operasional",
+  "4": "Risiko Eksternalitas dan Strategis",
+  "5": "Pengantar Asuransi",
+  "6": "Fungsi Operasional Perusahaan Asuransi",
+  "7": "Aspek-Aspek Hukum Asuransi",
+  "8": "Usaha Perasuransian",
+  "9": "Jaminan Sosial dan Asuransi Sosial"
+ },
+ "questions": [
+  {
+   "id": "MR-001",
+   "type": "single",
+   "mod": 1,
+   "kb": 1,
+   "topic": "Ketidakpastian",
+   "diff": 1,
+   "q": "Ketidakpastian dalam arti sempit diartikan sebagai keadaan ketika ...",
+   "opts": [
+    "hasil suatu kejadian sudah pasti",
+    "ada beberapa kemungkinan kejadian dan setiap kejadian menghasilkan hasil berbeda",
+    "validitas pengukuran tidak diragukan",
+    "tidak ada risiko sama sekali",
+    "kerugian selalu terjadi"
+   ],
+   "ans": 1,
+   "exp": "Dalam arti sempit, ketidakpastian adalah keadaan dengan beberapa kemungkinan kejadian yang masing-masing menghasilkan hasil berbeda. Dalam arti luas, ketidakpastian adalah pengukuran yang validitas dan ketepatannya masih diragukan.",
+   "src": "Modul 1 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-002",
+   "type": "multiple",
+   "mod": 1,
+   "kb": 1,
+   "topic": "Ketidakpastian",
+   "diff": 2,
+   "q": "Manakah yang termasuk tingkatan ketidakpastian menurut modul? (pilih semua yang benar)",
+   "opts": [
+    "Ketidakpastian objektif",
+    "Ketidakpastian subjektif",
+    "Ketidakpastian sangat tinggi",
+    "Ketidakpastian nol"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "Tingkatan ketidakpastian: sangat tinggi, objektif, subjektif, dan sangat tidak pasti.",
+   "src": "Modul 1 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-003",
+   "type": "single",
+   "mod": 1,
+   "kb": 2,
+   "topic": "Risiko, peril, hazard",
+   "diff": 2,
+   "q": "Keadaan yang dapat memperbesar kemungkinan terjadinya suatu peril disebut ...",
+   "opts": [
+    "risiko",
+    "hazard",
+    "klaim",
+    "premi",
+    "eksposur"
+   ],
+   "ans": 1,
+   "exp": "Peril adalah peristiwa yang dapat menimbulkan kerugian; hazard adalah keadaan yang memperbesar kemungkinan terjadinya peril.",
+   "src": "Modul 1 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-004",
+   "type": "single",
+   "mod": 1,
+   "kb": 2,
+   "topic": "Risiko, peril, hazard",
+   "diff": 2,
+   "q": "Berikut yang BUKAN termasuk empat tipe hazard adalah ...",
+   "opts": [
+    "physical hazard",
+    "moral hazard",
+    "morale hazard",
+    "legal hazard",
+    "market hazard"
+   ],
+   "ans": 4,
+   "exp": "Empat tipe hazard: physical, moral, morale, dan legal hazard.",
+   "src": "Modul 1 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-005",
+   "type": "multiple",
+   "mod": 1,
+   "kb": 2,
+   "topic": "Risiko, peril, hazard",
+   "diff": 2,
+   "q": "Suatu risiko dapat terjadi bila terdapat unsur-unsur berikut. (pilih semua yang benar)",
+   "opts": [
+    "Sumber",
+    "Ancaman",
+    "Perubahan",
+    "Akibat"
+   ],
+   "ans": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "exp": "Empat unsur terjadinya risiko: sumber, ancaman, perubahan, dan akibat.",
+   "src": "Modul 1 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-006",
+   "type": "single",
+   "mod": 1,
+   "kb": 3,
+   "topic": "Kategori risiko",
+   "diff": 1,
+   "q": "Risiko yang bila terjadi dapat menimbulkan kerugian atau keuntungan disebut risiko ...",
+   "opts": [
+    "murni",
+    "spekulatif",
+    "statis",
+    "khusus",
+    "subjektif"
+   ],
+   "ans": 1,
+   "exp": "Risiko spekulatif bisa berujung rugi atau untung; risiko murni hanya menimbulkan kerugian.",
+   "src": "Modul 1 KB 3, Rangkuman"
+  },
+  {
+   "id": "MR-007",
+   "type": "single",
+   "mod": 1,
+   "kb": 3,
+   "topic": "Kategori risiko",
+   "diff": 2,
+   "q": "Kerusuhan sosial yang berdampak luas, perang, dan gempa bumi merupakan contoh risiko ...",
+   "opts": [
+    "khusus (unsystematic)",
+    "fundamental (systematic)",
+    "subjektif",
+    "nonkeuangan",
+    "statis"
+   ],
+   "ans": 1,
+   "exp": "Risiko fundamental/sistematik berakibat luas, baik peristiwa maupun dampaknya. Risiko khusus hanya menimpa pihak tertentu dan dapat dilokalisir.",
+   "src": "Modul 1 KB 3, Rangkuman"
+  },
+  {
+   "id": "MR-008",
+   "type": "analysis",
+   "mod": 1,
+   "kb": 3,
+   "topic": "Kategori risiko",
+   "diff": 2,
+   "q": "Tentukan benar (B) atau salah (S).",
+   "stmts": [
+    "Risiko murni meliputi risiko pribadi, risiko properti, dan risiko tanggung jawab.",
+    "Risiko statis timbul karena keadaan yang terus berubah, misalnya perubahan teknologi.",
+    "Risiko nonkeuangan adalah risiko yang tidak dapat diukur dengan nilai uang."
+   ],
+   "ans": [
+    true,
+    false,
+    true
+   ],
+   "exp": "Risiko yang timbul karena keadaan yang terus berubah adalah risiko dinamis. Risiko statis selalu ada walaupun keadaan tidak berubah.",
+   "src": "Modul 1 KB 3, Rangkuman"
+  },
+  {
+   "id": "MR-009",
+   "type": "multiple",
+   "mod": 1,
+   "kb": 3,
+   "topic": "Kategori risiko",
+   "diff": 2,
+   "q": "Risiko perusahaan dapat dikelompokkan menjadi ... (pilih semua yang benar)",
+   "opts": [
+    "Risiko keuangan",
+    "Risiko operasional",
+    "Risiko strategis",
+    "Risiko eksternalitas"
+   ],
+   "ans": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "exp": "Risiko perusahaan terdiri atas risiko keuangan, operasional, strategis, dan eksternalitas.",
+   "src": "Modul 1 KB 3, Rangkuman"
+  },
+  {
+   "id": "MR-010",
+   "type": "single",
+   "mod": 2,
+   "kb": 1,
+   "topic": "Konsep manajemen risiko",
+   "diff": 2,
+   "q": "Arsitektur Perbankan Indonesia (API) diluncurkan pada 9 Januari 2004 dan menetapkan ... pilar.",
+   "opts": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "ans": 2,
+   "exp": "API menetapkan 6 pilar, antara lain struktur perbankan yang sehat, sistem pengaturan efektif, dan pengawasan bank yang independen.",
+   "src": "Modul 2 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-011",
+   "type": "single",
+   "mod": 2,
+   "kb": 1,
+   "topic": "Konsep manajemen risiko",
+   "diff": 2,
+   "q": "Menurut Rejda, tujuan manajemen risiko diklasifikasikan menjadi ...",
+   "opts": [
+    "tujuan jangka pendek dan jangka panjang",
+    "pre-loss objective dan post-loss objective",
+    "tujuan finansial dan nonfinansial",
+    "tujuan internal dan eksternal",
+    "tujuan individu dan organisasi"
+   ],
+   "ans": 1,
+   "exp": "Tujuan manajemen risiko dibagi menjadi tujuan sebelum kerugian (pre-loss) dan sesudah kerugian (post-loss).",
+   "src": "Modul 2 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-012",
+   "type": "combo",
+   "mod": 2,
+   "kb": 1,
+   "topic": "Konsep manajemen risiko",
+   "diff": 2,
+   "q": "Manfaat penerapan manajemen risiko bagi perusahaan adalah ...",
+   "stmts": [
+    "Memberi sumbangan langsung pada laba perusahaan",
+    "Menghilangkan seluruh risiko yang dihadapi perusahaan",
+    "Menentukan kelangsungan hidup dan kegagalan perusahaan",
+    "Menjamin perusahaan tidak pernah mengalami kerugian"
+   ],
+   "comboOpts": [
+    "1, 2, dan 3",
+    "1 dan 3",
+    "2 dan 4",
+    "4 saja",
+    "1, 2, 3, dan 4"
+   ],
+   "ans": 1,
+   "exp": "Pernyataan 1 dan 3 termasuk manfaat manajemen risiko (selain sumbangan tidak langsung pada laba). Manajemen risiko tidak menghilangkan seluruh risiko dan tidak menjamin perusahaan bebas rugi.",
+   "src": "Modul 2 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-013",
+   "type": "single",
+   "mod": 2,
+   "kb": 2,
+   "topic": "Manajemen risiko perusahaan",
+   "diff": 1,
+   "q": "Istilah lain untuk manajemen risiko perusahaan yang disebut dalam modul adalah ...",
+   "opts": [
+    "Enterprise Risk Management (ERM)",
+    "Customer Relationship Management",
+    "Total Quality Management",
+    "Supply Chain Management",
+    "Human Resource Management"
+   ],
+   "ans": 0,
+   "exp": "Manajemen risiko perusahaan juga disebut ERM, ORM, IRM, atau TRM.",
+   "src": "Modul 2 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-014",
+   "type": "single",
+   "mod": 2,
+   "kb": 2,
+   "topic": "Manajemen risiko perusahaan",
+   "diff": 2,
+   "q": "Urutan proses manajemen risiko yang tepat adalah ...",
+   "opts": [
+    "pengelolaan → identifikasi → evaluasi dan pengukuran",
+    "identifikasi → evaluasi dan pengukuran → pengelolaan",
+    "evaluasi → pengelolaan → identifikasi",
+    "identifikasi → pengelolaan → evaluasi",
+    "pengukuran → identifikasi → pengelolaan"
+   ],
+   "ans": 1,
+   "exp": "Proses manajemen risiko: (1) identifikasi risiko, (2) evaluasi dan pengukuran risiko, (3) pengelolaan risiko.",
+   "src": "Modul 2 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-015",
+   "type": "cause",
+   "mod": 2,
+   "kb": 2,
+   "topic": "Manajemen risiko perusahaan",
+   "diff": 2,
+   "stmt": "Manajemen risiko perusahaan dilakukan secara komprehensif.",
+   "reason": "Tujuan manajemen risiko perusahaan adalah meningkatkan nilai perusahaan.",
+   "ans": 0,
+   "exp": "Keduanya benar dan berhubungan: pengelolaan menyeluruh dilakukan agar nilai perusahaan meningkat.",
+   "src": "Modul 2 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-016",
+   "type": "single",
+   "mod": 3,
+   "kb": 1,
+   "topic": "Risiko keuangan",
+   "diff": 1,
+   "q": "Berikut yang BUKAN termasuk jenis risiko keuangan adalah risiko ...",
+   "opts": [
+    "likuiditas",
+    "kredit",
+    "permodalan",
+    "pasar",
+    "reputasi"
+   ],
+   "ans": 4,
+   "exp": "Risiko keuangan: likuiditas, kredit, permodalan, dan pasar. Risiko reputasi termasuk risiko eksternalitas.",
+   "src": "Modul 3 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-017",
+   "type": "single",
+   "mod": 3,
+   "kb": 1,
+   "topic": "Risiko keuangan",
+   "diff": 2,
+   "q": "Kemungkinan perusahaan harus menjual aset dengan diskon tinggi karena sulit mencari pembeli disebut risiko ...",
+   "opts": [
+    "likuiditas dana",
+    "likuiditas aset",
+    "kredit",
+    "solvensi",
+    "pasar"
+   ],
+   "ans": 1,
+   "exp": "Risiko likuiditas aset: aset terpaksa dijual dengan diskon tinggi. Risiko likuiditas dana: tidak mampu memenuhi kewajiban jangka pendek.",
+   "src": "Modul 3 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-018",
+   "type": "single",
+   "mod": 3,
+   "kb": 1,
+   "topic": "Risiko keuangan",
+   "diff": 2,
+   "q": "Risiko permodalan disebut juga risiko solvensi. Besarnya dapat dilihat dari rasio ...",
+   "opts": [
+    "laba terhadap penjualan",
+    "pinjaman terhadap ekuitas",
+    "aktiva lancar terhadap utang lancar",
+    "persediaan terhadap penjualan",
+    "premi terhadap klaim"
+   ],
+   "ans": 1,
+   "exp": "Risiko permodalan adalah kemungkinan tidak dapat menutup kerugian; besarnya dilihat dari rasio pinjaman dan ekuitas.",
+   "src": "Modul 3 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-019",
+   "type": "cause",
+   "mod": 3,
+   "kb": 1,
+   "topic": "Risiko keuangan",
+   "diff": 3,
+   "stmt": "Risiko pasar disebut juga systemic risk atau correlation risk.",
+   "reason": "Perubahan nilai pasar aset perusahaan bertalian dengan faktor-faktor yang bersifat sistemik.",
+   "ans": 0,
+   "exp": "Keduanya benar dan alasan menjelaskan sebutan systemic/correlation risk.",
+   "src": "Modul 3 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-020",
+   "type": "single",
+   "mod": 3,
+   "kb": 2,
+   "topic": "Risiko operasional",
+   "diff": 1,
+   "q": "Potensi penyimpangan hasil karena tidak berfungsinya sistem, SDM, teknologi, prosedur, atau struktur organisasi disebut risiko ...",
+   "opts": [
+    "keuangan",
+    "operasional",
+    "strategis",
+    "eksternalitas",
+    "pasar"
+   ],
+   "ans": 1,
+   "exp": "Definisi risiko operasional (operational risk).",
+   "src": "Modul 3 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-021",
+   "type": "single",
+   "mod": 3,
+   "kb": 2,
+   "topic": "Risiko operasional",
+   "diff": 2,
+   "q": "Potensi penyimpangan hasil karena pembaruan, modernisasi, atau transformasi beberapa aspek bisnis disebut risiko ...",
+   "opts": [
+    "teknologi",
+    "inovasi",
+    "sistem",
+    "SDM",
+    "hukum"
+   ],
+   "ans": 1,
+   "exp": "Risiko inovasi muncul dari pembaruan/transformasi bisnis; risiko teknologi muncul karena teknologi tak lagi sesuai kondisi.",
+   "src": "Modul 3 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-022",
+   "type": "single",
+   "mod": 4,
+   "kb": 1,
+   "topic": "Risiko eksternalitas",
+   "diff": 2,
+   "q": "Ketidakmampuan perusahaan mengelola polusi dan dampaknya yang dapat berujung pada penutupan perusahaan termasuk risiko ...",
+   "opts": [
+    "reputasi",
+    "lingkungan",
+    "sosial",
+    "hukum",
+    "bisnis"
+   ],
+   "ans": 1,
+   "exp": "Risiko lingkungan terkait ketidakmampuan mengelola polusi dan dampaknya.",
+   "src": "Modul 4 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-023",
+   "type": "multiple",
+   "mod": 4,
+   "kb": 1,
+   "topic": "Risiko eksternalitas",
+   "diff": 2,
+   "q": "Manakah yang termasuk risiko eksternalitas? (pilih semua yang benar)",
+   "opts": [
+    "Risiko reputasi",
+    "Risiko sosial",
+    "Risiko hukum",
+    "Risiko likuiditas"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "Risiko eksternalitas: reputasi, lingkungan, sosial, dan hukum. Likuiditas termasuk risiko keuangan.",
+   "src": "Modul 4 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-024",
+   "type": "single",
+   "mod": 4,
+   "kb": 1,
+   "topic": "Risiko eksternalitas",
+   "diff": 2,
+   "q": "Risiko yang timbul karena perbedaan persepsi dan budaya sehingga muncul ketidakpuasan pemangku kepentingan eksternal adalah risiko ...",
+   "opts": [
+    "sosial",
+    "reputasi",
+    "hukum",
+    "inovasi",
+    "kredit"
+   ],
+   "ans": 0,
+   "exp": "Risiko sosial muncul karena perusahaan tidak akrab dengan lingkungan sekitarnya.",
+   "src": "Modul 4 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-025",
+   "type": "single",
+   "mod": 4,
+   "kb": 2,
+   "topic": "Risiko strategis",
+   "diff": 2,
+   "q": "Merger, akuisisi, divestasi, dan spin off dapat menimbulkan risiko ...",
+   "opts": [
+    "transaksi strategis",
+    "hubungan investor",
+    "bisnis",
+    "operasional",
+    "likuiditas"
+   ],
+   "ans": 0,
+   "exp": "Transaksi strategis meliputi merger, akuisisi, investasi baru, divestasi, spin off, likuidasi, dan aliansi.",
+   "src": "Modul 4 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-026",
+   "type": "cause",
+   "mod": 4,
+   "kb": 2,
+   "topic": "Risiko strategis",
+   "diff": 2,
+   "stmt": "Risiko strategis dapat terjadi karena perusahaan kurang responsif terhadap perubahan eksternal.",
+   "reason": "Risiko hubungan investor muncul karena ketidaksempurnaan membina hubungan dengan pemegang saham dan kreditur.",
+   "ans": 1,
+   "exp": "Keduanya benar, tetapi alasan membahas jenis risiko strategis lain dan tidak menjelaskan pernyataan.",
+   "src": "Modul 4 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-027",
+   "type": "multiple",
+   "mod": 5,
+   "kb": 1,
+   "topic": "Ruang lingkup asuransi",
+   "diff": 2,
+   "q": "Manakah yang merupakan karakteristik dasar asuransi? (pilih semua yang benar)",
+   "opts": [
+    "Pooling of losses",
+    "Risk transfer",
+    "Indemnification",
+    "Speculative gain"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "Karakteristik dasar asuransi: pooling of losses, payment of fortuitous losses, risk transfer, dan indemnification.",
+   "src": "Modul 5 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-028",
+   "type": "single",
+   "mod": 5,
+   "kb": 1,
+   "topic": "Ruang lingkup asuransi",
+   "diff": 2,
+   "q": "Prinsip asuransi yang mewajibkan para pihak bersikap jujur sepenuhnya adalah ...",
+   "opts": [
+    "principle of indemnity",
+    "principle of insurable interest",
+    "principle of subrogation",
+    "principle of utmost good faith",
+    "principle of contribution"
+   ],
+   "ans": 3,
+   "exp": "Utmost good faith = itikad baik sempurna.",
+   "src": "Modul 5 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-029",
+   "type": "analysis",
+   "mod": 5,
+   "kb": 1,
+   "topic": "Ruang lingkup asuransi",
+   "diff": 3,
+   "q": "Tentukan benar (B) atau salah (S) tentang risiko yang dapat diasuransikan menurut perusahaan asuransi.",
+   "stmts": [
+    "Kerugian dapat ditentukan dan diukur.",
+    "Kerugian terjadi secara sengaja.",
+    "Probabilitas kerugian tidak terlalu tinggi.",
+    "Kerugian diakibatkan oleh bencana besar."
+   ],
+   "ans": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "exp": "Risiko yang dapat diasuransikan: terukur, banyak dan mirip, terjadi tanpa sengaja, bukan akibat bencana, kerugian besar, probabilitas tidak terlalu tinggi.",
+   "src": "Modul 5 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-030",
+   "type": "single",
+   "mod": 5,
+   "kb": 2,
+   "topic": "Jenis asuransi",
+   "diff": 1,
+   "q": "Asuransi yang bersifat wajib dan programnya ditentukan undang-undang sehingga tidak dikenal polis adalah asuransi ...",
+   "opts": [
+    "privat",
+    "sosial",
+    "jiwa",
+    "properti",
+    "liabilitas"
+   ],
+   "ans": 1,
+   "exp": "Asuransi sosial bersifat wajib (compulsory); asuransi privat bersifat sukarela.",
+   "src": "Modul 5 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-031",
+   "type": "single",
+   "mod": 5,
+   "kb": 2,
+   "topic": "Jenis asuransi",
+   "diff": 2,
+   "q": "Asuransi umum dibedakan menjadi ...",
+   "opts": [
+    "asuransi jiwa dan kesehatan",
+    "asuransi properti dan liabilitas",
+    "asuransi sosial dan privat",
+    "asuransi personal dan kesehatan",
+    "asuransi kredit dan investasi"
+   ],
+   "ans": 1,
+   "exp": "Asuransi privat terdiri atas asuransi personal dan umum; asuransi umum dibedakan menjadi asuransi properti dan liabilitas.",
+   "src": "Modul 5 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-032",
+   "type": "single",
+   "mod": 6,
+   "kb": 1,
+   "topic": "Tarif asuransi",
+   "diff": 2,
+   "q": "Unsur tarif asuransi yang ideal adalah ...",
+   "opts": [
+    "adequate, not excessive, equity, flexible",
+    "murah, cepat, mudah, aman",
+    "fixed, variable, mixed, flat",
+    "premium, discount, refund, bonus",
+    "liquid, solvent, profitable, stable"
+   ],
+   "ans": 0,
+   "exp": "Tarif ideal harus adequate, not excessive, equity, dan flexible.",
+   "src": "Modul 6 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-033",
+   "type": "single",
+   "mod": 6,
+   "kb": 1,
+   "topic": "Tarif asuransi",
+   "diff": 2,
+   "q": "Metode tarif yang diterapkan pada seluruh calon nasabah dengan karakteristik sama disebut tarif ...",
+   "opts": [
+    "individual",
+    "kelas",
+    "modifikasi",
+    "tetap",
+    "progresif"
+   ],
+   "ans": 1,
+   "exp": "Tarif kelas berlaku untuk kelompok dengan karakteristik sama; tarif individual berdasarkan pertimbangan petugas; tarif modifikasi membedakan tertanggung dalam kelas yang sama.",
+   "src": "Modul 6 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-034",
+   "type": "single",
+   "mod": 6,
+   "kb": 2,
+   "topic": "Underwriting",
+   "diff": 1,
+   "q": "Proses identifikasi dan seleksi risiko calon tertanggung disebut ...",
+   "opts": [
+    "reasuransi",
+    "underwriting",
+    "subrogasi",
+    "klaim",
+    "endorsement"
+   ],
+   "ans": 1,
+   "exp": "Underwriting adalah proses identifikasi dan seleksi risiko; pelakunya disebut underwriter.",
+   "src": "Modul 6 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-035",
+   "type": "multiple",
+   "mod": 6,
+   "kb": 2,
+   "topic": "Underwriting",
+   "diff": 3,
+   "q": "Manakah yang termasuk sumber informasi hazard bagi underwriter? (pilih semua yang benar)",
+   "opts": [
+    "Pernyataan pemohon dalam formulir",
+    "Informasi agen atau pialang",
+    "Pemeriksaan fisik atau inspeksi",
+    "Rumor media sosial tanpa verifikasi"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "Sumber informasi: pernyataan pemohon, agen/pialang, penyelidikan, biro informasi, dan pemeriksaan fisik.",
+   "src": "Modul 6 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-036",
+   "type": "single",
+   "mod": 6,
+   "kb": 3,
+   "topic": "Produksi & klaim",
+   "diff": 2,
+   "q": "Fungsi produksi dalam perusahaan asuransi merujuk pada aktivitas ...",
+   "opts": [
+    "pembuatan polis cetak",
+    "penjualan dan pemasaran asuransi",
+    "investasi dana premi",
+    "penyelesaian klaim",
+    "reasuransi"
+   ],
+   "ans": 1,
+   "exp": "Produksi berarti penjualan dan pemasaran: mempertahankan dan memperbesar portofolio.",
+   "src": "Modul 6 KB 3, Rangkuman"
+  },
+  {
+   "id": "MR-037",
+   "type": "single",
+   "mod": 6,
+   "kb": 4,
+   "topic": "Reasuransi",
+   "diff": 1,
+   "q": "Mempertanggungkan kembali sejumlah risiko kepada perusahaan asuransi lain disebut ...",
+   "opts": [
+    "koasuransi",
+    "reasuransi",
+    "subrogasi",
+    "indemnitas",
+    "underwriting"
+   ],
+   "ans": 1,
+   "exp": "Reasuransi: perusahaan asuransi mempertanggungkan kembali risikonya kepada reinsurer.",
+   "src": "Modul 6 KB 4, Rangkuman"
+  },
+  {
+   "id": "MR-038",
+   "type": "single",
+   "mod": 6,
+   "kb": 4,
+   "topic": "Reasuransi",
+   "diff": 2,
+   "q": "Metode reasuransi yang berupa perjanjian kontrak untuk sekumpulan risiko disebut ...",
+   "opts": [
+    "facultative reinsurance",
+    "treaty reinsurance",
+    "pool reinsurance",
+    "self insurance",
+    "captive insurance"
+   ],
+   "ans": 1,
+   "exp": "Tiga metode: fakultatif, kontrak (treaty), serta pool dan keharusan fakultatif.",
+   "src": "Modul 6 KB 4, Rangkuman"
+  },
+  {
+   "id": "MR-039",
+   "type": "single",
+   "mod": 7,
+   "kb": 1,
+   "topic": "Kontrak asuransi",
+   "diff": 1,
+   "q": "Kontrak asuransi harus dibuat tertulis dalam akta yang disebut ...",
+   "opts": [
+    "premi",
+    "polis",
+    "klaim",
+    "kuitansi",
+    "endorsement"
+   ],
+   "ans": 1,
+   "exp": "Akta kontrak asuransi disebut polis.",
+   "src": "Modul 7 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-040",
+   "type": "multiple",
+   "mod": 7,
+   "kb": 1,
+   "topic": "Kontrak asuransi",
+   "diff": 2,
+   "q": "Manakah yang termasuk prinsip dasar perjanjian asuransi? (pilih semua yang benar)",
+   "opts": [
+    "Prinsip itikad baik",
+    "Prinsip subrogasi",
+    "Prinsip kontribusi",
+    "Prinsip keuntungan maksimal"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "Prinsip dasar: itikad baik, kepentingan, ganti rugi seimbang, subrogasi, kontribusi, dan mengikuti nasib penanggung asli.",
+   "src": "Modul 7 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-041",
+   "type": "single",
+   "mod": 7,
+   "kb": 2,
+   "topic": "Para pihak",
+   "diff": 1,
+   "q": "Pihak yang membayar premi atau pihak yang menghadapi risiko dalam transaksi asuransi disebut ...",
+   "opts": [
+    "penanggung (insurer)",
+    "tertanggung (insured)",
+    "agen",
+    "reinsurer",
+    "pialang"
+   ],
+   "ans": 1,
+   "exp": "Pelaku aktif transaksi asuransi: penanggung, tertanggung, dan agen asuransi.",
+   "src": "Modul 7 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-042",
+   "type": "single",
+   "mod": 7,
+   "kb": 3,
+   "topic": "Isi kontrak",
+   "diff": 2,
+   "q": "Polis asuransi pada umumnya terdiri atas empat bagian, yaitu ...",
+   "opts": [
+    "deklarasi, klausul pertanggungan, pengecualian, kondisi",
+    "premi, klaim, agen, reinsurer",
+    "identitas, tarif, investasi, laporan",
+    "formulir, endorsement, kuitansi, surat kuasa",
+    "pendahuluan, isi, penutup, lampiran"
+   ],
+   "ans": 0,
+   "exp": "Empat bagian polis: deklarasi, klausul pertanggungan, pengecualian, dan kondisi.",
+   "src": "Modul 7 KB 3, Rangkuman"
+  },
+  {
+   "id": "MR-043",
+   "type": "single",
+   "mod": 8,
+   "kb": 1,
+   "topic": "Perkembangan usaha perasuransian",
+   "diff": 2,
+   "q": "Dalam surety bond, perusahaan pemberi kompensasi atau penjamin disebut ...",
+   "opts": [
+    "obligee",
+    "principal",
+    "surety",
+    "insurer",
+    "broker"
+   ],
+   "ans": 2,
+   "exp": "Obligee = pemilik proyek; principal = pemberi janji; surety = penjamin.",
+   "src": "Modul 8 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-044",
+   "type": "single",
+   "mod": 8,
+   "kb": 2,
+   "topic": "Perasuransian di Indonesia",
+   "diff": 2,
+   "q": "Undang-undang tentang Perasuransian yang disahkan DPR pada 17 Oktober 2014 adalah ...",
+   "opts": [
+    "UU No. 2 Tahun 1992",
+    "UU No. 40 Tahun 2014",
+    "UU No. 24 Tahun 2011",
+    "UU No. 40 Tahun 2004",
+    "UU No. 21 Tahun 2011"
+   ],
+   "ans": 1,
+   "exp": "UU No. 40 Tahun 2014 menggantikan UU No. 2 Tahun 1992 tentang Usaha Perasuransian.",
+   "src": "Modul 8 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-045",
+   "type": "combo",
+   "mod": 8,
+   "kb": 2,
+   "topic": "Perasuransian di Indonesia",
+   "diff": 2,
+   "q": "Menurut Pasal 2 UU No. 40 Tahun 2014, usaha perasuransian meliputi ...",
+   "stmts": [
+    "Perusahaan asuransi umum",
+    "Perusahaan asuransi jiwa",
+    "Perusahaan reasuransi",
+    "Perusahaan pembiayaan konsumen"
+   ],
+   "comboOpts": [
+    "1, 2, dan 3",
+    "1 dan 3",
+    "2 dan 4",
+    "4 saja",
+    "1, 2, 3, dan 4"
+   ],
+   "ans": 0,
+   "exp": "Usaha perasuransian: asuransi umum, asuransi jiwa, dan reasuransi.",
+   "src": "Modul 8 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-046",
+   "type": "single",
+   "mod": 9,
+   "kb": 1,
+   "topic": "Jaminan sosial",
+   "diff": 2,
+   "q": "Sistem jaminan sosial menurut UU No. 40 Tahun 2004 merupakan bentuk perlindungan sosial untuk ...",
+   "opts": [
+    "menjamin seluruh rakyat memenuhi kebutuhan dasar hidup yang layak",
+    "memberikan keuntungan kepada BUMN",
+    "menggantikan asuransi privat",
+    "menjamin investasi asing",
+    "mengurangi pajak"
+   ],
+   "ans": 0,
+   "exp": "Jaminan sosial menjamin seluruh rakyat agar dapat memenuhi kebutuhan dasar hidup yang layak.",
+   "src": "Modul 9 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-047",
+   "type": "multiple",
+   "mod": 9,
+   "kb": 1,
+   "topic": "Jaminan sosial",
+   "diff": 3,
+   "q": "Manakah yang termasuk lima sistem utama penyelenggaraan jaminan sosial? (pilih semua yang benar)",
+   "opts": [
+    "Sistem kewajiban pengusaha",
+    "Sistem bantuan sosial",
+    "Sistem tabungan hari tua",
+    "Sistem asuransi sosial"
+   ],
+   "ans": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "exp": "Lima sistem: kewajiban pengusaha, kepesertaan universal, bantuan sosial, tabungan hari tua, dan asuransi sosial.",
+   "src": "Modul 9 KB 1, Rangkuman"
+  },
+  {
+   "id": "MR-048",
+   "type": "analysis",
+   "mod": 9,
+   "kb": 2,
+   "topic": "Asuransi sosial",
+   "diff": 2,
+   "q": "Tentukan benar (B) atau salah (S) tentang karakteristik asuransi sosial.",
+   "stmts": [
+    "Program bersifat wajib.",
+    "Selalu memerlukan pemeriksaan dokter sebelum menjadi peserta.",
+    "Mempertimbangkan penerima pendapatan rendah.",
+    "Tidak diperlukan pendanaan penuh."
+   ],
+   "ans": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "exp": "Asuransi sosial tidak perlu tes/pemeriksaan dokter.",
+   "src": "Modul 9 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-049",
+   "type": "single",
+   "mod": 9,
+   "kb": 2,
+   "topic": "Asuransi sosial",
+   "diff": 1,
+   "q": "Badan penyelenggara asuransi sosial setelah UU No. 40 Tahun 2004 dan UU No. 24 Tahun 2011 adalah ...",
+   "opts": [
+    "OJK",
+    "BPJS Kesehatan dan BPJS Ketenagakerjaan",
+    "Bank Indonesia",
+    "Jasa Raharja saja",
+    "Taspen saja"
+   ],
+   "ans": 1,
+   "exp": "Asuransi sosial diselenggarakan Badan Penyelenggara Jaminan Sosial: BPJS Kesehatan dan BPJS Ketenagakerjaan.",
+   "src": "Modul 9 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-050",
+   "type": "single",
+   "mod": 9,
+   "kb": 2,
+   "topic": "Asuransi sosial",
+   "diff": 2,
+   "q": "Berikut yang termasuk prinsip penyelenggaraan asuransi sosial adalah ...",
+   "opts": [
+    "gotong royong dan subsidi silang",
+    "keuntungan maksimal",
+    "sukarela dan individual",
+    "seleksi risiko ketat",
+    "premi berbasis lelang"
+   ],
+   "ans": 0,
+   "exp": "Prinsip: gotong royong, manfaat minimum, kemanfaatan optimal, efisiensi pembiayaan, subsidi silang, wajib berskala nasional.",
+   "src": "Modul 9 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-E01",
+   "type": "essay",
+   "mod": 1,
+   "kb": 2,
+   "topic": "Risiko, peril, hazard",
+   "diff": 2,
+   "q": "Jelaskan perbedaan risiko, peril, dan hazard, lalu beri contoh moral hazard dalam asuransi kendaraan.",
+   "rubric": [
+    "Risiko sebagai ketidakpastian tentang keadaan di masa depan",
+    "Peril sebagai peristiwa yang dapat menimbulkan kerugian",
+    "Hazard sebagai keadaan yang memperbesar kemungkinan peril",
+    "Contoh moral hazard yang tepat, misalnya sengaja lalai karena merasa sudah diasuransikan"
+   ],
+   "model": "Risiko adalah ketidakpastian tentang keadaan yang akan terjadi di masa depan. Peril adalah peristiwa yang menimbulkan kerugian, misalnya tabrakan. Hazard adalah keadaan yang memperbesar kemungkinan peril terjadi. Contoh moral hazard: pemilik mobil yang sudah diasuransikan memarkir kendaraan sembarangan tanpa dikunci karena merasa kerugian akan diganti.",
+   "src": "Modul 1 KB 2, Rangkuman"
+  },
+  {
+   "id": "MR-E02",
+   "type": "essay",
+   "mod": 6,
+   "kb": 4,
+   "topic": "Reasuransi",
+   "diff": 3,
+   "q": "Mengapa perusahaan asuransi melakukan reasuransi? Sebutkan alasan dan metode kerja samanya.",
+   "rubric": [
+    "Definisi reasuransi",
+    "Alasan: mengatasi keterbatasan, berjaga-jaga, meningkatkan kapasitas, fleksibilitas",
+    "Menyebut unsur kehati-hatian dan penyebaran risiko",
+    "Menyebut tiga metode: fakultatif, treaty, pool dan keharusan fakultatif"
+   ],
+   "model": "Reasuransi adalah mempertanggungkan kembali sebagian risiko kepada perusahaan asuransi lain. Alasannya: mengatasi keterbatasan kapasitas, berjaga-jaga, meningkatkan kapasitas, dan memperoleh fleksibilitas, sekaligus wujud kehati-hatian untuk menyebarkan risiko. Metodenya: fakultatif, kontrak (treaty), serta pool dan keharusan fakultatif.",
+   "src": "Modul 6 KB 4, Rangkuman"
+  }
+ ]
+}

@@ -1,0 +1,1137 @@
+{
+ "code": "EKMA4483",
+ "libCode": "EKMA448301",
+ "name": "e-Bisnis",
+ "sks": 3,
+ "authors": "Ginta Ginting dkk",
+ "exam": {
+  "n": 50,
+  "minutes": 60,
+  "calc": false
+ },
+ "modules": {
+  "1": "Definisi dan Konsep e-Bisnis",
+  "2": "Teknologi e-Bisnis",
+  "3": "Model dan Pasar e-Bisnis",
+  "4": "Manajemen e-Bisnis di Bidang Manajemen Operasi",
+  "5": "A Broader Concept of e-Marketing",
+  "6": "Manajemen e-Bisnis: Keuangan dan SDM",
+  "7": "Strategi e-Bisnis: Formulasi dan Implementasi",
+  "8": "Evaluasi Strategi e-Bisnis",
+  "9": "Penerapan e-Bisnis: Regulasi, Etika, dan Keamanan"
+ },
+ "questions": [
+  {
+   "id": "EB-001",
+   "type": "single",
+   "mod": 1,
+   "kb": 1,
+   "topic": "e-Bisnis vs e-Commerce",
+   "diff": 1,
+   "q": "Hubungan yang tepat antara e-bisnis dan e-commerce adalah ...",
+   "opts": [
+    "e-bisnis merupakan bagian dari e-commerce",
+    "e-commerce merupakan bagian dari e-bisnis",
+    "keduanya identik dan selalu dapat dipertukarkan",
+    "e-commerce lebih luas karena mencakup transaksi internal",
+    "keduanya tidak berhubungan"
+   ],
+   "ans": 1,
+   "exp": "Cakupan e-bisnis lebih luas: selain jual beli, mencakup kolaborasi mitra, layanan pelanggan, SDM, dan transaksi internal. e-Commerce hanya satu aspek dari e-bisnis.",
+   "src": "Modul 1 KB 1, Rangkuman (hlm. 1.24)"
+  },
+  {
+   "id": "EB-002",
+   "type": "multiple",
+   "mod": 1,
+   "kb": 1,
+   "topic": "e-Bisnis vs e-Commerce",
+   "diff": 2,
+   "q": "Manakah yang termasuk cakupan e-bisnis tetapi TIDAK menjadi fokus utama e-commerce? (pilih semua yang benar)",
+   "opts": [
+    "Kolaborasi dengan mitra bisnis",
+    "Pelayanan pelanggan",
+    "Pengelolaan sumber daya manusia",
+    "Membeli dan menjual barang melalui internet"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "Jual beli barang/jasa lewat internet adalah inti e-commerce. Kolaborasi mitra, layanan pelanggan, dan SDM termasuk cakupan e-bisnis yang lebih luas.",
+   "src": "Modul 1 KB 1, Rangkuman (hlm. 1.24)"
+  },
+  {
+   "id": "EB-003",
+   "type": "cause",
+   "mod": 1,
+   "kb": 1,
+   "topic": "e-Bisnis vs e-Commerce",
+   "diff": 2,
+   "stmt": "Dalam e-bisnis, transaksi keuangan bukan menjadi hal yang utama.",
+   "reason": "e-Bisnis mencakup proses terintegrasi seperti pemasaran, perancangan produk, evaluasi layanan, dan pengelolaan SDM.",
+   "ans": 0,
+   "exp": "Pernyataan benar; alasan benar dan menjelaskan mengapa fokus e-bisnis tidak terbatas pada transaksi keuangan seperti e-commerce.",
+   "src": "Modul 1 KB 1, Rangkuman (hlm. 1.24)"
+  },
+  {
+   "id": "EB-004",
+   "type": "single",
+   "mod": 1,
+   "kb": 2,
+   "topic": "Sejarah e-Bisnis",
+   "diff": 1,
+   "q": "Tokoh yang menciptakan World Wide Web pada tahun 1990 adalah ...",
+   "opts": [
+    "Lou Gerstner",
+    "Tim Berners-Lee",
+    "Philip Kotler",
+    "Robert Kaplan",
+    "David Norton"
+   ],
+   "ans": 1,
+   "exp": "Tim Berners-Lee menciptakan WWW pada 1990 dan mengubah jaringan akademik menjadi sistem internet untuk umum.",
+   "src": "Modul 1 KB 2, Rangkuman (hlm. 1.47)"
+  },
+  {
+   "id": "EB-005",
+   "type": "single",
+   "mod": 1,
+   "kb": 2,
+   "topic": "Sejarah e-Bisnis",
+   "diff": 1,
+   "q": "Pemicu lahirnya konsep e-bisnis adalah keinginan untuk ...",
+   "opts": [
+    "mengganti seluruh karyawan dengan mesin",
+    "mengirim dokumen komersial seperti pesanan pembelian atau invoice secara elektronik",
+    "membangun media sosial perusahaan",
+    "menghapus rantai pasokan",
+    "mengurangi pajak transaksi"
+   ],
+   "ans": 1,
+   "exp": "Keinginan berbisnis dengan mengirim dokumen komersial (pesanan pembelian, invoice) secara elektronik menjadi pemicu konsep e-bisnis.",
+   "src": "Modul 1 KB 2, Rangkuman (hlm. 1.47)"
+  },
+  {
+   "id": "EB-006",
+   "type": "single",
+   "mod": 1,
+   "kb": 2,
+   "topic": "Jenis transaksi e-Bisnis",
+   "diff": 2,
+   "q": "Layanan yang mempertemukan sesama konsumen untuk bertransaksi, seperti sebagian layanan e-Bay, termasuk kategori ...",
+   "opts": [
+    "B2B",
+    "B2C",
+    "C2C",
+    "B2E",
+    "C2B"
+   ],
+   "ans": 2,
+   "exp": "Consumer to Consumer (C2C) menghadirkan konsumen bersama untuk tujuan tertentu, misalnya lelang antarpengguna di e-Bay.",
+   "src": "Modul 1 KB 2, Rangkuman (hlm. 1.47)"
+  },
+  {
+   "id": "EB-007",
+   "type": "single",
+   "mod": 1,
+   "kb": 2,
+   "topic": "Jenis transaksi e-Bisnis",
+   "diff": 1,
+   "q": "Organisasi yang menyediakan layanan e-procurement, logistik, kontrol stok, dan distribusi bagi perusahaan lain bergerak pada sektor ...",
+   "opts": [
+    "B2C",
+    "C2C",
+    "B2B",
+    "C2B",
+    "G2C"
+   ],
+   "ans": 2,
+   "exp": "Aktivitas bisnis-ke-bisnis (B2B) menyediakan layanan bisnis elektronik di sepanjang rantai pasokan.",
+   "src": "Modul 1 KB 2, Rangkuman (hlm. 1.47)"
+  },
+  {
+   "id": "EB-008",
+   "type": "cause",
+   "mod": 1,
+   "kb": 2,
+   "topic": "Sejarah e-Bisnis",
+   "diff": 2,
+   "stmt": "World Wide Web menjadi katalisator perubahan besar dalam lingkungan bisnis.",
+   "reason": "Semakin banyak perusahaan berusaha mengintegrasikan model bisnis tradisional dengan model bisnis online.",
+   "ans": 0,
+   "exp": "Keduanya benar dan berhubungan: Web mendorong perusahaan memadukan model tradisional dan online sehingga lingkungan bisnis berubah.",
+   "src": "Modul 1 KB 2, Rangkuman (hlm. 1.47)"
+  },
+  {
+   "id": "EB-009",
+   "type": "single",
+   "mod": 2,
+   "kb": 3,
+   "topic": "Teknologi e-Bisnis",
+   "diff": 1,
+   "q": "Istilah e-bisnis pertama kali diperkenalkan oleh ...",
+   "opts": [
+    "Bill Gates dari Microsoft",
+    "Lou Gerstner, CEO IBM",
+    "Jeff Bezos dari Amazon",
+    "Tim Berners-Lee",
+    "Michael Porter"
+   ],
+   "ans": 1,
+   "exp": "Istilah e-bisnis diperkenalkan pertama kali oleh Lou Gerstner, CEO IBM.",
+   "src": "Modul 2 KB 3, Rangkuman (hlm. 2.47)"
+  },
+  {
+   "id": "EB-010",
+   "type": "combo",
+   "mod": 2,
+   "kb": 3,
+   "topic": "Teknologi e-Bisnis",
+   "diff": 2,
+   "q": "Perhatikan pernyataan berikut tentang perangkat teknologi e-bisnis.",
+   "stmts": [
+    "Perangkat teknologi e-bisnis terdiri atas hardware dan software.",
+    "Hardware dan software harus saling bersinergi dan saling mendukung.",
+    "Pembaruan (update) perangkat tidak relevan bagi aktivitas e-bisnis.",
+    "Pandemi Covid-19 memperlambat revolusi industri 4.0 di Indonesia."
+   ],
+   "ans": 0,
+   "exp": "Pernyataan 1 dan 2 benar. Pembaruan perangkat justru perlu, dan pandemi disebut mempercepat revolusi industri 4.0, sehingga 3 dan 4 salah.",
+   "src": "Modul 2 KB 3, Rangkuman (hlm. 2.47)",
+   "comboOpts": [
+    "1 dan 2",
+    "1 dan 3",
+    "2 dan 4",
+    "4 saja",
+    "1, 2, 3, dan 4"
+   ]
+  },
+  {
+   "id": "EB-011",
+   "type": "single",
+   "mod": 2,
+   "kb": 2,
+   "topic": "Pengambilan keputusan & sistem pembayaran",
+   "diff": 2,
+   "q": "Model pengambilan keputusan yang memperhitungkan karakteristik politik dan struktural organisasi disebut model ...",
+   "opts": [
+    "individual",
+    "organisasional",
+    "intuitif",
+    "acak",
+    "heuristik"
+   ],
+   "ans": 1,
+   "exp": "Model organisasional memperhitungkan karakteristik politik dan struktural organisasi; sistem dibangun untuk mendukung keputusan kelompok dan organisasi.",
+   "src": "Modul 2 KB 2, Rangkuman (hlm. 2.27)"
+  },
+  {
+   "id": "EB-012",
+   "type": "multiple",
+   "mod": 2,
+   "kb": 2,
+   "topic": "Pengambilan keputusan & sistem pembayaran",
+   "diff": 1,
+   "q": "Manakah yang termasuk sistem pembayaran dalam e-bisnis? (pilih semua yang benar)",
+   "opts": [
+    "Perbankan online (e-banking)",
+    "Kartu kredit",
+    "Dompet digital (e-wallet)",
+    "Barter langsung tanpa media elektronik"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "Sistem pembayaran e-bisnis meliputi e-banking/bank virtual, kartu kredit, mobile banking, dan e-wallet. Barter fisik bukan sistem pembayaran elektronik.",
+   "src": "Modul 2 KB 2, Rangkuman (hlm. 2.27)"
+  },
+  {
+   "id": "EB-013",
+   "type": "cause",
+   "mod": 2,
+   "kb": 2,
+   "topic": "Pengambilan keputusan & sistem pembayaran",
+   "diff": 2,
+   "stmt": "Informasi yang bersumber dari internet wajib disaring sebelum digunakan untuk mengambil keputusan.",
+   "reason": "Teknologi informasi hanya memberikan dampak positif bagi penggunanya.",
+   "ans": 2,
+   "exp": "Pernyataan benar, tetapi alasan salah: TI juga dapat berdampak negatif, itulah sebabnya informasi perlu disaring.",
+   "src": "Modul 2 KB 2, Rangkuman (hlm. 2.27)"
+  },
+  {
+   "id": "EB-014",
+   "type": "single",
+   "mod": 2,
+   "kb": 3,
+   "topic": "Teknologi e-Bisnis",
+   "diff": 2,
+   "q": "Pergeseran dari sistem konvensional ke sistem digital/online membantu perusahaan menciptakan nilai yang sulit ditiru pesaing. Hasil akhir yang diharapkan adalah ...",
+   "opts": [
+    "monopoli pasar",
+    "competitive advantage",
+    "penurunan harga jual",
+    "pengurangan jumlah produk",
+    "integrasi vertikal"
+   ],
+   "ans": 1,
+   "exp": "Nilai yang inovatif dan sulit ditiru membuat perusahaan mampu bersaing dan memenangkan persaingan (competitive advantage).",
+   "src": "Modul 2 KB 3, Rangkuman (hlm. 2.47)"
+  },
+  {
+   "id": "EB-015",
+   "type": "single",
+   "mod": 3,
+   "kb": 1,
+   "topic": "Lingkungan e-Bisnis",
+   "diff": 2,
+   "q": "Salah satu manfaat internet bagi organisasi bisnis menurut modul adalah ...",
+   "opts": [
+    "menambah biaya perantara",
+    "memangkas biaya agensi (perantara) dan biaya transaksi",
+    "menghilangkan kebutuhan informasi harga",
+    "meniadakan biaya pengiriman",
+    "memperpanjang alur transaksi"
+   ],
+   "ans": 1,
+   "exp": "Dengan mendistribusikan informasi produk (harga, pilihan, ketersediaan, waktu kirim), internet memangkas biaya agensi dan biaya transaksi secara signifikan.",
+   "src": "Modul 3 KB 1, Rangkuman (hlm. 3.10)"
+  },
+  {
+   "id": "EB-016",
+   "type": "single",
+   "mod": 3,
+   "kb": 1,
+   "topic": "Lingkungan e-Bisnis",
+   "diff": 1,
+   "q": "Dua jenis e-marketplace yang dibahas dalam modul adalah ...",
+   "opts": [
+    "lokal dan global",
+    "komersial (profit) dan publik (non-profit)",
+    "vertikal dan horizontal",
+    "B2B dan B2C",
+    "terbuka dan tertutup"
+   ],
+   "ans": 1,
+   "exp": "Modul membedakan e-marketplace komersial (profit) dan e-marketplace publik (non-profit).",
+   "src": "Modul 3 KB 1, Rangkuman (hlm. 3.10)"
+  },
+  {
+   "id": "EB-017",
+   "type": "multiple",
+   "mod": 3,
+   "kb": 1,
+   "topic": "Lingkungan e-Bisnis",
+   "diff": 1,
+   "q": "Manakah yang disebut sebagai alat pertukaran komunikasi kunci untuk e-commerce dan e-bisnis? (pilih semua yang benar)",
+   "opts": [
+    "Email dan voice mail",
+    "Video conference",
+    "Pertukaran data elektronik",
+    "Surat kertas melalui pos"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "Email, voice mail, video call, faksimili, konferensi jarak jauh, dan pertukaran data elektronik menyediakan kemampuan komunikasi berbasis jaringan.",
+   "src": "Modul 3 KB 1, Rangkuman (hlm. 3.10)"
+  },
+  {
+   "id": "EB-018",
+   "type": "single",
+   "mod": 3,
+   "kb": 2,
+   "topic": "Model e-Bisnis & keberhasilan e-market",
+   "diff": 2,
+   "q": "Berikut yang BUKAN termasuk empat kategori faktor keberhasilan e-market adalah karakteristik ...",
+   "opts": [
+    "produk",
+    "industri",
+    "penjual",
+    "konsumen",
+    "pemerintah"
+   ],
+   "ans": 4,
+   "exp": "Empat kategori faktor keberhasilan e-market: karakteristik produk, industri, penjual, dan konsumen.",
+   "src": "Modul 3 KB 2, Rangkuman (hlm. 3.24)"
+  },
+  {
+   "id": "EB-019",
+   "type": "multiple",
+   "mod": 3,
+   "kb": 2,
+   "topic": "Model e-Bisnis & keberhasilan e-market",
+   "diff": 2,
+   "q": "Manakah yang termasuk penyebab kegagalan e-commerce? (pilih semua yang benar)",
+   "opts": [
+    "Kurangnya profitabilitas",
+    "Biaya akuisisi pelanggan yang tinggi",
+    "Desain situs web yang buruk",
+    "Fokus pada pasar spesifik dan ceruk"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "Kegagalan e-commerce: profitabilitas kurang, eksposur risiko berlebihan, biaya akuisisi tinggi, kinerja dan desain situs buruk. Fokus pada pasar ceruk justru faktor sukses.",
+   "src": "Modul 3 KB 2, Rangkuman (hlm. 3.24)"
+  },
+  {
+   "id": "EB-020",
+   "type": "single",
+   "mod": 3,
+   "kb": 2,
+   "topic": "Model e-Bisnis & keberhasilan e-market",
+   "diff": 2,
+   "q": "Dua alasan keuangan yang menambah masalah pada e-commerce adalah ...",
+   "opts": [
+    "pajak tinggi dan inflasi",
+    "kurangnya pendanaan dan model pendapatan yang tidak tepat",
+    "utang luar negeri dan kurs",
+    "biaya iklan dan gaji",
+    "dividen dan bunga"
+   ],
+   "ans": 1,
+   "exp": "Modul menyebut kurangnya pendanaan dan model pendapatan yang tidak tepat sebagai dua alasan keuangan.",
+   "src": "Modul 3 KB 2, Rangkuman (hlm. 3.24)"
+  },
+  {
+   "id": "EB-021",
+   "type": "cause",
+   "mod": 3,
+   "kb": 2,
+   "topic": "Model e-Bisnis & keberhasilan e-market",
+   "diff": 3,
+   "stmt": "Penciptaan nilai (value creation) dapat menguntungkan organisasi bisnis.",
+   "reason": "Pemanfaatan teknologi internet yang didukung strategi bisnis dan cara-cara baru dapat meningkatkan inovasi nilai (value innovation) produk/jasa.",
+   "ans": 0,
+   "exp": "Keduanya benar dan berhubungan: value creation menguntungkan apabila teknologi internet dimaksimalkan dengan strategi yang menghasilkan value innovation.",
+   "src": "Modul 3 KB 2, Rangkuman (hlm. 3.24)"
+  },
+  {
+   "id": "EB-022",
+   "type": "single",
+   "mod": 3,
+   "kb": 3,
+   "topic": "Lelang elektronik & model e-bisnis",
+   "diff": 1,
+   "q": "Salah satu mekanisme pasar yang paling menarik dalam e-commerce dan dibahas pada KB 3 Modul 3 adalah ...",
+   "opts": [
+    "barter",
+    "lelang elektronik (e-auction)",
+    "konsinyasi",
+    "waralaba",
+    "kredit macet"
+   ],
+   "ans": 1,
+   "exp": "KB 3 Modul 3 dibuka dengan lelang elektronik sebagai salah satu mekanisme pasar paling menarik dalam e-commerce.",
+   "src": "Modul 3 KB 3 (hlm. 3.26)"
+  },
+  {
+   "id": "EB-023",
+   "type": "analysis",
+   "mod": 3,
+   "kb": 3,
+   "topic": "Lelang elektronik & model e-bisnis",
+   "diff": 2,
+   "q": "Tentukan benar (B) atau salah (S) untuk setiap pernyataan.",
+   "stmts": [
+    "Digitalisasi e-bisnis memerlukan dukungan kebijakan dan regulasi pemerintah yang jelas.",
+    "e-Bisnis hanya dikembangkan untuk transaksi dengan pihak eksternal, bukan proses internal.",
+    "Penerapan e-bisnis yang baik dapat meningkatkan nilai produk/jasa yang diperjualbelikan."
+   ],
+   "ans": [
+    true,
+    false,
+    true
+   ],
+   "exp": "e-Bisnis justru dikembangkan untuk membantu proses bisnis internal yang memperkuat struktur bisnis bagi stakeholder eksternal.",
+   "src": "Modul 3 KB 3, Rangkuman (hlm. 3.42)"
+  },
+  {
+   "id": "EB-024",
+   "type": "single",
+   "mod": 4,
+   "kb": 1,
+   "topic": "Purchasing, procurement, distribusi online",
+   "diff": 1,
+   "q": "Hubungan purchasing dan procurement yang tepat adalah ...",
+   "opts": [
+    "procurement adalah bagian dari purchasing",
+    "purchasing adalah bagian dari procurement",
+    "keduanya sama persis",
+    "purchasing lebih luas daripada procurement",
+    "keduanya tidak berkaitan dengan pengadaan"
+   ],
+   "ans": 1,
+   "exp": "Procurement sering disalahartikan sebagai pembelian, padahal artinya lebih luas; purchasing hanyalah bagian dari procurement.",
+   "src": "Modul 4 KB 1, Rangkuman (hlm. 4.17)"
+  },
+  {
+   "id": "EB-025",
+   "type": "single",
+   "mod": 4,
+   "kb": 1,
+   "topic": "Purchasing, procurement, distribusi online",
+   "diff": 1,
+   "q": "Layanan pengadaan berbasis elektronik disebut ...",
+   "opts": [
+    "e-marketing",
+    "e-procurement",
+    "e-HRM",
+    "e-finance",
+    "e-auction"
+   ],
+   "ans": 1,
+   "exp": "e-Procurement adalah layanan pengadaan berbasis elektronik untuk meningkatkan efektivitas, ketepatan, dan efisiensi.",
+   "src": "Modul 4 KB 1, Rangkuman (hlm. 4.17)"
+  },
+  {
+   "id": "EB-026",
+   "type": "cause",
+   "mod": 4,
+   "kb": 1,
+   "topic": "Purchasing, procurement, distribusi online",
+   "diff": 2,
+   "stmt": "Distribusi online menguntungkan industri kecil yang ingin berkembang.",
+   "reason": "Industri kecil tidak perlu melalui rantai perantara yang memerlukan pendanaan tinggi untuk memasarkan produknya.",
+   "ans": 0,
+   "exp": "Keduanya benar dan berhubungan: tanpa harus melalui perantara yang mahal, industri kecil bisa memasarkan produk secara bertahap.",
+   "src": "Modul 4 KB 1, Rangkuman (hlm. 4.17)"
+  },
+  {
+   "id": "EB-027",
+   "type": "single",
+   "mod": 4,
+   "kb": 2,
+   "topic": "CRM, SCM, learning organization",
+   "diff": 1,
+   "q": "Sistem yang digunakan perusahaan untuk mengelola hubungan dan interaksi dengan pelanggan maupun calon pelanggan adalah ...",
+   "opts": [
+    "SCM",
+    "ERP",
+    "CRM",
+    "MRP",
+    "BOM"
+   ],
+   "ans": 2,
+   "exp": "Customer Relationship Management (CRM) mengelola hubungan dan interaksi dengan pelanggan dan calon pelanggan.",
+   "src": "Modul 4 KB 2, Rangkuman (hlm. 4.34)"
+  },
+  {
+   "id": "EB-028",
+   "type": "single",
+   "mod": 4,
+   "kb": 2,
+   "topic": "CRM, SCM, learning organization",
+   "diff": 2,
+   "q": "Manfaat Supply Chain Management (SCM) yang efektif bagi produsen dan pengecer adalah ...",
+   "opts": [
+    "menambah persediaan berlebih",
+    "mengurangi persediaan berlebih sehingga biaya produksi, pengiriman, asuransi, dan penyimpanan turun",
+    "meningkatkan harga jual",
+    "menggantikan fungsi CRM",
+    "menghapus kebutuhan informasi rantai pasok"
+   ],
+   "ans": 1,
+   "exp": "Informasi rantai pasok yang tepat waktu dan akurat membantu mengurangi persediaan berlebih dan biaya terkait.",
+   "src": "Modul 4 KB 2, Rangkuman (hlm. 4.34)"
+  },
+  {
+   "id": "EB-029",
+   "type": "combo",
+   "mod": 4,
+   "kb": 2,
+   "topic": "CRM, SCM, learning organization",
+   "diff": 3,
+   "q": "Pernyataan berikut yang sesuai dengan konsep organisasi pembelajar (learning organization) adalah ...",
+   "stmts": [
+    "Merumuskan resep konkret sesuai budaya organisasi untuk meningkatkan nilai individu.",
+    "Membiasakan diskusi di semua departemen untuk mendorong kreativitas dan inovasi.",
+    "Melakukan penilaian organisasi secara akurat dan benar.",
+    "Membatasi diskusi terbuka agar keputusan lebih cepat."
+   ],
+   "ans": 0,
+   "exp": "Pernyataan 1, 2, dan 3 adalah cara mempercepat organisasi pembelajar. Organisasi pembelajar justru menumbuhkan diskusi terbuka.",
+   "src": "Modul 4 KB 2, Rangkuman (hlm. 4.34)",
+   "comboOpts": [
+    "1, 2, dan 3",
+    "1 dan 3",
+    "2 dan 4",
+    "4 saja",
+    "1, 2, 3, dan 4"
+   ]
+  },
+  {
+   "id": "EB-030",
+   "type": "single",
+   "mod": 5,
+   "kb": 1,
+   "topic": "e-Marketing & digital marketing",
+   "diff": 1,
+   "q": "e-Marketing didefinisikan sebagai ...",
+   "opts": [
+    "pemasaran dari pintu ke pintu",
+    "pemanfaatan media elektronik dan hybrid media untuk aktivitas pemasaran",
+    "pemasaran khusus melalui televisi",
+    "penjualan langsung tanpa promosi",
+    "pengelolaan persediaan secara elektronik"
+   ],
+   "ans": 1,
+   "exp": "e-Marketing adalah pemanfaatan media elektronik dan hybrid media untuk melakukan aktivitas pemasaran.",
+   "src": "Modul 5 KB 1, Rangkuman (hlm. 5.30)"
+  },
+  {
+   "id": "EB-031",
+   "type": "multiple",
+   "mod": 5,
+   "kb": 1,
+   "topic": "e-Marketing & digital marketing",
+   "diff": 2,
+   "q": "Manakah yang merupakan keunggulan utama digital marketing? (pilih semua yang benar)",
+   "opts": [
+    "Interaktivitas",
+    "Tidak adanya batas teritorial",
+    "Kampanye promosi dapat dikelola secara real time",
+    "Hanya menjangkau konsumen lokal"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "Keunggulan digital marketing: interaktivitas, tanpa batas teritorial, akses sederhana ke sumber daya, daya tarik target audiens, kampanye real time.",
+   "src": "Modul 5 KB 1, Rangkuman (hlm. 5.30)"
+  },
+  {
+   "id": "EB-032",
+   "type": "single",
+   "mod": 5,
+   "kb": 1,
+   "topic": "e-Marketing & digital marketing",
+   "diff": 2,
+   "q": "Proses membuat dan mendistribusikan konten yang relevan dan berharga untuk menarik serta melibatkan target audiens disebut ...",
+   "opts": [
+    "direct selling",
+    "pemasaran konten (content marketing)",
+    "telemarketing",
+    "personal selling",
+    "guerrilla marketing"
+   ],
+   "ans": 1,
+   "exp": "Pemasaran konten membuat dan mendistribusikan konten relevan untuk menarik, memperoleh, dan melibatkan audiens agar mendorong tindakan pelanggan.",
+   "src": "Modul 5 KB 1, Rangkuman (hlm. 5.30)"
+  },
+  {
+   "id": "EB-033",
+   "type": "single",
+   "mod": 5,
+   "kb": 1,
+   "topic": "e-Marketing & digital marketing",
+   "diff": 3,
+   "q": "Pelaku usaha membangun community engagement dengan pelanggan terutama untuk mendorong ...",
+   "opts": [
+    "co-creation value",
+    "penurunan kualitas",
+    "monopoli harga",
+    "integrasi ERP",
+    "pemotongan biaya SDM"
+   ],
+   "ans": 0,
+   "exp": "Community engagement dibangun untuk mendorong co-creation value bersama pelanggan.",
+   "src": "Modul 5 KB 1, Rangkuman (hlm. 5.30)"
+  },
+  {
+   "id": "EB-034",
+   "type": "single",
+   "mod": 5,
+   "kb": 2,
+   "topic": "Perilaku konsumen digital",
+   "diff": 2,
+   "q": "Berikut yang BUKAN termasuk 5 digital consumer megashift adalah ...",
+   "opts": [
+    "go virtual",
+    "go contactless",
+    "go omni",
+    "go confidential",
+    "go offline"
+   ],
+   "ans": 4,
+   "exp": "Kelima megashift: go virtual, go digiwhere, go contactless, go omni, dan go confidential.",
+   "src": "Modul 5 KB 2, Rangkuman (hlm. 5.47)"
+  },
+  {
+   "id": "EB-035",
+   "type": "single",
+   "mod": 5,
+   "kb": 2,
+   "topic": "Perilaku konsumen digital",
+   "diff": 2,
+   "q": "Tiga pilar penting strategi pemasaran bagi konsumen online adalah ...",
+   "opts": [
+    "Price - Product - Place",
+    "Reputation - Relevance - Engagement",
+    "Social - Local - Mobile",
+    "Volume - Velocity - Variety",
+    "Attention - Interest - Desire"
+   ],
+   "ans": 1,
+   "exp": "Perilaku baru konsumen online menuntut strategi yang memperhatikan Reputation, Relevance, dan Engagement.",
+   "src": "Modul 5 KB 2, Rangkuman (hlm. 5.47)"
+  },
+  {
+   "id": "EB-036",
+   "type": "single",
+   "mod": 5,
+   "kb": 2,
+   "topic": "Perilaku konsumen digital",
+   "diff": 2,
+   "q": "SoLoMo mindset yang dikemukakan Kotler (2020) merupakan singkatan dari ...",
+   "opts": [
+    "Sales, Logistics, Marketing",
+    "Social, Local, Mobile",
+    "Solution, Location, Money",
+    "Software, Logic, Module",
+    "Social, Loyalty, Motivation"
+   ],
+   "ans": 1,
+   "exp": "SoLoMo = Social, Local, Mobile: konsumen terhubung dengan media sosial dan dapat dilokalisasi lewat perangkat yang selalu terkoneksi internet.",
+   "src": "Modul 5 KB 2, Rangkuman (hlm. 5.47)"
+  },
+  {
+   "id": "EB-037",
+   "type": "single",
+   "mod": 6,
+   "kb": 1,
+   "topic": "e-Finance & e-HRM",
+   "diff": 1,
+   "q": "Penyediaan layanan keuangan dan pasar yang menggunakan komunikasi dan komputasi elektronik disebut ...",
+   "opts": [
+    "e-HRM",
+    "e-finance",
+    "e-procurement",
+    "e-CRM",
+    "e-marketplace"
+   ],
+   "ans": 1,
+   "exp": "e-Finance mencakup perbankan online, perdagangan elektronik, serta penyediaan produk keuangan seperti asuransi dan hipotek secara elektronik.",
+   "src": "Modul 6 KB 1, Rangkuman (hlm. 6.32)"
+  },
+  {
+   "id": "EB-038",
+   "type": "multiple",
+   "mod": 6,
+   "kb": 1,
+   "topic": "e-Finance & e-HRM",
+   "diff": 2,
+   "q": "Manakah yang termasuk penggerak utama evolusi e-finance? (pilih semua yang benar)",
+   "opts": [
+    "Teknologi",
+    "Globalisasi",
+    "Kewiraswastaan",
+    "Proteksionisme perdagangan"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "Penggerak e-finance: teknologi, globalisasi, regulasi, kewiraswastaan, modal, dan kompetisi. Globalisasi justru didorong liberalisasi, bukan proteksionisme.",
+   "src": "Modul 6 KB 1, Rangkuman (hlm. 6.32)"
+  },
+  {
+   "id": "EB-039",
+   "type": "single",
+   "mod": 6,
+   "kb": 1,
+   "topic": "e-Finance & e-HRM",
+   "diff": 1,
+   "q": "Alat berbasis web yang secara otomatis mendukung proses sumber daya manusia disebut ...",
+   "opts": [
+    "ERP",
+    "e-HRM",
+    "SCM",
+    "MRP",
+    "e-CRM"
+   ],
+   "ans": 1,
+   "exp": "e-HRM adalah alat berbasis web yang mendukung proses SDM untuk meningkatkan kinerja SDM dan keunggulan kompetitif.",
+   "src": "Modul 6 KB 1, Rangkuman (hlm. 6.32)"
+  },
+  {
+   "id": "EB-040",
+   "type": "single",
+   "mod": 6,
+   "kb": 2,
+   "topic": "Enterprise Resource Planning",
+   "diff": 2,
+   "q": "Sistem ERP berawal dari sistem yang muncul pada tahun 1960-an, yaitu ...",
+   "opts": [
+    "Customer Relationship Management (CRM)",
+    "Material Requirements Planning (MRP)",
+    "Balanced Scorecard",
+    "Electronic Data Interchange",
+    "Supply Chain Management"
+   ],
+   "ans": 1,
+   "exp": "ERP mulai muncul pada 1960-an sebagai Material Requirements Planning (MRP), hasil upaya awal pemrosesan Bill of Material.",
+   "src": "Modul 6 KB 2 (hlm. 6.39)"
+  },
+  {
+   "id": "EB-041",
+   "type": "single",
+   "mod": 6,
+   "kb": 2,
+   "topic": "Enterprise Resource Planning",
+   "diff": 3,
+   "q": "Dalam persamaan manufaktur universal MRP, pertanyaan \"apa yang diperlukan untuk membuatnya?\" dijawab oleh ...",
+   "opts": [
+    "jadwal induk",
+    "Bill of Material (BOM)",
+    "catatan inventaris",
+    "laporan laba rugi",
+    "balanced scorecard"
+   ],
+   "ans": 1,
+   "exp": "Jadwal induk menjawab apa yang akan dibuat; Bill of Material menjawab apa yang diperlukan; catatan inventaris menjawab apa yang dimiliki.",
+   "src": "Modul 6 KB 2 (hlm. 6.39)"
+  },
+  {
+   "id": "EB-042",
+   "type": "cause",
+   "mod": 6,
+   "kb": 2,
+   "topic": "Enterprise Resource Planning",
+   "diff": 2,
+   "stmt": "ERP menghilangkan kebutuhan pemutakhiran dan koreksi data pada banyak sistem komputer yang terpisah.",
+   "reason": "ERP mengintegrasikan proses bisnis dalam basis data terpusat sesuai batasan hak akses tiap departemen.",
+   "ans": 0,
+   "exp": "Keduanya benar dan berhubungan: karena data terintegrasi dalam basis data terpusat, pembaruan tidak perlu dilakukan berulang di sistem terpisah.",
+   "src": "Modul 6 KB 2, Rangkuman (hlm. 6.62)"
+  },
+  {
+   "id": "EB-043",
+   "type": "single",
+   "mod": 7,
+   "kb": 1,
+   "topic": "Formulasi strategi e-Bisnis",
+   "diff": 2,
+   "q": "Pilihan strategi generik yang disebut dalam proses perumusan strategi e-bisnis adalah ...",
+   "opts": [
+    "cost leadership, focus, dan differentiation",
+    "merger, akuisisi, dan likuidasi",
+    "penetrasi, ekspansi, dan divestasi",
+    "B2B, B2C, dan C2C",
+    "volume, velocity, dan variety"
+   ],
+   "ans": 0,
+   "exp": "Alur proses strategis: analisis internal, analisis eksternal, lalu perumusan strategi (cost leadership, focus, differentiation).",
+   "src": "Modul 7 KB 1, Rangkuman (hlm. 7.23)"
+  },
+  {
+   "id": "EB-044",
+   "type": "multiple",
+   "mod": 7,
+   "kb": 2,
+   "topic": "Rantai nilai & e-CRM",
+   "diff": 3,
+   "q": "Manakah yang termasuk primary activities dalam rantai nilai (value chain)? (pilih semua yang benar)",
+   "opts": [
+    "Inbound logistics",
+    "Operations",
+    "Marketing and sales",
+    "Human resource management"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "Primary activities: inbound logistics, operations, outbound logistics, marketing and sales, services. HRM termasuk support activities.",
+   "src": "Modul 7 KB 2, Rangkuman (hlm. 7.33)"
+  },
+  {
+   "id": "EB-045",
+   "type": "single",
+   "mod": 7,
+   "kb": 2,
+   "topic": "Rantai nilai & e-CRM",
+   "diff": 2,
+   "q": "Berikut yang termasuk support activities dalam rantai nilai adalah ...",
+   "opts": [
+    "outbound logistics",
+    "services",
+    "procurement",
+    "operations",
+    "marketing and sales"
+   ],
+   "ans": 2,
+   "exp": "Support activities: firm infrastructure, human resource management, technology development, procurement.",
+   "src": "Modul 7 KB 2, Rangkuman (hlm. 7.33)"
+  },
+  {
+   "id": "EB-046",
+   "type": "single",
+   "mod": 7,
+   "kb": 3,
+   "topic": "Implementasi & pengendalian strategi",
+   "diff": 2,
+   "q": "Dua elemen kunci pembentuk proses pengendalian strategik adalah pengendalian ...",
+   "opts": [
+    "biaya dan mutu",
+    "informasi dan perilaku",
+    "produksi dan persediaan",
+    "keuangan dan pajak",
+    "pemasok dan pelanggan"
+   ],
+   "ans": 1,
+   "exp": "Pengendalian informasi memantau efektivitas tindakan; pengendalian perilaku memastikan strategi berdampak terhadap kinerja.",
+   "src": "Modul 7 KB 3, Rangkuman (hlm. 7.52)"
+  },
+  {
+   "id": "EB-047",
+   "type": "single",
+   "mod": 8,
+   "kb": 1,
+   "topic": "Evaluasi strategi",
+   "diff": 2,
+   "q": "Evaluasi yang mengukur hasil penerapan strategi (bukan prosesnya) dengan membandingkan kinerja aktual dan kinerja yang diinginkan disebut ...",
+   "opts": [
+    "evaluasi proses strategi",
+    "evaluasi kinerja strategi",
+    "analisis SWOT",
+    "audit internal",
+    "benchmarking"
+   ],
+   "ans": 1,
+   "exp": "Evaluasi proses strategi menilai kesesuaian pelaksanaan dengan rencana; evaluasi kinerja strategi mengukur hasil penerapan.",
+   "src": "Modul 8 KB 1, Rangkuman (hlm. 8.8)"
+  },
+  {
+   "id": "EB-048",
+   "type": "single",
+   "mod": 8,
+   "kb": 1,
+   "topic": "Evaluasi strategi",
+   "diff": 3,
+   "q": "Urutan proses evaluasi kinerja strategi yang benar adalah ...",
+   "opts": [
+    "mengukur kinerja → menentukan metrik → tindakan koreksi → analisis varian",
+    "menentukan metrik kinerja → mengukur kinerja → menganalisis varian → tindakan koreksi",
+    "analisis varian → menentukan metrik → mengukur kinerja → tindakan koreksi",
+    "tindakan koreksi → mengukur kinerja → analisis varian → menentukan metrik",
+    "menentukan metrik → analisis varian → mengukur kinerja → tindakan koreksi"
+   ],
+   "ans": 1,
+   "exp": "Proses: (1) menentukan metrik kinerja, (2) mengukur kinerja, (3) menganalisis varian, (4) melakukan tindakan koreksi.",
+   "src": "Modul 8 KB 1, Rangkuman (hlm. 8.8)"
+  },
+  {
+   "id": "EB-049",
+   "type": "single",
+   "mod": 8,
+   "kb": 2,
+   "topic": "Balanced scorecard & KPI",
+   "diff": 1,
+   "q": "Balanced scorecard diperkenalkan oleh ...",
+   "opts": [
+    "Michael Porter",
+    "Robert Kaplan dan David Norton",
+    "Philip Kotler",
+    "Turban dan King",
+    "Wallace dan Kremzar"
+   ],
+   "ans": 1,
+   "exp": "Balanced scorecard dikenalkan oleh Robert Kaplan dan David Norton.",
+   "src": "Modul 8 KB 2, Rangkuman (hlm. 8.21)"
+  },
+  {
+   "id": "EB-050",
+   "type": "single",
+   "mod": 8,
+   "kb": 2,
+   "topic": "Balanced scorecard & KPI",
+   "diff": 2,
+   "q": "Perspektif balanced scorecard yang mengukur seberapa baik dan seberapa puas karyawan melakukan pekerjaannya adalah perspektif ...",
+   "opts": [
+    "keuangan",
+    "pelanggan",
+    "proses internal",
+    "pembelajaran dan pertumbuhan",
+    "pemegang saham"
+   ],
+   "ans": 3,
+   "exp": "Empat perspektif: keuangan, pelanggan, proses internal, pembelajaran dan pertumbuhan. Yang terakhir mengukur kinerja dan kepuasan karyawan.",
+   "src": "Modul 8 KB 2, Rangkuman (hlm. 8.21)"
+  },
+  {
+   "id": "EB-051",
+   "type": "single",
+   "mod": 8,
+   "kb": 2,
+   "topic": "Balanced scorecard & KPI",
+   "diff": 2,
+   "q": "KPI yang menunjukkan seberapa banyak pelanggan menghentikan bisnisnya dengan perusahaan disebut ...",
+   "opts": [
+    "conversion rate",
+    "churn rate",
+    "shopping cart abandonment rate",
+    "average order value",
+    "revenue per click"
+   ],
+   "ans": 1,
+   "exp": "Churn rate (tingkat gejolak) menunjukkan seberapa banyak pelanggan berhenti berbisnis dengan perusahaan.",
+   "src": "Modul 8 KB 2, Rangkuman (hlm. 8.21)"
+  },
+  {
+   "id": "EB-052",
+   "type": "analysis",
+   "mod": 8,
+   "kb": 2,
+   "topic": "Balanced scorecard & KPI",
+   "diff": 3,
+   "q": "Tentukan benar (B) atau salah (S) untuk setiap definisi KPI berikut.",
+   "stmts": [
+    "Conversion rate adalah jumlah pengunjung situs yang mendaftar menjadi pelanggan.",
+    "Customer lifetime value adalah laba yang disumbangkan setiap pelanggan selama menjadi pelanggan.",
+    "Shopping cart abandonment rate adalah rata-rata pendapatan tiap klik.",
+    "Average order value adalah rata-rata order pembelian pelanggan tiap ordernya."
+   ],
+   "ans": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "exp": "Rata-rata pendapatan tiap klik adalah revenue per click. Shopping cart abandonment rate menunjukkan berapa banyak pembeli membatalkan pembelian setelah memasukkan barang ke keranjang.",
+   "src": "Modul 8 KB 2, Rangkuman (hlm. 8.21)"
+  },
+  {
+   "id": "EB-053",
+   "type": "single",
+   "mod": 9,
+   "kb": 1,
+   "topic": "Big data",
+   "diff": 2,
+   "q": "Berikut yang BUKAN termasuk enam unsur (6V) big data menurut modul adalah ...",
+   "opts": [
+    "volume",
+    "velocity",
+    "variety",
+    "veracity",
+    "visibility"
+   ],
+   "ans": 4,
+   "exp": "Enam unsur big data: volume, velocity, value, variety, veracity, dan variability.",
+   "src": "Modul 9 KB 1, Rangkuman (hlm. 9.33)"
+  },
+  {
+   "id": "EB-054",
+   "type": "single",
+   "mod": 9,
+   "kb": 1,
+   "topic": "Big data",
+   "diff": 3,
+   "q": "Menurut Kominfo, perkembangan big data di Indonesia akibat akumulasi data pada sektor perbankan, telekomunikasi, dan kesehatan berada pada tingkat ...",
+   "opts": [
+    "mikro",
+    "meso",
+    "makro",
+    "global",
+    "individual"
+   ],
+   "ans": 1,
+   "exp": "Mikro: pemanfaatan big data oleh sektor bisnis; meso: akumulasi data sektor perbankan, telekomunikasi, kesehatan; makro: pengaruh perkembangan big data global.",
+   "src": "Modul 9 KB 1, Rangkuman (hlm. 9.33)"
+  },
+  {
+   "id": "EB-055",
+   "type": "cause",
+   "mod": 9,
+   "kb": 2,
+   "topic": "Privasi & regulasi",
+   "diff": 2,
+   "stmt": "Pemanfaatan big data dapat mengancam privasi dan keamanan pengguna.",
+   "reason": "Big data mengumpulkan, menyimpan, dan menggunakan kembali informasi pribadi untuk keuntungan komersial.",
+   "ans": 0,
+   "exp": "Keduanya benar dan berhubungan: penggunaan ulang informasi pribadi untuk tujuan komersial itulah yang menimbulkan risiko privasi.",
+   "src": "Modul 9 KB 2, Rangkuman (hlm. 9.44)"
+  },
+  {
+   "id": "EB-056",
+   "type": "single",
+   "mod": 9,
+   "kb": 2,
+   "topic": "Privasi & regulasi",
+   "diff": 2,
+   "q": "Regulasi tentang perlindungan data pribadi dalam sistem elektronik yang disebut dalam modul adalah ...",
+   "opts": [
+    "Permen Kominfo No. 20 Tahun 2016",
+    "UU No. 13 Tahun 2003",
+    "PP No. 71 Tahun 2019",
+    "Perpres No. 95 Tahun 2018",
+    "UU No. 7 Tahun 2014"
+   ],
+   "ans": 0,
+   "exp": "Modul menyebut Permen Kominfo No. 20 Tahun 2016 tentang Perlindungan Data Pribadi dalam Sistem Elektronik, selain pasal-pasal UU Perlindungan Konsumen.",
+   "src": "Modul 9 KB 2, Rangkuman (hlm. 9.44)"
+  },
+  {
+   "id": "EB-E01",
+   "type": "essay",
+   "mod": 1,
+   "kb": 1,
+   "topic": "e-Bisnis vs e-Commerce",
+   "diff": 2,
+   "q": "Jelaskan perbedaan e-bisnis dan e-commerce, lalu berikan satu contoh kegiatan yang termasuk e-bisnis tetapi bukan e-commerce.",
+   "rubric": [
+    "Menyatakan e-commerce adalah bagian dari e-bisnis (cakupan e-bisnis lebih luas)",
+    "Menjelaskan e-commerce berfokus pada jual beli barang/jasa melalui internet",
+    "Menyebut cakupan e-bisnis di luar transaksi: layanan pelanggan, kolaborasi mitra, SDM, e-learning, transaksi internal",
+    "Memberi contoh yang tepat, misalnya e-procurement internal atau e-learning karyawan"
+   ],
+   "model": "e-Commerce adalah bagian dari e-bisnis yang berfokus pada transaksi jual beli barang dan jasa melalui internet dan sangat dipengaruhi transaksi keuangan. e-Bisnis lebih luas: mencakup layanan pelanggan, kolaborasi dengan mitra bisnis, pengelolaan SDM, e-learning, serta transaksi elektronik di dalam perusahaan seperti pengadaan dan kontrol stok. Contoh e-bisnis yang bukan e-commerce: pelatihan karyawan melalui e-learning.",
+   "src": "Modul 1 KB 1, Rangkuman (hlm. 1.24)"
+  },
+  {
+   "id": "EB-E02",
+   "type": "essay",
+   "mod": 8,
+   "kb": 2,
+   "topic": "Balanced scorecard & KPI",
+   "diff": 3,
+   "q": "Sebuah toko online ingin menilai kinerjanya dengan balanced scorecard. Sebutkan keempat perspektifnya dan berikan satu KPI e-bisnis yang cocok untuk dua perspektif.",
+   "rubric": [
+    "Menyebut empat perspektif: keuangan, pelanggan, proses internal, pembelajaran dan pertumbuhan",
+    "Menjelaskan singkat apa yang diukur tiap perspektif",
+    "Memberi KPI yang cocok, misalnya net profit untuk keuangan atau churn rate untuk pelanggan",
+    "Mengaitkan KPI dengan kondisi toko online"
+   ],
+   "model": "Empat perspektif: keuangan (kemampuan mencapai target keuangan), pelanggan (keberhasilan menurut pelanggan), proses internal (seberapa baik proses bisnis dan produk memenuhi pasar), serta pembelajaran dan pertumbuhan (kinerja dan kepuasan karyawan). Contoh KPI: perspektif keuangan memakai laba bersih atau nilai order rata-rata; perspektif pelanggan memakai churn rate atau customer lifetime value.",
+   "src": "Modul 8 KB 2, Rangkuman (hlm. 8.21)"
+  },
+  {
+   "id": "EB-E03",
+   "type": "essay",
+   "mod": 7,
+   "kb": 2,
+   "topic": "Rantai nilai & e-CRM",
+   "diff": 3,
+   "q": "Jelaskan bagaimana perusahaan dapat menerapkan teknologi pada rantai nilai (value chain) dan sebutkan peran e-CRM di dalamnya.",
+   "rubric": [
+    "Membedakan support activities dan primary activities",
+    "Menyebut contoh aktivitas pada masing-masing kelompok",
+    "Menjelaskan e-CRM sebagai pendekatan mengenal pelanggan",
+    "Mengaitkan teknologi dengan perubahan permintaan pelanggan"
+   ],
+   "model": "Rantai nilai terdiri atas support activities (infrastruktur perusahaan, manajemen SDM, pengembangan teknologi, procurement) dan primary activities (inbound logistics, operations, outbound logistics, marketing and sales, services). Teknologi dapat diterapkan pada tiap aktivitas, misalnya e-procurement atau pemasaran digital. e-CRM membantu perusahaan mengenal pelanggan, mengolah pengetahuan pelanggan yang terus meningkat, dan menyesuaikan diri dengan perubahan permintaan produk dan layanan.",
+   "src": "Modul 7 KB 2, Rangkuman (hlm. 7.33)"
+  }
+ ]
+}

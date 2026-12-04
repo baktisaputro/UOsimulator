@@ -1,0 +1,13 @@
+# Dev lokal: docker compose -f docker-compose.dev.yml up -d
+services:
+  db:
+    image: mariadb:10.11
+    environment: { MARIADB_DATABASE: uosim, MARIADB_USER: uosim, MARIADB_PASSWORD: uosim, MARIADB_ROOT_PASSWORD: root }
+    healthcheck: { test: ["CMD", "healthcheck.sh", "--connect"], interval: 3s, retries: 20 }
+  app:
+    build: { context: ., dockerfile: docker/Dockerfile.dev }
+    volumes: [".:/app", "../uo-simulator:/uo-simulator:ro"]
+    environment: { COMPOSER_HOME: /tmp/c }
+    command: php artisan serve --host=0.0.0.0 --port=8000
+    ports: ["127.0.0.1:8188:8000"]
+    depends_on: { db: { condition: service_healthy } }

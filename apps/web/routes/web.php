@@ -1,0 +1,27 @@
+<?php
+
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\EnrolmentController;
+use App\Http\Controllers\SimulatorController;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware('guest')->group(function () {
+    Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/masuk', [AuthController::class, 'login'])->middleware('throttle:6,1');
+    Route::get('/daftar', [AuthController::class, 'showRegister']);
+    Route::post('/daftar', [AuthController::class, 'register'])->middleware('throttle:6,1');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/keluar', [AuthController::class, 'logout']);
+    Route::get('/', [SimulatorController::class, 'page']);
+    Route::get('/mata-kuliah', [EnrolmentController::class, 'edit']);
+    Route::post('/mata-kuliah', [EnrolmentController::class, 'update']);
+
+    Route::prefix('api')->group(function () {
+        Route::get('/bootstrap', [SimulatorController::class, 'bootstrap']);
+        Route::post('/attempts', [SimulatorController::class, 'storeAttempt'])->middleware('throttle:60,1');
+        Route::put('/active', [SimulatorController::class, 'putActive'])->middleware('throttle:240,1');
+        Route::delete('/active', [SimulatorController::class, 'deleteActive']);
+    });
+});
