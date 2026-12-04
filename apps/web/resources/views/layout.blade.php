@@ -10,7 +10,7 @@
 :root{color-scheme:light dark;--bg:#f3f5f9;--card:#fff;--ink:#141b2b;--mute:#5b6579;
 --line:#dde2ec;--blue:#163f94;--blueBg:#163f94;--red:#b3261e;--redBg:#fbe9e7;
 --green:#1d7a4c;--greenBg:#e3f4ea;--yellow:#ffc928}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
 .top{background:var(--blueBg);color:#fff;padding:12px max(4vw,16px);display:flex;align-items:center;gap:14px}
 .top a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}.top .sp{flex:1}.top form button{background:none;border:0;color:#fff;font:inherit;cursor:pointer;opacity:.9}
 main{max-width:@yield('width', '440px');margin:40px auto;padding:0 16px}
@@ -24,13 +24,24 @@ input[type=email],input[type=password],input[type=text]{min-height:44px;border:1
 .err{background:var(--redBg);color:var(--red);border-radius:10px;padding:10px 14px;margin-bottom:14px}
 .ok{background:var(--greenBg);color:var(--green);border-radius:10px;padding:10px 14px;margin-bottom:14px}
 .note{color:var(--mute);font-size:14px}a{color:var(--blue)}
+.top .nv{display:flex;gap:14px}.top .nv a{font-size:15px;font-weight:500;opacity:.9}
+select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:inherit;font:inherit}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.sm{width:auto;min-height:36px;padding:6px 12px;font-size:14px}
+.grp{margin:22px 0 8px;font-size:15px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.row{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row .t{flex:1}.row .chk{margin:0}
+.notice{background:#fff4cc;border:1px solid var(--yellow);border-radius:12px;padding:14px 16px;margin-bottom:16px;color:#1b1b1b}
+.search{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:inherit;font:inherit;margin-bottom:6px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}.btns .btn{flex:1}
+@media(max-width:520px){.top .nv{display:none}}
 /* mode gelap: @media alih-alih light-dark() agar jalan di browser lama */
 @media (prefers-color-scheme: dark){:root{--bg:#0f1522;--card:#172033;--ink:#e7ecf5;--mute:#9aa6bd;--line:#2a3550;--blue:#7ea6ff;--blueBg:#2b4fa8;--red:#ff8a80;--redBg:#3d1d1b;--green:#4cc58a;--greenBg:#173a2a}}
 </style>
 </head>
 <body>
 <header class="top"><a href="/">UO Simulator</a><span class="sp"></span>
-@auth<form method="post" action="/keluar">@csrf<button>Keluar</button></form>@endauth
+@auth<nav class="nv"><a href="/mata-kuliah">Mata kuliah</a><a href="/profil">Profil</a></nav><form method="post" action="/keluar">@csrf<button>Keluar</button></form>@endauth
 </header>
 <main>
 @if ($errors->any())<div class="err">{{ $errors->first() }}</div>@endif

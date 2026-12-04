@@ -66,7 +66,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect('/mata-kuliah');
+        return redirect('/profil');
     }
 
     public function logout(Request $request)

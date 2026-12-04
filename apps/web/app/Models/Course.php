@@ -22,6 +22,11 @@ class Course extends Model
         return $this->hasMany(Question::class);
     }
 
+    public function programs(): BelongsToMany
+    {
+        return $this->belongsToMany(Program::class)->withPivot(['suggested_semester', 'is_general']);
+    }
+
     public function students(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'enrolments')->withTimestamps();

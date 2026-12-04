@@ -42,14 +42,14 @@ class StudentApiTest extends TestCase
         $this->get('/daftar?mk=EKMA4483')->assertOk()->assertSee('name="mk" value="EKMA4483"', false);
         $this->get('/daftar?mk=TIDAKADA')->assertOk()->assertDontSee('name="mk"', false);
         $this->post('/daftar', ['name' => 'Baru', 'email' => 'baru@contoh.id', 'password' => 'rahasia123', 'password_confirmation' => 'rahasia123', 'mk' => 'EKMA4483'])
-            ->assertRedirect('/mata-kuliah');
+            ->assertRedirect('/profil');
         $this->assertSame(['EKMA4483'], User::where('email', 'baru@contoh.id')->first()->courses()->pluck('code')->all());
     }
 
     public function test_daftar_tidak_bisa_menyetel_peran(): void
     {
         $this->post('/daftar', ['name' => 'X', 'email' => 'x@contoh.id', 'password' => 'rahasia123', 'password_confirmation' => 'rahasia123', 'role' => 'admin'])
-            ->assertRedirect('/mata-kuliah');
+            ->assertRedirect('/profil');
         $this->assertSame('mahasiswa', User::where('email', 'x@contoh.id')->value('role'));
     }
 
