@@ -13,10 +13,10 @@
    COLOUR/TYPE: biru UT tua sebagai dominan, putih kertas, kuning sebagai tanda tinjau; IBM Plex Sans.
    LAYOUT: satu kolom soal yang lapang, panel LJU di kanan (di bawah pada layar kecil). */
 :root{color-scheme:light dark;
---bg:light-dark(#f3f5f9,#0f1522);--card:light-dark(#ffffff,#172033);--ink:light-dark(#141b2b,#e7ecf5);--mute:light-dark(#5b6579,#9aa6bd);
---line:light-dark(#dde2ec,#2a3550);--blue:light-dark(#163f94,#7ea6ff);--blueBg:light-dark(#163f94,#2b4fa8);--onBlue:#fff;
---green:light-dark(#1d7a4c,#4cc58a);--greenBg:light-dark(#e3f4ea,#173a2a);--red:light-dark(#b3261e,#ff8a80);--redBg:light-dark(#fbe9e7,#3d1d1b);
---yellow:#ffc928;--yellowBg:light-dark(#fff4cc,#3a3214);--grey:light-dark(#e6e9f0,#26304a)}
+--bg:#f3f5f9;--card:#ffffff;--ink:#141b2b;--mute:#5b6579;
+--line:#dde2ec;--blue:#163f94;--blueBg:#163f94;--onBlue:#fff;
+--green:#1d7a4c;--greenBg:#e3f4ea;--red:#b3261e;--redBg:#fbe9e7;
+--yellow:#ffc928;--yellowBg:#fff4cc;--grey:#e6e9f0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
@@ -128,14 +128,14 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
 .note{color:var(--mute);font-size:14px}
 .empty{color:var(--mute);padding:20px;text-align:center;border:1px dashed var(--line);border-radius:12px}
 /* warna per jenis soal */
-.t-single{--tc:light-dark(#1f5fd1,#7eaaff);--tb:light-dark(#e6efff,#1b2d52)}
-.t-multiple{--tc:light-dark(#7a3fc4,#c39bff);--tb:light-dark(#f1e9ff,#2e2148)}
-.t-combo{--tc:light-dark(#0b7f7a,#5fd6cf);--tb:light-dark(#e0f5f3,#15363a)}
-.t-cause{--tc:light-dark(#c25a00,#ffad66);--tb:light-dark(#fff0e0,#3d2a16)}
-.t-analysis{--tc:light-dark(#b0225a,#ff8db5);--tb:light-dark(#fde8f0,#3d1a29)}
-.t-essay{--tc:light-dark(#3d4a63,#b8c3d9);--tb:light-dark(#eceff5,#262f42)}
+.t-single{--tc:#1f5fd1;--tb:#e6efff}
+.t-multiple{--tc:#7a3fc4;--tb:#f1e9ff}
+.t-combo{--tc:#0b7f7a;--tb:#e0f5f3}
+.t-cause{--tc:#c25a00;--tb:#fff0e0}
+.t-analysis{--tc:#b0225a;--tb:#fde8f0}
+.t-essay{--tc:#3d4a63;--tb:#eceff5}
 .qcard{border-top:6px solid var(--tc)}
-.tbadge{display:inline-flex;align-items:center;gap:8px;background:var(--tc);color:light-dark(#fff,#10151f);font-weight:600;font-size:14px;padding:5px 12px 5px 6px;border-radius:99px}
+.tbadge{display:inline-flex;align-items:center;gap:8px;background:var(--tc);color:#fff;font-weight:600;font-size:14px;padding:5px 12px 5px 6px;border-radius:99px}
 .tbadge i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);font-size:12px}
 .how{display:flex;gap:10px;align-items:flex-start;background:var(--tb);color:var(--ink);border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:15px}
 .how b{color:var(--tc)}
@@ -150,7 +150,7 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
 .meter .fill.low{background:var(--red)}.meter .fill.mid{background:#e0a000}
 .meter .mk{position:absolute;top:-24px;bottom:-4px;border-left:2px dashed var(--ink);font-size:12px;white-space:nowrap;padding-left:4px;color:var(--mute)}
 .verdict{display:inline-block;font-weight:600;padding:4px 12px;border-radius:99px;font-size:14px}
-.verdict.ok{background:var(--greenBg);color:var(--green)}.verdict.mid{background:var(--yellowBg);color:light-dark(#7a5600,#ffd666)}.verdict.low{background:var(--redBg);color:var(--red)}
+.verdict.ok{background:var(--greenBg);color:var(--green)}.verdict.mid{background:var(--yellowBg);color:#7a5600}.verdict.low{background:var(--redBg);color:var(--red)}
 .fmt{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:860px){.exam{grid-template-columns:1fr}.lju{position:static}.result-top{grid-template-columns:1fr}}
 @media(max-width:600px){.qnav .btn{flex:1 1 auto}.qnav .sp{display:none}}
@@ -168,6 +168,9 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
  .course{transition:transform .15s,box-shadow .15s}.course:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,30,60,.08)}
  .fb{animation:rise .3s ease-out both}
 }
+/* mode gelap: @media alih-alih light-dark() agar jalan di browser lama */
+@media (prefers-color-scheme: dark){:root{--bg:#0f1522;--card:#172033;--ink:#e7ecf5;--mute:#9aa6bd;--line:#2a3550;--blue:#7ea6ff;--blueBg:#2b4fa8;--green:#4cc58a;--greenBg:#173a2a;--red:#ff8a80;--redBg:#3d1d1b;--yellowBg:#3a3214;--grey:#26304a}
+.t-single{--tc:#7eaaff;--tb:#1b2d52}.t-multiple{--tc:#c39bff;--tb:#2e2148}.t-combo{--tc:#5fd6cf;--tb:#15363a}.t-cause{--tc:#ffad66;--tb:#3d2a16}.t-analysis{--tc:#ff8db5;--tb:#3d1a29}.t-essay{--tc:#b8c3d9;--tb:#262f42}.tbadge{color:#10151f}.verdict.mid{color:#ffd666}}
 </style>
 </head>
 <body>

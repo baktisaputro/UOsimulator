@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0f1522);--card:light-dark(#fff,#172033);--ink:light-dark(#141b2b,#e7ecf5);--mute:light-dark(#5b6579,#9aa6bd);
---line:light-dark(#dde2ec,#2a3550);--blue:light-dark(#163f94,#7ea6ff);--blueBg:light-dark(#163f94,#2b4fa8);--red:light-dark(#b3261e,#ff8a80);--redBg:light-dark(#fbe9e7,#3d1d1b);
---green:light-dark(#1d7a4c,#4cc58a);--greenBg:light-dark(#e3f4ea,#173a2a);--yellow:#ffc928}
+:root{color-scheme:light dark;--bg:#f3f5f9;--card:#fff;--ink:#141b2b;--mute:#5b6579;
+--line:#dde2ec;--blue:#163f94;--blueBg:#163f94;--red:#b3261e;--redBg:#fbe9e7;
+--green:#1d7a4c;--greenBg:#e3f4ea;--yellow:#ffc928}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
 .top{background:var(--blueBg);color:#fff;padding:12px max(4vw,16px);display:flex;align-items:center;gap:14px}
 .top a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}.top .sp{flex:1}.top form button{background:none;border:0;color:#fff;font:inherit;cursor:pointer;opacity:.9}
@@ -24,6 +24,8 @@ input[type=email],input[type=password],input[type=text]{min-height:44px;border:1
 .err{background:var(--redBg);color:var(--red);border-radius:10px;padding:10px 14px;margin-bottom:14px}
 .ok{background:var(--greenBg);color:var(--green);border-radius:10px;padding:10px 14px;margin-bottom:14px}
 .note{color:var(--mute);font-size:14px}a{color:var(--blue)}
+/* mode gelap: @media alih-alih light-dark() agar jalan di browser lama */
+@media (prefers-color-scheme: dark){:root{--bg:#0f1522;--card:#172033;--ink:#e7ecf5;--mute:#9aa6bd;--line:#2a3550;--blue:#7ea6ff;--blueBg:#2b4fa8;--red:#ff8a80;--redBg:#3d1d1b;--green:#4cc58a;--greenBg:#173a2a}}
 </style>
 </head>
 <body>
