@@ -13,10 +13,10 @@
    COLOUR/TYPE: biru UT tua sebagai dominan, putih kertas, kuning sebagai tanda tinjau; IBM Plex Sans.
    LAYOUT: satu kolom soal yang lapang, panel LJU di kanan (di bawah pada layar kecil). */
 :root{color-scheme:light dark;
---bg:light-dark(#f3f5f9,#0f1522);--card:light-dark(#ffffff,#172033);--ink:light-dark(#141b2b,#e7ecf5);--mute:light-dark(#5b6579,#9aa6bd);
---line:light-dark(#dde2ec,#2a3550);--blue:light-dark(#163f94,#7ea6ff);--blueBg:light-dark(#163f94,#2b4fa8);--onBlue:#fff;
---green:light-dark(#1d7a4c,#4cc58a);--greenBg:light-dark(#e3f4ea,#173a2a);--red:light-dark(#b3261e,#ff8a80);--redBg:light-dark(#fbe9e7,#3d1d1b);
---yellow:#ffc928;--yellowBg:light-dark(#fff4cc,#3a3214);--grey:light-dark(#e6e9f0,#26304a)}
+--bg:#f3f5f9;--card:#ffffff;--ink:#141b2b;--mute:#5b6579;
+--line:#dde2ec;--blue:#163f94;--blueBg:#163f94;--onBlue:#fff;
+--green:#1d7a4c;--greenBg:#e3f4ea;--red:#b3261e;--redBg:#fbe9e7;
+--yellow:#ffc928;--yellowBg:#fff4cc;--grey:#e6e9f0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
@@ -28,6 +28,7 @@ button{cursor:pointer}
 .top .crumb{opacity:.85;font-size:15px}
 .top .sp{flex:1}
 .timer{font:500 22px/1 "IBM Plex Mono",monospace;background:rgba(255,255,255,.14);padding:8px 12px;border-radius:8px;white-space:nowrap}
+.acct{display:flex;gap:14px;align-items:center;font-size:15px}.acct a,.acct button{color:inherit;background:none;border:0;padding:6px 0;text-decoration:none;opacity:.9;cursor:pointer}.acct a:hover,.acct button:hover{opacity:1;text-decoration:underline}
 .timer.low{background:var(--yellow);color:#1b1b1b}
 main{max-width:1180px;margin:0 auto;padding:24px max(4vw,16px) 64px}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
@@ -52,6 +53,7 @@ h2{font-size:21px;margin:28px 0 12px}
 .modes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .mode{text-align:left;border:2px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
 .mode[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.mode:disabled{opacity:.5;cursor:not-allowed}
 .mode b{display:block;font-size:17px}.mode span{color:var(--mute);font-size:14px}
 .form{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:16px}
 label.f{display:flex;flex-direction:column;gap:6px;font-weight:500}
@@ -126,14 +128,14 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
 .note{color:var(--mute);font-size:14px}
 .empty{color:var(--mute);padding:20px;text-align:center;border:1px dashed var(--line);border-radius:12px}
 /* warna per jenis soal */
-.t-single{--tc:light-dark(#1f5fd1,#7eaaff);--tb:light-dark(#e6efff,#1b2d52)}
-.t-multiple{--tc:light-dark(#7a3fc4,#c39bff);--tb:light-dark(#f1e9ff,#2e2148)}
-.t-combo{--tc:light-dark(#0b7f7a,#5fd6cf);--tb:light-dark(#e0f5f3,#15363a)}
-.t-cause{--tc:light-dark(#c25a00,#ffad66);--tb:light-dark(#fff0e0,#3d2a16)}
-.t-analysis{--tc:light-dark(#b0225a,#ff8db5);--tb:light-dark(#fde8f0,#3d1a29)}
-.t-essay{--tc:light-dark(#3d4a63,#b8c3d9);--tb:light-dark(#eceff5,#262f42)}
+.t-single{--tc:#1f5fd1;--tb:#e6efff}
+.t-multiple{--tc:#7a3fc4;--tb:#f1e9ff}
+.t-combo{--tc:#0b7f7a;--tb:#e0f5f3}
+.t-cause{--tc:#c25a00;--tb:#fff0e0}
+.t-analysis{--tc:#b0225a;--tb:#fde8f0}
+.t-essay{--tc:#3d4a63;--tb:#eceff5}
 .qcard{border-top:6px solid var(--tc)}
-.tbadge{display:inline-flex;align-items:center;gap:8px;background:var(--tc);color:light-dark(#fff,#10151f);font-weight:600;font-size:14px;padding:5px 12px 5px 6px;border-radius:99px}
+.tbadge{display:inline-flex;align-items:center;gap:8px;background:var(--tc);color:#fff;font-weight:600;font-size:14px;padding:5px 12px 5px 6px;border-radius:99px}
 .tbadge i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);font-size:12px}
 .how{display:flex;gap:10px;align-items:flex-start;background:var(--tb);color:var(--ink);border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:15px}
 .how b{color:var(--tc)}
@@ -148,7 +150,7 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
 .meter .fill.low{background:var(--red)}.meter .fill.mid{background:#e0a000}
 .meter .mk{position:absolute;top:-24px;bottom:-4px;border-left:2px dashed var(--ink);font-size:12px;white-space:nowrap;padding-left:4px;color:var(--mute)}
 .verdict{display:inline-block;font-weight:600;padding:4px 12px;border-radius:99px;font-size:14px}
-.verdict.ok{background:var(--greenBg);color:var(--green)}.verdict.mid{background:var(--yellowBg);color:light-dark(#7a5600,#ffd666)}.verdict.low{background:var(--redBg);color:var(--red)}
+.verdict.ok{background:var(--greenBg);color:var(--green)}.verdict.mid{background:var(--yellowBg);color:#7a5600}.verdict.low{background:var(--redBg);color:var(--red)}
 .fmt{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:860px){.exam{grid-template-columns:1fr}.lju{position:static}.result-top{grid-template-columns:1fr}}
 @media(max-width:600px){.qnav .btn{flex:1 1 auto}.qnav .sp{display:none}}
@@ -166,6 +168,9 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
  .course{transition:transform .15s,box-shadow .15s}.course:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,30,60,.08)}
  .fb{animation:rise .3s ease-out both}
 }
+/* mode gelap: @media alih-alih light-dark() agar jalan di browser lama */
+@media (prefers-color-scheme: dark){:root{--bg:#0f1522;--card:#172033;--ink:#e7ecf5;--mute:#9aa6bd;--line:#2a3550;--blue:#7ea6ff;--blueBg:#2b4fa8;--green:#4cc58a;--greenBg:#173a2a;--red:#ff8a80;--redBg:#3d1d1b;--yellowBg:#3a3214;--grey:#26304a}
+.t-single{--tc:#7eaaff;--tb:#1b2d52}.t-multiple{--tc:#c39bff;--tb:#2e2148}.t-combo{--tc:#5fd6cf;--tb:#15363a}.t-cause{--tc:#ffad66;--tb:#3d2a16}.t-analysis{--tc:#ff8db5;--tb:#3d1a29}.t-essay{--tc:#b8c3d9;--tb:#262f42}.tbadge{color:#10151f}.verdict.mid{color:#ffd666}}
 </style>
 </head>
 <body>
@@ -174,6 +179,7 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
   <span class="crumb" id="crumb"></span>
   <span class="sp"></span>
   <span class="timer" id="timer" hidden></span>
+  <nav class="acct" id="acct" hidden></nav>
 </header>
 <div class="prog" id="prog" hidden><div></div></div>
 <main id="app"><p class="lead">Memuat bank soal…</p></main>
@@ -208,10 +214,18 @@ const local={get(k){try{const v=localStorage.getItem('uosim:'+k);return v?JSON.p
   set(k,v){try{localStorage.setItem('uosim:'+k,JSON.stringify(v))}catch(e){mem[k]=v}},
   del(k){try{localStorage.removeItem('uosim:'+k)}catch(e){delete mem[k]}}};
 let col=null;let storeNote='Riwayat disimpan di browser ini.';
+/* Mode server (dibuka lewat aplikasi Laravel): data dari API, riwayat & sesi aktif disimpan per akun.
+   Di mode ini riwayat/sesi TIDAK disimpan ke localStorage, supaya tidak bocor antar-akun di perangkat bersama. */
+const API=window.UO_API||null;
+async function api(method,path,body){const r=await fetch(API.api+path,{method,credentials:'same-origin',headers:{'Accept':'application/json','Content-Type':'application/json','X-CSRF-TOKEN':API.csrf,'X-Requested-With':'XMLHttpRequest'},body:body?JSON.stringify(body):undefined});
+  if(r.status===401||r.status===419){location.reload();throw new Error('sesi berakhir')}
+  if(!r.ok)throw new Error('server menjawab HTTP '+r.status);if(r.status===204)return null;
+  const t=await r.text();try{return JSON.parse(t)}catch(e){throw new Error('respons server bukan JSON ('+t.length+' byte): '+t.slice(0,80).replace(/\s+/g,' '))}}
+function syncFail(){storeNote='Gagal menyimpan ke server. Periksa koneksi; jawaban sesi berjalan tetap tersimpan di halaman ini.';const n=document.getElementById('storeNote');if(n)n.textContent=storeNote}
 const queue={};
 function dbWrite(id,fn){const prev=queue[id]||Promise.resolve();const p=prev.then(fn).catch(()=>{});queue[id]=p;return p}
 async function initDb(){
-  if(!window.claude||!window.claude.use)return;
+  if(API||!window.claude||!window.claude.use)return;
   try{const db=await window.claude.use('db');const user=await window.claude.use('user');
     if(!db||!user)return;const uid=await user.id();if(!uid)return;
     col=db.collection('data/users/'+uid);
@@ -226,18 +240,21 @@ async function initDb(){
 }
 function mergeHist(a,b){const m=new Map();for(const h of [...a,...b])m.set(h.id,h);return [...m.values()].sort((x,y)=>y.at-x.at)}
 let saveT=null;
-function saveActive(now){local.set('active',S.active);clearTimeout(saveT);
-  const go=()=>{if(!col)return;const s=S.active;dbWrite('active',()=>s?col.doc('active').set({s}):col.doc('active').delete())};
+function saveActive(now){if(!API)local.set('active',S.active);clearTimeout(saveT);
+  const go=()=>{if(API){const s=S.active;dbWrite('active',()=>(s?api('PUT','/active',{s}):api('DELETE','/active')).catch(syncFail));return}if(!col)return;const s=S.active;dbWrite('active',()=>s?col.doc('active').set({s}):col.doc('active').delete())};
   if(now)go();else saveT=setTimeout(go,700)}
-function addHistory(h){S.history=[h,...S.history];local.set('history',S.history.slice(0,200));if(col)dbWrite(h.id,()=>col.doc(h.id).set(h))}
+function addHistory(h){S.history=[h,...S.history];if(API){dbWrite(h.id,()=>api('POST','/attempts',{h}).catch(syncFail));return}local.set('history',S.history.slice(0,200));if(col)dbWrite(h.id,()=>col.doc(h.id).set(h))}
 
 /* ---------- data ---------- */
 async function loadData(){
+  if(API){const d=await api('GET','/bootstrap');S.courses=d.courses;S.banks=d.banks||{};S.history=d.history||[];S.active=d.active||null;
+    storeNote='Riwayat tersimpan di akun Anda dan bisa dibuka dari perangkat lain.';return}
   S.courses=await fetch('data/courses.json').then(r=>r.json());
   for(const c of S.courses)if(c.file){try{S.banks[c.code]=await fetch(c.file).then(r=>r.json())}catch(e){}}
   S.history=local.get('history')||[];S.active=local.get('active');
 }
 const bank=code=>S.banks[code];
+const minOf=code=>{const b=bank(code);return b&&Number.isFinite(+b.minScore)&&b.minScore!==null?+b.minScore:MIN_UAS};
 const MIN_UAS=30;
 const target=()=>local.get('target')||60;
 function fmtOf(code){const c=S.courses.find(x=>x.code===code)||{};const B=bank(code)||{};const e=B.exam||{};const obj=(B.questions||[]).filter(q=>q.type!=='essay').length||50;const n=e.n||c.n||50;return{n:Math.min(n,obj),target:n,minutes:e.minutes||c.minutes||60,calc:!!(e.calc||c.calc)}}
@@ -259,15 +276,25 @@ function grade(s){const B=bank(s.code);let c=0,w=0,b=0;const byMod={},wrongIds=[
     score:tot?Math.round(c/tot*1000)/10:0,byMod,wrongIds,essays:ess,durationSec:Math.round((Date.now()-s.startedAt)/1000)}}
 
 /* ---------- membentuk paket ---------- */
-function buildPack(code,cfg){const B=bank(code);
-  let pool=B.questions.filter(q=>cfg.mods.includes(q.mod));
-  if(cfg.mode!=='belajar')pool=pool.filter(q=>q.type!=='essay');
-  if(cfg.diff!=='0'){const d=+cfg.diff;pool=pool.filter(q=>q.diff===d)}
+/* statistik per soal dari riwayat: berapa kali muncul, berapa kali salah, dan hasil terakhirnya.
+   "Perlu diulang" = soal objektif yang terakhir kali dijawab salah atau kosong; begitu dijawab benar, keluar dari daftar. */
+function qStats(code){const B=bank(code);const seen={},wrong={},last={};
+  const hist=S.history.filter(h=>h.code===code).slice().sort((a,b)=>a.at-b.at);
+  for(const h of hist){const w=new Set(h.wrongIds||[]);
+    for(const id of new Set([...(h.qids||[]),...w])){const q=qById(code,id);if(!q||q.type==='essay')continue;
+      seen[id]=(seen[id]||0)+1;if(w.has(id)){wrong[id]=(wrong[id]||0)+1;last[id]=false}else last[id]=true}}
+  const obj=B.questions.filter(q=>q.type!=='essay');
+  return{seen,wrong,review:obj.filter(q=>last[q.id]===false).map(q=>q.id),objTotal:obj.length,seenCount:obj.filter(q=>seen[q.id]).length,sessions:hist.length}}
+function poolFor(code,c,st){const B=bank(code);
+  let p=B.questions.filter(q=>c.mods.includes(q.mod)&&(c.mode==='belajar'||q.type!=='essay')&&(c.diff==='0'||q.diff===+c.diff));
+  if(c.src==='remedial'&&c.mode!=='evaluasi'){const r=new Set((st||qStats(code)).review);p=p.filter(q=>r.has(q.id))}
+  return p}
+function buildPack(code,cfg){
+  const st=qStats(code);const pool=poolFor(code,cfg,st);
   const hist=S.history.filter(h=>h.code===code);
-  const wrongCount={};hist.forEach(h=>h.wrongIds.forEach(id=>wrongCount[id]=(wrongCount[id]||0)+1));
-  const seen={};hist.forEach(h=>(h.qids||[]).forEach(id=>seen[id]=(seen[id]||0)+1));
   const modRate={};hist.forEach(h=>Object.entries(h.byMod).forEach(([m,v])=>{const r=modRate[m]=modRate[m]||{c:0,t:0};r.c+=v.c;r.t+=v.t}));
   const weak=m=>{const r=modRate[m];return r&&r.t?1-r.c/r.t:0.5};
+  const wrongCount=st.wrong,seen=st.seen;
   let picked;
   if(cfg.mode==='evaluasi'||cfg.src==='remedial'){picked=shuffle(pool).sort((a,b)=>((wrongCount[b.id]||0)*2+weak(b.mod))-((wrongCount[a.id]||0)*2+weak(a.mod)))}
   else if(cfg.src==='rotasi'){picked=shuffle(pool).sort((a,b)=>(seen[a.id]||0)-(seen[b.id]||0))}
@@ -293,51 +320,59 @@ function render(){const v=S.route.v;stopTimer();timerEl.hidden=true;$('#prog').h
 function vHome(){crumb.textContent='Administrasi Bisnis · Semester 5';
   const a=S.active;
   const banner=a?`<div class="banner"><div><b>Sesi ${esc(MODES[a.mode].t)} ${esc(a.code)} belum selesai.</b><br><span class="note">${Object.keys(a.answers).length} dari ${a.qids.length} soal terjawab${a.deadlineAt?' · sisa waktu tetap berjalan':''}.</span></div><span class="sp"></span><button class="btn pri" id="resume">Lanjutkan sesi</button></div>`:'';
-  const cards=S.courses.map(c=>{const B=bank(c.code);const h=S.history.filter(x=>x.code===c.code);const last=h[0];
+  const cards=S.courses.map(c=>{const B=bank(c.code);const h=S.history.filter(x=>x.code===c.code);const last=h[0];const st=B?qStats(c.code):null;
     const nObj=B?B.questions.filter(q=>q.type!=='essay').length:0,nEs=B?B.questions.length-nObj:0;
     return `<article class="card course"><span class="code">${esc(c.libCode)}</span><span class="name">${esc(B?B.name:(c.name||'Bank soal sedang disusun'))}</span>
     <span class="meta">${B?`${nObj} soal objektif · ${nEs} esai · ${Object.keys(B.modules).length} modul`:'BMP tersedia di Perpustakaan Digital UT'}</span>
-    ${B?`<span class="meta">Format simulasi: <b>${fmtOf(c.code).n} soal · ${fmtOf(c.code).minutes} menit</b>${fmtOf(c.code).calc?' · banyak hitungan':''}</span><span class="typemix">${[...new Set(B.questions.map(q=>q.type))].map(chip).join('')}</span>`:''}
+    ${B?`<span class="meta">Format simulasi: <b>${fmtOf(c.code).n} soal · ${fmtOf(c.code).minutes} menit</b>${fmtOf(c.code).calc?' · banyak hitungan':''}${minOf(c.code)!==MIN_UAS?` · batas minimal <b>${minOf(c.code)}%</b>`:''}</span><span class="typemix">${[...new Set(B.questions.map(q=>q.type))].map(chip).join('')}</span>`:''}
     ${last?`<span class="meta">Terakhir: <b>${last.score}</b> (${esc(MODES[last.mode].t)}, ${new Date(last.at).toLocaleDateString('id-ID')})</span>`:''}
+    ${st&&st.sessions?`<span class="meta">Sudah muncul <b>${st.seenCount}/${st.objTotal}</b> soal${st.review.length?` · <b style="color:var(--red)">${st.review.length} perlu diulang</b>`:' · tidak ada yang perlu diulang'}</span>`:''}
     <span>${B?'<span class="pill ok">Siap dipakai</span>':'<span class="pill">Menyusul</span>'}</span>
-    <div class="act">${B?`<button class="btn pri" data-start="${esc(c.code)}">Mulai simulasi</button>`:''}</div></article>`}).join('');
+    <div class="act">${B?`<button class="btn pri" data-start="${esc(c.code)}">Mulai simulasi</button>`:''}${st&&st.review.length?`<button class="btn" data-rem="${esc(c.code)}">Remedial (${st.review.length})</button>`:''}</div></article>`}).join('');
   const hist=S.history.slice(0,8);
   app.innerHTML=`${banner}<h1>Simulasi ujian dari BMP Anda</h1><p class="lead">Pilih mata kuliah, lalu kerjakan dalam mode Ujian, Belajar, atau Evaluasi. Soal disusun dari Buku Materi Pokok di Perpustakaan Digital UT dan setiap pembahasan menunjuk ke modul, kegiatan belajar, dan halaman sumbernya.</p>
-  <div class="grid">${cards}</div>
+  ${S.courses.length?`<div class="grid">${cards}</div>`:`<div class="empty">Belum ada mata kuliah yang Anda pilih. ${API&&API.links.courses?`<a href="${esc(API.links.courses)}">Pilih mata kuliah</a>`:''}</div>`}
   <h2>Ambang nilai</h2><div class="card rise"><div class="form" style="margin-top:0;align-items:end">
-   <div><b>Batas minimal UAS: 30% benar.</b><br><span class="note">Nilai tutorial (Tuton/TTM/tugas) baru ikut dihitung ke nilai akhir jika jawaban UAS minimal 30% benar. Di bawah itu, nilai akhir hanya dari UAS.</span></div>
+   <div><b>Batas minimal UAS: 30% benar</b> (kecuali MK yang menampilkan batas lain).<br><span class="note">Nilai tutorial (Tuton/TTM/tugas) baru ikut dihitung ke nilai akhir jika jawaban UAS minimal 30% benar. Di bawah itu, nilai akhir hanya dari UAS.</span></div>
    <label class="f">Target nilai pribadi<input type="number" id="tgt" min="31" max="100" value="${target()}"><small>Dipakai sebagai garis "aman" di halaman hasil. Ubah sesuai target Anda.</small></label></div></div>
   <h2>Riwayat</h2>${hist.length?`<div class="card scroll"><table><thead><tr><th>Tanggal</th><th>Mata kuliah</th><th>Mode</th><th class="num">Benar</th><th class="num">Nilai</th><th></th></tr></thead><tbody>${hist.map(h=>`<tr><td>${new Date(h.at).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}</td><td>${esc(h.code)}</td><td>${esc(MODES[h.mode].t)}</td><td class="num">${h.correct}/${h.total}</td><td class="num"><b>${h.score}</b></td><td><button class="btn" data-res="${esc(h.id)}">Lihat</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Belum ada sesi. Hasil setiap simulasi akan muncul di sini.</div>'}
-  <p class="note">${esc(storeNote)}</p>`;
+  <p class="note" id="storeNote">${esc(storeNote)}</p>`;
   const tg=$('#tgt');tg.onchange=()=>{const v=Math.max(31,Math.min(100,+tg.value||60));tg.value=v;local.set('target',v)};
   app.querySelectorAll('.course').forEach((e,i)=>{e.classList.add('rise');e.style.animationDelay=(i*40)+'ms'});
   app.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>go({v:'setup',code:b.dataset.start}));
+  app.querySelectorAll('[data-rem]').forEach(b=>b.onclick=()=>{cfgMem.mode='belajar';cfgMem.minutes=0;go({v:'setup',code:b.dataset.rem,src:'remedial'})});
   app.querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>go({v:'result',id:b.dataset.res}));
   const r=$('#resume');if(r)r.onclick=()=>go({v:'exam'})}
 
 /* ---------- pengaturan sesi ---------- */
-const cfgMem={mode:'ujian',n:50,minutes:60,diff:'0',src:'acak',mods:null};
+const cfgMem={mode:'ujian',n:50,minutes:60,diff:'0',src:'rotasi',mods:null};
 function vSetup(){const code=S.route.code,B=bank(code);crumb.textContent=B.code+' · '+B.name;
-  const F=fmtOf(code);
-  const mods=Object.keys(B.modules).map(Number);if(!cfgMem.mods||cfgMem.code!==code){cfgMem.mods=mods;cfgMem.code=code;cfgMem.n=F.n;cfgMem.minutes=cfgMem.mode==='belajar'?0:F.minutes}
-  const c=cfgMem;
+  const F=fmtOf(code),st=qStats(code);
+  const mods=Object.keys(B.modules).map(Number);if(!cfgMem.mods||cfgMem.code!==code){cfgMem.mods=mods;cfgMem.code=code;cfgMem.n=F.n;cfgMem.minutes=cfgMem.mode==='belajar'?0:F.minutes;cfgMem.src='rotasi'}
+  if(S.route.src){cfgMem.src=S.route.src;delete S.route.src}
+  const c=cfgMem;if(c.src==='remedial'&&!st.review.length)c.src='rotasi';
+  const unseen=st.objTotal-st.seenCount;
+  const SRC={rotasi:{t:'Rotasi',d:st.sessions?`Soal yang paling jarang muncul didahulukan. ${unseen} dari ${st.objTotal} soal belum pernah muncul.`:'Soal yang paling jarang muncul didahulukan, jadi tiap sesi berganti soal.'},
+    acak:{t:'Acak',d:'Diambil acak dari cakupan, tanpa melihat riwayat.'},
+    remedial:{t:`Remedial (${st.review.length})`,d:st.review.length?`Hanya soal yang terakhir Anda jawab salah atau kosong. Soal keluar dari daftar ini setelah dijawab benar.`:'Belum ada soal yang perlu diulang.'}};
   app.innerHTML=`<h1>${esc(B.name)}</h1><p class="lead">${esc(B.code)} · ${esc(B.authors)}. Standar simulasi mata kuliah ini: <b>${F.n} soal, ${F.minutes} menit</b>${F.calc?' (mata kuliah hitungan, jumlah soal lebih sedikit)':''}, kesulitan campuran, seluruh materi. UO mata kuliah Sarjana di UT berlangsung maksimum 90 menit. Semua nilai bisa diubah sebelum mulai.</p>
   <div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="mode" data-mode="${k}" aria-pressed="${c.mode===k}"><b>${m.t}</b><span>${m.d}</span></button>`).join('')}</div>
   <div class="card" style="margin-top:16px"><div class="form">
    <label class="f">Jumlah soal<input type="number" id="n" min="5" max="100" value="${c.n}"><small id="avail"></small></label>
    <label class="f">Durasi (menit)<input type="number" id="min" min="0" max="240" value="${c.minutes}"><small>${c.mode==='ujian'?'Wajib untuk mode Ujian.':'Isi 0 untuk tanpa timer.'}</small></label>
    <label class="f">Kesulitan<select id="diff"><option value="0">Campuran</option><option value="1">Mudah</option><option value="2">Sedang</option><option value="3">Sulit</option></select></label>
-   <label class="f">Sumber paket<select id="src"><option value="acak">Acak</option><option value="rotasi">Rotasi (soal yang jarang muncul dulu)</option><option value="remedial">Remedial (soal yang pernah salah)</option></select></label>
   </div>
+  ${c.mode==='evaluasi'?'<p class="note" style="margin:16px 0 0">Mode Evaluasi menyusun paket dari soal yang paling sering salah dan modul terlemah Anda.</p>':`<div style="margin-top:16px"><b>Sumber paket</b><div class="modes" style="margin-top:6px">${Object.entries(SRC).map(([k,v])=>`<button class="mode" data-src="${k}" aria-pressed="${c.src===k}" ${k==='remedial'&&!st.review.length?'disabled':''}><b>${esc(v.t)}</b><span>${esc(v.d)}</span></button>`).join('')}</div></div>`}
   <div style="margin-top:16px"><b>Cakupan modul</b><div class="mods">${mods.map(m=>`<label class="chk"><input type="checkbox" value="${m}" ${c.mods.includes(m)?'checked':''}> M${m} · ${esc(B.modules[m])}</label>`).join('')}</div></div>
   <div class="qnav"><button class="btn" id="back">Kembali</button><span class="sp"></span><button class="btn pri" id="go">Mulai ${esc(MODES[c.mode].t)}</button></div></div>`;
-  $('#diff').value=c.diff;$('#src').value=c.src;
-  const upd=()=>{c.n=+$('#n').value||0;c.minutes=+$('#min').value||0;c.diff=$('#diff').value;c.src=$('#src').value;
+  $('#diff').value=c.diff;
+  const upd=()=>{c.n=+$('#n').value||0;c.minutes=+$('#min').value||0;c.diff=$('#diff').value;
     c.mods=[...app.querySelectorAll('.mods input:checked')].map(i=>+i.value);
-    const pool=B.questions.filter(q=>c.mods.includes(q.mod)&&(c.mode==='belajar'||q.type!=='essay')&&(c.diff==='0'||q.diff===+c.diff)).length;
-    $('#avail').textContent=`Tersedia ${pool} soal untuk cakupan ini${c.n>pool?`; paket akan berisi ${pool} soal`:''}.`};
+    const pool=poolFor(code,c,st).length;
+    $('#avail').textContent=`Tersedia ${pool} soal${c.src==='remedial'&&c.mode!=='evaluasi'?' remedial':''} untuk cakupan ini${c.n>pool?`; paket akan berisi ${pool} soal`:''}.`};
   app.querySelectorAll('input,select').forEach(e=>e.oninput=upd);upd();
-  app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{c.mode=b.dataset.mode;if(c.mode==='ujian'&&!c.minutes)c.minutes=F.minutes;if(c.mode==='belajar')c.minutes=0;vSetup()});
+  app.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{upd();c.src=b.dataset.src;vSetup()});
+  app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{upd();c.mode=b.dataset.mode;if(c.mode==='ujian'&&!c.minutes)c.minutes=F.minutes;if(c.mode==='belajar')c.minutes=0;vSetup()});
   $('#back').onclick=()=>go({v:'home'});
   $('#go').onclick=()=>{upd();if(!c.mods.length)return alertBox('Pilih minimal satu modul','');if(c.mode==='ujian'&&c.minutes<=0)return alertBox('Mode Ujian butuh timer','Isi durasi lebih dari 0 menit.');
     startSession(code,{...c,n:Math.max(1,Math.min(c.n,100))})}}
@@ -422,9 +457,9 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id);if(!h)return go(
   const es=h.essays||[];const esGot=es.reduce((a,e)=>a+e.got,0),esMax=es.reduce((a,e)=>a+e.max,0);
   const list=(h.qids||[]).map((id,i)=>({i,q:qById(h.code,id),a:(h.answers||{})[id]})).filter(r=>r.q&&r.q.type!=='essay').filter(r=>{const ok=isCorrect(r.q,r.a),an=isAnswered(r.q,r.a);return revTab==='semua'||(revTab==='salah'&&an&&!ok)||(revTab==='kosong'&&!an)||(revTab==='benar'&&ok)});
   const trend=S.history.filter(x=>x.code===h.code).slice(0,10).reverse();
-  const T=target(),lvl=h.score>=T?'ok':h.score>=MIN_UAS?'mid':'low';
+  const T=target(),M=minOf(h.code),lvl=h.score>=T?'ok':h.score>=M?'mid':'low';
   const byType={};(h.qids||[]).forEach(id=>{const q=qById(h.code,id);if(!q||q.type==='essay')return;const a=(h.answers||{})[id];const r=byType[q.type]=byType[q.type]||{c:0,t:0};r.t++;if(isCorrect(q,a))r.c++});
-  app.innerHTML=`<h1>${lvl==='ok'?'Di atas target Anda':lvl==='mid'?'Lewat batas 30%, belum capai target':'Di bawah batas minimal 30%'}</h1>
+  app.innerHTML=`<h1>${lvl==='ok'?'Di atas target Anda':lvl==='mid'?`Lewat batas ${M}%, belum capai target`:`Di bawah batas minimal ${M}%`}</h1>
   <p class="lead">${esc(B.name)} · ${esc(MODES[h.mode].t)} · ${new Date(h.at).toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short'})} · durasi ${fmt(h.durationSec*1000)}${prev?` · sesi sebelumnya ${prev.score} (${h.score>=prev.score?'+':''}${Math.round((h.score-prev.score)*10)/10})`:''}</p>
   <div class="result-top"><div class="score"><span class="s">Nilai objektif</span><span class="n" id="scoreN">0</span><span class="s">${h.correct} benar dari ${h.total} soal</span>
    <div class="tri"><div><b>${h.correct}</b>Benar</div><div><b>${h.wrong}</b>Salah</div><div><b>${h.blank}</b>Kosong</div></div>
@@ -432,8 +467,8 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id);if(!h)return go(
    <div class="card"><h2 style="margin-top:0">Penguasaan per modul</h2><div class="bars">${mods.map(([m,v])=>{const p=v.t?Math.round(v.c/v.t*100):0;return`<div class="bar"><span>M${m} · ${esc(B.modules[m])}</span><span class="v">${v.c}/${v.t} · ${p}%</span><div class="track"><div class="fill ${p<60?'weak':''}" data-w="${p}" style="width:0"></div></div></div>`}).join('')}</div>
    ${weak.length?`<p class="note" style="margin-top:14px">Rekomendasi: ulangi Rangkuman dan Tes Formatif modul ${weak.join(', ')} di BMP, lalu kerjakan sesi remedial.</p>`:`<p class="note" style="margin-top:14px">Semua modul di atas 60%. Coba mode Ujian penuh ${fmtOf(h.code).n} soal.</p>`}</div></div>
   <div class="card" style="margin-top:16px"><span class="verdict ${lvl}">${lvl==='ok'?'Aman':lvl==='mid'?'Waspada':'Kritis'}</span>
-   <div class="meter"><div class="fill ${lvl==='ok'?'':lvl}" data-w="${h.score}" style="width:0"></div><span class="mk" style="left:${MIN_UAS}%">Batas 30%</span><span class="mk" style="left:${T}%">Target ${T}</span></div>
-   <p class="note" style="margin:0">${lvl==='low'?'Jika UAS di bawah 30% benar, nilai tutorial tidak ikut dihitung. Fokus dulu ke modul yang merah.':lvl==='mid'?`Nilai tutorial sudah ikut dihitung pada kondisi ini. Butuh sekitar ${Math.max(1,Math.ceil(T/100*h.total)-h.correct)} jawaban benar lagi untuk mencapai target.`:'Pertahankan dengan sesi Ujian penuh dan remedial berkala.'}</p>
+   <div class="meter"><div class="fill ${lvl==='ok'?'':lvl}" data-w="${h.score}" style="width:0"></div><span class="mk" style="left:${M}%">Batas ${M}%</span><span class="mk" style="left:${T}%">Target ${T}</span></div>
+   <p class="note" style="margin:0">${lvl==='low'?`Jika UAS di bawah ${M}% benar, nilai tutorial tidak ikut dihitung. Fokus dulu ke modul yang merah.`:lvl==='mid'?`Nilai tutorial sudah ikut dihitung pada kondisi ini. Butuh sekitar ${Math.max(1,Math.ceil(T/100*h.total)-h.correct)} jawaban benar lagi untuk mencapai target.`:'Pertahankan dengan sesi Ujian penuh dan remedial berkala.'}</p>
    <h2 style="font-size:17px;margin:18px 0 10px">Akurasi per jenis soal</h2><div class="bars">${Object.entries(byType).map(([t,v])=>{const p=Math.round(v.c/v.t*100);return`<div class="bar t-${t}"><span>${chip(t)}</span><span class="v">${v.c}/${v.t} · ${p}%</span><div class="track"><div class="fill" data-w="${p}" style="width:0;background:var(--tc)"></div></div></div>`}).join('')}</div></div>
   <div class="qnav"><button class="btn pri" id="rem" ${h.wrongIds.length?'':'disabled'}>Latihan remedial (${h.wrongIds.length} soal)</button><button class="btn" id="again">Simulasi baru</button><span class="sp"></span><button class="btn" id="hm">Beranda</button></div>
   ${trend.length>1?`<h2>Perkembangan nilai</h2><div class="card"><div class="bars">${trend.map(t=>`<div class="bar"><span>${new Date(t.at).toLocaleDateString('id-ID',{day:'numeric',month:'short'})} · ${esc(MODES[t.mode].t)}</span><span class="v">${t.score}</span><div class="track"><div class="fill ${t.score<T?'weak':''}" data-w="${t.score}" style="width:0"></div></div></div>`).join('')}</div></div>`:''}
@@ -450,10 +485,25 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id);if(!h)return go(
   $('#rem').onclick=()=>{const qs=h.wrongIds;const now=Date.now();const order={};qs.forEach(id=>{const q=qById(h.code,id);if(q.type==='single'||q.type==='multiple')order[id]=shuffle(q.opts.map((_,i)=>i))});
     S.active={id:'s'+now,code:h.code,mode:'belajar',qids:shuffle(qs),order,answers:{},flags:{},checked:{},essay:{},pos:0,startedAt:now,deadlineAt:null,status:'active'};saveActive(true);go({v:'exam'})}}
 
+/* ---------- akun (mode server) ---------- */
+if(API){const n=$('#acct');n.hidden=false;const L2=API.links||{};
+  n.innerHTML=`<span>${esc(API.user.name)}</span>${L2.courses?`<a href="${esc(L2.courses)}">Mata kuliah</a>`:''}${L2.admin?`<a href="${esc(L2.admin)}">Panel penyusun</a>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}`}
+
 /* ---------- mulai ---------- */
-(async()=>{try{await loadData()}catch(e){app.innerHTML='<div class="empty">Bank soal gagal dimuat. Muat ulang halaman.</div>';return}
-  if(S.active&&S.active.deadlineAt&&Date.now()>=S.active.deadlineAt){finishSession()}else render();
-  initDb()})();
+/* Laporkan error ke server (mode server) supaya penyebab kegagalan di perangkat pengguna bisa dilacak. */
+function reportError(where,e){if(!API)return;try{fetch(API.api+'/client-log',{method:'POST',keepalive:true,credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':API.csrf},
+  body:JSON.stringify({where,message:String(e&&e.message||e).slice(0,500),stack:String(e&&e.stack||'').slice(0,2000),url:location.href})}).catch(()=>{})}catch(_){}}
+window.addEventListener('error',ev=>reportError('window',ev.error||ev.message));
+window.addEventListener('unhandledrejection',ev=>reportError('promise',ev.reason));
+async function boot(){app.innerHTML='<p class="lead">Memuat bank soal…</p>';
+  try{await loadData();
+    if(S.active&&S.active.deadlineAt&&Date.now()>=S.active.deadlineAt){finishSession()}else render();
+  }catch(e){if(e&&e.message==='sesi berakhir')return;reportError('boot',e);
+    const why=e&&e.message?e.message:String(e);const off=navigator.onLine===false;
+    app.innerHTML=`<div class="empty"><b>Bank soal gagal dimuat.</b><br>${off?'Perangkat sedang offline. Periksa koneksi internet.':'Penyebab: '+esc(why)}<br><button class="btn pri" id="retry" style="margin-top:12px">Coba lagi</button></div>`;
+    $('#retry').onclick=boot;return}
+  initDb()}
+boot();
 }
 </script>
 </body>

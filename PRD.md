@@ -1,6 +1,6 @@
 # PRD — UO Platform
 
-**Status:** Living document — Simulator inti sudah berjalan (6 MK). Admin Dashboard masih di tahap scope/rencana, belum dibangun.
+**Status:** Living document — Simulator inti berjalan (6 MK). Versi SaaS (`apps/web`, Laravel) dan Admin Dashboard sudah dibangun dan live di https://uo.glogor.com (PR #2).
 **Terakhir diperbarui:** 2026-12-04
 
 ## 1. Latar Belakang
@@ -33,10 +33,11 @@ Dua komponen yang saling terhubung dalam satu monorepo:
 - Badge/indikator jenis soal yang jelas secara visual (warna + ikon per tipe).
 - UI ringan dengan animasi halus (count-up skor, reveal bar, transisi), dihormati `prefers-reduced-motion`.
 - Persistensi histori pengerjaan lintas device via kapabilitas `db` Claude Artifact, fallback ke `localStorage`.
+- **Rotasi soal** sebagai sumber paket bawaan: soal yang paling jarang muncul didahulukan, sehingga tiap sesi berganti soal.
+- **Remedial berbasis histori**: paket hanya berisi soal objektif yang *terakhir* dijawab salah/kosong; soal keluar dari daftar setelah dijawab benar. Bisa dimulai dari kartu MK di beranda (mode Belajar), dari halaman pengaturan sesi, atau dari halaman hasil.
+- Kartu MK menampilkan cakupan (`sudah muncul X/Y soal`) dan jumlah soal yang perlu diulang.
 
-**Belum ada / roadmap (lihat §6):**
-- Rotasi soal otomatis tiap sesi + mode remedial berbasis histori (kerangka `buildPack()` sudah mendukung, UI-nya belum ditonjolkan).
-- Versi SaaS dengan akun terpisah dari akun UT.
+**Mode server (SaaS, `apps/web`):** simulator yang sama disajikan oleh aplikasi Laravel. Mahasiswa punya akun sendiri (terpisah dari akun UT), memilih MK yang diambil, dan hanya bisa mensimulasikan MK itu. Bank soal (hanya soal terbit & valid), histori, dan sesi aktif disimpan di database server sehingga bisa diakses lintas device. Ambang nilai minimum dibaca per MK (bawaan 30%).
 
 ### 4.2 `apps/ut-modul-loader` — Ekstensi Chrome (alat internal/authoring)
 
@@ -46,9 +47,23 @@ Dua komponen yang saling terhubung dalam satu monorepo:
 
 **Fitur:** pemilihan modul per buku, progres pengambilan (badge toolbar + ring di popup), penyimpanan lokal per buku, ekspor ke Markdown, tombol pintas ke halaman Library UT.
 
-### 4.3 Admin Dashboard — belum dibangun (rencana/scope)
+### 4.3 Admin Dashboard — dibangun (`apps/web`, panel `/admin`)
 
-**Status:** belum ada implementasi sama sekali. Bagian ini mendefinisikan scope-nya sebelum masuk desain/build, supaya pembagiannya jelas sejak awal dan tidak melanggar §5.
+**Status:** sudah dibangun dengan Laravel 12 + Filament (PR #2). Scope di bawah tetap menjadi acuan; tabel ini mencatat status implementasinya.
+
+| Scope | Status | Di mana |
+|---|---|---|
+| CRUD soal per MK/modul/KB + duplikat | ✅ | Konten → Bank Soal (form per jenis soal, aksi *Duplikat*) |
+| Antrean review kontributor | ✅ | Status draf → perlu ditinjau → terbit; admin menerbitkan atau mengembalikan dengan catatan |
+| Validasi otomatis struktur soal | ✅ | Kolom & filter *Valid* di Bank Soal; berlaku juga untuk soal hasil impor. Soal tidak valid tidak bisa diterbitkan dan tidak dikirim ke simulator |
+| Metadata MK (jumlah soal, waktu, hitungan, ambang nilai per MK) | ✅ | Konten → Mata Kuliah |
+| Pengguna, enrolment, gating akses | ✅ | Manajemen → Pengguna; mahasiswa memilih MK sendiri |
+| Histori & skor pengguna (untuk dukungan) | ✅ | Manajemen → Riwayat Sesi (hanya baca), Laporan → Progres mahasiswa |
+| Kelola kontributor | ✅ | Peran `penyusun` di Manajemen → Pengguna |
+| Statistik pemakaian, soal paling sering salah, KB/modul lemah | ✅ | Dasbor, Manajemen → Laporan (ekspor CSV) |
+| Audit log perubahan bank soal | ✅ | Manajemen → Audit Log, dan tab *Riwayat perubahan* di tiap soal. Mencatat buat/ubah/status/hapus/impor/duplikat, pelaku, waktu, dan selisih per field. Dimulai sejak 5 Des 2026 |
+
+Peran: `admin` (semua), `penyusun` (menyusun & mengajukan soal; tidak melihat data mahasiswa), `mahasiswa` (hanya simulator).
 
 **Dikelola dari sini:**
 
@@ -88,12 +103,12 @@ Rasional: UU No. 27/2022 (PDP), hak cipta UT atas BMP, dan syarat akses perpusta
 
 ## 6. Roadmap / Open Questions
 
-Belum diputuskan arah mana yang dikerjakan lebih dulu:
+Status per 2026-12-05:
 
-- **(A) Alat authoring**: percepat `ut-modul-loader` dan alur pembuatan soal dari teks yang diekstrak, supaya menambah MK baru atau menggenapkan bank soal existing (lihat §4.1) lebih cepat.
-- **(B) Skema SaaS**: rancang database (akun mahasiswa terpisah dari akun UT, enrolment MK, bank soal, histori per pengguna) + alur "pilih MK → langsung simulasi" dengan gating akses per mahasiswa.
-- **(C) Rotasi & remedial**: aktifkan di UI mode rotasi soal acak tiap sesi dan mode remedial berbasis histori (logic dasarnya sudah ada di `buildPack()`).
-- **(D) Admin Dashboard**: bangun sesuai scope §4.3. Logisnya menyusul setelah (A) atau bersamaan dengan (B), karena fitur CRUD bank soal & review kontributor baru benar-benar perlu begitu penyusunan soal tidak lagi dikerjakan manual lewat script sekali-jalan seperti sekarang.
+- **(A) Alat authoring** — *sebagian*: alur pembuatan soal sudah lewat panel (form per jenis, impor JSON sebagai draf, review). Yang belum: mempercepat `ut-modul-loader` dan alur pembuatan soal dari teks yang diekstrak, supaya menambah MK baru atau menggenapkan bank soal existing (lihat §4.1) lebih cepat.
+- ~~**(B) Skema SaaS**~~ — **selesai** (`apps/web`, lihat §4.1 mode server): database (akun mahasiswa terpisah dari akun UT, enrolment MK, bank soal, histori per pengguna) + alur "pilih MK → langsung simulasi" dengan gating akses per mahasiswa.
+- ~~**(C) Rotasi & remedial**~~ — **selesai** (lihat §4.1).
+- ~~**(D) Admin Dashboard**~~ — **selesai** (lihat tabel status §4.3). Catatan asli: Logisnya menyusul setelah (A) atau bersamaan dengan (B), karena fitur CRUD bank soal & review kontributor baru benar-benar perlu begitu penyusunan soal tidak lagi dikerjakan manual lewat script sekali-jalan seperti sekarang.
 
 ## 7. Kriteria Sukses
 

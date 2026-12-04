@@ -1,0 +1,8 @@
+[
+  {"code":"EKMA4483","libCode":"EKMA448301","name":"e-Bisnis","file":"data/ekma4483.json"},
+  {"code":"FSAB4104","libCode":"FSAB410401","name":"Corporate Governance","file":"data/fsab4104.json"},
+  {"code":"FSAB4306","libCode":"FSAB430601","name":"Etika dan Hukum Bisnis","file":"data/fsab4306.json"},
+  {"code":"ADBI4441","libCode":"ADBI444102","name":"Praktik Bisnis di Indonesia","file":"data/adbi4441.json"},
+  {"code":"ADPU4341","libCode":"ADPU434103","name":"Teori Organisasi","file":"data/adpu4341.json"},
+  {"code":"ADBI4211","libCode":"ADBI421103","name":"Manajemen Risiko dan Asuransi","file":"data/adbi4211.json"}
+]
