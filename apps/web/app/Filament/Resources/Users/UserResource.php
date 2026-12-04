@@ -24,6 +24,8 @@ class UserResource extends Resource
 
     protected static ?string $pluralModelLabel = 'pengguna';
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Manajemen';
+
     protected static ?int $navigationSort = 3;
 
     public static function form(Schema $schema): Schema

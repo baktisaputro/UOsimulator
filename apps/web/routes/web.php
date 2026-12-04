@@ -23,5 +23,6 @@ Route::middleware('auth')->group(function () {
         Route::post('/attempts', [SimulatorController::class, 'storeAttempt'])->middleware('throttle:60,1');
         Route::put('/active', [SimulatorController::class, 'putActive'])->middleware('throttle:240,1');
         Route::delete('/active', [SimulatorController::class, 'deleteActive']);
+        Route::post('/client-log', [SimulatorController::class, 'clientLog'])->middleware('throttle:20,1');
     });
 });

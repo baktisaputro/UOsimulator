@@ -6,6 +6,7 @@ use App\Models\ActiveSession;
 use App\Models\Attempt;
 use App\Models\Course;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class SimulatorController extends Controller
 {
@@ -96,6 +97,15 @@ class SimulatorController extends Controller
     public function deleteActive(Request $request)
     {
         ActiveSession::where('user_id', $request->user()->id)->delete();
+
+        return response()->noContent();
+    }
+
+    /** Error dari browser pengguna (mis. gagal memuat bank soal), dicatat untuk diagnosa. */
+    public function clientLog(Request $request)
+    {
+        $d = $request->validate(['where' => 'required|string|max:20', 'message' => 'required|string|max:500', 'stack' => 'nullable|string|max:2000', 'url' => 'nullable|string|max:300']);
+        Log::warning('client-error', $d + ['user_id' => $request->user()->id, 'ua' => substr((string) $request->userAgent(), 0, 300)]);
 
         return response()->noContent();
     }

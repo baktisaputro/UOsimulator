@@ -219,7 +219,8 @@ let col=null;let storeNote='Riwayat disimpan di browser ini.';
 const API=window.UO_API||null;
 async function api(method,path,body){const r=await fetch(API.api+path,{method,credentials:'same-origin',headers:{'Accept':'application/json','Content-Type':'application/json','X-CSRF-TOKEN':API.csrf,'X-Requested-With':'XMLHttpRequest'},body:body?JSON.stringify(body):undefined});
   if(r.status===401||r.status===419){location.reload();throw new Error('sesi berakhir')}
-  if(!r.ok)throw new Error('HTTP '+r.status);return r.status===204?null:r.json()}
+  if(!r.ok)throw new Error('server menjawab HTTP '+r.status);if(r.status===204)return null;
+  const t=await r.text();try{return JSON.parse(t)}catch(e){throw new Error('respons server bukan JSON ('+t.length+' byte): '+t.slice(0,80).replace(/\s+/g,' '))}}
 function syncFail(){storeNote='Gagal menyimpan ke server. Periksa koneksi; jawaban sesi berjalan tetap tersimpan di halaman ini.';const n=document.getElementById('storeNote');if(n)n.textContent=storeNote}
 const queue={};
 function dbWrite(id,fn){const prev=queue[id]||Promise.resolve();const p=prev.then(fn).catch(()=>{});queue[id]=p;return p}
@@ -488,9 +489,20 @@ if(API){const n=$('#acct');n.hidden=false;const L2=API.links||{};
   n.innerHTML=`<span>${esc(API.user.name)}</span>${L2.courses?`<a href="${esc(L2.courses)}">Mata kuliah</a>`:''}${L2.admin?`<a href="${esc(L2.admin)}">Panel penyusun</a>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}`}
 
 /* ---------- mulai ---------- */
-(async()=>{try{await loadData()}catch(e){app.innerHTML='<div class="empty">Bank soal gagal dimuat. Muat ulang halaman.</div>';return}
-  if(S.active&&S.active.deadlineAt&&Date.now()>=S.active.deadlineAt){finishSession()}else render();
-  initDb()})();
+/* Laporkan error ke server (mode server) supaya penyebab kegagalan di perangkat pengguna bisa dilacak. */
+function reportError(where,e){if(!API)return;try{fetch(API.api+'/client-log',{method:'POST',keepalive:true,credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':API.csrf},
+  body:JSON.stringify({where,message:String(e&&e.message||e).slice(0,500),stack:String(e&&e.stack||'').slice(0,2000),url:location.href})}).catch(()=>{})}catch(_){}}
+window.addEventListener('error',ev=>reportError('window',ev.error||ev.message));
+window.addEventListener('unhandledrejection',ev=>reportError('promise',ev.reason));
+async function boot(){app.innerHTML='<p class="lead">Memuat bank soal…</p>';
+  try{await loadData();
+    if(S.active&&S.active.deadlineAt&&Date.now()>=S.active.deadlineAt){finishSession()}else render();
+  }catch(e){if(e&&e.message==='sesi berakhir')return;reportError('boot',e);
+    const why=e&&e.message?e.message:String(e);const off=navigator.onLine===false;
+    app.innerHTML=`<div class="empty"><b>Bank soal gagal dimuat.</b><br>${off?'Perangkat sedang offline. Periksa koneksi internet.':'Penyebab: '+esc(why)}<br><button class="btn pri" id="retry" style="margin-top:12px">Coba lagi</button></div>`;
+    $('#retry').onclick=boot;return}
+  initDb()}
+boot();
 }
 </script>
 </body>

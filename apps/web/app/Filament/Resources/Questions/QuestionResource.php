@@ -24,6 +24,8 @@ class QuestionResource extends Resource
 
     protected static ?string $pluralModelLabel = 'bank soal';
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Konten';
+
     protected static ?int $navigationSort = 1;
 
     public static function getNavigationBadge(): ?string

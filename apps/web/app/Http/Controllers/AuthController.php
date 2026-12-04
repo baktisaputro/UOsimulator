@@ -26,7 +26,12 @@ class AuthController extends Controller
         }
         $request->session()->regenerate();
 
-        return redirect()->intended('/');
+        // Admin & penyusun langsung ke panel; mahasiswa ke simulator. Tujuan lain yang diminta (mis. /admin/questions) tetap dihormati.
+        $home = Auth::user()->isAuthor() ? '/admin' : '/';
+        $intended = $request->session()->pull('url.intended');
+        $path = $intended ? (parse_url($intended, PHP_URL_PATH) ?: '/') : '/';
+
+        return redirect($path === '/' ? $home : $intended);
     }
 
     public function showRegister()

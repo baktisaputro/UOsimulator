@@ -25,6 +25,8 @@ class CourseResource extends Resource
 
     protected static ?string $pluralModelLabel = 'mata kuliah';
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Konten';
+
     protected static ?int $navigationSort = 2;
 
     public static function form(Schema $schema): Schema

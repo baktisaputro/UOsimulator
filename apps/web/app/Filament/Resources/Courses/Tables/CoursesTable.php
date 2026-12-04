@@ -13,7 +13,7 @@ class CoursesTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($q) => $q->withCount([
+            ->modifyQueryUsing(fn ($query) => $query->withCount([
                 'questions as published_count' => fn ($q) => $q->where('status', 'published'),
                 'questions as pending_count' => fn ($q) => $q->where('status', '!=', 'published'),
                 'students',
