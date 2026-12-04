@@ -20,10 +20,30 @@ class StudentApiTest extends TestCase
         }
     }
 
-    public function test_tamu_diarahkan_ke_halaman_masuk(): void
+    public function test_tamu_melihat_landing_tanpa_isi_soal(): void
     {
-        $this->get('/')->assertRedirect('/masuk');
+        $html = $this->get('/')->assertOk()->assertSee('window.UO_PUBLIC={', false)->assertDontSee('window.UO_API={', false)->getContent();
+        preg_match('/window\.UO_PUBLIC=(\{.*?\})<\/script>/', $html, $m);
+        $cfg = json_decode($m[1], true);
+        $ekma = Course::where('code', 'EKMA4483')->first();
+        $c = collect($cfg['courses'])->firstWhere('code', 'EKMA4483');
+        $this->assertSame($ekma->questions()->where('type', '!=', 'essay')->count(), $c['obj']);
+        $this->assertSame(['code', 'libCode', 'name', 'n', 'minutes', 'obj', 'es'], array_keys($c));
+        $q = $ekma->questions()->where('type', 'single')->first();
+        $this->assertStringNotContainsString(json_encode($q->body['exp'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE), $m[1]);
+
         $this->getJson('/api/bootstrap')->assertUnauthorized();
+        $this->get('/mata-kuliah')->assertRedirect('/masuk');
+        $this->actingAs(User::factory()->create())->get('/')->assertOk()->assertSee('window.UO_API={', false)->assertDontSee('window.UO_PUBLIC={', false);
+    }
+
+    public function test_daftar_dari_landing_langsung_ikut_mk_pilihan(): void
+    {
+        $this->get('/daftar?mk=EKMA4483')->assertOk()->assertSee('name="mk" value="EKMA4483"', false);
+        $this->get('/daftar?mk=TIDAKADA')->assertOk()->assertDontSee('name="mk"', false);
+        $this->post('/daftar', ['name' => 'Baru', 'email' => 'baru@contoh.id', 'password' => 'rahasia123', 'password_confirmation' => 'rahasia123', 'mk' => 'EKMA4483'])
+            ->assertRedirect('/mata-kuliah');
+        $this->assertSame(['EKMA4483'], User::where('email', 'baru@contoh.id')->first()->courses()->pluck('code')->all());
     }
 
     public function test_daftar_tidak_bisa_menyetel_peran(): void

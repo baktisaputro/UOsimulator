@@ -5,6 +5,9 @@ use App\Http\Controllers\EnrolmentController;
 use App\Http\Controllers\SimulatorController;
 use Illuminate\Support\Facades\Route;
 
+// Tamu: landing page publik; sudah login: simulator.
+Route::get('/', [SimulatorController::class, 'page']);
+
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/masuk', [AuthController::class, 'login'])->middleware('throttle:6,1');
@@ -14,7 +17,6 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/keluar', [AuthController::class, 'logout']);
-    Route::get('/', [SimulatorController::class, 'page']);
     Route::get('/mata-kuliah', [EnrolmentController::class, 'edit']);
     Route::post('/mata-kuliah', [EnrolmentController::class, 'update']);
 

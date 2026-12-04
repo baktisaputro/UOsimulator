@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ActiveSession;
 use App\Models\Attempt;
 use App\Models\Course;
+use App\Models\Question;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
@@ -21,6 +22,9 @@ class SimulatorController extends Controller
     public function page(Request $request)
     {
         $user = $request->user();
+        if (! $user) {
+            return $this->landing();
+        }
         $cfg = [
             'api' => url('/api'),
             'csrf' => csrf_token(),
@@ -31,10 +35,32 @@ class SimulatorController extends Controller
                 'logout' => url('/keluar'),
             ]),
         ];
-        $inject = '<script>window.UO_API='.json_encode($cfg, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE).'</script>';
-        $html = file_get_contents(self::simulatorPath());
 
-        return response(preg_replace('/<script>/', $inject."\n<script>", $html, 1))
+        return $this->inject('UO_API', $cfg);
+    }
+
+    /**
+     * Landing page publik untuk tamu: simulator yang sama dalam mode tamu (window.UO_PUBLIC).
+     * Hanya ringkasan MK (nama, format, jumlah soal terbit & valid) — tanpa isi soal maupun kunci.
+     */
+    private function landing()
+    {
+        $courses = Course::where('is_active', true)->orderBy('code')
+            ->withCount([
+                'questions as obj' => fn ($q) => $q->where('status', Question::PUBLISHED)->whereNull('issues')->where('type', '!=', 'essay'),
+                'questions as es' => fn ($q) => $q->where('status', Question::PUBLISHED)->whereNull('issues')->where('type', 'essay'),
+            ])->get()
+            ->map(fn (Course $c) => ['code' => $c->code, 'libCode' => $c->code, 'name' => $c->name, 'n' => $c->exam_n, 'minutes' => $c->exam_minutes, 'obj' => $c->obj, 'es' => $c->es]);
+        $cfg = ['courses' => $courses->values(), 'links' => ['register' => url('/daftar'), 'login' => url('/masuk')]];
+
+        return $this->inject('UO_PUBLIC', $cfg);
+    }
+
+    private function inject(string $var, array $cfg)
+    {
+        $tag = '<script>window.'.$var.'='.json_encode($cfg, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE).'</script>';
+
+        return response(preg_replace('/<script>/', $tag."\n<script>", file_get_contents(self::simulatorPath()), 1))
             ->header('Content-Type', 'text/html; charset=utf-8')
             ->header('Cache-Control', 'no-store');
     }
