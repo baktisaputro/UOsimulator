@@ -27,6 +27,15 @@ if [ $FIRST = 1 ]; then mv "$D/env" "$APP/.env"; chmod 600 "$APP/.env"; fi
 rm -f "$D/env"
 chmod -R u+rwX "$APP/storage" "$APP/bootstrap/cache"
 
+# cPanel memaksa docroot subdomain di dalam public_html: arahkan docroot itu ke public/ aplikasi lewat symlink,
+# supaya kode, .env, dan vendor tetap di luar public_html.
+if [ -s "$D/docroot" ]; then DR="$(cat "$D/docroot")"
+  if [ -L "$DR" ]; then [ "$(readlink "$DR")" = "$APP/public" ] || ln -sfn "$APP/public" "$DR"
+  elif [ -d "$DR" ] && [ -z "$(ls -A "$DR")" ]; then rmdir "$DR" && ln -s "$APP/public" "$DR"
+  elif [ ! -e "$DR" ]; then mkdir -p "$(dirname "$DR")" && ln -s "$APP/public" "$DR"
+  else echo "PERINGATAN: docroot $DR berisi file, tidak diubah"; fi
+  echo "docroot: $DR -> $(readlink "$DR")"; fi
+
 art migrate --force || { echo "GAGAL migrate"; touch "$D/done-$REV"; exit 1; }
 # Bank soal awal hanya diimpor saat instalasi pertama (impor ulang akan menimpa suntingan penyusun).
 [ $FIRST = 1 ] && art uo:import-banks

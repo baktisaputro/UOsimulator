@@ -28,6 +28,7 @@ setup)
   mkdirr uosim; "$CP" api2 Fileman mkdir path="$H/uosim" name=public >/dev/null || true
   echo "- subdomain $SUB.$ROOT -> uosim/public"; "$CP" api2 SubDomain addsubdomain domain="$SUB" rootdomain="$ROOT" dir="uosim/public" disallowdot=1 | ok || true
   setvar APP_URL "https://$SUB.$ROOT"
+  echo "Catatan: cPanel bisa memaksa docroot ke public_html/uosim/public; deploy akan menautkannya ke ~/uosim/public."
   ;;
 deploy)
   [ -n "${DB_PASSWORD:-}" ] || { echo "Jalankan 'setup' dulu."; exit 1; }
@@ -62,6 +63,8 @@ ENV
   echo "- unggah rilis $REV ($(du -h "$Z" | cut -f1))"; upload "$D" "$Z" release.zip
   echo "- unggah skrip"; upload "$D" "$WEB/deploy/remote-run.sh" run.sh; upload "$D" "$TMP/REV" REV
   echo "- unggah .env (hanya dipakai jika belum ada)"; upload "$D" "$TMP/env" env
+  "$CP" uapi DomainInfo/single_domain_data domain="$SUB.$ROOT" | python3 -c "import sys,json;print(json.load(sys.stdin)['data']['documentroot'])" > "$TMP/docroot"
+  echo "- docroot subdomain: $(cat "$TMP/docroot")"; upload "$D" "$TMP/docroot" docroot
   [ -s "${ROLE_FILE:-/dev/null}" ] && { echo "- perubahan peran"; upload "$D" "$ROLE_FILE" role; }
   echo "- pasang cron sekali-jalan"; KEY=$("$CP" api2 Cron add_line minute='*' hour='*' day='*' month='*' weekday='*' command="$cron_cmd" | python3 -c "import sys,json;print(json.load(sys.stdin)['cpanelresult']['data'][0]['linekey'])")
   echo -n "- menunggu cron"; for i in $(seq 1 30); do sleep 10; echo -n .
