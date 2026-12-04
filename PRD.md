@@ -33,9 +33,11 @@ Dua komponen yang saling terhubung dalam satu monorepo:
 - Badge/indikator jenis soal yang jelas secara visual (warna + ikon per tipe).
 - UI ringan dengan animasi halus (count-up skor, reveal bar, transisi), dihormati `prefers-reduced-motion`.
 - Persistensi histori pengerjaan lintas device via kapabilitas `db` Claude Artifact, fallback ke `localStorage`.
+- **Rotasi soal** sebagai sumber paket bawaan: soal yang paling jarang muncul didahulukan, sehingga tiap sesi berganti soal.
+- **Remedial berbasis histori**: paket hanya berisi soal objektif yang *terakhir* dijawab salah/kosong; soal keluar dari daftar setelah dijawab benar. Bisa dimulai dari kartu MK di beranda (mode Belajar), dari halaman pengaturan sesi, atau dari halaman hasil.
+- Kartu MK menampilkan cakupan (`sudah muncul X/Y soal`) dan jumlah soal yang perlu diulang.
 
 **Belum ada / roadmap (lihat §6):**
-- Rotasi soal otomatis tiap sesi + mode remedial berbasis histori (kerangka `buildPack()` sudah mendukung, UI-nya belum ditonjolkan).
 - Versi SaaS dengan akun terpisah dari akun UT.
 
 ### 4.2 `apps/ut-modul-loader` — Ekstensi Chrome (alat internal/authoring)
@@ -92,7 +94,7 @@ Belum diputuskan arah mana yang dikerjakan lebih dulu:
 
 - **(A) Alat authoring**: percepat `ut-modul-loader` dan alur pembuatan soal dari teks yang diekstrak, supaya menambah MK baru atau menggenapkan bank soal existing (lihat §4.1) lebih cepat.
 - **(B) Skema SaaS**: rancang database (akun mahasiswa terpisah dari akun UT, enrolment MK, bank soal, histori per pengguna) + alur "pilih MK → langsung simulasi" dengan gating akses per mahasiswa.
-- **(C) Rotasi & remedial**: aktifkan di UI mode rotasi soal acak tiap sesi dan mode remedial berbasis histori (logic dasarnya sudah ada di `buildPack()`).
+- ~~**(C) Rotasi & remedial**~~ — **selesai** (lihat §4.1).
 - **(D) Admin Dashboard**: bangun sesuai scope §4.3. Logisnya menyusul setelah (A) atau bersamaan dengan (B), karena fitur CRUD bank soal & review kontributor baru benar-benar perlu begitu penyusunan soal tidak lagi dikerjakan manual lewat script sekali-jalan seperti sekarang.
 
 ## 7. Kriteria Sukses
