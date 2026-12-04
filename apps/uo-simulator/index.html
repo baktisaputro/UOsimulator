@@ -27,6 +27,11 @@ button{cursor:pointer}
 .top .brand{font-weight:700;font-size:18px;letter-spacing:.2px;background:none;border:0;color:inherit;padding:6px 0}
 .top .crumb{opacity:.85;font-size:15px}
 .top .sp{flex:1}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
+.top .btn{background:transparent;color:var(--onBlue);border-color:rgba(255,255,255,.55)}
+.top .btn.pri{background:var(--onBlue);color:var(--blueBg);border-color:var(--onBlue)}
+.top .crumb:empty{display:none}
+@media(max-width:520px){.top{gap:8px}.top .btn{min-height:38px;padding:6px 12px;font-size:14px}}
 .timer{font:500 22px/1 "IBM Plex Mono",monospace;background:rgba(255,255,255,.14);padding:8px 12px;border-radius:8px;white-space:nowrap}
 .acct{display:flex;gap:14px;align-items:center;font-size:15px}.acct a,.acct button{color:inherit;background:none;border:0;padding:6px 0;text-decoration:none;opacity:.9;cursor:pointer}.acct a:hover,.acct button:hover{opacity:1;text-decoration:underline}
 .timer.low{background:var(--yellow);color:#1b1b1b}
@@ -238,6 +243,7 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
   <span class="crumb" id="crumb"></span>
   <nav class="navlinks" id="navlinks" hidden><a href="#gap">Kenapa ini ada</a><a href="#fitur">Fitur</a><a href="#cara">Cara kerja</a><a href="#matkul">Mata kuliah</a></nav>
   <span class="sp"></span>
+  <a class="btn" id="navLogin" hidden>Masuk</a>
   <button class="btn pri" id="navCta" hidden>Mulai simulasi</button>
   <span class="timer" id="timer" hidden></span>
   <nav class="acct" id="acct" hidden></nav>
@@ -278,6 +284,8 @@ let col=null;let storeNote='Riwayat disimpan di browser ini.';
 /* Mode server (dibuka lewat aplikasi Laravel): data dari API, riwayat & sesi aktif disimpan per akun.
    Di mode ini riwayat/sesi TIDAK disimpan ke localStorage, supaya tidak bocor antar-akun di perangkat bersama. */
 const API=window.UO_API||null;
+const PUB=!API&&window.UO_PUBLIC||null;
+if(PUB){const l=document.getElementById('navLogin');l.href=PUB.links.login;document.getElementById('navCta').textContent='Daftar gratis'}
 async function api(method,path,body){const r=await fetch(API.api+path,{method,credentials:'same-origin',headers:{'Accept':'application/json','Content-Type':'application/json','X-CSRF-TOKEN':API.csrf,'X-Requested-With':'XMLHttpRequest'},body:body?JSON.stringify(body):undefined});
   if(r.status===401||r.status===419){location.reload();throw new Error('sesi berakhir')}
   if(!r.ok)throw new Error('server menjawab HTTP '+r.status);if(r.status===204)return null;
@@ -308,6 +316,8 @@ function addHistory(h){S.history=[h,...S.history];if(API){dbWrite(h.id,()=>api('
 
 /* ---------- data ---------- */
 async function loadData(){
+  /* Mode tamu (Laravel, belum login): hanya ringkasan MK untuk landing; tanpa bank soal/kunci. */
+  if(PUB){S.courses=PUB.courses||[];S.banks={};S.history=[];S.active=null;storeNote='';return}
   if(API){const d=await api('GET','/bootstrap');S.courses=d.courses;S.banks=d.banks||{};S.history=d.history||[];S.active=d.active||null;
     storeNote='Riwayat tersimpan di akun Anda dan bisa dibuka dari perangkat lain.';return}
   S.courses=await fetch('data/courses.json').then(r=>r.json());
@@ -315,6 +325,11 @@ async function loadData(){
   S.history=local.get('history')||[];S.active=local.get('active');
 }
 const bank=code=>S.banks[code];
+/* Ringkasan satu MK untuk landing: dari bank soal (mandiri) atau dari ringkasan server (tamu). */
+function landInfo(c){const B=bank(c.code);
+  if(B){const f=fmtOf(c.code);return{ready:true,name:B.name,n:f.n,minutes:f.minutes,obj:B.questions.filter(q=>q.type!=='essay').length,es:B.questions.filter(q=>q.type==='essay').length}}
+  if(PUB&&c.obj)return{ready:true,name:c.name,n:Math.min(c.n||50,c.obj),minutes:c.minutes||60,obj:c.obj,es:c.es||0};
+  return{ready:false,name:c.name}}
 const minOf=code=>{const b=bank(code);return b&&Number.isFinite(+b.minScore)&&b.minScore!==null?+b.minScore:MIN_UAS};
 const MIN_UAS=30;
 const target=()=>local.get('target')||60;
@@ -373,22 +388,20 @@ function finishSession(){const s=S.active;if(!s)return;const h=grade(s);h.qids=s
 
 /* ---------- navigasi ---------- */
 let dbStarted=false;
-function go(r){S.route=r;if(r.v!=='landing'&&!dbStarted){dbStarted=true;initDb()}render();window.scrollTo(0,0)}
-$('#home').onclick=()=>go({v:'home'});
+function go(r){if(PUB&&r.v!=='landing'){location.href=PUB.links.register+(r.code?'?mk='+encodeURIComponent(r.code):'');return}S.route=r;if(r.v!=='landing'&&!dbStarted){dbStarted=true;initDb()}render();window.scrollTo(0,0)}
+$('#home').onclick=()=>go({v:PUB?'landing':'home'});
 $('#navCta').onclick=()=>go({v:'home'});
 function render(){const v=S.route.v;stopTimer();timerEl.hidden=true;$('#prog').hidden=v!=='exam';if(v!=='exam')lastPos=-1;
-  $('#navlinks').hidden=v!=='landing';$('#navCta').hidden=v!=='landing';
+  $('#navlinks').hidden=v!=='landing';$('#navCta').hidden=v!=='landing';$('#navLogin').hidden=!(PUB&&v==='landing');
   if(v==='landing')return vLanding();if(v==='home')return vHome();if(v==='setup')return vSetup();if(v==='exam')return vExam();if(v==='result')return vResult()}
 
 /* ---------- landing ---------- */
 function vLanding(){crumb.textContent='';
-  const banksReady=S.courses.filter(c=>bank(c.code));
-  const nObjTotal=banksReady.reduce((s,c)=>s+bank(c.code).questions.filter(q=>q.type!=='essay').length,0);
-  const nEsTotal=banksReady.reduce((s,c)=>s+bank(c.code).questions.filter(q=>q.type==='essay').length,0);
-  const matkulCards=S.courses.map(c=>{const B=bank(c.code);
-    return `<article class="card course"><span class="code">${esc(c.libCode)}</span><span class="name">${esc(B?B.name:(c.name||'Bank soal sedang disusun'))}</span>
-    ${B?`<span class="meta">Format: <b>${fmtOf(c.code).n} soal · ${fmtOf(c.code).minutes} menit</b></span>`:'<span class="meta">Menyusul</span>'}
-    <div class="act">${B?`<button class="btn pri" data-start="${esc(c.code)}">Coba sekarang</button>`:''}</div></article>`}).join('');
+  const infos=S.courses.map(c=>[c,landInfo(c)]),ready=infos.filter(([,i])=>i.ready);
+  const nObjTotal=ready.reduce((s,[,i])=>s+i.obj,0),nEsTotal=ready.reduce((s,[,i])=>s+i.es,0);
+  const matkulCards=infos.map(([c,I])=>`<article class="card course"><span class="code">${esc(c.libCode)}</span><span class="name">${esc(I.name||'Bank soal sedang disusun')}</span>
+    ${I.ready?`<span class="meta">Format: <b>${I.n} soal · ${I.minutes} menit</b></span>`:'<span class="meta">Menyusul</span>'}
+    <div class="act">${I.ready?`<button class="btn pri" data-start="${esc(c.code)}">Coba sekarang</button>`:''}</div></article>`).join('');
   app.innerHTML=`<div class="land">
   <section class="hero">
     <div>
@@ -396,7 +409,7 @@ function vLanding(){crumb.textContent='';
       <h1>Latihan UAS yang terasa seperti ujian sungguhan — bukan sekadar tebak-tebakan.</h1>
       <p class="lead">UO Simulator menyusun soal latihan langsung dari Buku Materi Pokok (BMP) Anda: format soal, jumlah, waktu pengerjaan, dan ambang nilai minimumnya meniru kondisi UAS asli. Setiap pembahasan menunjuk ke modul, kegiatan belajar, dan halaman sumbernya — bisa ditelusuri ulang, bukan dikarang.</p>
       <div class="heroCta">
-        <button class="btn pri" id="cta1">Mulai simulasi gratis</button>
+        <button class="btn pri" id="cta1">${PUB?'Daftar gratis':'Mulai simulasi gratis'}</button>
         <button class="btn" id="cta2">Lihat mata kuliah</button>
       </div>
       <div class="statrow">

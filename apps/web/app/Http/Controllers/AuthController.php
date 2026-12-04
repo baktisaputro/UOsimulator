@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Course;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -39,9 +40,11 @@ class AuthController extends Controller
         return redirect($intended);
     }
 
-    public function showRegister()
+    public function showRegister(Request $request)
     {
-        return view('auth.register');
+        $mk = Course::where('is_active', true)->where('code', (string) $request->query('mk'))->first();
+
+        return view('auth.register', ['mk' => $mk]);
     }
 
     public function register(Request $request)
@@ -56,6 +59,10 @@ class AuthController extends Controller
             'password.min' => 'Password minimal 8 karakter.',
         ]);
         $user = User::create($data);
+        // MK yang dipilih di landing page langsung diikuti; pilihan lain tetap bisa ditambah di halaman berikutnya.
+        if ($mk = Course::where('is_active', true)->where('code', (string) $request->input('mk'))->first()) {
+            $user->courses()->attach($mk);
+        }
         Auth::login($user);
         $request->session()->regenerate();
 
