@@ -37,8 +37,9 @@ class Course extends Model
             'sks' => $this->sks,
             'authors' => $this->authors,
             'exam' => ['n' => $this->exam_n, 'minutes' => $this->exam_minutes, 'calc' => $this->exam_calc],
+            'minScore' => (int) $this->min_score,
             'modules' => $this->modules->mapWithKeys(fn ($m) => [(string) $m->number => $m->title])->all(),
-            'questions' => $this->questions()->where('status', Question::PUBLISHED)->orderBy('id')->get()
+            'questions' => $this->questions()->where('status', Question::PUBLISHED)->whereNull('issues')->orderBy('id')->get()
                 ->map->toSimulator()->values()->all(),
         ];
     }

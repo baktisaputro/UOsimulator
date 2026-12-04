@@ -47,7 +47,7 @@ class AttemptResource extends Resource
                 TextColumn::make('course.code')->label('MK')->fontFamily('mono')->sortable(),
                 TextColumn::make('mode')->badge()->formatStateUsing(fn ($state) => ucfirst($state)),
                 TextColumn::make('score')->label('Nilai')->sortable()->badge()
-                    ->color(fn ($state) => $state >= 60 ? 'success' : ($state >= Reports::PASS ? 'warning' : 'danger')),
+                    ->color(fn ($state, Attempt $record) => $state >= 60 ? 'success' : ($state >= ($record->course?->min_score ?? Reports::PASS) ? 'warning' : 'danger')),
                 TextColumn::make('result')->label('Benar / salah / kosong')
                     ->state(fn (Attempt $record) => sprintf('%s / %s / %s dari %s', $record->data['correct'] ?? '?', $record->data['wrong'] ?? '?', $record->data['blank'] ?? '?', $record->data['total'] ?? '?')),
                 TextColumn::make('duration')->label('Durasi')
@@ -56,7 +56,7 @@ class AttemptResource extends Resource
             ->filters([
                 SelectFilter::make('course_id')->label('Mata kuliah')->relationship('course', 'code'),
                 SelectFilter::make('mode')->options(['ujian' => 'Ujian', 'belajar' => 'Belajar', 'evaluasi' => 'Evaluasi']),
-                Filter::make('below')->label('Di bawah batas 30%')->query(fn (Builder $query) => $query->where('score', '<', Reports::PASS)),
+                Filter::make('below')->label('Di bawah ambang minimum MK')->query(fn (Builder $query) => $query->whereRaw('score < coalesce((select min_score from courses where courses.id = attempts.course_id), ?)', [Reports::PASS])),
                 Filter::make('period')->schema([
                     DatePicker::make('from')->label('Dari'),
                     DatePicker::make('to')->label('Sampai'),

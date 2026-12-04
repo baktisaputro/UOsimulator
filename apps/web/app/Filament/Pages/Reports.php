@@ -89,7 +89,7 @@ class Reports extends Page
             ActionGroup::make([
                 Action::make('csvStudents')->label('Progres mahasiswa (CSV)')->action(fn () => $this->csv('mahasiswa', ['Nama', 'Email', 'Sesi', 'MK', 'Rata-rata', 'Terbaik', 'Terakhir', 'Waktu terakhir', 'Tren'],
                     array_map(fn ($s) => [$s['name'], $s['email'], $s['sessions'], $s['courses'], $s['avg_score'], $s['best_score'], $s['last_score'], $s['last_at']->format('Y-m-d H:i'), $s['trend']], $this->data()->students()))),
-                Action::make('csvCourses')->label('Ringkasan per MK (CSV)')->action(fn () => $this->csv('per-mk', ['Kode', 'Nama', 'Terdaftar', 'Aktif', 'Sesi', 'Rata-rata', 'Sesi >=30% (%)', 'Modul terlemah'],
+                Action::make('csvCourses')->label('Ringkasan per MK (CSV)')->action(fn () => $this->csv('per-mk', ['Kode', 'Nama', 'Terdaftar', 'Aktif', 'Sesi', 'Rata-rata', 'Lolos ambang MK (%)', 'Modul terlemah'],
                     array_map(fn ($c) => [$c['code'], $c['name'], $c['students'], $c['active'], $c['sessions'], $c['avg_score'], $c['pass_rate'], $c['weakest']], $this->data()->perCourse()))),
                 Action::make('csvHardest')->label('Soal tersulit (CSV)')->visible(fn () => (bool) $this->course)
                     ->action(fn () => $this->csv('soal-tersulit', ['ID', 'Modul', 'Jenis', 'Muncul', 'Salah', 'Tingkat salah (%)', 'Soal'],

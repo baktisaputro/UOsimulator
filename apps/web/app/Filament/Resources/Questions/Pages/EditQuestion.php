@@ -7,6 +7,7 @@ use App\Filament\Resources\Questions\QuestionResource;
 use App\Support\QuestionFormData;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
+use Illuminate\Support\HtmlString;
 
 class EditQuestion extends EditRecord
 {
@@ -15,6 +16,19 @@ class EditQuestion extends EditRecord
     protected function getHeaderActions(): array
     {
         return [...QuestionActions::all(), DeleteAction::make()];
+    }
+
+    public function getSubheading(): ?HtmlString
+    {
+        $issues = $this->getRecord()->issues;
+
+        return $issues ? new HtmlString('<span style="color:#b3261e">Belum valid, tidak bisa diterbitkan: '.e(implode('; ', $issues)).'</span>') : null;
+    }
+
+    /** Setelah simpan, muat ulang status validasi agar subjudul & tombol Terbitkan ikut berubah. */
+    protected function afterSave(): void
+    {
+        $this->getRecord()->refresh();
     }
 
     protected function mutateFormDataBeforeFill(array $data): array

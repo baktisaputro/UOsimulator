@@ -52,9 +52,7 @@ class QuestionResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            //
-        ];
+        return [RelationManagers\AuditsRelationManager::class];
     }
 
     public static function getPages(): array

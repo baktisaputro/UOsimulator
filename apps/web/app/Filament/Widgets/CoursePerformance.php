@@ -37,7 +37,7 @@ class CoursePerformance extends TableWidget
                 TextColumn::make('sessions')->label('Sesi')->state($s('sessions'))->numeric(),
                 TextColumn::make('avg')->label('Rata-rata')->state($s('avg_score'))->placeholder('–')
                     ->badge()->color(fn ($state) => $state === null ? 'gray' : ($state >= 60 ? 'success' : ($state >= Reports::PASS ? 'warning' : 'danger'))),
-                TextColumn::make('pass')->label('≥30%')->state($s('pass_rate'))->placeholder('–')->suffix('%'),
+                TextColumn::make('pass')->label('Lolos ambang')->state($s('pass_rate'))->placeholder('–')->suffix('%'),
                 TextColumn::make('weakest')->label('Modul terlemah')->state($s('weakest'))->placeholder('–')->wrap(),
             ])
             ->recordActions([

@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\Course;
 use App\Models\Question;
+use App\Models\QuestionAudit;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -64,6 +65,7 @@ class ImportBanks extends Command
                 'exam_n' => $bank['exam']['n'] ?? 50,
                 'exam_minutes' => $bank['exam']['minutes'] ?? 60,
                 'exam_calc' => (bool) ($bank['exam']['calc'] ?? false),
+                'min_score' => isset($bank['minScore']) ? (int) $bank['minScore'] : null,
             ], fn ($v) => $v !== null));
             foreach ($bank['modules'] ?? [] as $no => $title) {
                 $course->modules()->updateOrCreate(['number' => (int) $no], ['title' => $title]);
@@ -74,6 +76,11 @@ class ImportBanks extends Command
     }
 
     private static function importQuestions(Course $course, array $bank, string $statusForNew, ?int $authorId, bool $updateExisting): array
+    {
+        return QuestionAudit::within(['action' => 'imported', 'note' => 'Impor JSON '.$bank['code']], fn () => self::importQuestionsNow($course, $bank, $statusForNew, $authorId, $updateExisting));
+    }
+
+    private static function importQuestionsNow(Course $course, array $bank, string $statusForNew, ?int $authorId, bool $updateExisting): array
     {
         $new = $upd = $skip = 0;
         foreach ($bank['questions'] as $q) {

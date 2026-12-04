@@ -38,7 +38,7 @@ class OverviewStats extends StatsOverviewWidget
             Stat::make('Mahasiswa aktif', $o['active_students'])->description('mengerjakan ≥1 sesi')->icon('heroicon-o-bolt'),
             Stat::make('Sesi simulasi', $o['sessions'])->chart($daily->pluck('sessions')->all())->color('primary')->icon('heroicon-o-play'),
             Stat::make('Rata-rata nilai', $o['avg_score'] ?? '–')
-                ->description($o['pass_rate'] !== null ? "{$o['pass_rate']}% sesi ≥ ".Reports::PASS.'% (batas UAS)' : 'belum ada sesi')
+                ->description($o['pass_rate'] !== null ? "{$o['pass_rate']}% sesi lolos ambang minimum MK" : 'belum ada sesi')
                 ->color($o['avg_score'] === null ? 'gray' : ($o['avg_score'] >= 60 ? 'success' : ($o['avg_score'] >= Reports::PASS ? 'warning' : 'danger')))
                 ->icon('heroicon-o-chart-bar'),
             ...$q,

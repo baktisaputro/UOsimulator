@@ -2,9 +2,13 @@
 
 namespace App\Models;
 
+use App\Observers\QuestionObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+#[ObservedBy(QuestionObserver::class)]
 class Question extends Model
 {
     public const DRAFT = 'draft';
@@ -27,7 +31,7 @@ class Question extends Model
 
     protected $guarded = ['id'];
 
-    protected $casts = ['body' => 'array'];
+    protected $casts = ['body' => 'array', 'issues' => 'array'];
 
     public function course(): BelongsTo
     {
@@ -37,6 +41,16 @@ class Question extends Model
     public function author(): BelongsTo
     {
         return $this->belongsTo(User::class, 'author_id');
+    }
+
+    public function audits(): HasMany
+    {
+        return $this->hasMany(QuestionAudit::class)->latest('created_at')->latest('id');
+    }
+
+    public function isValid(): bool
+    {
+        return empty($this->issues);
     }
 
     public function reviewer(): BelongsTo

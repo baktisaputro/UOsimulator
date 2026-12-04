@@ -45,20 +45,20 @@
   <div class="uo-kpi"><b>{{ $overview['sessions'] }}</b><span>sesi simulasi</span></div>
   <div class="uo-kpi"><b>{{ $overview['active_students'] }}</b><span>mahasiswa aktif</span></div>
   <div class="uo-kpi"><b>{{ $overview['avg_score'] ?? '–' }}</b><span>rata-rata nilai</span></div>
-  <div class="uo-kpi"><b>{{ $overview['pass_rate'] !== null ? $overview['pass_rate'].'%' : '–' }}</b><span>sesi ≥ {{ $pass }}% (batas UAS)</span></div>
+  <div class="uo-kpi"><b>{{ $overview['pass_rate'] !== null ? $overview['pass_rate'].'%' : '–' }}</b><span>sesi lolos ambang minimum MK</span></div>
   <div class="uo-kpi"><b>{{ $overview['new_students'] }}</b><span>mahasiswa baru</span></div>
 </div>
 
 <x-filament::section heading="Ringkasan per mata kuliah">
   <div class="uo-scroll"><table class="uo-tbl">
-    <thead><tr><th>MK</th><th class="n">Terdaftar</th><th class="n">Aktif</th><th class="n">Sesi</th><th class="n">Rata-rata</th><th class="n">≥{{ $pass }}%</th><th>Modul terlemah</th></tr></thead>
+    <thead><tr><th>MK</th><th class="n">Terdaftar</th><th class="n">Aktif</th><th class="n">Sesi</th><th class="n">Rata-rata</th><th class="n">Lolos ambang</th><th>Modul terlemah</th></tr></thead>
     <tbody>
     @foreach ($perCourse as $c)
       <tr>
         <td><a href="#" wire:click.prevent="$set('course', '{{ $c['id'] }}')" style="font-weight:600">{{ $c['code'] }}</a><div class="uo-mute">{{ $c['name'] }}</div></td>
         <td class="n">{{ $c['students'] }}</td><td class="n">{{ $c['active'] }}</td><td class="n">{{ $c['sessions'] }}</td>
         <td class="n">@if ($c['avg_score'] !== null)<span class="uo-pill {{ $lvl($c['avg_score']) }}">{{ $c['avg_score'] }}</span>@else – @endif</td>
-        <td class="n">{{ $c['pass_rate'] !== null ? $c['pass_rate'].'%' : '–' }}</td>
+        <td class="n">{{ $c['pass_rate'] !== null ? $c['pass_rate'].'%' : '–' }} <small style="opacity:.6">(≥{{ $c['min_score'] }}%)</small></td>
         <td>{{ $c['weakest'] ?? '–' }}</td>
       </tr>
     @endforeach

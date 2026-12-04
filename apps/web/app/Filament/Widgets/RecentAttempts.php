@@ -31,7 +31,7 @@ class RecentAttempts extends TableWidget
                 TextColumn::make('course.code')->label('MK')->fontFamily('mono'),
                 TextColumn::make('mode')->label('Mode')->badge()->formatStateUsing(fn ($state) => ucfirst($state)),
                 TextColumn::make('score')->label('Nilai')->badge()
-                    ->color(fn ($state) => $state >= 60 ? 'success' : ($state >= Reports::PASS ? 'warning' : 'danger')),
+                    ->color(fn ($state, Attempt $record) => $state >= 60 ? 'success' : ($state >= ($record->course?->min_score ?? Reports::PASS) ? 'warning' : 'danger')),
                 TextColumn::make('detail')->label('Benar')->state(fn (Attempt $record) => ($record->data['correct'] ?? '?').'/'.($record->data['total'] ?? '?')),
             ]);
     }

@@ -15,7 +15,18 @@ use Illuminate\Support\Collection;
  */
 class Reports
 {
-    public const PASS = 30; // ambang minimal UAS UT: 30% benar
+    public const PASS = 30; // ambang bawaan UAS UT: 30% benar (bisa diubah per MK: courses.min_score)
+
+    /** Persentase sesi yang mencapai ambang minimum MK-nya masing-masing. */
+    public function passRate(Collection $a): ?float
+    {
+        if (! $a->count()) {
+            return null;
+        }
+        $min = once(fn () => Course::pluck('min_score', 'id'));
+
+        return round($a->filter(fn ($x) => $x->score >= ($min[$x->course_id] ?? self::PASS))->count() / $a->count() * 100);
+    }
 
     public function __construct(
         public readonly CarbonImmutable $from,
@@ -49,7 +60,7 @@ class Reports
             'active_students' => $a->pluck('user_id')->unique()->count(),
             'sessions' => $a->count(),
             'avg_score' => $a->count() ? round($a->avg('score'), 1) : null,
-            'pass_rate' => $a->count() ? round($a->where('score', '>=', self::PASS)->count() / $a->count() * 100) : null,
+            'pass_rate' => $this->passRate($a),
             'questions_published' => Question::where('status', Question::PUBLISHED)->count(),
             'questions_review' => Question::where('status', Question::REVIEW)->count(),
         ];
@@ -84,7 +95,8 @@ class Reports
                 'active' => $a->pluck('user_id')->unique()->count(),
                 'sessions' => $a->count(),
                 'avg_score' => $a->count() ? round($a->avg('score'), 1) : null,
-                'pass_rate' => $a->count() ? round($a->where('score', '>=', self::PASS)->count() / $a->count() * 100) : null,
+                'pass_rate' => $this->passRate($a),
+                'min_score' => $c->min_score,
                 'weakest' => $weak ? "M{$weak['number']} · {$weak['title']} ({$weak['pct']}%)" : null,
             ];
         })->all();

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Questions;
 
 use App\Models\Question;
+use App\Models\QuestionAudit;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
@@ -12,7 +13,7 @@ class QuestionActions
 {
     public static function all(): array
     {
-        return [self::submit(), self::publish(), self::sendBack()];
+        return [self::submit(), self::publish(), self::sendBack(), self::duplicate()];
     }
 
     public static function submit(): Action
@@ -30,8 +31,15 @@ class QuestionActions
     {
         return Action::make('publish')->label('Terbitkan')->icon('heroicon-o-check-badge')->color('success')
             ->visible(fn (Question $record) => auth()->user()->isAdmin() && $record->status !== Question::PUBLISHED)
+            ->disabled(fn (Question $record) => ! $record->isValid())
+            ->tooltip(fn (Question $record) => $record->isValid() ? null : 'Perbaiki dulu: '.implode('; ', $record->issues))
             ->requiresConfirmation()->modalDescription('Soal akan langsung muncul di simulator untuk mahasiswa.')
             ->action(function (Question $record) {
+                if (! $record->isValid()) {
+                    Notification::make()->title('Soal belum valid')->body(implode('; ', $record->issues))->danger()->send();
+
+                    return;
+                }
                 $record->update(['status' => Question::PUBLISHED, 'reviewer_id' => auth()->id(), 'review_note' => null]);
                 Notification::make()->title('Soal diterbitkan')->success()->send();
             });
@@ -47,5 +55,35 @@ class QuestionActions
                 $record->update(['status' => Question::DRAFT, 'reviewer_id' => auth()->id(), 'review_note' => $data['note']]);
                 Notification::make()->title('Soal dikembalikan ke draf')->warning()->send();
             });
+    }
+
+    /** Salinan sebagai draf baru milik pengguna saat ini, dengan ID unik berikutnya. */
+    public static function duplicate(): Action
+    {
+        return Action::make('duplicate')->label('Duplikat')->icon('heroicon-o-document-duplicate')->color('gray')
+            ->requiresConfirmation()->modalDescription('Salinan dibuat sebagai draf baru dengan ID berikutnya.')
+            ->action(function (Question $record, Action $action) {
+                $copy = QuestionAudit::within(['action' => 'duplicated', 'note' => "Salinan dari {$record->ext_id}"], function () use ($record) {
+                    $copy = $record->replicate(['status', 'reviewer_id', 'review_note', 'issues']);
+                    $copy->ext_id = self::nextId($record);
+                    $copy->status = Question::DRAFT;
+                    $copy->author_id = auth()->id();
+                    $copy->save();
+
+                    return $copy;
+                });
+                Notification::make()->title("Disalin sebagai {$copy->ext_id}")->success()->send();
+                $action->redirect(QuestionResource::getUrl('edit', ['record' => $copy]));
+            });
+    }
+
+    public static function nextId(Question $q): string
+    {
+        preg_match('/^(.*?)(\d+)$/', $q->ext_id, $m);
+        [$prefix, $width] = $m ? [$m[1], strlen($m[2])] : [$q->ext_id.'-', 3];
+        $max = Question::where('course_id', $q->course_id)->where('ext_id', 'like', $prefix.'%')->pluck('ext_id')
+            ->map(fn ($id) => preg_match('/^'.preg_quote($prefix, '/').'(\d+)$/', $id, $x) ? (int) $x[1] : 0)->max();
+
+        return $prefix.str_pad((string) ($max + 1), $width, '0', STR_PAD_LEFT);
     }
 }

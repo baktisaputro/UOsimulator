@@ -9,7 +9,10 @@ use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Notifications\Notification;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Collection;
@@ -31,6 +34,8 @@ class QuestionsTable
                 TextColumn::make('status')->badge()->sortable()
                     ->formatStateUsing(fn ($state) => Question::STATUSES[$state] ?? $state)
                     ->color(fn ($state) => ['draft' => 'gray', 'review' => 'warning', 'published' => 'success'][$state] ?? 'gray'),
+                IconColumn::make('valid')->label('Valid')->state(fn (Question $record) => $record->isValid())->boolean()
+                    ->tooltip(fn (Question $record) => $record->isValid() ? 'Struktur soal lengkap' : implode('; ', $record->issues)),
                 TextColumn::make('author.name')->label('Penyusun')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')->label('Diubah')->since()->sortable(),
             ])
@@ -38,6 +43,8 @@ class QuestionsTable
                 SelectFilter::make('course_id')->label('Mata kuliah')->relationship('course', 'code'),
                 SelectFilter::make('status')->options(Question::STATUSES),
                 SelectFilter::make('type')->label('Jenis')->options(Question::TYPES),
+                TernaryFilter::make('valid')->label('Validasi')->trueLabel('Valid')->falseLabel('Bermasalah')
+                    ->queries(true: fn ($query) => $query->whereNull('issues'), false: fn ($query) => $query->whereNotNull('issues')),
                 SelectFilter::make('diff')->label('Kesulitan')->options([1 => 'Mudah', 2 => 'Sedang', 3 => 'Sulit']),
             ])
             ->recordActions([
@@ -48,7 +55,13 @@ class QuestionsTable
                 BulkActionGroup::make([
                     BulkAction::make('publishMany')->label('Terbitkan')->icon('heroicon-o-check-badge')->color('success')
                         ->visible(fn () => auth()->user()->isAdmin())->requiresConfirmation()
-                        ->action(fn (Collection $records) => $records->each->update(['status' => Question::PUBLISHED, 'reviewer_id' => auth()->id(), 'review_note' => null])),
+                        ->modalDescription('Soal yang belum valid dilewati.')
+                        ->action(function (Collection $records) {
+                            [$ok, $bad] = $records->partition->isValid();
+                            $ok->each->update(['status' => Question::PUBLISHED, 'reviewer_id' => auth()->id(), 'review_note' => null]);
+                            $n = Notification::make()->title("{$ok->count()} soal diterbitkan".($bad->count() ? ", {$bad->count()} dilewati karena belum valid" : ''));
+                            ($bad->count() ? $n->warning() : $n->success())->send();
+                        }),
                     BulkAction::make('submitMany')->label('Ajukan tinjauan')->icon('heroicon-o-paper-airplane')->requiresConfirmation()
                         ->action(fn (Collection $records) => $records->where('status', Question::DRAFT)->each->update(['status' => Question::REVIEW])),
                     DeleteBulkAction::make()->visible(fn () => auth()->user()->isAdmin()),
