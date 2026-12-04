@@ -31,7 +31,12 @@ class AuthController extends Controller
         $intended = $request->session()->pull('url.intended');
         $path = $intended ? (parse_url($intended, PHP_URL_PATH) ?: '/') : '/';
 
-        return redirect($path === '/' ? $home : $intended);
+        // Tujuan di /admin hanya untuk admin & penyusun; mahasiswa selalu ke simulator.
+        if ($path === '/' || (str_starts_with($path, '/admin') && ! Auth::user()->isAuthor())) {
+            return redirect($home);
+        }
+
+        return redirect($intended);
     }
 
     public function showRegister()

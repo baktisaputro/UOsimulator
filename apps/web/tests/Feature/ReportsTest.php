@@ -68,6 +68,13 @@ class ReportsTest extends TestCase
         $this->post('/masuk', ['email' => $mhs->email, 'password' => 'rahasia123'])->assertRedirect('/');
     }
 
+    public function test_mahasiswa_tidak_diarahkan_ke_tujuan_admin(): void
+    {
+        $mhs = $this->user();
+        $this->get('/admin/laporan'); // tamu: tujuan tersimpan
+        $this->post('/masuk', ['email' => $mhs->email, 'password' => 'rahasia123'])->assertRedirect('/');
+    }
+
     public function test_admin_membuka_dasbor_laporan_riwayat(): void
     {
         $this->actingAs($this->user('admin'));
