@@ -1,7 +1,7 @@
 # PRD — UO Platform
 
 **Status:** Living document — Simulator inti berjalan (6 MK). Versi SaaS (`apps/web`, Laravel) dan Admin Dashboard sudah dibangun dan live di https://uo.glogor.com (PR #2).
-**Terakhir diperbarui:** 2026-12-04
+**Terakhir diperbarui:** 2026-12-05
 
 ## 1. Latar Belakang
 
@@ -17,7 +17,10 @@ UO Platform dibangun untuk mengisi gap itu: simulator ujian online yang menyerup
 
 ## 3. Target Pengguna
 
-Mahasiswa UT aktif, jurusan Administrasi Bisnis, yang sudah terdaftar dan punya akses sah ke `univterbuka.kotobee.com` untuk MK yang bersangkutan.
+Mahasiswa UT aktif yang sudah terdaftar dan punya akses sah ke `univterbuka.kotobee.com` untuk MK yang bersangkutan.
+
+- **Sekarang:** bank soal baru tersedia untuk satu program studi (Administrasi Bisnis) dan satu semester (5).
+- **Target jangka panjang:** seluruh program studi dan semua semester UT. Karena itu platform harus siap multi-program-studi sejak sekarang (lihat §4.4), walaupun isinya masih satu.
 
 ## 4. Lingkup Produk
 
@@ -88,6 +91,59 @@ Peran: `admin` (semua), `penyusun` (menyusun & mengajukan soal; tidak melihat da
 
 **Akses:** role admin terpisah dari role mahasiswa/kontributor; perubahan pada bank soal lewat dashboard sebaiknya tercatat di audit log di atas, bukan langsung overwrite file JSON secara diam-diam seperti alur manual yang dipakai sekarang.
 
+### 4.4 Profil Pengguna & Rekomendasi MK — belum dibangun (spesifikasi untuk implementasi)
+
+**Masalah:** daftar MK saat ini datar dan hanya memuat satu program studi. Begitu bank soal bertambah ke program studi lain, mahasiswa harus mencari MK-nya sendiri di antara puluhan MK yang tidak relevan.
+
+**Tujuan:** begitu masuk, mahasiswa langsung melihat MK yang relevan untuknya, tanpa mencari manual. Semua MK tetap bisa diakses lewat pencarian/filter.
+
+**Prinsip:**
+- Profil dipakai **hanya untuk mengurutkan dan menyaring rekomendasi**, bukan untuk membatasi akses. Klaim jurusan/semester tidak bisa diverifikasi dan kita tidak menyentuh data akun UT (§5). Gating akses simulasi tetap lewat enrolment yang sudah ada (tabel `enrolments`).
+- **Semester adalah sinyal lemah.** Mahasiswa UT banyak yang part-time dan tidak mengikuti skema semester ideal, jadi sinyal terkuat adalah *MK yang sedang diambil*.
+- **Data minimum.** Tidak meminta NIM atau data identitas UT. Semua isian profil opsional kecuali program studi, dan boleh dilewati lalu diisi nanti (UU PDP No. 27/2022, prinsip minimasi data).
+
+**Input profil (onboarding setelah pendaftaran, dan bisa diubah di halaman profil):**
+
+| Isian | Wajib | Catatan |
+|---|---|---|
+| Program studi | Ya (boleh "Lewati dulu") | Satu pilihan dari katalog program studi |
+| Semester | Tidak | Angka 1–14, hanya petunjuk |
+| MK yang sedang diambil | Tidak | Multi-pilih dari katalog MK program studi itu; mengisi `enrolments` yang sudah ada |
+
+**Urutan rekomendasi** (tiap tingkat diurutkan lalu digabung, tanpa duplikat):
+1. MK yang ditandai "sedang saya ambil"
+2. MK program studi itu pada semester pengguna
+3. MK program studi itu pada semester sekitarnya (±1)
+4. MK umum lintas program studi (mis. kelompok MKWI)
+5. Sisanya
+
+Jika semester tidak diisi, lewati tingkat 2–3 dan tampilkan MK program studi diurutkan menurut semester sarannya.
+
+**Model data (di atas skema `apps/web` yang ada):**
+- `programs` — program studi (kode, nama, fakultas opsional).
+- `course_program` — pivot many-to-many antara `courses` dan `programs`, dengan kolom `suggested_semester` (nullable) dan `is_general` (boolean, untuk MK umum). Many-to-many karena satu MK dipakai banyak program studi dan semesternya bisa berbeda per program.
+- `users.program_id` (nullable), `users.semester` (nullable).
+- `course_requests` — permintaan "beri tahu saya": `user_id`, `program_id`, `course_id` (nullable bila belum ada MK-nya), `created_at`. Unik per `user_id` + `program_id` + `course_id`.
+- `enrolments` tetap dipakai apa adanya.
+
+**Keadaan kosong (program studi belum punya bank soal):** tampilkan "Bank soal untuk program studi ini belum tersedia" dengan tombol "Beri tahu saya saat siap". Klik menyimpan satu baris `course_requests`. Ini sinyal permintaan nyata untuk admin.
+
+**Admin (tambahan §4.3):**
+- Kelola katalog program studi, dan pemetaan MK ↔ program studi + semester saran.
+- Laporan permintaan: jumlah `course_requests` per program studi/MK, diurutkan menurun, dengan ekspor CSV, sebagai dasar memutuskan bank soal mana yang disusun berikutnya.
+- Jumlah pengguna per program studi di dasbor.
+
+**Kriteria penerimaan:**
+- Pengguna baru dengan program studi Administrasi Bisnis melihat 6 MK semester 5 teratas tanpa mencari.
+- Pengguna yang melewati profil tetap bisa melihat dan mencari semua MK.
+- Pengguna dengan program studi tanpa bank soal melihat keadaan kosong dan bisa meminta pemberitahuan sekali per program studi/MK.
+- Mengubah profil mengubah urutan rekomendasi langsung, tanpa mengubah enrolment yang sudah ada.
+- Admin bisa menambah program studi dan memetakan MK ke dalamnya tanpa mengubah kode.
+- Tidak ada kolom NIM, kata sandi UT, atau data akun UT di skema ini (§5).
+- Uji otomatis mencakup urutan rekomendasi (semua lima tingkat, dengan dan tanpa semester) dan keadaan kosong.
+
+**Di luar scope bagian ini:** verifikasi jurusan/semester ke UT, notifikasi email/push ketika bank soal siap (cukup tercatat di `course_requests` dulu), dan rekomendasi berbasis histori skor (sudah ada lewat remedial di §4.1).
+
 ## 5. Batasan Keras (Non-Negotiable)
 
 Ini bukan preferensi desain — ini syarat yang tidak boleh dilanggar oleh fitur apa pun ke depannya, termasuk oleh AI assistant yang melanjutkan pengembangan:
@@ -110,9 +166,12 @@ Status per 2026-12-05:
 - ~~**(C) Rotasi & remedial**~~ — **selesai** (lihat §4.1).
 - ~~**(D) Admin Dashboard**~~ — **selesai** (lihat tabel status §4.3). Catatan asli: Logisnya menyusul setelah (A) atau bersamaan dengan (B), karena fitur CRUD bank soal & review kontributor baru benar-benar perlu begitu penyusunan soal tidak lagi dikerjakan manual lewat script sekali-jalan seperti sekarang.
 
+- **(E) Profil pengguna & rekomendasi MK** — *belum dikerjakan*: spesifikasi lengkap di §4.4. Prasyarat skala ke banyak program studi dan semester.
+
 ## 7. Kriteria Sukses
 
 - Mahasiswa bisa menyelesaikan simulasi penuh untuk 6 MK dengan soal yang relevan dan rujukan modul yang bisa ditelusuri ulang.
 - Tidak ada satu pun fitur yang melanggar §5 — termasuk di Admin Dashboard.
 - Histori pengerjaan tersimpan dan bisa diakses lintas device oleh mahasiswa yang sama.
 - Begitu Admin Dashboard ada: perubahan bank soal lewat dashboard selalu tercatat di audit log, dan tidak ada jalur di dashboard yang menyimpan/menampilkan teks modul mentah.
+- Begitu §4.4 ada: pengguna dari program studi mana pun langsung melihat MK relevan tanpa pencarian manual, dan permintaan bank soal yang belum tersedia terekam untuk admin.
