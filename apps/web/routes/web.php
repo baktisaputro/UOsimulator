@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EnrolmentController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SimulatorController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,6 +20,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/keluar', [AuthController::class, 'logout']);
     Route::get('/mata-kuliah', [EnrolmentController::class, 'edit']);
     Route::post('/mata-kuliah', [EnrolmentController::class, 'update']);
+    Route::post('/permintaan', [EnrolmentController::class, 'request'])->middleware('throttle:20,1');
+    Route::get('/profil', [ProfileController::class, 'edit']);
+    Route::post('/profil', [ProfileController::class, 'update']);
 
     Route::prefix('api')->group(function () {
         Route::get('/bootstrap', [SimulatorController::class, 'bootstrap']);

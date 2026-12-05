@@ -91,7 +91,9 @@ Peran: `admin` (semua), `penyusun` (menyusun & mengajukan soal; tidak melihat da
 
 **Akses:** role admin terpisah dari role mahasiswa/kontributor; perubahan pada bank soal lewat dashboard sebaiknya tercatat di audit log di atas, bukan langsung overwrite file JSON secara diam-diam seperti alur manual yang dipakai sekarang.
 
-### 4.4 Profil Pengguna & Rekomendasi MK — belum dibangun (spesifikasi untuk implementasi)
+### 4.4 Profil Pengguna & Rekomendasi MK — dibangun (`apps/web`)
+
+**Status implementasi:** onboarding `/profil` setelah daftar (bisa dilewati), halaman `/mata-kuliah` diurutkan menurut lima tingkat rekomendasi dengan pencarian, keadaan kosong + "Beri tahu saya" (per prodi dan per MK), admin *Konten → Program Studi* (katalog + pemetaan MK, semester saran, MK umum), *Manajemen → Permintaan Bank Soal* (ekspor CSV), dan tabel pengguna per prodi di dasbor. Katalog awal berisi 14 program studi (hanya Ilmu Administrasi Bisnis yang sudah punya bank soal); kode & daftarnya perlu dicek/dilengkapi admin. Profil (prodi/semester) disimpan terpisah dari enrolment: mengubah profil tidak mengubah MK yang sedang diambil.
 
 **Masalah:** daftar MK saat ini datar dan hanya memuat satu program studi. Begitu bank soal bertambah ke program studi lain, mahasiswa harus mencari MK-nya sendiri di antara puluhan MK yang tidak relevan.
 
@@ -166,7 +168,7 @@ Status per 2026-12-05:
 - ~~**(C) Rotasi & remedial**~~ — **selesai** (lihat §4.1).
 - ~~**(D) Admin Dashboard**~~ — **selesai** (lihat tabel status §4.3). Catatan asli: Logisnya menyusul setelah (A) atau bersamaan dengan (B), karena fitur CRUD bank soal & review kontributor baru benar-benar perlu begitu penyusunan soal tidak lagi dikerjakan manual lewat script sekali-jalan seperti sekarang.
 
-- **(E) Profil pengguna & rekomendasi MK** — *belum dikerjakan*: spesifikasi lengkap di §4.4. Prasyarat skala ke banyak program studi dan semester.
+- ~~**(E) Profil pengguna & rekomendasi MK**~~ — **selesai** (lihat §4.4). Prasyarat skala ke banyak program studi dan semester.
 
 ## 7. Kriteria Sukses
 

@@ -101,16 +101,7 @@ class Reports extends Page
     private function csv(string $name, array $head, array $rows): StreamedResponse
     {
         $r = $this->data();
-        $file = sprintf('uo-%s-%s_%s.csv', $name, $r->from->toDateString(), $r->to->toDateString());
 
-        return response()->streamDownload(function () use ($head, $rows) {
-            $out = fopen('php://output', 'w');
-            fwrite($out, "\xEF\xBB\xBF"); // BOM agar Excel membaca UTF-8
-            fputcsv($out, $head, ';');
-            foreach ($rows as $row) {
-                fputcsv($out, array_map(fn ($v) => is_string($v) && preg_match('/^[=+\-@]/', $v) ? "'".$v : $v, $row), ';');
-            }
-            fclose($out);
-        }, $file, ['Content-Type' => 'text/csv; charset=utf-8']);
+        return \App\Support\Csv::download(sprintf('uo-%s-%s_%s.csv', $name, $r->from->toDateString(), $r->to->toDateString()), $head, $rows);
     }
 }

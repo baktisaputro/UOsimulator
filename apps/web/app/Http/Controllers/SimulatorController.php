@@ -31,6 +31,7 @@ class SimulatorController extends Controller
             'user' => ['name' => $user->name],
             'links' => array_filter([
                 'courses' => url('/mata-kuliah'),
+                'profile' => url('/profil'),
                 'admin' => $user->isAuthor() ? url('/admin') : null,
                 'logout' => url('/keluar'),
             ]),
