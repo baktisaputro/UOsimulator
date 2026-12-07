@@ -20,6 +20,7 @@
       @if (in_array(0, $requested, true))<button class="btn sm ghost" disabled>✓ Anda akan diberi tahu</button>
       @else<button class="btn sm">Beri tahu saya saat siap</button>@endif
     </form>
+    <p style="margin:10px 0 0;font-size:14px">Punya akses ke modul program studi ini? <a href="/kontribusi?prodi={{ $user->program_id }}#apply">Bantu susun soalnya</a>.</p>
   </div>
 @endif
 
@@ -36,6 +37,7 @@
         @if (! $it['ready'] && $user->program_id)
           @if (in_array($c->id, $requested, true))<span class="note">✓ Diminta</span>
           @else<button class="btn sm ghost" formaction="/permintaan" name="course_id" value="{{ $c->id }}">Beri tahu saya</button>@endif
+          <a class="note" href="/kontribusi?prodi={{ $user->program_id }}&amp;mk={{ $c->id }}#apply">Bantu susun soalnya</a>
         @endif
       </div>
     @endforeach

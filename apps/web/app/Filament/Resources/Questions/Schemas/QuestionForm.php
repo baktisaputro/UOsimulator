@@ -25,7 +25,8 @@ class QuestionForm
 
         return $schema->components([
             Section::make('Identitas soal')->columnSpanFull()->columns(3)->schema([
-                Select::make('course_id')->label('Mata kuliah')->relationship('course', 'code')
+                Select::make('course_id')->label('Mata kuliah')
+                    ->relationship('course', 'code', modifyQueryUsing: fn ($query) => ($ids = auth()->user()?->contributableCourseIds()) === null ? $query : $query->whereIn('id', $ids))
                     ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->code} · {$record->name}")
                     ->required()->live()->columnSpan(2),
                 Select::make('type')->label('Jenis soal')->options(Question::TYPES)->required()->live()->default('single'),

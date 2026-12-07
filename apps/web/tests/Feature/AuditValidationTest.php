@@ -28,7 +28,14 @@ class AuditValidationTest extends TestCase
 
     private function user(string $role): User
     {
-        return tap(User::factory()->create(), fn ($u) => $u->forceFill(['role' => $role])->save());
+        $u = tap(User::factory()->create(), fn ($u) => $u->forceFill(['role' => $role])->save());
+        if ($role === 'penyusun') {
+            // seperti penyusun lama yang dibackfill migrasi §4.5: boleh semua MK yang ada
+            $u->contributorCourses()->sync(\App\Models\Course::pluck('id'));
+            \App\Support\Contributor::acceptAgreement($u);
+        }
+
+        return $u;
     }
 
     public function test_impor_tercatat_dan_semua_soal_bawaan_valid(): void

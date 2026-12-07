@@ -5,6 +5,7 @@
 #   deploy/cpanel-deploy.sh         # build + unggah + pasang
 #   deploy/cpanel-deploy.sh role <email> <mahasiswa|penyusun|admin> [email-baru]
 #   deploy/cpanel-deploy.sh hapus <email> [email ...]   # hapus akun mahasiswa (mis. akun uji)
+#   deploy/cpanel-deploy.sh cron-harian   # sekali: pasang cron harian (retensi kontak, PRD §4.5); idempoten
 set -euo pipefail
 CFG=~/.config/uosim; CP="$CFG/cp.sh"; source "$CFG/deploy.env"
 WEB="$(cd "$(dirname "$0")/.." && pwd)"; U="$CPANEL_USER"; H="/home/$U"
@@ -14,6 +15,7 @@ setvar(){ grep -q "^$1=" "$CFG/deploy.env" && sed -i "s|^$1=.*|$1=$2|" "$CFG/dep
 upload(){ local T; T=$(cat "$CFG/token.txt"); curl -s --max-time 600 -b "$CFG/cj.txt" -F "dir=$1" -F "overwrite=1" -F "file-1=@$2;filename=$3" "https://$CPANEL_HOST:2083/$T/execute/Fileman/upload_files" | ok; }
 mkdirr(){ "$CP" api2 Fileman mkdir path="$H" name="$1" >/dev/null || true; }
 cron_cmd="/bin/bash $H/uosim-deploy/run.sh"
+daily_cmd="/bin/bash $H/uosim-deploy/harian.sh"
 
 case "${1:-deploy}" in
 setup)
@@ -62,7 +64,7 @@ ENV
   "$CP" uapi Variables/get_user_information >/dev/null
   mkdirr uosim-deploy; D="$H/uosim-deploy"
   echo "- unggah rilis $REV ($(du -h "$Z" | cut -f1))"; upload "$D" "$Z" release.zip
-  echo "- unggah skrip"; upload "$D" "$WEB/deploy/remote-run.sh" run.sh; upload "$D" "$TMP/REV" REV
+  echo "- unggah skrip"; upload "$D" "$WEB/deploy/remote-run.sh" run.sh; upload "$D" "$WEB/deploy/harian.sh" harian.sh; upload "$D" "$TMP/REV" REV
   echo "- unggah .env (hanya dipakai jika belum ada)"; upload "$D" "$TMP/env" env
   "$CP" uapi DomainInfo/single_domain_data domain="$SUB.$ROOT" | python3 -c "import sys,json;print(json.load(sys.stdin)['data']['documentroot'])" > "$TMP/docroot"
   echo "- docroot subdomain: $(cat "$TMP/docroot")"; upload "$D" "$TMP/docroot" docroot
@@ -76,6 +78,9 @@ ENV
   ;;
 role)
   F=$(mktemp); printf '%s %s %s\n' "$2" "$3" "${4:-}" > "$F"; ROLE_FILE="$F" "$0" deploy; rm -f "$F" ;;
+cron-harian)
+  if "$CP" api2 Cron listcron | grep -qF "$daily_cmd"; then echo "cron harian sudah ada"; else
+    "$CP" api2 Cron add_line minute='17' hour='2' day='*' month='*' weekday='*' command="$daily_cmd" | ok; echo "cron harian dipasang (02:17): $daily_cmd"; fi ;;
 hapus)
   shift; F=$(mktemp); printf '%s\n' "$@" > "$F"; DELETE_FILE="$F" "$0" deploy; rm -f "$F" ;;
 esac

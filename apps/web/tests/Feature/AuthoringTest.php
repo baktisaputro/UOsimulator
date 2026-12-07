@@ -29,7 +29,14 @@ class AuthoringTest extends TestCase
 
     private function user(string $role): User
     {
-        return tap(User::factory()->create(), fn ($u) => $u->forceFill(['role' => $role])->save());
+        $u = tap(User::factory()->create(), fn ($u) => $u->forceFill(['role' => $role])->save());
+        if ($role === 'penyusun') {
+            // seperti penyusun lama yang dibackfill migrasi §4.5: boleh semua MK yang ada
+            $u->contributorCourses()->sync(\App\Models\Course::pluck('id'));
+            \App\Support\Contributor::acceptAgreement($u);
+        }
+
+        return $u;
     }
 
     /** Bentuk state repeater sederhana seperti yang dikirim UI. */

@@ -28,9 +28,18 @@ class QuestionResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    /** Kontributor hanya melihat soal MK yang disetujui untuknya (§4.5). */
+    public static function getEloquentQuery(): \Illuminate\Database\Eloquent\Builder
+    {
+        $q = parent::getEloquentQuery();
+        $ids = auth()->user()?->contributableCourseIds();
+
+        return $ids === null ? $q : $q->whereIn('course_id', $ids);
+    }
+
     public static function getNavigationBadge(): ?string
     {
-        $n = Question::where('status', Question::REVIEW)->count();
+        $n = static::getEloquentQuery()->where('status', Question::REVIEW)->count();
 
         return $n ? (string) $n : null;
     }

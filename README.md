@@ -8,6 +8,8 @@ Monorepo untuk dua project yang saling terhubung dalam pengembangan simulator uj
 apps/
   uo-simulator/      Web app simulator ujian (single-page app + bank soal per MK)
   ut-modul-loader/   Ekstensi Chrome (MV3) untuk membaca modul BMP lewat sesi login UT mahasiswa sendiri
+docs/               Syarat & panduan kontributor (dirender di /kontribusi/ekstensi)
+scripts/            rilis-ekstensi.py: paket zip ekstensi + pemeriksaan kredensial
 ```
 
 ### `apps/uo-simulator`
@@ -24,6 +26,8 @@ Single-page app (HTML/CSS/JS) berisi simulator ujian untuk 6 mata kuliah semeste
 Setiap MK punya bank soal (`apps/uo-simulator/data/*.json`) berisi 50 soal objektif (pilihan ganda, sebab-akibat, analisis benar/salah, kombinasi) + soal essay, lengkap dengan kunci jawaban, pembahasan, dan rujukan halaman modul.
 
 ### `apps/ut-modul-loader`
+
+> Distribusi hanya ke kontributor yang disetujui, lewat halaman **Kontribusi → Ekstensi & panduan**. Panduan pemasangan & pemakaian: [`docs/panduan-kontributor.md`](docs/panduan-kontributor.md). Paket rilis: `python3 scripts/rilis-ekstensi.py`.
 
 Ekstensi Chrome yang dipakai untuk membantu penyusunan bank soal: membaca isi modul BMP di reader digital UT (`univterbuka.kotobee.com`) **lewat sesi login mahasiswa sendiri**, lalu menampilkannya untuk dibaca/diekspor sebagai bahan penyusunan soal.
 

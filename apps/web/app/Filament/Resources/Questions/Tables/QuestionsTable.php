@@ -33,10 +33,10 @@ class QuestionsTable
                     ->searchable(query: fn ($query, string $search) => $query->where(fn ($q) => $q->where('body', 'like', "%{$search}%")->orWhere('topic', 'like', "%{$search}%"))),
                 TextColumn::make('status')->badge()->sortable()
                     ->formatStateUsing(fn ($state) => Question::STATUSES[$state] ?? $state)
-                    ->color(fn ($state) => ['draft' => 'gray', 'review' => 'warning', 'published' => 'success'][$state] ?? 'gray'),
+                    ->color(fn ($state) => Question::STATUS_COLORS[$state] ?? 'gray'),
                 IconColumn::make('valid')->label('Valid')->state(fn (Question $record) => $record->isValid())->boolean()
                     ->tooltip(fn (Question $record) => $record->isValid() ? 'Struktur soal lengkap' : implode('; ', $record->issues)),
-                TextColumn::make('author.name')->label('Penyusun')->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('author.name')->label('Kontributor')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')->label('Diubah')->since()->sortable(),
             ])
             ->filters([
@@ -63,7 +63,7 @@ class QuestionsTable
                             ($bad->count() ? $n->warning() : $n->success())->send();
                         }),
                     BulkAction::make('submitMany')->label('Ajukan tinjauan')->icon('heroicon-o-paper-airplane')->requiresConfirmation()
-                        ->action(fn (Collection $records) => $records->where('status', Question::DRAFT)->each->update(['status' => Question::REVIEW])),
+                        ->action(fn (Collection $records) => $records->where('status', Question::DRAFT)->filter(fn ($r) => auth()->user()->can('update', $r))->each->update(['status' => Question::REVIEW])),
                     DeleteBulkAction::make()->visible(fn () => auth()->user()->isAdmin()),
                 ]),
             ]);

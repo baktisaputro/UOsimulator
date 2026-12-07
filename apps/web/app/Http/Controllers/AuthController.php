@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Contributor;
 use App\Models\Course;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -53,12 +54,18 @@ class AuthController extends Controller
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:190', 'unique:users,email'],
             'password' => ['required', 'confirmed', Password::min(8)],
+            'accept_tos' => ['accepted'],
         ], [
+            'accept_tos.accepted' => 'Setujui Syarat & Ketentuan untuk mendaftar.',
             'email.unique' => 'Email ini sudah terdaftar. Silakan masuk.',
             'password.confirmed' => 'Konfirmasi password tidak sama.',
             'password.min' => 'Password minimal 8 karakter.',
         ]);
-        $user = User::create($data);
+        $user = User::create(['name' => $data['name'], 'email' => $data['email'], 'password' => $data['password']]);
+        $user->forceFill(['terms_accepted_version' => Contributor::tosVersion(), 'terms_accepted_at' => now()])->save();
+        if (config('kontributor.verify_email')) {
+            $user->sendEmailVerificationNotification();
+        }
         // MK yang dipilih di landing page langsung diikuti; pilihan lain tetap bisa ditambah di halaman berikutnya.
         if ($mk = Course::where('is_active', true)->where('code', (string) $request->input('mk'))->first()) {
             $user->courses()->attach($mk);
@@ -67,6 +74,29 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return redirect('/profil');
+    }
+
+    public function verifyNotice(Request $request)
+    {
+        return view('auth.verify', ['user' => $request->user(), 'enabled' => (bool) config('kontributor.verify_email')]);
+    }
+
+    public function verify(Request $request, string $id, string $hash)
+    {
+        $user = $request->user();
+        abort_unless((string) $user->getKey() === $id && hash_equals(sha1($user->getEmailForVerification()), $hash), 403);
+        $user->markEmailAsVerified();
+
+        return redirect('/kontribusi')->with('status', 'Email terverifikasi.');
+    }
+
+    public function resendVerification(Request $request)
+    {
+        if (config('kontributor.verify_email') && ! $request->user()->hasVerifiedEmail()) {
+            $request->user()->sendEmailVerificationNotification();
+        }
+
+        return back()->with('status', 'Tautan verifikasi dikirim ke '.$request->user()->email.'.');
     }
 
     public function logout(Request $request)

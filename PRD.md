@@ -149,9 +149,25 @@ Jika semester tidak diisi, lewati tingkat 2–3 dan tampilkan MK program studi d
 
 **Di luar scope bagian ini:** verifikasi jurusan/semester ke UT, notifikasi email/push ketika bank soal siap (cukup tercatat di `course_requests` dulu), dan rekomendasi berbasis histori skor (sudah ada lewat remedial di §4.1).
 
-### 4.5 Akun Kontributor & Akses Ekstensi — spesifikasi (belum dibangun)
+### 4.5 Akun Kontributor & Akses Ekstensi
 
-**Status:** belum dibangun; ditulis sebagai spesifikasi untuk agent Mobimku. Fondasinya sudah ada di §4.3: peran `penyusun`, impor JSON sebagai draf, antrean review (draf → perlu ditinjau → terbit), validasi otomatis, dan audit log.
+**Status (2026-12-07): sudah dibangun; formulir kontributor masih tertutup** sampai bagian *Hak dan penarikan* di `docs/perjanjian-kontributor.md` diisi pemilik produk (penanda `[[PERLU DIISI …]]` menutup formulir otomatis). Keputusan atas pertanyaan terbuka:
+
+| Hal | Keputusan |
+|---|---|
+| Verifikasi | Pernyataan diri (Perjanjian) + review admin |
+| Distribusi | Zip dari server saja |
+| Atribusi | Nama tidak tampil di soal |
+| Teks hukum | Draf v1 `docs/syarat-ketentuan.md` (aktif di registrasi) dan `docs/perjanjian-kontributor.md` (perlu ditinjau) |
+| Masa simpan kontak | Dihapus 90 hari setelah keputusan bila tanpa izin; izin dihubungi lagi berlaku 12 bulan |
+| SMTP | Belum ada. Verifikasi email dan email notifikasi dibangun dengan sakelar `UO_VERIFY_EMAIL`, `UO_SEND_MAIL`, `UO_ADMIN_MAIL` (semua mati). Selama mati, syarat verifikasi dilewati dan pemberitahuan hanya di aplikasi |
+| Ambang papan peluang | 3 peminta (`UO_OPPORTUNITY_THRESHOLD`) |
+| Target soal per MK | Jumlah soal ujian MK (`exam_n`, bawaan 50 soal objektif) |
+| Bonus permintaan (§4.6) | Ditunda |
+
+Yang dibangun: S&K berversi di registrasi; verifikasi email bersakelar; formulir `/kontribusi` sesuai tabel isian (WhatsApp dinormalisasi `+62`, prodi "Lainnya", MK opsional, izin dihubungi lagi, S&K + Perjanjian terpisah dengan teks lengkap); satu permohonan menunggu per pengguna; notifikasi admin (badge, widget dasbor, lonceng Filament, email opsional); halaman detail permohonan dengan aksi Setujui (cakupan MK) / Tolak (catatan wajib) / Daftar tunggu / Undang (hanya aktif bila ada izin); semua keputusan di audit log; pemberitahuan ke pemohon di `/kontribusi` dan beranda simulator; cabut izin dari `/kontribusi` langsung menghapus kontak; `uo:hapus-kontak` harian (cron hosting lewat `deploy/cpanel-deploy.sh cron-harian`); ajakan "Bantu susun soalnya" di keadaan kosong; papan peluang (angka agregat ≥ ambang, tanpa identitas); permintaan tambahan cakupan + persetujuan admin; laporan *Permintaan vs Pasokan* + CSV; banner "bank soal sudah tersedia" untuk peminta (sekali, lewat `course_requests.notified_at`); Perjanjian versi baru wajib disetujui ulang sebelum mengajukan soal atau mengunduh; halaman Ekstensi & Panduan, unduhan terkendali, rilis ekstensi; pembatasan MK kontributor; status soal Ditarik.
+
+Fondasinya dari §4.3: peran `penyusun`, impor JSON sebagai draf, antrean review (draf → perlu ditinjau → terbit), validasi otomatis, dan audit log.
 
 **Masalah:** satu orang tidak bisa membaca semua BMP untuk semua program studi dan semester. Penskalaan yang sah adalah banyak mahasiswa yang masing-masing sudah punya akses ke modulnya, menyusun soal turunan lewat sesi login mereka sendiri. Saat ini belum ada jalur bagi mahasiswa untuk menjadi kontributor, dan ekstensi (§4.2) belum punya cara distribusi maupun panduan yang terkendali.
 
@@ -363,7 +379,7 @@ Status per 2026-12-07:
 - ~~**(D) Admin Dashboard**~~ — **selesai** (lihat tabel status §4.3). Catatan asli: Logisnya menyusul setelah (A) atau bersamaan dengan (B), karena fitur CRUD bank soal & review kontributor baru benar-benar perlu begitu penyusunan soal tidak lagi dikerjakan manual lewat script sekali-jalan seperti sekarang.
 
 - ~~**(E) Profil pengguna & rekomendasi MK**~~ — **selesai** (lihat §4.4). Prasyarat skala ke banyak program studi dan semester.
-- **(F) Akun kontributor & akses ekstensi** — *belum dikerjakan* (spesifikasi di §4.5): verifikasi email dan S&K saat registrasi, formulir permohonan kontributor (nama, program studi, semester, kontak, S&K + Perjanjian Kontributor) dengan notifikasi dan persetujuan di dasbor admin, penghubung dari permintaan bank soal (ajakan di keadaan kosong, papan peluang, laporan Permintaan vs Pasokan), halaman Ekstensi & Panduan dengan unduhan terkendali, rilis ekstensi yang dikelola admin. Pertanyaan terbuka di §4.5 (verifikasi, lisensi, atribusi, distribusi) perlu dijawab pemilik produk sebelum implementasi. Ini jalur skala bank soal ke program studi lain, melengkapi (A).
+- **(F) Akun kontributor & akses ekstensi** — *selesai; formulir menunggu teks Perjanjian final dan SMTP untuk email* (§4.5): verifikasi email dan S&K saat registrasi, formulir permohonan kontributor (nama, program studi, semester, kontak, S&K + Perjanjian Kontributor) dengan notifikasi dan persetujuan di dasbor admin, penghubung dari permintaan bank soal (ajakan di keadaan kosong, papan peluang, laporan Permintaan vs Pasokan), halaman Ekstensi & Panduan dengan unduhan terkendali, rilis ekstensi yang dikelola admin. Pertanyaan terbuka di §4.5 (verifikasi, lisensi, atribusi, distribusi) perlu dijawab pemilik produk sebelum implementasi. Ini jalur skala bank soal ke program studi lain, melengkapi (A).
 - **(G) Poin kontribusi — fondasi** — *belum dikerjakan* (spesifikasi di §4.6): buku besar poin yang hanya ditambah, aturan perolehan dan penarikan, tampilan saldo kontributor, laporan admin. Dikerjakan bersama atau segera setelah (F), karena poin hanya timbul dari soal kontributor yang terbit.
 - **(H) Penukaran poin** — *ditunda* sampai model langganan (bulanan atau top-up) dan batas biaya diputuskan, serta syarat poin dan kredit ditinjau ringan. Hanya penukaran internal (kredit akun, masa langganan); tidak ada hadiah tunai, barang, atau voucher pihak ketiga. Rancangan datanya sudah disiapkan di §4.6 agar (G) tidak perlu diubah.
 

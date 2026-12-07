@@ -1,0 +1,34 @@
+# Syarat & Ketentuan UO Simulator
+
+Versi 2026-12-07. Dengan mendaftar, Anda menyetujui syarat berikut.
+
+## 1. Tentang layanan
+
+- UO Simulator adalah alat **latihan mandiri** untuk mahasiswa Universitas Terbuka. Layanan ini **bukan layanan resmi UT dan tidak berafiliasi dengan UT**.
+- Soal di simulator adalah **soal latihan** yang disusun dari modul. Soal ini **bukan soal ujian sebenarnya**, dan kami tidak menjanjikan kesamaan dengan soal UAS atau ujian resmi UT. Nilai di simulator tidak memengaruhi nilai akademik Anda.
+
+## 2. Akun Anda
+
+- Akun UO Simulator **terpisah dari akun UT**. Kami tidak pernah meminta NIM, password SSO/myUT, atau akses Perpustakaan Digital Anda. Jangan memakai password UT sebagai password di sini.
+- Satu orang satu akun. Jaga kerahasiaan password Anda.
+- Isi data dengan benar. Kami dapat menonaktifkan akun yang disalahgunakan.
+
+## 3. Pemakaian yang wajar
+
+- Gunakan simulator untuk belajar pribadi.
+- Jangan menyalin, mengunduh massal, atau menyebarkan ulang isi bank soal.
+- Jangan mencoba mengganggu, membebani, atau membobol layanan.
+
+## 4. Data pribadi
+
+- Kami menyimpan nama, email, program studi dan semester (bila diisi), mata kuliah yang Anda pilih, serta riwayat latihan Anda, untuk menjalankan simulator dan menampilkan rekomendasi.
+- Data tidak dijual atau dibagikan kepada pihak lain. Pemrosesan mengikuti UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.
+- Anda bisa meminta akun dan data Anda dihapus dengan menghubungi admin.
+
+## 5. Kontributor
+
+Bila Anda mendaftar sebagai kontributor soal, **Perjanjian Kontributor** berlaku sebagai tambahan atas syarat ini.
+
+## 6. Perubahan
+
+Syarat ini dapat diperbarui. Versi baru diumumkan di aplikasi, dan untuk perubahan penting Anda akan diminta menyetujuinya kembali.

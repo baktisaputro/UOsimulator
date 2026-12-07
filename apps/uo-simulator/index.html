@@ -54,6 +54,7 @@ h2{font-size:21px;margin:28px 0 12px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .pill{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--grey);color:var(--mute)}
 .pill.ok{background:var(--greenBg);color:var(--green)}
+.banner+.banner{margin-top:10px}.banner.notice{background:var(--card);border-color:var(--blue)}
 .banner{background:var(--yellowBg);border:1px solid var(--yellow);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
 .banner .sp{flex:1}
 .modes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
@@ -440,7 +441,7 @@ function addHistory(h){S.history=[h,...S.history];if(API){dbWrite(h.id,()=>api('
 async function loadData(){
   /* Mode tamu (Laravel, belum login): hanya ringkasan MK untuk landing; tanpa bank soal/kunci. */
   if(PUB){S.courses=PUB.courses||[];S.banks={};S.history=[];S.active=null;storeNote='';return}
-  if(API){const d=await api('GET','/bootstrap');S.courses=d.courses;S.banks=d.banks||{};S.history=d.history||[];S.active=d.active||null;
+  if(API){const d=await api('GET','/bootstrap');S.courses=d.courses;S.banks=d.banks||{};S.history=d.history||[];S.active=d.active||null;S.notices=d.notices||[];
     storeNote='Riwayat tersimpan di akun Anda dan bisa dibuka dari perangkat lain.';return}
   S.courses=await fetch('data/courses.json').then(r=>r.json());
   for(const c of S.courses)if(c.file){try{S.banks[c.code]=await fetch(c.file).then(r=>r.json())}catch(e){}}
@@ -619,7 +620,8 @@ function vLanding(){crumb.textContent='';
 /* ---------- beranda ---------- */
 function vHome(){crumb.textContent='Administrasi Bisnis · Semester 5';
   const a=S.active;
-  const banner=a?`<div class="banner"><div><b>Sesi ${esc(MODES[a.mode].t)} ${esc(a.code)} belum selesai.</b><br><span class="note">${Object.keys(a.answers).length} dari ${a.qids.length} soal terjawab${a.deadlineAt?' · sisa waktu tetap berjalan':''}.</span></div><span class="sp"></span><button class="btn pri" id="resume">Lanjutkan sesi</button></div>`:'';
+  const notes=(S.notices||[]).map(n=>`<div class="banner notice"><div><b>${esc(n.title)}</b><br><span class="note">${esc(n.body)}</span></div><span class="sp"></span>${n.url?`<a class="btn pri" href="${esc(n.url)}">Buka</a>`:''}<button class="btn" data-notice="${esc(n.id)}" aria-label="Tutup pemberitahuan">Tutup</button></div>`).join('');
+  const banner=notes+(a?`<div class="banner"><div><b>Sesi ${esc(MODES[a.mode].t)} ${esc(a.code)} belum selesai.</b><br><span class="note">${Object.keys(a.answers).length} dari ${a.qids.length} soal terjawab${a.deadlineAt?' · sisa waktu tetap berjalan':''}.</span></div><span class="sp"></span><button class="btn pri" id="resume">Lanjutkan sesi</button></div>`:'');
   const cards=S.courses.map(c=>{const B=bank(c.code);const h=S.history.filter(x=>x.code===c.code);const last=h[0];const st=B?qStats(c.code):null;
     const nObj=B?B.questions.filter(q=>q.type!=='essay').length:0,nEs=B?B.questions.length-nObj:0;
     const lv=last?(last.score>=target()?'ok':last.score>=minOf(c.code)?'mid':'low'):'';
@@ -794,11 +796,13 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id);if(!h)return go(
 /* ---------- akun (mode server) ---------- */
 if(API){const n=$('#acct');n.hidden=false;const L2=API.links||{};
   const nm=API.user.name||'Akun';
-  n.innerHTML=`<details class="menu"><summary aria-label="Menu akun"><span class="av">${esc(nm.trim().charAt(0).toUpperCase())}</span><span class="nm">${esc(nm)}</span></summary><div class="dd">${L2.courses?`<a href="${esc(L2.courses)}">Pilih mata kuliah</a>`:''}${L2.profile?`<a href="${esc(L2.profile)}">Profil</a>`:''}${L2.admin?`<a href="${esc(L2.admin)}">Panel admin</a>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}</div></details>`;
+  n.innerHTML=`<details class="menu"><summary aria-label="Menu akun"><span class="av">${esc(nm.trim().charAt(0).toUpperCase())}</span><span class="nm">${esc(nm)}</span></summary><div class="dd">${L2.courses?`<a href="${esc(L2.courses)}">Pilih mata kuliah</a>`:''}${L2.profile?`<a href="${esc(L2.profile)}">Profil</a>`:''}${L2.contribute?`<a href="${esc(L2.contribute)}">Kontribusi soal</a>`:''}${L2.admin?`<a href="${esc(L2.admin)}">Panel admin</a>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}</div></details>`;
   const m=n.querySelector('.menu');document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))m.open=false})}
 
 /* ---------- mulai ---------- */
 /* Laporkan error ke server (mode server) supaya penyebab kegagalan di perangkat pengguna bisa dilacak. */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-notice]');if(!b||!API||!API.links.notices)return;const id=b.dataset.notice;S.notices=(S.notices||[]).filter(n=>n.id!==id);b.closest('.banner').remove();
+  fetch(API.links.notices+'/'+encodeURIComponent(id)+'/baca',{method:'POST',credentials:'same-origin',headers:{'Accept':'application/json','X-CSRF-TOKEN':API.csrf,'X-Requested-With':'XMLHttpRequest'}}).catch(()=>{})});
 function reportError(where,e){if(!API)return;try{fetch(API.api+'/client-log',{method:'POST',keepalive:true,credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':API.csrf},
   body:JSON.stringify({where,message:String(e&&e.message||e).slice(0,500),stack:String(e&&e.stack||'').slice(0,2000),url:location.href})}).catch(()=>{})}catch(_){}}
 window.addEventListener('error',ev=>reportError('window',ev.error||ev.message));

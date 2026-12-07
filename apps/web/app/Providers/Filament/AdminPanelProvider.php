@@ -27,6 +27,8 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('UO Simulator · Admin')
+            ->databaseNotifications()
+            ->databaseNotificationsPolling('60s')
             ->colors(['primary' => Color::Blue])
             ->navigationItems([
                 \Filament\Navigation\NavigationItem::make('Buka simulator')->url('/')->icon('heroicon-o-play')->sort(99),

@@ -32,6 +32,8 @@ class SimulatorController extends Controller
             'links' => array_filter([
                 'courses' => url('/mata-kuliah'),
                 'profile' => url('/profil'),
+                'contribute' => url('/kontribusi'),
+                'notices' => url('/pemberitahuan'),
                 'admin' => $user->isAuthor() ? url('/admin') : null,
                 'logout' => url('/keluar'),
             ]),
@@ -84,6 +86,9 @@ class SimulatorController extends Controller
             'banks' => (object) $banks,
             'history' => $user->attempts()->latest('finished_at')->limit(200)->pluck('data'),
             'active' => ActiveSession::find($user->id)?->data,
+            // Pemberitahuan di aplikasi (keputusan permohonan, bank soal yang diminta sudah tersedia, dll.)
+            'notices' => $user->unreadNotifications()->where('type', \App\Notifications\UserNotice::class)->latest()->limit(3)->get()
+                ->map(fn ($n) => ['id' => $n->id, 'title' => $n->data['title'] ?? '', 'body' => $n->data['body'] ?? '', 'url' => $n->data['url'] ?? null])->values(),
         ]);
     }
 

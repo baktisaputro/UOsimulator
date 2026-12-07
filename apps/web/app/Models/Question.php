@@ -15,7 +15,12 @@ class Question extends Model
     public const REVIEW = 'review';
     public const PUBLISHED = 'published';
 
-    public const STATUSES = [self::DRAFT => 'Draf', self::REVIEW => 'Perlu ditinjau', self::PUBLISHED => 'Terbit'];
+    /** Ditarik dari simulator karena salah/melanggar (PRD §4.6). Tidak bisa diubah kontributor; admin bisa memulihkannya ke draf. */
+    public const WITHDRAWN = 'withdrawn';
+
+    public const STATUSES = [self::DRAFT => 'Draf', self::REVIEW => 'Perlu ditinjau', self::PUBLISHED => 'Terbit', self::WITHDRAWN => 'Ditarik'];
+
+    public const STATUS_COLORS = [self::DRAFT => 'gray', self::REVIEW => 'warning', self::PUBLISHED => 'success', self::WITHDRAWN => 'danger'];
 
     public const TYPES = [
         'single' => 'Pilihan ganda',

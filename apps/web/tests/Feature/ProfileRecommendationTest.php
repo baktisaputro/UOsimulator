@@ -94,7 +94,7 @@ class ProfileRecommendationTest extends TestCase
 
     public function test_daftar_lalu_profil_bisa_dilewati_dan_tetap_melihat_semua_mk(): void
     {
-        $this->post('/daftar', ['name' => 'Baru', 'email' => 'baru@contoh.id', 'password' => 'rahasia123', 'password_confirmation' => 'rahasia123'])->assertRedirect('/profil');
+        $this->post('/daftar', ['name' => 'Baru', 'email' => 'baru@contoh.id', 'password' => 'rahasia123', 'password_confirmation' => 'rahasia123', 'accept_tos' => '1'])->assertRedirect('/profil');
         $this->get('/profil')->assertOk()->assertSee('Lewati dulu');
         $this->post('/profil', ['skip' => 1])->assertRedirect('/mata-kuliah');
         $u = User::where('email', 'baru@contoh.id')->first();

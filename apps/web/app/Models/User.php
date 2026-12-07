@@ -17,7 +17,7 @@ class User extends Authenticatable implements FilamentUser
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    public const ROLES = ['mahasiswa' => 'Mahasiswa', 'penyusun' => 'Penyusun soal', 'admin' => 'Admin'];
+    public const ROLES = ['mahasiswa' => 'Mahasiswa', 'penyusun' => 'Kontributor', 'admin' => 'Admin'];
 
     /** `role` sengaja tidak fillable: peran hanya diubah admin, bukan lewat form pendaftaran. */
     protected $fillable = ['name', 'email', 'password'];
@@ -32,6 +32,16 @@ class User extends Authenticatable implements FilamentUser
             'profiled_at' => 'datetime',
             'semester' => 'integer',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        // Peran kontributor dicabut lewat form mana pun: daftar MK kontribusinya ikut dikosongkan.
+        static::updated(function (self $u) {
+            if ($u->wasChanged('role') && $u->getOriginal('role') === 'penyusun' && $u->role === 'mahasiswa') {
+                $u->contributorCourses()->detach();
+            }
+        });
     }
 
     public function isAdmin(): bool
@@ -58,6 +68,32 @@ class User extends Authenticatable implements FilamentUser
     public function courses(): BelongsToMany
     {
         return $this->belongsToMany(Course::class, 'enrolments')->withTimestamps();
+    }
+
+    /** MK yang boleh dikontribusikan (PRD §4.5). Admin tidak dibatasi. */
+    public function contributorCourses(): BelongsToMany
+    {
+        return $this->belongsToMany(Course::class, 'contributor_courses')->withTimestamps();
+    }
+
+    public function canContributeTo(?int $courseId): bool
+    {
+        if ($this->isAdmin()) {
+            return true;
+        }
+
+        return $this->isAuthor() && $courseId && $this->contributorCourses()->whereKey($courseId)->exists();
+    }
+
+    /** ID MK yang boleh disentuh; null = semua (admin). */
+    public function contributableCourseIds(): ?array
+    {
+        return $this->isAdmin() ? null : $this->contributorCourses()->pluck('courses.id')->all();
+    }
+
+    public function contributorApplications(): HasMany
+    {
+        return $this->hasMany(ContributorApplication::class);
     }
 
     public function attempts(): HasMany
