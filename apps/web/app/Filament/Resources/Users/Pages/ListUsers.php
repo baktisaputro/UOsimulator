@@ -16,4 +16,9 @@ class ListUsers extends ListRecords
             CreateAction::make(),
         ];
     }
+
+    public function getSubheading(): ?string
+    {
+        return 'Semua akun terdaftar beserta perannya. Ubah peran atau cabut status kontributor dari sini.';
+    }
 }

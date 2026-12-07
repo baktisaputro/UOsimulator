@@ -14,11 +14,13 @@ use Illuminate\Database\Eloquent\Model;
 /** PRD §4.6: laporan poin per kontributor (diperoleh, dibatalkan, penyesuaian, tersedia, tertunda). */
 class PointResource extends Resource
 {
+    protected static ?string $navigationLabel = 'Poin Kontributor';
+
     protected static ?string $model = PointEntry::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedStar;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Manajemen';
+    protected static string|\UnitEnum|null $navigationGroup = 'Kontributor';
 
     protected static ?string $modelLabel = 'poin kontributor';
 
@@ -26,7 +28,7 @@ class PointResource extends Resource
 
     protected static ?string $slug = 'poin';
 
-    protected static ?int $navigationSort = 9;
+    protected static ?int $navigationSort = 3;
 
     public static function canViewAny(): bool { return auth()->user()?->isAdmin() ?? false; }
     public static function canCreate(): bool { return false; }

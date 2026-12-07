@@ -23,7 +23,7 @@ class Reports extends Page
 
     protected static string|\UnitEnum|null $navigationGroup = 'Manajemen';
 
-    protected static ?int $navigationSort = 0;
+    protected static ?int $navigationSort = 3;
 
     protected static ?string $slug = 'laporan';
 
@@ -87,9 +87,9 @@ class Reports extends Page
     {
         return [
             ActionGroup::make([
-                Action::make('csvStudents')->label('Progres mahasiswa (CSV)')->action(fn () => $this->csv('mahasiswa', ['Nama', 'Email', 'Sesi', 'MK', 'Rata-rata', 'Terbaik', 'Terakhir', 'Waktu terakhir', 'Tren'],
+                Action::make('csvStudents')->label('Progres mahasiswa (CSV)')->action(fn () => $this->csv('mahasiswa', ['Nama', 'Email', 'Simulasi', 'MK', 'Rata-rata', 'Terbaik', 'Terakhir', 'Waktu terakhir', 'Tren'],
                     array_map(fn ($s) => [$s['name'], $s['email'], $s['sessions'], $s['courses'], $s['avg_score'], $s['best_score'], $s['last_score'], $s['last_at']->format('Y-m-d H:i'), $s['trend']], $this->data()->students()))),
-                Action::make('csvCourses')->label('Ringkasan per MK (CSV)')->action(fn () => $this->csv('per-mk', ['Kode', 'Nama', 'Terdaftar', 'Aktif', 'Sesi', 'Rata-rata', 'Lolos ambang MK (%)', 'Modul terlemah'],
+                Action::make('csvCourses')->label('Ringkasan per MK (CSV)')->action(fn () => $this->csv('per-mk', ['Kode', 'Nama', 'Terdaftar', 'Aktif', 'Simulasi', 'Rata-rata', 'Lolos ambang MK (%)', 'Modul terlemah'],
                     array_map(fn ($c) => [$c['code'], $c['name'], $c['students'], $c['active'], $c['sessions'], $c['avg_score'], $c['pass_rate'], $c['weakest']], $this->data()->perCourse()))),
                 Action::make('csvHardest')->label('Soal tersulit (CSV)')->visible(fn () => (bool) $this->course)
                     ->action(fn () => $this->csv('soal-tersulit', ['ID', 'Modul', 'Jenis', 'Muncul', 'Salah', 'Tingkat salah (%)', 'Soal'],
@@ -103,5 +103,10 @@ class Reports extends Page
         $r = $this->data();
 
         return \App\Support\Csv::download(sprintf('uo-%s-%s_%s.csv', $name, $r->from->toDateString(), $r->to->toDateString()), $head, $rows);
+    }
+
+    public function getSubheading(): ?string
+    {
+        return 'Statistik pemakaian dan hasil simulasi per MK. Bisa diunduh sebagai CSV.';
     }
 }

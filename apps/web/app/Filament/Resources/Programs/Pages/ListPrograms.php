@@ -13,4 +13,9 @@ class ListPrograms extends ListRecords
     {
         return [\Filament\Actions\CreateAction::make()];
     }
+
+    public function getSubheading(): ?string
+    {
+        return 'Program studi dan MK yang termasuk di dalamnya.';
+    }
 }

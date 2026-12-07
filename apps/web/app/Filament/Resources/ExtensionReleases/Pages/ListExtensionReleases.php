@@ -14,4 +14,9 @@ class ListExtensionReleases extends ListRecords
     {
         return [CreateAction::make()->label('Rilis baru')];
     }
+
+    public function getSubheading(): ?string
+    {
+        return 'Versi Ekstensi Chrome yang bisa diunduh kontributor. Rilis baru terbit otomatis saat deploy.';
+    }
 }

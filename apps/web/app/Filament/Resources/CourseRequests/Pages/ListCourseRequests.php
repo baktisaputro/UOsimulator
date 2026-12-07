@@ -22,4 +22,9 @@ class ListCourseRequests extends ListRecords
                     ]))),
         ];
     }
+
+    public function getSubheading(): ?string
+    {
+        return 'MK atau program studi yang diminta mahasiswa karena bank soalnya belum ada.';
+    }
 }

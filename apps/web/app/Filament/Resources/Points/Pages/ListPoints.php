@@ -41,4 +41,9 @@ class ListPoints extends ListRecords
                     ]))),
         ];
     }
+
+    public function getSubheading(): ?string
+    {
+        return 'Catatan poin yang masuk dan dibatalkan untuk setiap kontributor.';
+    }
 }

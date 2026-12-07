@@ -35,10 +35,10 @@ class OverviewStats extends StatsOverviewWidget
 
         return [
             Stat::make('Mahasiswa', $o['students'])->description("+{$o['new_students']} baru dalam 30 hari")->descriptionIcon('heroicon-m-user-plus')->icon('heroicon-o-users'),
-            Stat::make('Mahasiswa aktif', $o['active_students'])->description('mengerjakan ≥1 sesi')->icon('heroicon-o-bolt'),
-            Stat::make('Sesi simulasi', $o['sessions'])->chart($daily->pluck('sessions')->all())->color('primary')->icon('heroicon-o-play'),
+            Stat::make('Akun aktif', $o['active_students'])->description('mengerjakan minimal 1 simulasi')->icon('heroicon-o-bolt'),
+            Stat::make('Simulasi', $o['sessions'])->chart($daily->pluck('sessions')->all())->color('primary')->icon('heroicon-o-play'),
             Stat::make('Rata-rata nilai', $o['avg_score'] ?? '–')
-                ->description($o['pass_rate'] !== null ? "{$o['pass_rate']}% sesi lolos ambang minimum MK" : 'belum ada sesi')
+                ->description($o['pass_rate'] !== null ? "{$o['pass_rate']}% simulasi mencapai batas minimum MK" : 'belum ada simulasi')
                 ->color($o['avg_score'] === null ? 'gray' : ($o['avg_score'] >= 60 ? 'success' : ($o['avg_score'] >= Reports::PASS ? 'warning' : 'danger')))
                 ->icon('heroicon-o-chart-bar'),
             ...$q,

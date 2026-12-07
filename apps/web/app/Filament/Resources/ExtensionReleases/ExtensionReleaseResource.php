@@ -19,11 +19,13 @@ use Illuminate\Database\Eloquent\Model;
 /** PRD §4.5: Manajemen → Rilis Ekstensi. Zip disimpan di storage privat; checksum & versi manifest diperiksa server. */
 class ExtensionReleaseResource extends Resource
 {
+    protected static ?string $navigationLabel = 'Rilis Ekstensi';
+
     protected static ?string $model = ExtensionRelease::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPuzzlePiece;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Manajemen';
+    protected static string|\UnitEnum|null $navigationGroup = 'Kontributor';
 
     protected static ?string $modelLabel = 'rilis ekstensi';
 
@@ -31,7 +33,7 @@ class ExtensionReleaseResource extends Resource
 
     protected static ?string $slug = 'rilis-ekstensi';
 
-    protected static ?int $navigationSort = 9;
+    protected static ?int $navigationSort = 5;
 
     public static function canViewAny(): bool { return auth()->user()?->isAdmin() ?? false; }
     public static function canDelete(Model $record): bool { return false; }

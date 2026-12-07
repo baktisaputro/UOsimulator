@@ -251,7 +251,7 @@ class Contributor
     {
         $r = ContributorScopeRequest::firstOrCreate(['user_id' => $u->id, 'course_id' => $c->id, 'status' => 'pending']);
         if ($r->wasRecentlyCreated) {
-            FilamentNotification::make()->title('Permintaan tambahan cakupan')->body("{$u->name} ingin menyusun soal {$c->code}")
+            FilamentNotification::make()->title('Permintaan Tambah MK')->body("{$u->name} ingin menyusun soal {$c->code}")
                 ->icon('heroicon-o-plus-circle')->sendToDatabase(self::admins());
         }
 
@@ -265,9 +265,9 @@ class Contributor
             if ($approve) {
                 $r->user->contributorCourses()->syncWithoutDetaching([$r->course_id]);
             }
-            self::audit($by, ($approve ? 'Cakupan disetujui' : 'Cakupan ditolak').": {$r->user->name} → {$r->course->code}".($note ? " — $note" : ''));
+            self::audit($by, ($approve ? 'Permintaan Tambah MK disetujui' : 'Permintaan Tambah MK ditolak').": {$r->user->name} → {$r->course->code}".($note ? " — $note" : ''));
         });
-        self::notifyUser($r->user, $approve ? "Cakupan {$r->course->code} disetujui" : "Cakupan {$r->course->code} ditolak",
+        self::notifyUser($r->user, $approve ? "Permintaan Tambah MK {$r->course->code} disetujui" : "Permintaan Tambah MK {$r->course->code} ditolak",
             $approve ? 'Anda kini bisa menyusun soal untuk mata kuliah ini.' : 'Catatan admin: '.($note ?: '-'));
     }
 

@@ -42,16 +42,16 @@
 </x-filament::section>
 
 <div class="uo-kpis">
-  <div class="uo-kpi"><b>{{ $overview['sessions'] }}</b><span>sesi simulasi</span></div>
-  <div class="uo-kpi"><b>{{ $overview['active_students'] }}</b><span>mahasiswa aktif</span></div>
+  <div class="uo-kpi"><b>{{ $overview['sessions'] }}</b><span>simulasi</span></div>
+  <div class="uo-kpi"><b>{{ $overview['active_students'] }}</b><span>akun aktif</span></div>
   <div class="uo-kpi"><b>{{ $overview['avg_score'] ?? '–' }}</b><span>rata-rata nilai</span></div>
-  <div class="uo-kpi"><b>{{ $overview['pass_rate'] !== null ? $overview['pass_rate'].'%' : '–' }}</b><span>sesi lolos ambang minimum MK</span></div>
+  <div class="uo-kpi"><b>{{ $overview['pass_rate'] !== null ? $overview['pass_rate'].'%' : '–' }}</b><span>simulasi mencapai batas minimum MK</span></div>
   <div class="uo-kpi"><b>{{ $overview['new_students'] }}</b><span>mahasiswa baru</span></div>
 </div>
 
 <x-filament::section heading="Ringkasan per mata kuliah">
   <div class="uo-scroll"><table class="uo-tbl">
-    <thead><tr><th>MK</th><th class="n">Terdaftar</th><th class="n">Aktif</th><th class="n">Sesi</th><th class="n">Rata-rata</th><th class="n">Lolos ambang</th><th>Modul terlemah</th></tr></thead>
+    <thead><tr><th>MK</th><th class="n">Terdaftar</th><th class="n">Aktif</th><th class="n">Simulasi</th><th class="n">Rata-rata</th><th class="n">Lolos ambang</th><th>Modul terlemah</th></tr></thead>
     <tbody>
     @foreach ($perCourse as $c)
       <tr>
@@ -77,7 +77,7 @@
               <td class="n">{{ $m['correct'] }}/{{ $m['total'] }} · {{ $m['pct'] }}%</td></tr>
         @endforeach</tbody>
       </table></div>
-    @else <p class="uo-mute">Belum ada sesi untuk MK ini pada periode tersebut.</p> @endif
+    @else <p class="uo-mute">Belum ada simulasi untuk MK ini pada periode tersebut.</p> @endif
   </x-filament::section>
 
   <x-filament::section heading="Soal tersulit · {{ $selected->code }}" description="Tingkat salah tertinggi (soal yang muncul minimal 3 kali). Kandidat untuk ditinjau ulang: kunci, pengecoh, atau pembahasannya.">
@@ -93,10 +93,10 @@
   </x-filament::section>
 @endif
 
-<x-filament::section heading="Progres mahasiswa" :description="$selected ? 'Hanya sesi '.$selected->code.'.' : 'Semua mata kuliah.'">
+<x-filament::section heading="Progres mahasiswa" :description="$selected ? 'Hanya simulasi '.$selected->code.'.' : 'Semua mata kuliah.'">
   @if (count($students))
     <div class="uo-scroll"><table class="uo-tbl">
-      <thead><tr><th>Mahasiswa</th><th class="n">Sesi</th><th class="n">Rata-rata</th><th class="n">Terbaik</th><th class="n">Terakhir</th><th class="n">Tren</th><th>Aktivitas terakhir</th></tr></thead>
+      <thead><tr><th>Mahasiswa</th><th class="n">Simulasi</th><th class="n">Rata-rata</th><th class="n">Terbaik</th><th class="n">Terakhir</th><th class="n">Tren</th><th>Aktivitas terakhir</th></tr></thead>
       <tbody>@foreach ($students as $s)
         <tr><td>{{ $s['name'] }}<div class="uo-mute">{{ $s['email'] }}</div></td>
           <td class="n">{{ $s['sessions'] }}</td>
@@ -106,6 +106,6 @@
           <td>{{ $s['last_at']->diffForHumans() }}</td></tr>
       @endforeach</tbody>
     </table></div>
-  @else <p class="uo-mute">Belum ada sesi pada periode ini.</p> @endif
+  @else <p class="uo-mute">Belum ada simulasi pada periode ini.</p> @endif
 </x-filament::section>
 </x-filament-panels::page>

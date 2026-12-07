@@ -44,7 +44,7 @@
     @if ($approvedCourses === null)
       <p class="note">Admin: semua mata kuliah.</p>
     @elseif ($approvedCourses->isEmpty())
-      <p class="note">Belum ada mata kuliah dalam cakupan Anda. Ajukan tambahan cakupan dari daftar "Dibutuhkan" di bawah.</p>
+      <p class="note">Belum ada MK yang boleh Anda susun. Pilih <b>Saya bisa bantu</b> pada daftar "Dibutuhkan kontributor" di bawah untuk mengajukan Permintaan Tambah MK.</p>
     @else
       <ul class="plain">@foreach ($approvedCourses as $c)<li><b>{{ $c->code }}</b> · {{ $c->name }}</li>@endforeach</ul>
     @endif
@@ -138,7 +138,7 @@
         <div class="t"><b>{{ $o->course->code }}</b> · {{ $o->course->name }}<br>
           <span class="note">{{ $o->ready }}/{{ $o->target }} soal siap @if ($n)· <b>{{ $n }} mahasiswa menunggu</b>@endif</span></div>
         @if ($isContributor && $approvedCourses !== null)
-          @if ($approvedCourses->contains('id', $o->course->id))<span class="note">✓ Cakupan Anda</span>
+          @if ($approvedCourses->contains('id', $o->course->id))<span class="note">✓ Sudah boleh Anda susun</span>
           @elseif (in_array($o->course->id, $scopePending, true))<span class="note">Menunggu admin</span>
           @else<form method="post" action="/kontribusi/cakupan">@csrf<button class="btn sm ghost" name="course_id" value="{{ $o->course->id }}">Saya bisa bantu</button></form>@endif
         @elseif (! $isContributor)
