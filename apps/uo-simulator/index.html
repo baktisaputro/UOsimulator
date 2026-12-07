@@ -4,11 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UO Simulator</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Font tidak menahan tampilan: dimuat sebagai "print" lalu diaktifkan; sementara itu pakai font sistem. -->
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"></noscript>
+<!-- Font IBM Plex (OFL). Mode mandiri: langsung dari gstatic. Mode server: Laravel mengganti URL ini dengan /fonts/… (+ preload). -->
+<style>@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(https://fonts.gstatic.com/s/ibmplexsans/v23/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxeKYY.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgg.woff2) format("woff2")}</style>
 <style>
 /* VOICE: tenang dan jelas seperti ruang ujian; tidak ada yang mengalihkan dari soal.
    IDEA: lembar jawaban ujian UT (LJU): navigasi soal berupa bulatan yang terisi.
@@ -471,6 +469,13 @@ let homeT=null;
 function preloadBanks(){if(!API)return;for(const c of S.courses)if(c.v&&!bank(c.code))ensureBank(c.code).then(()=>{
   /* Lengkapi kartu beranda (cakupan soal, remedial) setelah bank tiba, tanpa mengganggu yang sedang diketik. */
   clearTimeout(homeT);homeT=setTimeout(()=>{if(S.route.v==='home'&&!(document.activeElement&&document.activeElement.id==='tgt'))vHome()},150)}).catch(()=>{})}
+/* Riwayat di halaman hanya ringkasan (lite); detail jawaban satu sesi diambil saat hasilnya dibuka. */
+function needAttempt(h){if(!h||!h.lite||!API)return false;const r=S.route;
+  app.innerHTML='<p class="lead">Memuat hasil sesi…</p>';
+  api('GET','/attempts/'+encodeURIComponent(h.id),null,25000).then(full=>{const i=S.history.indexOf(h);if(i>=0)S.history[i]=full;if(S.route===r)render()},e=>{if(S.route!==r||e.message==='sesi berakhir')return;reportError('attempt',e);
+    app.innerHTML=`<div class="empty"><b>Hasil sesi gagal dimuat.</b><br>Penyebab: ${esc(e.message)}<br><button class="btn pri" id="retry" style="margin-top:12px">Coba lagi</button> <button class="btn" id="bhome" style="margin-top:12px">Beranda</button></div>`;
+    $('#retry').onclick=()=>render();$('#bhome').onclick=()=>go({v:'home'})});
+  return true}
 /* Rute yang butuh isi bank: tunggu bank MK itu saja, dengan pesan dan Coba lagi bila gagal. */
 function needBank(code){if(!code||bank(code))return false;const r=S.route;
   app.innerHTML='<p class="lead">Memuat bank soal '+esc(code)+'…</p>';
@@ -547,7 +552,7 @@ $('#navCta').onclick=()=>go({v:'home'});
 function render(){const v=S.route.v;document.body.classList.toggle('examing',v==='exam');stopTimer();timerEl.hidden=true;$('#prog').hidden=v!=='exam';if(v!=='exam')lastPos=-1;
   $('#navlinks').hidden=v!=='landing';$('#navCta').hidden=v!=='landing';$('#navLogin').hidden=!(PUB&&v==='landing');
   if(v==='setup'&&needBank(S.route.code))return;if(v==='exam'&&S.active&&needBank(S.active.code))return;
-  if(v==='result'){const h=S.history.find(x=>x.id===S.route.id);if(h&&needBank(h.code))return}
+  if(v==='result'){const h=S.history.find(x=>x.id===S.route.id);if(h&&(needBank(h.code)||needAttempt(h)))return}
   if(v==='landing')return vLanding();if(v==='home')return vHome();if(v==='setup')return vSetup();if(v==='exam')return vExam();if(v==='result')return vResult()}
 
 /* ---------- landing ---------- */

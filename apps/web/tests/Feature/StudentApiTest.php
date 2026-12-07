@@ -126,4 +126,30 @@ class StudentApiTest extends TestCase
         auth()->logout();
         $this->getJson('/api/bank/EKMA4483')->assertUnauthorized();
     }
+
+    public function test_riwayat_di_halaman_ringkas_dan_detail_diambil_terpisah(): void
+    {
+        $a = User::factory()->create();
+        $b = User::factory()->create();
+        $a->courses()->attach(Course::where('code', 'EKMA4483')->first());
+        $h = ['id' => 'h9', 'code' => 'EKMA4483', 'mode' => 'ujian', 'score' => 70, 'at' => 1764800000000, 'qids' => ['EB-001'], 'wrongIds' => [],
+            'byMod' => ['1' => ['c' => 1, 't' => 1]], 'answers' => ['EB-001' => 2], 'order' => ['EB-001' => [3, 1, 0, 2]], 'essay' => []];
+        $this->actingAs($a)->postJson('/api/attempts', ['h' => $h])->assertNoContent();
+
+        $html = $this->get('/')->getContent();
+        preg_match('/window\.UO_API=(\{.*?\})<\/script>/s', $html, $m);
+        $lite = json_decode($m[1], true)['boot']['history'][0];
+        $this->assertTrue($lite['lite']);
+        $this->assertSame(['EB-001'], $lite['qids']);
+        $this->assertArrayHasKey('byMod', $lite);
+        $this->assertArrayNotHasKey('answers', $lite);
+        $this->assertArrayNotHasKey('order', $lite);
+
+        $full = $this->getJson('/api/attempts/h9')->assertOk()->json();
+        $this->assertSame(['EB-001' => 2], $full['answers']);
+        $this->assertArrayNotHasKey('lite', $full);
+        $this->assertArrayHasKey('answers', $this->getJson('/api/bootstrap')->json('history.0'), 'endpoint lama tetap lengkap');
+
+        $this->actingAs($b)->getJson('/api/attempts/h9')->assertNotFound();
+    }
 }
