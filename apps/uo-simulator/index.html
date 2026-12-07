@@ -34,7 +34,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .top{background:var(--blueBg);color:var(--onBlue);padding:12px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.top .brand{font-weight:700;font-size:18px;letter-spacing:.2px;background:none;border:0;color:inherit;padding:6px 0}
+/* Header melayang (sticky): tetap terlihat saat menggulir, termasuk pewaktu ujian. Latar agak tembus + blur;
+   bayangan tipis hanya setelah digulir. Tinggi aktual disimpan di --hdr (bilah progres & lembar jawaban menempel di bawahnya). */
+.top{position:sticky;top:0;z-index:30;background:rgba(22,63,148,.94);-webkit-backdrop-filter:saturate(160%) blur(12px);backdrop-filter:saturate(160%) blur(12px);
+  padding-top:max(12px,env(safe-area-inset-top));transition:box-shadow .2s ease}
+body.scrolled .top{box-shadow:0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(8,20,60,.22)}
+html{scroll-padding-top:calc(var(--hdr,60px) + 12px)}
+.top .brand{font-weight:700;font-size:18px;letter-spacing:.2px;background:none;border:0;color:inherit;padding:6px 0;display:inline-flex;align-items:center;gap:10px;font-family:inherit;cursor:pointer}
+.mark{width:28px;height:28px;flex:none;border-radius:8px;background:#fff;display:inline-grid;grid-template-columns:repeat(2,8px);gap:3px;place-content:center;vertical-align:middle}
+.mark i{width:8px;height:8px;border-radius:50%;border:1.6px solid #163f94}.mark i.f{background:#163f94}.mark i.y{background:#ffc928;border-color:#ffc928}
 .top .crumb{opacity:.85;font-size:15px}
 .top .sp{flex:1}
 [hidden]{display:none!important}
@@ -42,7 +50,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .top .btn{background:transparent;color:var(--onBlue);border-color:rgba(255,255,255,.55)}
 .top .btn.pri{background:var(--onBlue);color:var(--blueBg);border-color:var(--onBlue)}
 .top .crumb:empty{display:none}
-@media(max-width:520px){.top{gap:8px}.top .btn{min-height:38px;padding:6px 12px;font-size:14px}}
+@media(max-width:520px){body.examing .top .bt{display:none}body.examing .top .brand{gap:0}.top{flex-wrap:nowrap}.top{gap:8px}.top .btn{min-height:38px;padding:6px 12px;font-size:14px}}
 .timer{font:500 22px/1 "IBM Plex Mono",monospace;background:rgba(255,255,255,.14);padding:8px 12px;border-radius:8px;white-space:nowrap}
 .acct{display:flex;gap:14px;align-items:center;font-size:15px}.acct a,.acct button{color:inherit;background:none;border:0;padding:6px 0;text-decoration:none;opacity:.9;cursor:pointer}.acct a:hover,.acct button:hover{opacity:1;text-decoration:underline}
 /* pewaktu (PRD §4.12 A5, A2): angka + bilah sisa waktu; ketuk untuk menyembunyikan */
@@ -122,7 +130,7 @@ textarea{width:100%;min-height:160px;border:1px solid var(--line);border-radius:
 .fb .src{display:block;color:var(--mute);font-size:14px;margin-top:6px}
 .qnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .qnav .sp{flex:1}
-.lju{position:sticky;top:12px}
+.lju{position:sticky;top:calc(var(--hdr,60px) + 16px)}
 .lju h3{margin:0 0 10px;font-size:15px}
 .bubbles{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
 .bub{height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--grey);font:500 13px "IBM Plex Mono",monospace;position:relative}
@@ -180,7 +188,7 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
 .tchip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc)}
 .typemix{display:flex;flex-wrap:wrap;gap:6px}
 /* progres & batas minimum */
-.prog{height:4px;background:var(--line);position:sticky;top:0;z-index:5}
+.prog{height:4px;background:var(--line);position:sticky;top:var(--hdr,60px);z-index:5}
 .prog>div{height:100%;background:var(--blue);width:0}
 .meter{position:relative;height:14px;border-radius:8px;background:var(--grey);margin:28px 0 8px}
 .meter .fill{height:100%;border-radius:8px;background:var(--green)}
@@ -210,6 +218,7 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
  .course:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,30,60,.08)}
 }
 /* mode gelap: @media alih-alih light-dark() agar jalan di browser lama */
+@media (prefers-color-scheme: dark){.top{background:rgba(31,58,128,.92)}}
 @media (prefers-color-scheme: dark){:root{--bg:#0f1522;--card:#172033;--ink:#e7ecf5;--mute:#9aa6bd;--line:#2a3550;--blue:#7ea6ff;--blueBg:#2b4fa8;--green:#4cc58a;--greenBg:#173a2a;--red:#ff8a80;--redBg:#3d1d1b;--yellowBg:#3a3214;--grey:#26304a}
 .t-single{--tc:#aaa4ff;--tb:#24224a}.t-multiple{--tc:#c39bff;--tb:#2e2148}.t-combo{--tc:#5fd6cf;--tb:#15363a}.t-cause{--tc:#e2b98a;--tb:#352a1d}.t-analysis{--tc:#8cc8e0;--tb:#16303c}.t-essay{--tc:#b8c3d9;--tb:#262f42}.tbadge{color:#10151f}.verdict.mid,.verdict.low{color:#ffd666}
 }
@@ -332,7 +341,7 @@ body.examing .acct .bell{display:none}
  .lead{font-size:15px;margin-bottom:16px}
  .card{padding:16px;border-radius:14px}
  .note,.meta{font-size:13.5px}
- .top{padding:8px 14px;min-height:56px}
+ .top{padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));min-height:56px}
  .top .brand{font-size:17px}
  /* kartu soal: fokus ke teks soal & pilihan */
  .qcard.enter,.qcard.enter.back{animation-name:fadeIn}
@@ -370,7 +379,7 @@ body.examing .acct .bell{display:none}
 </head>
 <body>
 <header class="top">
-  <button class="brand" id="home">UO Simulator</button>
+  <button class="brand" id="home" aria-label="UO Simulator, ke beranda"><span class="mark" aria-hidden="true"><i class="f"></i><i></i><i></i><i class="y"></i></span><span class="bt">UO Simulator</span></button>
   <span class="crumb" id="crumb"></span>
   <span class="sp"></span>
   <a class="btn" id="navLogin" hidden>Masuk</a>
@@ -974,6 +983,9 @@ if(API){const n=$('#acct');n.hidden=false;const L2=API.links||{};
   n.innerHTML=`${L2.notices?`<a class="bell" id="bell" href="${esc(L2.notices)}"></a>`:''}<details class="menu"><summary aria-label="Menu akun"><span class="av">${esc(nm.trim().charAt(0).toUpperCase())}</span><span class="nm">${esc(nm)}</span></summary><div class="dd">${L2.courses?`<a href="${esc(L2.courses)}">Pilih mata kuliah</a>`:''}${L2.profile?`<a href="${esc(L2.profile)}">Profil</a>`:''}${L2.notifSettings?`<a href="${esc(L2.notifSettings)}">Pengaturan pemberitahuan</a>`:''}${L2.password?`<a href="${esc(L2.password)}">Ganti kata sandi</a>`:''}${L2.invite?`<a href="${esc(L2.invite)}">Undang teman</a>`:''}${L2.contribute?`<a href="${esc(L2.contribute)}">Kontribusi soal</a>`:''}${L2.admin?`<a href="${esc(L2.admin)}">Panel admin</a>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}</div></details>`;
   NT.paint();const m=n.querySelector('.menu');document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))m.open=false})}
 
+{const top=document.querySelector('.top'),root=document.documentElement;let tk=0;
+  const sc=()=>{tk=0;document.body.classList.toggle('scrolled',scrollY>4)};addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(sc)},{passive:true});sc();
+  const hh=()=>root.style.setProperty('--hdr',top.offsetHeight+'px');hh();if(window.ResizeObserver)new ResizeObserver(hh).observe(top);else addEventListener('resize',hh)}
 /* ---------- mulai ---------- */
 /* Laporkan error ke server (mode server) supaya penyebab kegagalan di perangkat pengguna bisa dilacak. */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-notice]');if(!b||!API||!API.links.notices)return;const id=b.dataset.notice;S.notices=(S.notices||[]).filter(n=>n.id!==id);b.closest('.banner').remove();S.unread=Math.max(0,(S.unread||0)-1);NT.paint();
