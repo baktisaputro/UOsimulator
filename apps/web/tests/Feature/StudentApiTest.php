@@ -26,9 +26,11 @@ class StudentApiTest extends TestCase
         preg_match('/window\.UO_PUBLIC=(\{.*?\})<\/script>/', $html, $m);
         $cfg = json_decode($m[1], true);
         $ekma = Course::where('code', 'EKMA4483')->first();
-        $c = collect($cfg['courses'])->firstWhere('code', 'EKMA4483');
-        $this->assertSame($ekma->questions()->where('type', '!=', 'essay')->count(), $c['obj']);
-        $this->assertSame(['code', 'libCode', 'name', 'n', 'minutes', 'obj', 'es'], array_keys($c));
+        // PRD §4.14: <= 12 MK → semua baris ringkas disisipkan langsung, tanpa indeks terpisah.
+        $c = collect($cfg['all'])->firstWhere(0, 'EKMA4483');
+        $this->assertSame(['EKMA4483', $ekma->name, 1], array_slice($c, 0, 3));
+        $this->assertNull($cfg['idx']);
+        $this->assertSame(Course::count(), $cfg['total']);
         $q = $ekma->questions()->where('type', 'single')->first();
         $this->assertStringNotContainsString(json_encode($q->body['exp'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE), $m[1]);
 
@@ -178,5 +180,49 @@ class StudentApiTest extends TestCase
             $this->post('/masuk', ['email' => 'tidak@ada.id', 'password' => 'salah'])->assertStatus(302);
         }
         $this->post('/masuk', ['email' => 'tidak@ada.id', 'password' => 'salah'])->assertStatus(429);
+    }
+
+    public function test_beranda_banyak_mk_memakai_indeks_berversi_tanpa_isi_soal(): void
+    {
+        foreach (range(1, 12) as $i) {
+            Course::create(['code' => 'TST'.(1000 + $i), 'name' => "Mata Kuliah Uji $i"]);
+        }
+        \Illuminate\Support\Facades\Cache::flush();
+        preg_match('/window\.UO_PUBLIC=(\{.*?\})<\/script>/', $this->get('/')->getContent(), $m);
+        $cfg = json_decode($m[1], true);
+        $this->assertNull($cfg['all']);
+        $this->assertLessThanOrEqual(5, count($cfg['recent']));
+        $this->assertNotEmpty($cfg['programs']);
+        $this->assertStringContainsString('/mk-indeks.json?v=', $cfg['idx']);
+
+        $r = $this->get($cfg['idx'])->assertOk()->assertHeader('Cache-Control', 'immutable, max-age=31536000, public');
+        $this->assertCount(Course::count(), $r->json('c'));
+        $q = Course::where('code', 'EKMA4483')->first()->questions()->first();
+        $this->assertStringNotContainsString(mb_substr($q->body['q'] ?? $q->body['stmt'], 0, 30), $r->getContent());
+        $this->get($cfg['idx'], ['If-None-Match' => $r->headers->get('ETag')])->assertStatus(304);
+        $this->assertStringContainsString('must-revalidate', $this->get('/mk-indeks.json?v=lama')->headers->get('Cache-Control'));
+    }
+
+    public function test_pencarian_tanpa_hasil_dicatat_agregat_tanpa_identitas(): void
+    {
+        $this->postJson('/cari-kosong', ['q' => '  Kalkulus   LANJUT!! '])->assertNoContent();
+        $this->postJson('/cari-kosong', ['q' => 'kalkulus lanjut'])->assertNoContent();
+        $this->postJson('/cari-kosong', ['q' => 'ab'])->assertNoContent();
+        $this->postJson('/cari-kosong', ['q' => str_repeat('x', 300)])->assertNoContent();
+        $rows = \Illuminate\Support\Facades\DB::table('search_misses')->orderBy('id')->get();
+        $this->assertSame(['kalkulus lanjut', str_repeat('x', 40)], $rows->pluck('term')->all());
+        $this->assertSame(2, (int) $rows[0]->hits);
+        $this->assertSame(['id', 'term', 'hits', 'last_at'], \Illuminate\Support\Facades\Schema::getColumnListing('search_misses'));
+    }
+
+    public function test_minta_ditambahkan_dari_beranda_tercatat_setelah_memilih_prodi(): void
+    {
+        $c = Course::create(['code' => 'BARU1234', 'name' => 'MK Belum Ada Soal']);
+        $this->get('/daftar?mk=BARU1234')->assertSee('belum tersedia');
+        $this->post('/daftar', ['name' => 'Peminta', 'email' => 'minta@contoh.id', 'password' => 'rahasia123', 'password_confirmation' => 'rahasia123', 'accept_tos' => '1', 'mk' => 'BARU1234'])->assertRedirect('/profil');
+        $p = \App\Models\Program::first();
+        $this->post('/profil', ['program_id' => $p->id, 'semester' => 3])->assertRedirect('/mata-kuliah');
+        $this->assertDatabaseHas('course_requests', ['course_id' => $c->id, 'program_id' => $p->id]);
+        $this->assertSame(0, \App\Models\CourseRequest::where('course_id', Course::where('code', 'EKMA4483')->value('id'))->count());
     }
 }

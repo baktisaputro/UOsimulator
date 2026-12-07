@@ -35,7 +35,9 @@ class Supply extends Page
     {
         $rows = Opportunities::supply()->sortBy([fn ($a, $b) => $b->gap <=> $a->gap, fn ($a, $b) => $b->requests <=> $a->requests])->values();
 
-        return ['rows' => $rows, 'programs' => Opportunities::programsWithoutBank(), 'threshold' => Opportunities::threshold()];
+        $misses = \Illuminate\Support\Facades\DB::table('search_misses')->where('last_at', '>=', now()->subDays(30))->orderByDesc('hits')->limit(20)->get();
+
+        return ['rows' => $rows, 'programs' => Opportunities::programsWithoutBank(), 'threshold' => Opportunities::threshold(), 'misses' => $misses];
     }
 
     protected function getHeaderActions(): array

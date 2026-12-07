@@ -35,6 +35,12 @@ class ProfileController extends Controller
             $user->forceFill(['program_id' => $data['program_id'] ?? null, 'semester' => $data['semester'] ?? null, 'profiled_at' => now()])->save();
         }
 
+        // PRD §4.14 C4: MK yang dipilih tamu lewat "Minta ditambahkan" (bank soal belum ada) dicatat sebagai permintaan.
+        if ($onboarding && $user->program) {
+            $user->courses()->whereDoesntHave('questions', fn ($q) => $q->where('status', \App\Models\Question::PUBLISHED))->get()
+                ->each(fn ($c) => \App\Models\CourseRequest::record($user, $user->program, $c));
+        }
+
         return $onboarding
             ? redirect('/mata-kuliah')
             : redirect('/mata-kuliah')->with('status', 'Profil diperbarui. Urutan rekomendasi menyesuaikan.');

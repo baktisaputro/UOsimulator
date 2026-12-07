@@ -45,7 +45,9 @@ class AuthController extends Controller
     {
         $mk = Course::where('is_active', true)->where('code', (string) $request->query('mk'))->first();
 
-        return view('auth.register', ['mk' => $mk]);
+        $ready = $mk && $mk->questions()->where('status', \App\Models\Question::PUBLISHED)->exists();
+
+        return view('auth.register', ['mk' => $mk, 'mkReady' => $ready]);
     }
 
     public function register(Request $request)
