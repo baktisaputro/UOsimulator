@@ -18,6 +18,7 @@ class ProfileController extends Controller
             'user' => $request->user(),
             'programs' => Program::where('is_active', true)->orderBy('faculty')->orderBy('name')->get()->groupBy(fn ($p) => $p->faculty ?: 'Lainnya'),
             'onboarding' => ! $request->user()->profiled_at,
+            ...ReferralController::profileInfo($request->user()),
         ]);
     }
 

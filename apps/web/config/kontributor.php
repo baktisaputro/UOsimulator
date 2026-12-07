@@ -4,7 +4,7 @@
 return [
     // Naikkan versi setiap kali isi teks berubah. Perjanjian versi baru wajib disetujui ulang sebelum
     // kontributor mengajukan soal atau mengunduh ekstensi.
-    'tos_version' => '2026-12-07',
+    'tos_version' => '2026-12-08',
     'agreement_version' => '2026-12-07',
 
     // Sumbernya docs/ di root repo; deploy/build.sh menyalinnya ke resources/kontributor/ (lihat App\Support\Contributor::doc).

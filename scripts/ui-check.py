@@ -66,6 +66,8 @@ with sync_playwright() as pw:
             p.goto(BASE + '/mata-kuliah'); check(p, 'mata-kuliah', tag)
             p.goto(BASE + '/pemberitahuan'); check(p, 'pemberitahuan', tag)
             p.goto(BASE + '/pengaturan/notifikasi'); check(p, 'pengaturan-notifikasi', tag)
+            p.goto(BASE + '/undang'); check(p, 'undang', tag)
+            p.goto(BASE + '/profil'); check(p, 'profil', tag)
             p.goto(BASE + '/'); p.wait_for_selector('[data-start]'); p.click('[data-start="EKMA4483"]'); p.wait_for_selector('#go'); check(p, 'pengaturan', tag)
             p.locator('[data-mode="ujian"]').click(); p.fill('#n', '5'); p.dispatch_event('#n', 'input'); p.click('#go'); p.wait_for_selector('.qcard')
             if p.locator('.opt').count(): p.locator('.opt').first.click()
@@ -77,7 +79,7 @@ with sync_playwright() as pw:
             tag = f'laptop-{scheme}'
             ctx = b.new_context(viewport={'width': 1280, 'height': 800}, color_scheme=scheme); p = ctx.new_page(); watch(p, tag)
             p.goto(BASE + '/masuk'); p.fill('[name=email]', ADMIN[0]); p.fill('[name=password]', ADMIN[1]); p.click('button.btn'); p.wait_for_load_state('networkidle')
-            for path, name in (('/admin', 'admin-dasbor'), ('/admin/questions', 'admin-bank-soal'), ('/admin/courses', 'admin-mk'), ('/admin/pengumuman', 'admin-pengumuman'), ('/admin/pengumuman/create', 'admin-pengumuman-baru')):
+            for path, name in (('/admin', 'admin-dasbor'), ('/admin/questions', 'admin-bank-soal'), ('/admin/courses', 'admin-mk'), ('/admin/pengumuman', 'admin-pengumuman'), ('/admin/pengumuman/create', 'admin-pengumuman-baru'), ('/admin/afiliasi-kode', 'admin-afiliasi-kode'), ('/admin/afiliasi-atribusi', 'admin-afiliasi-atribusi')):
                 p.goto(BASE + path); p.wait_for_load_state('networkidle'); check(p, name, tag)
             ctx.close()
     b.close()

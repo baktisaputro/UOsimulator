@@ -1,6 +1,6 @@
 # Syarat & Ketentuan UO Simulator
 
-Versi 2026-12-07. Dengan mendaftar, Anda menyetujui syarat berikut.
+Versi 2026-12-08. Dengan mendaftar, Anda menyetujui syarat berikut.
 
 ## 1. Tentang layanan
 
@@ -26,10 +26,17 @@ Versi 2026-12-07. Dengan mendaftar, Anda menyetujui syarat berikut.
 - Data tidak dijual atau dibagikan kepada pihak lain. Pemrosesan mengikuti UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.
 - Anda bisa meminta akun dan data Anda dihapus dengan menghubungi admin.
 
-## 5. Kontributor
+## 5. Kode undangan
+
+- Anda bisa mengundang orang lain dengan kode atau tautan undangan. Saat seseorang mendaftar dengan kode Anda, kami mencatat bahwa akunnya bergabung lewat undangan Anda. Satu akun hanya punya satu pengundang, dan catatan ini tidak bisa diubah sendiri.
+- Yang tercatat hanya hubungan undangan. Pengundang hanya melihat jumlah teman yang mendaftar, bukan identitas atau riwayat latihan mereka. Kami tidak memakai pelacak pihak ketiga, dan alamat IP tidak disimpan untuk keperluan ini.
+- Saat ini undangan tidak memberi hadiah atau keuntungan. Bila kelak ada manfaat bagi pengundang atau yang diundang, ketentuannya kami umumkan lebih dulu.
+- Dilarang membagikan kode dengan janji bocoran soal atau hasil ujian, atau dengan menyebut UO Simulator sebagai layanan resmi UT. Kami dapat menonaktifkan kode atau membatalkan atribusi yang disalahgunakan.
+
+## 6. Kontributor
 
 Bila Anda mendaftar sebagai kontributor soal, **Perjanjian Kontributor** berlaku sebagai tambahan atas syarat ini.
 
-## 6. Perubahan
+## 7. Perubahan
 
 Syarat ini dapat diperbarui. Versi baru diumumkan di aplikasi, dan untuk perubahan penting Anda akan diminta menyetujuinya kembali.

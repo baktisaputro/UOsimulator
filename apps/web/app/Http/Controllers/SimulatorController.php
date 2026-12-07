@@ -37,6 +37,7 @@ class SimulatorController extends Controller
                 'contribute' => url('/kontribusi'),
                 'notices' => url('/pemberitahuan'),
                 'notifSettings' => url('/pengaturan/notifikasi'),
+                'invite' => url('/undang'),
                 'admin' => $user->isAuthor() ? url('/admin') : null,
                 'logout' => url('/keluar'),
             ]),

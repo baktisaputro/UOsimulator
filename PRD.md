@@ -444,7 +444,19 @@ Spesifikasi awal: yang dibangun sekarang hanya **perolehan dan pencatatan poin**
 
 ### 4.8 Afiliasi & Atribusi Undangan — fondasi (belum dibangun)
 
-**Status:** belum dibangun; spesifikasi untuk agent Mobimku. Yang dibangun sekarang hanya **kode undangan dan hubungan pengundang ↔ akun yang diundang**. Trial untuk penerima, imbalan untuk pengundang, dan sistem pembelian belum diputuskan dan dibahas terpisah (roadmap (K)). Skemanya sengaja netral agar bagian itu bisa ditambahkan atau diubah tanpa membongkar fondasi ini.
+**Status (7 Des 2026):** fondasi **sudah dibangun** (PR feat/afiliasi), dan tetap hanya atribusi tanpa imbalan. Yang tersedia:
+- Kode personal `UO-XXXXXX` yang dibuat saat halaman `/undang` pertama dibuka, dan kode kampanye `K-XXXXXXXX` yang dibuat admin.
+- Atribusi lewat `/r/KODE` atau `/daftar?ref=` (sesi first-party), lewat kolom "Kode undangan (opsional)" di pendaftaran, dan lewat profil (sekali, dalam jendela waktu tertentu).
+- Lekatkan atau pindahkan pengundang oleh admin, dengan alasan wajib.
+- Penolakan untuk undangan diri sendiri dan siklus.
+- Kode yang tidak berlaku tidak menggagalkan pendaftaran.
+- *Manajemen → Afiliasi: Kode* (laporan pendaftar, terverifikasi, dan aktif minimal 1 sesi; nonaktifkan; CSV; tanda kecurigaan) dan *Afiliasi: Atribusi* (filter, batalkan dengan alasan, CSV). Semua aksi tercatat di audit log.
+- Notifikasi "Teman Anda mendaftar" lewat `Notifier`.
+- S&K §5 "Kode undangan", dengan versi naik ke 2026-12-08. Versi ini dicatat untuk pendaftar baru tanpa memaksa pengguna lama menyetujui ulang, karena tidak ada kewajiban baru, dan perubahannya diumumkan lewat pengumuman 30 hari.
+
+Nilai bawaan di `config/afiliasi.php`: sesi 7 hari, jendela profil 7 hari, ambang kecurigaan 10 per jam. Semua pengguna boleh mengundang, kode personal tidak bisa dikustomisasi, dan "aktif" berarti minimal 1 sesi.
+
+**Catatan awal:** Yang dibangun sekarang hanya **kode undangan dan hubungan pengundang ↔ akun yang diundang**. Trial untuk penerima, imbalan untuk pengundang, dan sistem pembelian belum diputuskan dan dibahas terpisah (roadmap (K)). Skemanya sengaja netral agar bagian itu bisa ditambahkan atau diubah tanpa membongkar fondasi ini.
 
 **Tujuan:** untuk keperluan pemasaran, setiap akun bisa mengundang orang lain lewat kode atau tautan, dan sistem mencatat dengan rapi siapa yang mengundang siapa, dari kode apa, dan dari kampanye mana. Admin bisa melihat dan mengelola datanya.
 
@@ -1030,7 +1042,7 @@ Status per 2026-12-07:
 - **(G) Poin kontribusi — fondasi** — *selesai* (§4.6; bonus dan papan peringkat belum): buku besar poin yang hanya ditambah, aturan perolehan dan penarikan, tampilan saldo kontributor, laporan admin. Dikerjakan bersama atau segera setelah (F), karena poin hanya timbul dari soal kontributor yang terbit.
 - **(H) Penukaran poin** — *ditunda* sampai model langganan (bulanan atau top-up) dan batas biaya diputuskan, serta syarat poin dan kredit ditinjau ringan. Hanya penukaran internal (kredit akun, masa langganan); tidak ada hadiah tunai, barang, atau voucher pihak ketiga. Rancangan datanya sudah disiapkan di §4.6 agar (G) tidak perlu diubah.
 - **(I) Ekstensi untuk kontributor** — *belum dikerjakan* (spesifikasi di §4.7). **Tahap 1** (tab Kontribusi dan Bantuan, kartu langkah berikut, cek pembaruan lewat `versi.json`, aksesibilitas, panduan mulai cepat, kesiapan store) tidak butuh izin baru dan bisa langsung dikerjakan. **Tahap 2** (ringkasan akun hanya-baca) menunggu prototipe cookie sesi dan dibatalkan bila butuh token tersimpan. Listing Chrome Web Store (Private) ditunda sampai berkas kesiapan siap dan akun pengembang tersedia.
-- **(J) Afiliasi & atribusi undangan — fondasi** — *belum dikerjakan* (spesifikasi di §4.8): kode personal dan kampanye, tautan undangan, pelekatan pengundang ↔ akun yang diundang, halaman Undang teman, laporan dan pengelolaan di admin. Tidak bergantung pada pembayaran dan bisa langsung dikerjakan.
+- **(J) Afiliasi & atribusi undangan — fondasi** — *selesai 7 Des 2026 (lihat status §4.8)* (spesifikasi di §4.8): kode personal dan kampanye, tautan undangan, pelekatan pengundang ↔ akun yang diundang, halaman Undang teman, laporan dan pengelolaan di admin. Tidak bergantung pada pembayaran dan bisa langsung dikerjakan.
 - **(K) Manfaat afiliasi** — *ditunda*: trial untuk penerima kode dan imbalan untuk pengundang saat pengguna yang diundang membeli langganan atau kredit. Bergantung pada batas fitur gratis dan berbayar, model langganan atau top-up, dan sistem pembayaran (H). Imbalan tetap hanya internal (kredit akun atau masa langganan). Aturan dan angkanya masih bisa berubah dan diputuskan terpisah.
 - **(L) Berbagi akun & keamanan akun, tahap awal** — *belum dikerjakan* (spesifikasi di §4.9). Berbagi akun mahasiswa ditoleransi, tidak ditegakkan, dan akun yang ditandai hanya menerima pesan ramah. **Bisa langsung:** sesi aktif per perangkat (memperbaiki penimpaan ujian yang berjalan), label "akun aktif", dan keamanan akun dasar (2FA admin dan penyusun, ganti password mencabut sesi lain). **Setelah (J) dan (M):** ajakan "Belajar bersama?" dan pesan untuk akun yang ditandai berbagi (B2) yang mengarah ke afiliasi, dengan teks manfaat dari konfigurasi sampai (K) diputuskan. **Ditunda:** opsi penegakan (batas perangkat, verifikasi perangkat baru lewat email, laporan akun dipakai bersama), dengan pemicu di §4.9.
 - **(M) Sistem notifikasi** — *bagian dalam aplikasi selesai 7 Des 2026 (lihat status §4.10); email menunggu SMTP.* Catatan awal: *belum dikerjakan sebagai sistem umum* (spesifikasi di §4.10; fondasi sebagian ada: tabel `notifications`, `UserNotice`, notifikasi admin Filament). **Bagian dalam aplikasi bisa langsung dikerjakan** (layanan `Notifier`, lonceng, halaman `/pemberitahuan`, preferensi, pengumuman admin, notifikasi di simulator) dan menjadi prasyarat pesan akun berbagi (§4.9 B2), ajakan afiliasi, dan "bank soal tersedia" (§4.5). **Email menunggu SMTP produksi.**
