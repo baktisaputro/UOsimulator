@@ -182,6 +182,19 @@ class StudentApiTest extends TestCase
         $this->post('/masuk', ['email' => 'tidak@ada.id', 'password' => 'salah'])->assertStatus(429);
     }
 
+    public function test_beranda_tamu_dirender_di_server_tanpa_simulator(): void
+    {
+        $html = $this->get('/')->assertOk()->assertHeader('Cache-Control', 'no-store, private')->getContent();
+        // Isi utama ada di HTML pertama: judul, kolom cari, dan baris MK beserta tautan daftar.
+        $this->assertStringContainsString('<h1>Latihan UAS untuk mata kuliah UT Anda</h1>', $html);
+        $this->assertStringContainsString('id="q"', $html);
+        $this->assertStringContainsString('/daftar?mk=EKMA4483', $html);
+        // Halaman ringan: tanpa mesin simulator dan tanpa teks "Memuat bank soal".
+        $this->assertStringNotContainsString('Memuat bank soal', $html);
+        $this->assertStringNotContainsString('function vExam', $html);
+        $this->assertLessThan(40 * 1024, strlen($html));
+    }
+
     public function test_beranda_banyak_mk_memakai_indeks_berversi_tanpa_isi_soal(): void
     {
         foreach (range(1, 12) as $i) {

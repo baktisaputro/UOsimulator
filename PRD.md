@@ -940,7 +940,18 @@ Pemeriksaan otomatis menangkap sebagian masalah saja. Uji keterpahaman dengan ma
 
 ### 4.14 Beranda Publik (Rombak)
 
-**Status:** spesifikasi, belum dikerjakan (roadmap (Q)). Beranda publik adalah halaman tamu di simulator (`apps/uo-simulator/index.html`, fungsi `vLanding`). Rombak ini mengikuti §4.11 (bahasa, warna, simbol), §4.12 (kenyamanan), dan §4.13 (perkakas).
+**Status (7 Des 2026):** tahap 1 dan rombak visual sudah dibangun. Beranda tamu sekarang halaman Blade tersendiri (`apps/web/resources/views/beranda.blade.php`), dirender di server dan berukuran sekitar 30 KB (sekitar 9 KB setelah gzip). Sebelumnya beranda tamu adalah simulator 104 KB dalam mode tamu yang menampilkan "Memuat bank soal…" sampai seluruh berkas terunduh.
+
+Rombak visualnya, atas masukan pemilik produk bahwa tampilan terlalu sederhana:
+- pita biru dengan kolom cari besar dan tiga catatan kepercayaan berikon;
+- kartu MK;
+- tangkapan layar asli layar simulasi dan halaman hasil, dibuat oleh `scripts/beranda-shots.py` dan dimuat lazy;
+- mode latihan berikon;
+- ajakan daftar di akhir halaman.
+
+Untuk pengguna yang sudah login, bank soal di latar diunduh hanya saat browser menganggur, dan tidak sama sekali di mode hemat data atau 2G.
+
+`vLanding` di simulator tetap dipakai untuk mode mandiri. Beranda tamu (`apps/web`) tidak lagi memakainya. Rombak ini mengikuti §4.11 (bahasa, warna, simbol), §4.12 (kenyamanan), dan §4.13 (perkakas).
 
 **Tujuan satu kalimat:** mahasiswa yang datang menemukan mata kuliah (MK) miliknya dalam beberapa detik dan memulai satu simulasi. Halaman ini bukan brosur produk.
 

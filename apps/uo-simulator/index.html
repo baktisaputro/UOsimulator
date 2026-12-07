@@ -379,7 +379,7 @@ body.examing .acct .bell{display:none}
   <nav class="acct" id="acct" hidden></nav>
 </header>
 <div class="prog" id="prog" hidden><div></div></div>
-<main id="app"><p class="lead">Memuat bank soal…</p></main>
+<main id="app"><p class="lead">Menyiapkan beranda…</p></main>
 <dialog id="dlg"></dialog>
 <script>
 /* Penjaga: bila setelah 35 dtk halaman masih "Memuat…" (skrip utama gagal jalan atau jaringan macet), beri jalan keluar. */
@@ -527,7 +527,12 @@ function ensureBank(code){if(bank(code))return Promise.resolve(bank(code));if(!A
   return bankReq[code]=api('GET',path,null,25000).catch(e=>{if(e.message==='sesi berakhir')throw e;return api('GET',path,null,40000)})
     .then(b=>{S.banks[code]=b;return b},e=>{delete bankReq[code];throw e})}
 let homeT=null;
-function preloadBanks(){if(!API)return;const all=[];for(const c of S.courses)if(c.v&&!bank(c.code))all.push(ensureBank(c.code).then(()=>{
+/* Bank soal diunduh di latar hanya saat browser menganggur, dan tidak sama sekali di mode hemat data atau 2G:
+   beranda tampil dulu; bank MK yang dipilih tetap diambil saat dibutuhkan (needBank/ensureBank). */
+function preloadBanks(){if(!API)return;const cn=navigator.connection;
+  if(cn&&(cn.saveData||/2g/.test(cn.effectiveType||''))){if(window.__uoFont)window.__uoFont();return}
+  if('requestIdleCallback' in window)requestIdleCallback(preloadNow,{timeout:5000});else setTimeout(preloadNow,2000)}
+function preloadNow(){const all=[];for(const c of S.courses)if(c.v&&!bank(c.code))all.push(ensureBank(c.code).then(()=>{
   /* Lengkapi kartu beranda (cakupan soal, remedial) setelah bank tiba, tanpa mengganggu yang sedang diketik. */
   clearTimeout(homeT);homeT=setTimeout(()=>{if(S.route.v==='home'&&!(document.activeElement&&document.activeElement.id==='tgt'))vHome()},150)}).catch(()=>{}));
   /* Font paling akhir: kosmetik, jangan berebut bandwidth dengan bank soal. */
@@ -976,8 +981,8 @@ function reportError(where,e){if(!API)return;try{fetch(API.api+'/client-log',{me
 window.addEventListener('error',ev=>reportError('window',ev.error||ev.message));
 window.addEventListener('unhandledrejection',ev=>reportError('promise',ev.reason));
 function loadMsg(t){const l=app.querySelector('.lead');if(l)l.innerHTML=esc(t)+'<br><button class="btn" id="reload" style="margin-top:12px">Muat ulang</button>';const b=$('#reload');if(b)b.onclick=()=>location.reload()}
-async function boot(){app.setAttribute('data-wait','1');app.innerHTML='<p class="lead">Memuat bank soal…</p>';
-  const slow=setTimeout(()=>loadMsg('Masih memuat bank soal… koneksi tampaknya lambat.'),8000);
+async function boot(){app.setAttribute('data-wait','1');app.innerHTML='<p class="lead">Menyiapkan beranda…</p>';
+  const slow=setTimeout(()=>loadMsg('Masih menyiapkan beranda… koneksi tampaknya lambat.'),8000);
   try{await loadData();clearTimeout(slow);window.__uoBooted=true;
     /* Mode server (Laravel) berarti pengguna sudah login di hulu, jadi tidak perlu landing page.
        Mode artifact/anonim: pengunjung baru lihat landing dulu; yang sudah pernah pakai (ada histori/sesi lokal) langsung ke dashboard. */
