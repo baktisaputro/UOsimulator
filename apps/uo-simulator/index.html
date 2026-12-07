@@ -133,7 +133,8 @@ textarea{width:100%;min-height:160px;border:1px solid var(--line);border-radius:
 .lju{position:sticky;top:calc(var(--hdr,60px) + 16px)}
 .lju h3{margin:0 0 10px;font-size:15px}
 .bubbles{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
-.bub{height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--grey);font:500 13px "IBM Plex Mono",monospace;position:relative}
+/* lingkaran tetap bulat: lebar = tinggi, rata tengah di kolom (kolom 1fr bisa lebih lebar dari 40 px) */
+.bub{width:40px;height:40px;justify-self:center;padding:0;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--grey);font:500 13px "IBM Plex Mono",monospace;position:relative}
 .bub.ans{background:var(--green);border-color:var(--green);color:#fff}
 .bub.flag{box-shadow:0 0 0 3px var(--yellow)}
 .bub.ans::after,.lg.ans::after{content:"✓";position:absolute;right:-3px;bottom:-4px;font:700 10px/14px system-ui,sans-serif;width:15px;height:15px;border-radius:50%;background:var(--card);color:var(--green);border:1px solid var(--green)}
@@ -366,7 +367,7 @@ body.examing .acct .bell{display:none}
  body.examing main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
  html:has(body.examing){scroll-padding-bottom:96px}
  .lju h3{font-size:15px}.counts{font-size:13.5px}
- .bubbles{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}.bub{height:44px}
+ .bubbles{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}.bub{width:44px;height:44px}
  /* hasil & beranda */
  .score{padding:18px}.score .n{font-size:64px}
  .tri b{font-size:20px}
