@@ -177,6 +177,7 @@ Jika semester tidak diisi, lewati tingkat 2–3 dan tampilkan MK program studi d
 | Email kontak | Ya | Diketik ulang sebagai konfirmasi dan harus sama persis dengan email akun yang sudah terverifikasi |
 | Nomor WhatsApp | Tidak | Format Indonesia dinormalisasi (+62). Hanya untuk dihubungi admin soal permohonan dan kontribusi, tidak ditampilkan ke pengguna lain |
 | MK yang ingin dikontribusikan | Tidak | Multi-pilih dari katalog. Menjadi usulan awal cakupan bagi admin |
+| Izin dihubungi lagi | Tidak | Centang opsional, tidak dicentang secara bawaan: "Boleh hubungi saya lagi bila platform butuh kontributor untuk program studi atau MK saya". Menentukan apakah kontak disimpan setelah keputusan (lihat langkah 10) |
 | Persetujuan Syarat & Ketentuan | Ya | Centang (versi tercatat) |
 | Persetujuan Perjanjian Kontributor | Ya | Centang terpisah. Teks lengkap tampil dan harus bisa dibaca sebelum bisa dicentang |
 
@@ -194,10 +195,11 @@ Tidak ada NIM, kata sandi UT, atau data akun UT di formulir ini (§5).
    - **Data pribadi.** Nama dan kontak diproses hanya untuk verifikasi permohonan dan komunikasi soal kontribusi (UU PDP No. 27/2022), tidak dijual atau dibagikan.
    - **Independen.** Platform ini bukan layanan resmi UT dan tidak berafiliasi dengan UT.
 5. **Notifikasi ke admin** saat permohonan masuk: (a) badge angka di menu *Manajemen → Permohonan Kontributor*, memakai pola yang sama dengan badge "Perlu ditinjau" di Bank Soal, (b) widget "Permohonan kontributor menunggu" di dasbor, (c) notifikasi database Filament (ikon lonceng) ke semua admin, (d) email ke admin sebagai opsi konfigurasi, nonaktif secara bawaan.
-6. **Keputusan admin** di halaman detail permohonan yang menampilkan semua isian: **Setujui** (wajib menetapkan cakupan MK, diisikan dari usulan pemohon) atau **Tolak** (catatan wajib). Keduanya tercatat di audit log (pelaku, waktu, keputusan).
-7. **Setelah keputusan.** Pemohon melihat statusnya di `/kontribusi` (menunggu, disetujui, ditolak dengan catatan) dan diberi tahu lewat notifikasi di aplikasi dan email. Disetujui: pengguna mendapat peran `penyusun`, hak mengajukan soal untuk MK dalam cakupan, dan akses ke halaman Ekstensi & Panduan. Ditolak: peran tidak berubah dan pemohon boleh mengajukan ulang (isian terisi dari permohonan sebelumnya). Hanya satu permohonan berstatus menunggu per pengguna.
+6. **Keputusan admin** di halaman detail permohonan yang menampilkan semua isian: **Setujui** (wajib menetapkan cakupan MK, diisikan dari usulan pemohon) **Tolak** (catatan wajib), atau **Daftar tunggu** (catatan opsional, untuk pemohon yang layak tetapi belum dibutuhkan saat ini, mis. MK-nya sudah tercukupi). Semua keputusan tercatat di audit log (pelaku, waktu, keputusan).
+7. **Setelah keputusan.** Pemohon melihat statusnya di `/kontribusi` (menunggu, disetujui, ditolak dengan catatan) dan diberi tahu lewat notifikasi di aplikasi dan email. Disetujui: pengguna mendapat peran `penyusun`, hak mengajukan soal untuk MK dalam cakupan, dan akses ke halaman Ekstensi & Panduan. Ditolak: peran tidak berubah dan pemohon boleh mengajukan ulang (isian terisi dari permohonan sebelumnya). Daftar tunggu: peran tidak berubah dan pemohon diberi tahu bahwa permohonannya disimpan untuk dipertimbangkan nanti. Hanya satu permohonan berstatus menunggu per pengguna.
 8. **Pencabutan.** Admin bisa mencabut peran kapan saja (status `revoked`, peran kembali `mahasiswa`). Soal yang sudah terbit tidak ikut terhapus dan atribusi penyusunnya tetap tercatat.
 9. **Versi baru perjanjian** mewajibkan kontributor menyetujui ulang sebelum bisa mengajukan soal baru atau mengunduh ekstensi.
+10. **Daftar tunggu dan kontak.** Admin bisa menyaring permohonan berstatus daftar tunggu per program studi dan MK, dan membandingkannya dengan laporan *Permintaan Bank Soal* (§4.4), untuk memilih siapa yang diundang ketika ada kebutuhan kontributor. Undangan lewat kontak yang diberikan hanya dikirim ke pemohon yang mencentang izin dihubungi lagi. Pemohon lain hanya diberi tahu di dalam aplikasi lewat akun mereka. Pemohon bisa mencabut izin kapan saja dari `/kontribusi`, dan kontaknya langsung dihapus. Kontak pemohon yang tidak memberi izin dihapus setelah masa simpan tertentu sejak keputusan (diputuskan pemilik produk). Catatan permohonan lainnya (nama, program studi, semester, status, catatan admin) tetap tersimpan untuk audit dan pencegahan pengajuan ganda. Penghapusan berjalan otomatis lewat perintah terjadwal dan tercatat di audit log.
 
 **Akses ekstensi dan panduan (hanya untuk `penyusun` dan `admin`):**
 - Halaman **Kontribusi → Ekstensi & Panduan** (`/kontribusi/ekstensi`). Mahasiswa biasa tidak melihat menunya. Bila mengakses langsung, ia diarahkan ke `/kontribusi` dengan ajakan mendaftar.
@@ -217,7 +219,7 @@ Tidak ada NIM, kata sandi UT, atau data akun UT di formulir ini (§5).
 6. **Pemecahan masalah:** reader tidak terbaca, ekstensi versi lama, halaman tidak termuat, dan cara melapor ke admin.
 
 **Data (tambahan skema `apps/web`):**
-- `contributor_applications` — `user_id`, `status` (`pending` / `approved` / `rejected` / `revoked`), `full_name`, `program_id` (nullable), `program_other` (nullable), `semester`, `contact_email`, `whatsapp` (nullable), `terms_version`, `agreement_version`, `accepted_at`, `reviewed_by`, `reviewed_at`, `review_note`, timestamp. Isian dipotret saat diajukan: mengubah profil tidak mengubah permohonan, dan sebaliknya.
+- `contributor_applications` — `user_id`, `status` (`pending` / `approved` / `rejected` / `waitlisted` / `revoked`), `full_name`, `program_id` (nullable), `program_other` (nullable), `semester`, `contact_email` (nullable setelah dihapus), `whatsapp` (nullable), `allow_recontact` (boolean, bawaan false), `recontact_consented_at` (nullable), `contact_purged_at` (nullable), `terms_version`, `agreement_version`, `accepted_at`, `reviewed_by`, `reviewed_at`, `review_note`, timestamp. Isian dipotret saat diajukan: mengubah profil tidak mengubah permohonan, dan sebaliknya.
 - `contributor_application_courses` — MK yang diusulkan pemohon (opsional).
 - `contributor_courses` — pivot pengguna ↔ MK yang disetujui untuk dikontribusikan.
 - `users.terms_accepted_version` dan `users.terms_accepted_at` — persetujuan S&K umum saat registrasi. Alamat IP tidak disimpan (minimasi data) kecuali diputuskan lain.
@@ -231,7 +233,9 @@ Tidak ada NIM, kata sandi UT, atau data akun UT di formulir ini (§5).
 - Teks Perjanjian Kontributor tampil lengkap sebelum bisa dicentang dan memuat pernyataan bahwa soal bukan bocoran soal ujian sebenarnya.
 - Satu pengguna hanya bisa punya satu permohonan berstatus menunggu.
 - Permohonan baru memunculkan badge angka di menu admin, widget di dasbor, dan notifikasi database ke semua admin.
-- Admin bisa menyetujui (dengan menetapkan cakupan MK) atau menolak (catatan wajib). Keduanya tercatat di audit log dan pemohon diberi tahu.
+- Admin bisa menyetujui (dengan menetapkan cakupan MK), menolak (catatan wajib), atau memasukkan ke daftar tunggu. Semuanya tercatat di audit log dan pemohon diberi tahu.
+- Izin dihubungi lagi tidak tercentang secara bawaan. Pemohon yang tidak mencentangnya tidak pernah menerima undangan lewat kontaknya, dan kontaknya dihapus setelah masa simpan. Pemohon yang mencentangnya bisa mencabut izin dari `/kontribusi`, dan kontaknya langsung dihapus.
+- Admin bisa menyaring daftar tunggu per program studi dan MK, dan tombol undang hanya aktif untuk pemohon yang memberi izin.
 - Persetujuan memberi peran `penyusun` dan membuka halaman Ekstensi & Panduan. Penolakan tidak mengubah peran dan pemohon boleh mengajukan ulang.
 - Versi S&K dan Perjanjian yang disetujui tersimpan. Versi baru perjanjian mewajibkan persetujuan ulang sebelum mengajukan soal atau mengunduh.
 - Data kontak pemohon (email kontak, WhatsApp) hanya terlihat admin, tidak oleh kontributor atau mahasiswa lain.
@@ -251,7 +255,7 @@ Tidak ada NIM, kata sandi UT, atau data akun UT di formulir ini (§5).
 - **Atribusi:** nama kontributor tampil di soal atau opsional.
 - **Insentif:** diputuskan arahnya di §4.6 (poin kontribusi dengan buku besar sejak awal, penukaran menyusul). Pertanyaan terbuka tersisa ada di §4.6.
 - **Distribusi:** zip dari server saja, atau juga Chrome Web Store *unlisted*.
-- **Retensi kontak:** berapa lama email kontak dan nomor WhatsApp pada permohonan yang ditolak disimpan sebelum dihapus.
+- **Masa simpan kontak:** berapa lama email kontak dan nomor WhatsApp pemohon yang tidak memberi izin dihubungi lagi disimpan sebelum dihapus, dan berapa lama izin dihubungi lagi berlaku sebelum perlu dikonfirmasi ulang.
 - **Teks hukum:** S&K umum dan Perjanjian Kontributor perlu ditulis dan ditinjau ringan sebelum formulir dibuka. Draf awal bisa disusun dari poin-poin di atas.
 - **SMTP produksi:** akun email pengirim di hosting yang dipakai untuk verifikasi dan notifikasi.
 
