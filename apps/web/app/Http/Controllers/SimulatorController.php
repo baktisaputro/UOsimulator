@@ -36,6 +36,7 @@ class SimulatorController extends Controller
                 'profile' => url('/profil'),
                 'contribute' => url('/kontribusi'),
                 'notices' => url('/pemberitahuan'),
+                'notifSettings' => url('/pengaturan/notifikasi'),
                 'admin' => $user->isAuthor() ? url('/admin') : null,
                 'logout' => url('/keluar'),
             ]),
@@ -115,8 +116,12 @@ class SimulatorController extends Controller
             // Sesi berjalan perangkat ini (lengkap) + sesi perangkat lain (ringkasan, untuk dilanjutkan/dihapus). PRD §4.9 A.
             ...$this->sessions($user, $device),
             // Pemberitahuan di aplikasi (keputusan permohonan, bank soal yang diminta sudah tersedia, dll.)
-            'notices' => $user->unreadNotifications()->where('type', \App\Notifications\UserNotice::class)->latest()->limit(3)->get()
-                ->map(fn ($n) => ['id' => $n->id, 'title' => $n->data['title'] ?? '', 'body' => $n->data['body'] ?? '', 'url' => $n->data['url'] ?? null])->values(),
+            ...(function () use ($user) {
+                $feed = collect(NotificationController::feed($user, 50))->where('read', false);
+
+                return ['unread' => $feed->count(), 'notices' => $feed->where('priority', 'penting')->take(2)
+                    ->map(fn ($n) => ['id' => $n['id'], 'title' => $n['title'], 'body' => $n['body'], 'url' => $n['url']])->values()];
+            })(),
         ];
     }
 

@@ -12,6 +12,7 @@ Route::get('/', [SimulatorController::class, 'page'])->middleware('device');
 // Beranda publik (PRD §4.14): indeks MK berversi dan sinyal pencarian tanpa hasil.
 Route::get('/mk-indeks.json', [\App\Http\Controllers\CatalogController::class, 'index'])->middleware('throttle:60,1');
 Route::post('/cari-kosong', [\App\Http\Controllers\CatalogController::class, 'miss'])->middleware('throttle:20,1');
+Route::get('/berhenti-langganan/{user}/{category}', [\App\Http\Controllers\NotificationController::class, 'unsubscribe'])->name('notifikasi.berhenti')->middleware(['signed', 'throttle:20,1']);
 Route::get('/syarat', [ContributorController::class, 'doc'])->defaults('which', 'syarat');
 Route::get('/perjanjian-kontributor', [ContributorController::class, 'doc'])->defaults('which', 'perjanjian');
 
@@ -39,7 +40,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/kontribusi/ekstensi', [ContributorController::class, 'extension']);
     Route::get('/kontribusi/ekstensi/unduh/{version}', [ContributorController::class, 'download'])
         ->where('version', '[0-9][0-9A-Za-z.\-]*')->middleware('throttle:20,1');
-    Route::post('/pemberitahuan/{id}/baca', [ContributorController::class, 'readNotice'])->whereUuid('id');
+    // Pusat notifikasi (PRD §4.10). id: uuid notifikasi personal, atau a<angka> untuk pengumuman.
+    Route::get('/pemberitahuan', [\App\Http\Controllers\NotificationController::class, 'index']);
+    Route::post('/pemberitahuan/baca-semua', [\App\Http\Controllers\NotificationController::class, 'readAll']);
+    Route::post('/pemberitahuan/{id}/baca', [\App\Http\Controllers\NotificationController::class, 'read'])->where('id', '[0-9a-f\-]{36}|a[0-9]+');
+    Route::delete('/pemberitahuan/{id}', [\App\Http\Controllers\NotificationController::class, 'destroy'])->where('id', '[0-9a-f\-]{36}|a[0-9]+');
+    Route::get('/pengaturan/notifikasi', [\App\Http\Controllers\NotificationController::class, 'settings']);
+    Route::post('/pengaturan/notifikasi', [\App\Http\Controllers\NotificationController::class, 'saveSettings']);
 
     // Verifikasi email (aktif bila UO_VERIFY_EMAIL=true, butuh SMTP produksi)
     Route::get('/email/verifikasi', [AuthController::class, 'verifyNotice'])->name('verification.notice');
@@ -51,6 +58,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/bank/{code}', [SimulatorController::class, 'bank']);
         Route::get('/attempts/{id}', [SimulatorController::class, 'attempt']);
         Route::post('/attempts', [SimulatorController::class, 'storeAttempt'])->middleware('throttle:60,1');
+        Route::get('/pemberitahuan', [\App\Http\Controllers\NotificationController::class, 'api']);
         Route::post('/kemudahan', [SimulatorController::class, 'storeEase'])->middleware('throttle:20,1');
         Route::put('/active', [SimulatorController::class, 'putActive'])->middleware('throttle:240,1');
         Route::delete('/active', [SimulatorController::class, 'deleteActive']);

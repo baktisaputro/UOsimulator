@@ -29,5 +29,9 @@ class UiCheckSeeder extends Seeder
         ]);
         $p = Program::where('name', 'Ilmu Administrasi Bisnis')->first();
         $p?->courses()->attach($c->id, ['suggested_semester' => 5, 'is_general' => false]);
+
+        // Pengumuman penting: memeriksa banner di beranda simulator dan halaman Pemberitahuan.
+        \App\Models\Announcement::create(['title' => 'Jadwal pemeliharaan server pada akhir pekan ini untuk peningkatan kecepatan', 'body' => 'Simulator tetap bisa dipakai luring; jawaban tersinkron otomatis setelah server kembali.',
+            'url' => '/mata-kuliah', 'segment' => ['type' => 'all'], 'priority' => 'penting']);
     }
 }

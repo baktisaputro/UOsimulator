@@ -88,8 +88,7 @@ class Opportunities
         foreach ($pending->groupBy('user_id') as $rows) {
             $u = $rows->first()->user;
             if ($u) {
-                Contributor::notifyUser($u, "Bank soal {$course->code} sudah tersedia",
-                    "{$course->code} · {$course->name} kini bisa dipakai latihan. Tambahkan di halaman Mata kuliah.", '/mata-kuliah');
+                Notifier::send($u, 'bank.tersedia', ['code' => $course->code, 'name' => $course->name], dedupe: $course->code);
             }
         }
         CourseRequest::whereIn('id', $pending->pluck('id'))->update(['notified_at' => now()]);

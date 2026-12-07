@@ -19,6 +19,26 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // PRD §4.10: salin kode tipe, kunci duplikat, dan kedaluwarsa dari muatan notifikasi ke kolomnya (untuk kueri).
+        \Illuminate\Notifications\DatabaseNotification::creating(function ($n) {
+            $d = $n->data ?? [];
+            if (! empty($d['type_code'])) {
+                $n->type_code = $d['type_code'];
+                $n->dedupe_key = $d['dedupe_key'] ?? null;
+                $n->expires_at = isset($d['expires_at']) ? \Illuminate\Support\Carbon::parse($d['expires_at']) : null;
+            }
+        });
+        // Log pengiriman email (tanpa isi pesan).
+        $log = function ($e, string $status) {
+            if ($e->channel !== 'mail' || ! $e->notification instanceof \App\Notifications\UserNotice) {
+                return;
+            }
+            \Illuminate\Support\Facades\DB::table('notification_deliveries')->insert([
+                'notification_id' => $e->notification->id, 'user_id' => $e->notifiable->id ?? null, 'type_code' => $e->notification->typeCode,
+                'channel' => 'mail', 'status' => $status, 'error' => $status === 'gagal' ? mb_substr((string) (($e->data['exception'] ?? null)?->getMessage() ?? ''), 0, 255) : null, 'sent_at' => now(),
+            ]);
+        };
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Notifications\Events\NotificationSent::class, fn ($e) => $log($e, 'terkirim'));
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Notifications\Events\NotificationFailed::class, fn ($e) => $log($e, 'gagal'));
     }
 }
