@@ -473,7 +473,7 @@ Spesifikasi awal: yang dibangun sekarang hanya **perolehan dan pencatatan poin**
 
 **Tampilan pengguna:**
 - Halaman **Undang teman** (`/undang`): kode personal, tautan, tombol salin dan bagikan (WhatsApp atau salin teks), dan angka "N teman mendaftar". Penjelasan singkat tentang apa yang terjadi saat teman mendaftar, dan bahwa manfaat, bila ada, akan diumumkan lebih dulu. Tidak menjanjikan imbalan.
-- Ajakan lembut "Belajar bareng?" di dalam aplikasi (halaman hasil, beranda) mengarah ke halaman ini. Spesifikasinya ada di §4.9.
+- Ajakan lembut "Belajar bersama?" di dalam aplikasi (halaman hasil, beranda) mengarah ke halaman ini. Spesifikasinya ada di §4.9.
 - Akun yang diundang melihat di profil bahwa ia bergabung lewat undangan. Nama pengundang tidak ditampilkan. Untuk kode kampanye, yang ditampilkan hanya labelnya.
 - Syarat & Ketentuan mendapat klausul kode undangan: pengundang bisa mendapat manfaat di masa depan, dan yang dibagikan hanya hubungan undangan, bukan identitas atau riwayat latihan. Perubahan ini menaikkan versi S&K.
 
@@ -534,7 +534,7 @@ Masalah saat ini: sesi latihan yang sedang berjalan disimpan satu baris per akun
 - Migrasi: baris yang sudah ada diberi `device_id` khusus (`legacy`) dan tetap bisa dilanjutkan dari perangkat mana pun.
 - `attempts` (hasil yang sudah selesai) tidak berubah.
 
-**B. Ajakan "Belajar bareng?" yang mengarah ke afiliasi.**
+**B. Ajakan "Belajar bersama?" yang mengarah ke afiliasi.**
 - Komponen lembut yang bisa ditutup. **Tidak pernah tampil selama ujian berjalan.** Penempatan: halaman hasil, kartu kecil di beranda, dan halaman Undang teman (§4.8).
 - Isi: ajakan agar teman membuat akun sendiri lewat kode undangan pemilik akun, dengan penekanan bahwa tiap orang punya progres, riwayat, dan remedial sendiri sehingga tidak tercampur. Tombol *Bagikan* (WhatsApp atau salin tautan `/r/KODE` milik pengguna) dan *Salin teks*.
 - **Teks manfaat diambil dari konfigurasi** (`referral_benefit_copy`). Selama manfaat (K) belum aktif, teksnya netral dan tanpa janji, mis. "Teman yang mendaftar lewat tautanmu tercatat sebagai undanganmu. Manfaat untuk kalian berdua akan diumumkan." Setelah (K) aktif, teksnya menyebut manfaat dua sisi (trial untuk teman, imbalan untuk pengundang saat teman membeli) sesuai aturan (K).
@@ -604,7 +604,7 @@ Masalah saat ini: sesi latihan yang sedang berjalan disimpan satu baris per akun
 - **Kontributor:** permohonan disetujui, ditolak, atau masuk daftar tunggu; undangan dari daftar tunggu; Perjanjian versi baru perlu disetujui (§4.5); soal terbit, ditarik, atau perlu revisi; poin masuk atau dibatalkan (§4.6); versi ekstensi ditarik.
 - **Mahasiswa:** bank soal untuk MK yang diminta sudah tersedia (§4.5, penutup siklus); pengumuman platform; perubahan S&K.
 - **Afiliasi:** teman mendaftar lewat kode (§4.8), dan kelak trial atau imbalan (K).
-- **Akun berbagi:** pesan akun berbagi (§4.9 B2) dan ajakan "Belajar bareng?".
+- **Akun berbagi:** pesan akun berbagi (§4.9 B2) dan ajakan "Belajar bersama?".
 - **Admin:** permohonan kontributor baru, soal perlu ditinjau, permintaan tambahan cakupan, akun kontributor atau admin yang ditandai berbagi, tanda kecurigaan afiliasi.
 - **Keamanan (setelah SMTP):** login dari perangkat baru, ganti password.
 
@@ -668,7 +668,8 @@ Masalah saat ini: sesi latihan yang sedang berjalan disimpan satu baris per akun
 5. **Pesan galat** menjelaskan apa yang terjadi dan apa yang bisa dilakukan berikutnya, tanpa kode teknis. Detail teknis dicatat di log, bukan ditampilkan.
 6. **Penjelas satu kalimat** di bawah judul halaman, terutama di panel admin. Keadaan kosong menjelaskan langkah berikutnya, bukan hanya "Tidak ada data".
 7. **Angka dan satuan jelas.** "38 dari 50 soal", bukan hanya "76%". Tanggal berformat Indonesia (mis. 7 Des 2026), waktu dengan zona yang diberi label.
-8. **Istilah baru wajib masuk glosarium di bawah sebelum dipakai di UI.** Pull request yang menambah istilah ikut memperbarui glosarium.
+8. **Sapaan dan register formal.** Pengguna kita akademisi, jadi seluruh UI memakai sapaan **"Anda"** dan bahasa Indonesia baku yang sopan: tanpa "kamu", "lo", "gue", bahasa gaul, singkatan chat, emoji, atau seruan berlebihan. Formal tidak berarti kaku atau bertele-tele: kalimat tetap pendek, ramah, dan langsung ke inti. Formal juga tidak berarti jargon, jadi prinsip 1 tetap berlaku. Contoh: "Anda belum menyelesaikan simulasi ini. Lanjutkan?", bukan "Yuk lanjut, kamu belum selesai!". Berlaku untuk simulator, situs, panel admin, ekstensi, email, dan pemberitahuan. Ajakan "Belajar bersama?" (§4.9 B) memakai nada undangan yang sopan.
+9. **Istilah baru wajib masuk glosarium di bawah sebelum dipakai di UI.** Pull request yang menambah istilah ikut memperbarui glosarium.
 
 **B. Warna dan simbol**
 1. **Warna punya arti tetap dan konsisten:** hijau = benar, aman, atau berhasil; merah = salah, bahaya, atau kritis; kuning atau oranye = waspada atau perlu perhatian; biru = aksi utama dan informasi netral; abu-abu = nonaktif atau belum. Arti ini tidak boleh dipakai untuk hal lain.
@@ -722,6 +723,7 @@ Masalah saat ini: sesi latihan yang sedang berjalan disimpan satu baris per akun
 - Tiap halaman admin diberi penjelas satu kalimat di bawah judul.
 
 **Kriteria penerimaan (untuk pekerjaan audit):**
+- Semua teks UI memakai sapaan "Anda" dan register formal (tanpa "kamu", gaul, atau emoji).
 - Semua teks UI yang menghadap pengguna memakai istilah di glosarium. Istilah lama pada kolom "Jangan dipakai" tidak muncul.
 - Warna penanda kategori tidak memakai warna makna dan selalu disertai ikon atau teks.
 - Tidak ada informasi yang hanya disampaikan lewat warna. Kontras memenuhi AA di mode terang dan gelap.
@@ -729,8 +731,9 @@ Masalah saat ini: sesi latihan yang sedang berjalan disimpan satu baris per akun
 - Daftar periksa UX ada di templat pull request.
 - Uji keterpahaman dengan sekitar lima orang atas tugas utama (mulai simulasi, lihat hasil, daftar jadi kontributor, temukan panduan ekstensi) dilakukan, dengan mayoritas menyelesaikannya tanpa bantuan.
 
+**Keputusan:** sapaan formal "Anda" (lihat A8).
+
 **Pertanyaan terbuka (perlu diputuskan pemilik produk):**
-- Sapaan: "Anda" atau "kamu". Saat ini dokumen hukum memakai "Anda" sedangkan simulator lebih santai. Pilih satu dan terapkan di seluruh UI.
 - Nama final menu dan istilah di glosarium di atas (usulan, bisa diubah).
 - Pustaka ikon yang dipakai sebagai satu set.
 - Siapa yang memutuskan istilah baru (disarankan pemilik produk).
@@ -766,7 +769,7 @@ Status per 2026-12-07:
 - **(I) Ekstensi untuk kontributor** — *belum dikerjakan* (spesifikasi di §4.7). **Tahap 1** (tab Kontribusi dan Bantuan, kartu langkah berikut, cek pembaruan lewat `versi.json`, aksesibilitas, panduan mulai cepat, kesiapan store) tidak butuh izin baru dan bisa langsung dikerjakan. **Tahap 2** (ringkasan akun hanya-baca) menunggu prototipe cookie sesi dan dibatalkan bila butuh token tersimpan. Listing Chrome Web Store (Private) ditunda sampai berkas kesiapan siap dan akun pengembang tersedia.
 - **(J) Afiliasi & atribusi undangan — fondasi** — *belum dikerjakan* (spesifikasi di §4.8): kode personal dan kampanye, tautan undangan, pelekatan pengundang ↔ akun yang diundang, halaman Undang teman, laporan dan pengelolaan di admin. Tidak bergantung pada pembayaran dan bisa langsung dikerjakan.
 - **(K) Manfaat afiliasi** — *ditunda*: trial untuk penerima kode dan imbalan untuk pengundang saat pengguna yang diundang membeli langganan atau kredit. Bergantung pada batas fitur gratis dan berbayar, model langganan atau top-up, dan sistem pembayaran (H). Imbalan tetap hanya internal (kredit akun atau masa langganan). Aturan dan angkanya masih bisa berubah dan diputuskan terpisah.
-- **(L) Berbagi akun & keamanan akun, tahap awal** — *belum dikerjakan* (spesifikasi di §4.9). Berbagi akun mahasiswa ditoleransi, tidak ditegakkan, dan akun yang ditandai hanya menerima pesan ramah. **Bisa langsung:** sesi aktif per perangkat (memperbaiki penimpaan ujian yang berjalan), label "akun aktif", dan keamanan akun dasar (2FA admin dan penyusun, ganti password mencabut sesi lain). **Setelah (J) dan (M):** ajakan "Belajar bareng?" dan pesan untuk akun yang ditandai berbagi (B2) yang mengarah ke afiliasi, dengan teks manfaat dari konfigurasi sampai (K) diputuskan. **Ditunda:** opsi penegakan (batas perangkat, verifikasi perangkat baru lewat email, laporan akun dipakai bersama), dengan pemicu di §4.9.
+- **(L) Berbagi akun & keamanan akun, tahap awal** — *belum dikerjakan* (spesifikasi di §4.9). Berbagi akun mahasiswa ditoleransi, tidak ditegakkan, dan akun yang ditandai hanya menerima pesan ramah. **Bisa langsung:** sesi aktif per perangkat (memperbaiki penimpaan ujian yang berjalan), label "akun aktif", dan keamanan akun dasar (2FA admin dan penyusun, ganti password mencabut sesi lain). **Setelah (J) dan (M):** ajakan "Belajar bersama?" dan pesan untuk akun yang ditandai berbagi (B2) yang mengarah ke afiliasi, dengan teks manfaat dari konfigurasi sampai (K) diputuskan. **Ditunda:** opsi penegakan (batas perangkat, verifikasi perangkat baru lewat email, laporan akun dipakai bersama), dengan pemicu di §4.9.
 - **(M) Sistem notifikasi** — *belum dikerjakan sebagai sistem umum* (spesifikasi di §4.10; fondasi sebagian ada: tabel `notifications`, `UserNotice`, notifikasi admin Filament). **Bagian dalam aplikasi bisa langsung dikerjakan** (layanan `Notifier`, lonceng, halaman `/pemberitahuan`, preferensi, pengumuman admin, notifikasi di simulator) dan menjadi prasyarat pesan akun berbagi (§4.9 B2), ajakan afiliasi, dan "bank soal tersedia" (§4.5). **Email menunggu SMTP produksi.**
 - **(N) Audit bahasa, warna, dan simbol UI** — *belum dikerjakan* (spesifikasi dan glosarium di §4.11). Menerapkan istilah baku, memperbaiki warna penanda jenis soal yang bertabrakan dengan warna makna, mengelompokkan menu admin per alur kerja, menambah penjelas satu kalimat di tiap halaman admin, dan menambah daftar periksa UX di templat pull request. Bisa langsung dikerjakan, dan sebaiknya selesai sebelum fitur baru (J), (L), (M), (I) menambah lebih banyak istilah dan menu.
 
