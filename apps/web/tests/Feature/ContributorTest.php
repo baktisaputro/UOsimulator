@@ -157,9 +157,9 @@ class ContributorTest extends TestCase
     public function test_formulir_validasi_isian_wajib_email_dan_whatsapp(): void
     {
         $this->withoutMiddleware(\Illuminate\Routing\Middleware\ThrottleRequests::class);
-        $m = $this->user('mahasiswa', ['program_id' => $this->adbi->id, 'semester' => 3]);
+        $m = $this->user('mahasiswa', ['program_id' => $this->adbi->id, 'semester' => 3, 'name' => "Rina O'Keefe"]);
         $page = $this->actingAs($m)->get('/kontribusi')->assertOk()->assertSee('Ajukan permohonan')->assertSee('Bukan bocoran soal')
-            ->assertSee('value="'.$m->name.'"', false)->assertSee('Semester 3</option>', false);
+            ->assertSee('value="'.e($m->name).'"', false)->assertSee('Semester 3</option>', false);
         $this->assertStringNotContainsStringIgnoringCase('nim"', $page->getContent());
 
         $this->apply($m, ['full_name' => '', 'semester' => '', 'program' => ''])->assertSessionHasErrors(['full_name', 'semester', 'program']);
