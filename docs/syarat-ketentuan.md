@@ -23,6 +23,7 @@ Versi 2026-12-08. Dengan mendaftar, Anda menyetujui syarat berikut.
 
 - Kami menyimpan nama, email, program studi dan semester (bila diisi), mata kuliah yang Anda pilih, serta riwayat latihan Anda, untuk menjalankan simulator dan menampilkan rekomendasi.
 - Tanpa nama, akun, atau alamat IP, kami mencatat kata kunci pencarian mata kuliah yang tidak menemukan hasil (maksimal 40 karakter) dan jawaban opsional atas pertanyaan "Seberapa mudah simulasi ini?". Keduanya hanya dipakai sebagai angka gabungan untuk menentukan MK yang perlu ditambahkan dan memperbaiki simulator.
+- Untuk menyimpan latihan yang sedang berjalan per perangkat, browser Anda diberi pengenal acak (cookie) yang tidak dibuat dari ciri perangkat. Dari pengenal ini kami hanya menghitung angka, misalnya berapa perangkat yang memakai akun dalam 7 hari. Kami tidak menyimpan alamat IP, lokasi, atau sidik jari perangkat untuk keperluan ini. Satu akun tetap untuk satu orang. Bila akun terlihat dipakai bersama, Anda hanya menerima pesan yang mengajak teman membuat akun sendiri, dan akun Anda tidak dibatasi.
 - Data tidak dijual atau dibagikan kepada pihak lain. Pemrosesan mengikuti UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.
 - Anda bisa meminta akun dan data Anda dihapus dengan menghubungi admin.
 

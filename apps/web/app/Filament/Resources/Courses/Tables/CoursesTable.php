@@ -24,7 +24,7 @@ class CoursesTable
                 TextColumn::make('name')->label('Nama')->searchable(),
                 TextColumn::make('published_count')->label('Soal terbit')->numeric()->sortable(),
                 TextColumn::make('pending_count')->label('Draf/tinjau')->numeric(),
-                TextColumn::make('students_count')->label('Mahasiswa')->numeric()->sortable(),
+                TextColumn::make('students_count')->label('Akun peserta')->numeric()->sortable(),
                 TextColumn::make('exam_n')->label('Format')->formatStateUsing(fn ($state, $record) => "{$state} soal · {$record->exam_minutes} mnt"),
                 IconColumn::make('is_active')->label('Aktif')->boolean(),
             ])

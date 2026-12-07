@@ -38,12 +38,17 @@ class SimulatorController extends Controller
                 'notices' => url('/pemberitahuan'),
                 'notifSettings' => url('/pengaturan/notifikasi'),
                 'invite' => url('/undang'),
+                'password' => url('/pengaturan/kata-sandi'),
                 'admin' => $user->isAuthor() ? url('/admin') : null,
                 'logout' => url('/keluar'),
             ]),
             // Beranda dirender langsung dari data ini (tanpa menunggu bank soal); bank per MK diambil di latar.
             'boot' => $this->bootData($user, false, self::device($request)),
+            // PRD §4.9 B: ajakan "Belajar bersama?" membawa tautan /r/KODE milik pengguna; teks manfaat dari konfigurasi.
+            'invite' => ($code = \App\Support\Referrals::personalCode($user))->active
+                ? ['link' => url('/r/'.$code->code), 'copy' => config('simulator.invite.benefit_copy'), 'snoozeDays' => config('simulator.invite.snooze_days')] : null,
         ];
+        \App\Support\AccountSignals::touch($user, self::device($request));
 
         return $this->inject('UO_API', $cfg);
     }
@@ -145,6 +150,7 @@ class SimulatorController extends Controller
     /** Endpoint lama (semua bank sekaligus); tetap ada untuk kompatibilitas. */
     public function bootstrap(Request $request)
     {
+        \App\Support\AccountSignals::touch($request->user(), self::device($request));
         return response()->json($this->bootData($request->user(), true, self::device($request)));
     }
 
@@ -236,6 +242,7 @@ class SimulatorController extends Controller
             return response()->json(['message' => 'Simulasi ini sudah dilanjutkan di perangkat lain.', 'moved' => true], 409);
         }
         $row = ActiveSession::updateOrCreate(['user_id' => $user->id, 'device_id' => $device], ['sid' => $sid, 'data' => $full]);
+        \App\Support\AccountSignals::onSessionSaved($user, $device);
         // Batas sesi berjalan per akun: hapus yang terlama.
         ActiveSession::where('user_id', $user->id)->whereKeyNot($row->id)->latest('updated_at')
             ->skip(max(0, config('simulator.max_active_sessions') - 1))->take(100)->get()->each->delete();
@@ -269,6 +276,9 @@ class SimulatorController extends Controller
         $device = self::device($request);
         $target = ActiveSession::where('user_id', $user->id)->whereKey($id)->firstOrFail();
         if ($target->device_id !== $device) {
+            if (! str_starts_with($target->device_id, ActiveSession::LEGACY)) {
+                \App\Support\AccountSignals::onTakeover($user, $device);
+            }
             DB::transaction(function () use ($user, $device, $target) {
                 $mine = ActiveSession::where('user_id', $user->id)->where('device_id', $device)->lockForUpdate()->first();
                 $from = $target->device_id === ActiveSession::LEGACY ? ActiveSession::LEGACY.'-'.Str::random(8) : $target->device_id;

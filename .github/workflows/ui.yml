@@ -44,6 +44,8 @@ jobs:
           composer install --no-interaction --no-progress --prefer-dist
           cp .env.example .env
           echo 'UO_AUTH_PER_MINUTE=120' >> .env   # skrip mendaftar banyak akun uji dari satu IP
+          echo 'UO_MFA_REQUIRED=false' >> .env    # admin uji masuk panel tanpa aplikasi autentikator
+          echo 'UO_PWNED_CHECK=false' >> .env     # tanpa panggilan jaringan ke layanan cek password
           php artisan key:generate
           touch database/database.sqlite
           php artisan migrate --force

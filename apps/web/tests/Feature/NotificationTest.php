@@ -116,6 +116,7 @@ class NotificationTest extends TestCase
         $this->assertSame(1, $m->notifications()->count());
         // tidak bisa menyentuh notifikasi orang lain
         $other = $this->user();
+        $this->flushSession();
         $this->actingAs($other)->deleteJson('/pemberitahuan/'.$api['items'][0]['id'])->assertNoContent();
         $this->assertSame(1, $m->notifications()->count());
         Auth::logout();
