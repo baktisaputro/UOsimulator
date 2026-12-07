@@ -57,13 +57,33 @@ class QuestionObserver
         }
         if (isset($changes['status'])) {
             [$from, $to] = $changes['status'];
+            $author = $q->author;
+            // Pemberitahuan ke penyusun (PRD §4.10), kecuali ia sendiri yang mengubah status.
+            $tell = $author && auth()->id() !== $author->id;
+            $p = ['qid' => $q->ext_id, 'code' => $q->course?->code, 'note' => $q->review_note ?: '-'];
             if ($to === Question::PUBLISHED) {
-                Points::onPublished($q);
+                $e = Points::onPublished($q);
                 if ($q->course) {
                     Opportunities::notifyReady($q->course);
                 }
-            } elseif ($from === Question::PUBLISHED) {
-                Points::onUnpublished($q, (Question::STATUSES[$to] ?? $to).($q->review_note ? ": {$q->review_note}" : ''));
+                if ($tell) {
+                    \App\Support\Notifier::send($author, 'soal.terbit', $p, dedupe: $q->id.':terbit');
+                    if ($e) {
+                        \App\Support\Notifier::send($author, 'poin.masuk', $p + ['points' => $e->delta, 'date' => $e->available_at->translatedFormat('j M Y')], dedupe: 'p'.$e->id);
+                    }
+                }
+            } else {
+                if ($from === Question::PUBLISHED) {
+                    $e = Points::onUnpublished($q, (Question::STATUSES[$to] ?? $to).($q->review_note ? ": {$q->review_note}" : ''));
+                    if ($tell && $e) {
+                        \App\Support\Notifier::send($author, 'poin.dibatalkan', ['points' => abs($e->delta), 'note' => "Soal {$q->ext_id}: ".($e->note ?: '-')], dedupe: 'p'.$e->id);
+                    }
+                }
+                if ($tell && $to === Question::WITHDRAWN) {
+                    \App\Support\Notifier::send($author, 'soal.ditarik', $p, dedupe: $q->id.':'.now()->timestamp);
+                } elseif ($tell && $to === Question::DRAFT && in_array($from, [Question::REVIEW, Question::PUBLISHED], true)) {
+                    \App\Support\Notifier::send($author, 'soal.dikembalikan', $p, dedupe: $q->id.':'.now()->timestamp);
+                }
             }
         }
         $onlyStatus = ! array_diff(array_keys($changes), ['status', 'reviewer_id', 'review_note']);

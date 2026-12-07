@@ -55,7 +55,7 @@ class ContributorController extends Controller
             'balance' => $user->isAuthor() ? Points::balance($user) : null,
             'entries' => $user->isAuthor() ? PointEntry::where('user_id', $user->id)->with('question.course')->latest('id')->limit(50)->get() : collect(),
             'pointRules' => $user->isAuthor() ? ['tunda' => PointRule::value('tunda_hari', null, 14)] : null,
-            'notices' => $user->unreadNotifications()->where('type', \App\Notifications\UserNotice::class)->limit(5)->get(),
+            'notices' => collect(NotificationController::feed($user, 20))->where('read', false)->where('priority', 'penting')->take(3)->values(),
         ]);
     }
 
@@ -136,12 +136,6 @@ class ContributorController extends Controller
         return back()->with('status', "Permintaan Tambah MK {$c->code} terkirim ke admin.");
     }
 
-    public function readNotice(Request $request, string $id)
-    {
-        $request->user()->notifications()->whereKey($id)->first()?->markAsRead();
-
-        return $request->expectsJson() ? response()->noContent() : back();
-    }
 
     public function extension(Request $request)
     {

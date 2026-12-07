@@ -5,8 +5,8 @@
 <h1>Kontribusi soal</h1>
 
 @foreach ($notices as $n)
-  <div class="ok notice-row"><div><b>{{ $n->data['title'] ?? '' }}</b><br><span>{{ $n->data['body'] ?? '' }}</span></div>
-    <form method="post" action="/pemberitahuan/{{ $n->id }}/baca">@csrf<button class="x" aria-label="Tutup pemberitahuan">×</button></form></div>
+  <div class="ok notice-row"><div><b>{{ $n['title'] }}</b><br><span>{{ $n['body'] }}</span></div>
+    <form method="post" action="/pemberitahuan/{{ $n['id'] }}/baca">@csrf<button class="x" aria-label="Tutup pemberitahuan">×</button></form></div>
 @endforeach
 
 @if ($isContributor)

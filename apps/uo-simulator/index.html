@@ -289,6 +289,8 @@ ul.res[hidden]{display:none}
 .streak{margin-left:auto;font-size:13px;font-weight:700;background:var(--yellow);color:#1b1b1b;padding:3px 10px;border-radius:99px;white-space:nowrap}
 .fbx .src{display:block;color:var(--mute);font-size:14px;margin-top:6px}
 /* menu akun ringkas */
+.acct .bell{position:relative;display:inline-flex;padding:6px;opacity:1}.acct .bell .lc{width:22px;height:22px}.bell .bc{position:absolute;top:-2px;right:-4px;background:var(--yellow);color:#1b1b1b;border-radius:99px;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 4px}
+body.examing .acct .bell{display:none}
 .menu{position:relative}
 .menu summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 6px 4px 4px;border-radius:99px;background:rgba(255,255,255,.12)}
 .menu summary::-webkit-details-marker{display:none}
@@ -387,7 +389,7 @@ window.__uoBooted=false;setTimeout(function(){if(window.__uoBooted)return;var a=
 {
 const $=s=>document.querySelector(s);
 /* Ikon: Lucide (lucide.dev, lisensi ISC), disisipkan sebagai SVG tanpa pustaka. PRD §4.13 A9. */
-const IC={check:'<path d="M20 6 9 17l-5-5"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+const IC={check:'<path d="M20 6 9 17l-5-5"/>',bell:'<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
   sync:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
   timer:'<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
@@ -505,7 +507,7 @@ function addHistory(h){S.history=[h,...S.history];if(API){SY.att(h);return}local
 async function loadData(){
   /* Mode tamu (Laravel, belum login): hanya ringkasan MK untuk landing; tanpa bank soal/kunci. */
   if(PUB){S.courses=PUB.courses||[];S.banks={};S.history=[];S.active=null;storeNote='';return}
-  if(API){let d=API.boot;if(!d){try{d=await api('GET','/bootstrap',null,25000)}catch(e){if(e.message==='sesi berakhir')throw e;loadMsg('Koneksi lambat, mencoba lagi…');d=await api('GET','/bootstrap',null,40000)}}S.courses=d.courses;S.banks=d.banks||{};S.history=d.history||[];S.active=d.active||null;S.others=d.otherSessions||[];S.notices=d.notices||[];
+  if(API){let d=API.boot;if(!d){try{d=await api('GET','/bootstrap',null,25000)}catch(e){if(e.message==='sesi berakhir')throw e;loadMsg('Koneksi lambat, mencoba lagi…');d=await api('GET','/bootstrap',null,40000)}}S.courses=d.courses;S.banks=d.banks||{};S.history=d.history||[];S.active=d.active||null;S.others=d.otherSessions||[];S.notices=d.notices||[];S.unread=d.unread||0;NT.at=Date.now();NT.paint();
     {const p=SY.get();Object.values(p.a).forEach(h=>{if(!S.history.some(x=>x.id===h.id))S.history.unshift(h)});
      if(p.hasOwnProperty('act'))S.active=p.act;
      if(SY.has())setTimeout(()=>SY.flush(),300)}
@@ -707,8 +709,19 @@ function vLanding(){crumb.textContent='';
       const bm=$('#bm');if(bm)bm.onclick=()=>{lim+=20;list()}};
     pr.onchange=()=>{lim=20;sm.value='';list()};sm.onchange=()=>{lim=20;list()};pr.addEventListener('focus',()=>lxLoad().catch(()=>{}),{once:true})}}
 
+/* ---------- pemberitahuan (PRD §4.10) ----------
+   Lonceng di header. Data baru diambil hanya di beranda (paling sering tiap 60 detik), tidak pernah selama ujian:
+   pesan yang datang saat ujian baru tampil setelah ujian selesai. Banner hanya untuk prioritas penting, maksimal 2. */
+const NT={at:0,busy:false,
+  paint(){const b=$('#bell');if(!b)return;const n=S.unread||0;b.innerHTML=ic('bell',1.75)+(n?`<span class="bc">${n>9?'9+':n}</span>`:'');b.setAttribute('aria-label','Pemberitahuan'+(n?`, ${n} belum dibaca`:''))},
+  async refresh(){if(!API||NT.busy||S.route.v==='exam'||Date.now()-NT.at<60000)return;NT.busy=true;
+    try{const d=await api('GET','/pemberitahuan',null,15000);NT.at=Date.now();S.unread=d.unread||0;
+      const fresh=(d.items||[]).filter(i=>!i.read&&i.priority==='penting').slice(0,2);const had=JSON.stringify(S.notices||[]);S.notices=fresh;NT.paint();
+      if(S.route.v==='home'&&had!==JSON.stringify(fresh))vHome()}catch(e){}finally{NT.busy=false}}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.route&&S.route.v==='home')NT.refresh()});
+
 /* ---------- beranda ---------- */
-function vHome(){crumb.textContent='';
+function vHome(){crumb.textContent='';setTimeout(()=>NT.refresh(),0);
   const a=S.active;
   const notes=(S.notices||[]).map(n=>`<div class="banner notice"><div><b>${esc(n.title)}</b><br><span class="note">${esc(n.body)}</span></div><span class="sp"></span>${n.url?`<a class="btn pri" href="${esc(n.url)}">Buka</a>`:''}<button class="btn" data-notice="${esc(n.id)}" aria-label="Tutup pemberitahuan">Tutup</button></div>`).join('');
   const sesRow=(x,mine)=>`<div class="banner ses"><div><b>${esc(x.code)} · ${esc((MODES[x.mode]||{t:x.mode}).t)}</b> <span class="pill">${mine?'Perangkat ini':'Perangkat lain'}</span><br><span class="note">${x.answered} dari ${x.total} soal terjawab${x.deadlineAt?(Date.now()>=x.deadlineAt?' · waktu habis, akan dinilai saat dibuka':' · sisa waktu tetap berjalan'):''}${!mine&&x.updatedAt?' · terakhir aktif '+new Date(x.updatedAt).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):''}</span></div><div class="acts">${mine?'<button class="btn quiet" id="delMine">Hapus</button><span class="sp"></span><button class="btn pri" id="resume">Lanjutkan</button>':`<button class="btn quiet" data-del="${x.id}">Hapus</button><span class="sp"></span><button class="btn pri" data-take="${x.id}">Lanjutkan di sini</button>`}</div></div>`;
@@ -933,12 +946,12 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id)||(S.trial&&S.tri
 /* ---------- akun (mode server) ---------- */
 if(API){const n=$('#acct');n.hidden=false;const L2=API.links||{};
   const nm=API.user.name||'Akun';
-  n.innerHTML=`<details class="menu"><summary aria-label="Menu akun"><span class="av">${esc(nm.trim().charAt(0).toUpperCase())}</span><span class="nm">${esc(nm)}</span></summary><div class="dd">${L2.courses?`<a href="${esc(L2.courses)}">Pilih mata kuliah</a>`:''}${L2.profile?`<a href="${esc(L2.profile)}">Profil</a>`:''}${L2.contribute?`<a href="${esc(L2.contribute)}">Kontribusi soal</a>`:''}${L2.admin?`<a href="${esc(L2.admin)}">Panel admin</a>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}</div></details>`;
-  const m=n.querySelector('.menu');document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))m.open=false})}
+  n.innerHTML=`${L2.notices?`<a class="bell" id="bell" href="${esc(L2.notices)}"></a>`:''}<details class="menu"><summary aria-label="Menu akun"><span class="av">${esc(nm.trim().charAt(0).toUpperCase())}</span><span class="nm">${esc(nm)}</span></summary><div class="dd">${L2.courses?`<a href="${esc(L2.courses)}">Pilih mata kuliah</a>`:''}${L2.profile?`<a href="${esc(L2.profile)}">Profil</a>`:''}${L2.notifSettings?`<a href="${esc(L2.notifSettings)}">Pengaturan pemberitahuan</a>`:''}${L2.contribute?`<a href="${esc(L2.contribute)}">Kontribusi soal</a>`:''}${L2.admin?`<a href="${esc(L2.admin)}">Panel admin</a>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}</div></details>`;
+  NT.paint();const m=n.querySelector('.menu');document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))m.open=false})}
 
 /* ---------- mulai ---------- */
 /* Laporkan error ke server (mode server) supaya penyebab kegagalan di perangkat pengguna bisa dilacak. */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-notice]');if(!b||!API||!API.links.notices)return;const id=b.dataset.notice;S.notices=(S.notices||[]).filter(n=>n.id!==id);b.closest('.banner').remove();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-notice]');if(!b||!API||!API.links.notices)return;const id=b.dataset.notice;S.notices=(S.notices||[]).filter(n=>n.id!==id);b.closest('.banner').remove();S.unread=Math.max(0,(S.unread||0)-1);NT.paint();
   fetch(API.links.notices+'/'+encodeURIComponent(id)+'/baca',{method:'POST',credentials:'same-origin',headers:{'Accept':'application/json','X-CSRF-TOKEN':API.csrf,'X-Requested-With':'XMLHttpRequest'}}).catch(()=>{})});
 function reportError(where,e){if(!API)return;try{fetch(API.api+'/client-log',{method:'POST',keepalive:true,credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':API.csrf},
   body:JSON.stringify({where,message:String(e&&e.message||e).slice(0,500),stack:String(e&&e.stack||'').slice(0,2000),url:location.href})}).catch(()=>{})}catch(_){}}

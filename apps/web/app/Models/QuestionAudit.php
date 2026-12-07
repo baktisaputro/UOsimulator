@@ -11,7 +11,7 @@ class QuestionAudit extends Model
 
     public const ACTIONS = [
         'created' => 'Dibuat', 'updated' => 'Diubah', 'status' => 'Status', 'deleted' => 'Dihapus',
-        'imported' => 'Diimpor', 'duplicated' => 'Diduplikat', 'kontributor' => 'Kontributor', 'poin' => 'Poin',
+        'imported' => 'Diimpor', 'duplicated' => 'Diduplikat', 'kontributor' => 'Kontributor', 'poin' => 'Poin', 'pengumuman' => 'Pengumuman',
     ];
 
     /** Konteks yang diset sementara oleh proses massal (impor, duplikat) agar observer mencatat aksi yang tepat. */

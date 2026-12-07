@@ -9,7 +9,6 @@ use App\Models\Course;
 use App\Models\QuestionAudit;
 use App\Models\User;
 use App\Notifications\NewContributorApplication;
-use App\Notifications\UserNotice;
 use Filament\Actions\Action as FilamentAction;
 use Filament\Notifications\Notification as FilamentNotification;
 use Illuminate\Support\Facades\DB;
@@ -152,11 +151,6 @@ class Contributor
         }
     }
 
-    public static function notifyUser(User $u, string $title, string $body, ?string $url = '/kontribusi', bool $mail = true): void
-    {
-        $u->notify(new UserNotice($title, $body, $url, $mail));
-    }
-
     public static function audit(User $by, string $note, array $changes = []): void
     {
         QuestionAudit::create(['user_id' => $by->id, 'user_name' => $by->name, 'action' => 'kontributor', 'changes' => $changes ?: null, 'note' => mb_strimwidth($note, 0, 255)]);
@@ -179,26 +173,26 @@ class Contributor
             $u->contributorCourses()->syncWithoutDetaching(Course::whereIn('id', $courseIds)->pluck('id'));
             self::decide($a, 'approved', $by, $note);
         });
-        self::notifyUser($a->user, 'Permohonan kontributor disetujui', 'Anda kini kontributor. Unduh ekstensi dan baca panduannya di halaman Kontribusi.', '/kontribusi/ekstensi');
+        Notifier::send($a->user, 'kontributor.disetujui', dedupe: 'app'.$a->id);
     }
 
     public static function reject(ContributorApplication $a, User $by, string $note): void
     {
         self::decide($a, 'rejected', $by, $note);
-        self::notifyUser($a->user, 'Permohonan kontributor ditolak', "Catatan admin: $note Anda boleh mengajukan lagi.");
+        Notifier::send($a->user, 'kontributor.ditolak', ['note' => $note], dedupe: 'app'.$a->id);
     }
 
     public static function waitlist(ContributorApplication $a, User $by, ?string $note = null): void
     {
         self::decide($a, 'waitlisted', $by, $note);
-        self::notifyUser($a->user, 'Permohonan kontributor masuk daftar tunggu', 'Permohonan Anda layak, tetapi belum dibutuhkan saat ini. Kami menyimpannya untuk dipertimbangkan nanti.');
+        Notifier::send($a->user, 'kontributor.daftar_tunggu', ['message' => 'Permohonan Anda layak, tetapi belum dibutuhkan saat ini. Kami menyimpannya untuk dipertimbangkan nanti.'], dedupe: 'app'.$a->id);
     }
 
     /** Undang pemohon daftar tunggu: lewat kontak (email) hanya bila mengizinkan; selain itu hanya di aplikasi. */
     public static function invite(ContributorApplication $a, User $by, string $message): void
     {
         abort_unless($a->status === 'waitlisted', 422);
-        self::notifyUser($a->user, 'Kami butuh bantuan Anda sebagai kontributor', $message, '/kontribusi', mail: $a->canBeInvited());
+        Notifier::send($a->user, 'kontributor.undangan', ['message' => $message], allowMail: $a->canBeInvited());
         self::audit($by, "Undangan ke {$a->full_name}".($a->canBeInvited() ? ' (lewat kontak)' : ' (di aplikasi)')." — $message", ['permohonan' => [null, $a->id]]);
     }
 
@@ -251,8 +245,7 @@ class Contributor
     {
         $r = ContributorScopeRequest::firstOrCreate(['user_id' => $u->id, 'course_id' => $c->id, 'status' => 'pending']);
         if ($r->wasRecentlyCreated) {
-            FilamentNotification::make()->title('Permintaan Tambah MK')->body("{$u->name} ingin menyusun soal {$c->code}")
-                ->icon('heroicon-o-plus-circle')->sendToDatabase(self::admins());
+            Notifier::admins('Permintaan Tambah MK', "{$u->name} ingin menyusun soal {$c->code}", null, 'heroicon-o-plus-circle');
         }
 
         return $r;
@@ -267,8 +260,7 @@ class Contributor
             }
             self::audit($by, ($approve ? 'Permintaan Tambah MK disetujui' : 'Permintaan Tambah MK ditolak').": {$r->user->name} → {$r->course->code}".($note ? " — $note" : ''));
         });
-        self::notifyUser($r->user, $approve ? "Permintaan Tambah MK {$r->course->code} disetujui" : "Permintaan Tambah MK {$r->course->code} ditolak",
-            $approve ? 'Anda kini bisa menyusun soal untuk mata kuliah ini.' : 'Catatan admin: '.($note ?: '-'));
+        Notifier::send($r->user, $approve ? 'mk_tambah.disetujui' : 'mk_tambah.ditolak', ['code' => $r->course->code, 'note' => $note ?: '-'], dedupe: 'scope'.$r->id);
     }
 
     /** Pola yang tidak boleh ada di paket ekstensi (§5.3). Dipakai juga oleh scripts/rilis-ekstensi.py. */

@@ -53,6 +53,8 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8
 .hist summary{cursor:pointer;font-weight:600;color:var(--blue);margin-top:6px}.ledger{list-style:none;padding:0;margin-top:8px}
 .ledger li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);margin:0}.ledger li:last-child{border-bottom:0}
 .ledger .d{font-weight:700;min-width:44px;color:var(--green)}.ledger .d.neg{color:var(--red)}.ledger .w{flex:1}.ledger li>.note{text-align:right;font-size:13px}
+.top .bell{position:relative;display:inline-flex;padding:6px;font-size:15px}.bell .bc{position:absolute;top:-2px;right:-4px;background:var(--yellow);color:#1b1b1b;border-radius:99px;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 4px}
+.nt.rd{opacity:.8}.nt .btns{flex:none}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 @media(max-width:520px){.top .nv{display:none}}
 /* mode gelap: @media alih-alih light-dark() agar jalan di browser lama */
@@ -61,7 +63,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 </head>
 <body>
 <header class="top"><a href="/">UO Simulator</a><span class="sp"></span>
-@auth<nav class="nv"><a href="/mata-kuliah">Mata kuliah</a><a href="/profil">Profil</a><a href="/kontribusi">Kontribusi</a></nav><form method="post" action="/keluar">@csrf<button>Keluar</button></form>@endauth
+@auth<nav class="nv"><a href="/mata-kuliah">Mata kuliah</a><a href="/profil">Profil</a><a href="/kontribusi">Kontribusi</a></nav>@php $uoUnread = \App\Http\Controllers\NotificationController::unread(auth()->user()); @endphp<a class="bell" href="/pemberitahuan" aria-label="Pemberitahuan{{ $uoUnread ? ", $uoUnread belum dibaca" : '' }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>@if ($uoUnread)<span class="bc">{{ $uoUnread > 9 ? '9+' : $uoUnread }}</span>@endif</a><form method="post" action="/keluar">@csrf<button>Keluar</button></form>@endauth
 </header>
 <main>
 @if ($errors->any())<div class="err">{{ $errors->first() }}</div>@endif
