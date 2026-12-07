@@ -114,6 +114,12 @@ class NotificationTest extends TestCase
         $this->assertSame(0, $this->actingAs($m)->getJson('/api/pemberitahuan')->json('unread'));
         $this->actingAs($m)->deleteJson('/pemberitahuan/'.$api['items'][1]['id'])->assertNoContent();
         $this->assertSame(1, $m->notifications()->count());
+        // uuid yang diawali "a" tetap dikenali sebagai notifikasi personal, bukan pengumuman
+        $n = $m->notifications()->first();
+        $aid = 'a'.substr($n->id, 1);
+        \Illuminate\Support\Facades\DB::table('notifications')->where('id', $n->id)->update(['id' => $aid, 'read_at' => null]);
+        $this->actingAs($m)->postJson("/pemberitahuan/$aid/baca")->assertNoContent();
+        $this->assertNotNull(\Illuminate\Support\Facades\DB::table('notifications')->where('id', $aid)->value('read_at'));
         // tidak bisa menyentuh notifikasi orang lain
         $other = $this->user();
         $this->flushSession();

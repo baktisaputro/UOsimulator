@@ -58,7 +58,7 @@ class NotificationController extends Controller
     public function destroy(Request $request, string $id)
     {
         $u = $request->user();
-        if (str_starts_with($id, 'a')) {
+        if (self::isAnnouncement($id)) {
             $this->mark($u, $id, 'dismissed_at');
         } else {
             $u->notifications()->whereKey($id)->delete();
@@ -80,9 +80,15 @@ class NotificationController extends Controller
         return $request->expectsJson() ? response()->noContent() : back()->with('status', 'Semua pemberitahuan ditandai dibaca.');
     }
 
+    /** id pengumuman berbentuk a<angka>; uuid notifikasi personal bisa saja diawali huruf "a". */
+    private static function isAnnouncement(string $id): bool
+    {
+        return (bool) preg_match('/^a\d+$/', $id);
+    }
+
     private function mark(User $u, string $id, string $col): void
     {
-        if (str_starts_with($id, 'a')) {
+        if (self::isAnnouncement($id)) {
             $a = Announcement::active()->find((int) substr($id, 1));
             abort_unless($a && $a->targets($u), 404);
             AnnouncementRead::updateOrCreate(['announcement_id' => $a->id, 'user_id' => $u->id], [$col => now()] + ($col === 'dismissed_at' ? ['read_at' => now()] : []));
