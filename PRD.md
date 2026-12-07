@@ -21,6 +21,7 @@ Mahasiswa UT aktif yang sudah terdaftar dan punya akses sah ke `univterbuka.koto
 
 - **Sekarang:** bank soal baru tersedia untuk satu program studi (Administrasi Bisnis) dan satu semester (5).
 - **Target jangka panjang:** seluruh program studi dan semua semester UT. Karena itu platform harus siap multi-program-studi sejak sekarang (lihat §4.4), walaupun isinya masih satu.
+- **Kontributor:** mahasiswa yang punya akses sah ke modul UT dan mau menyusun soal untuk MK-nya. Mereka mendaftar, disetujui admin, lalu mendapat akses ke ekstensi authoring dan panduannya (lihat §4.5).
 
 ## 4. Lingkup Produk
 
@@ -48,6 +49,8 @@ Dua komponen yang saling terhubung dalam satu monorepo:
 
 **Bukan untuk:** dipakai mahasiswa saat ujian, atau untuk mengumpulkan/menyimpan teks modul secara terpusat.
 
+**Distribusi:** ke kontributor yang sudah disetujui, lewat halaman Ekstensi & Panduan di akun mereka (lihat §4.5). Ekstensi tidak berisi kunci atau kredensial apa pun dan tidak mengirim data ke server.
+
 **Fitur:** pemilihan modul per buku, progres pengambilan (badge toolbar + ring di popup), penyimpanan lokal per buku, ekspor ke Markdown, tombol pintas ke halaman Library UT.
 
 ### 4.3 Admin Dashboard — dibangun (`apps/web`, panel `/admin`)
@@ -66,7 +69,7 @@ Dua komponen yang saling terhubung dalam satu monorepo:
 | Statistik pemakaian, soal paling sering salah, KB/modul lemah | ✅ | Dasbor, Manajemen → Laporan (ekspor CSV) |
 | Audit log perubahan bank soal | ✅ | Manajemen → Audit Log, dan tab *Riwayat perubahan* di tiap soal. Mencatat buat/ubah/status/hapus/impor/duplikat, pelaku, waktu, dan selisih per field. Dimulai sejak 5 Des 2026 |
 
-Peran: `admin` (semua), `penyusun` (menyusun & mengajukan soal; tidak melihat data mahasiswa), `mahasiswa` (hanya simulator).
+Peran: `admin` (semua), `penyusun` (menyusun & mengajukan soal; tidak melihat data mahasiswa; di UI berlabel "Kontributor", lihat §4.5), `mahasiswa` (hanya simulator).
 
 **Dikelola dari sini:**
 
@@ -146,6 +149,70 @@ Jika semester tidak diisi, lewati tingkat 2–3 dan tampilkan MK program studi d
 
 **Di luar scope bagian ini:** verifikasi jurusan/semester ke UT, notifikasi email/push ketika bank soal siap (cukup tercatat di `course_requests` dulu), dan rekomendasi berbasis histori skor (sudah ada lewat remedial di §4.1).
 
+### 4.5 Akun Kontributor & Akses Ekstensi — spesifikasi (belum dibangun)
+
+**Status:** belum dibangun; ditulis sebagai spesifikasi untuk agent Mobimku. Fondasinya sudah ada di §4.3: peran `penyusun`, impor JSON sebagai draf, antrean review (draf → perlu ditinjau → terbit), validasi otomatis, dan audit log.
+
+**Masalah:** satu orang tidak bisa membaca semua BMP untuk semua program studi dan semester. Penskalaan yang sah adalah banyak mahasiswa yang masing-masing sudah punya akses ke modulnya, menyusun soal turunan lewat sesi login mereka sendiri. Saat ini belum ada jalur bagi mahasiswa untuk menjadi kontributor, dan ekstensi (§4.2) belum punya cara distribusi maupun panduan yang terkendali.
+
+**Tujuan:** mahasiswa yang punya akses modul UT dan mau berkontribusi bisa mendaftar, disetujui, lalu mendapat (1) tautan unduh ekstensi Chrome versi terbaru dan (2) panduan pemasangan serta penggunaannya, dalam satu tempat di akunnya.
+
+**Prinsip:**
+- **Kontributor adalah peran `penyusun` yang sudah ada**, dengan label UI "Kontributor". Tidak ada peran baru dan tidak ada sistem login terpisah. Mahasiswa mengajukan, admin menyetujui. Kontributor tidak bisa menerbitkan soal sendiri (admin menerbitkan, sesuai alur review §4.3) dan tidak melihat data mahasiswa.
+- **Platform tidak memverifikasi akses library UT** dan tidak boleh mencoba, karena itu berarti menyentuh sesi atau kredensial pengguna (§5.1–5.2). Dasar kepercayaan adalah pernyataan diri, ditambah kualitas pekerjaan yang diperiksa peninjau lewat sitasi halaman modul.
+- **Ekstensi tidak pernah mengirim apa pun ke server.** Alurnya selalu: baca di sesi sendiri → ekspor lokal → susun soal dengan kata sendiri → unggah manual lewat Impor JSON sebagai draf. Server hanya menerima skema soal, tidak pernah teks modul mentah (§5.4).
+- **Pembatasan unduhan adalah tata kelola, bukan keamanan.** Ekstensi tidak berisi rahasia (tidak ada kunci API, token, atau accesskey, §5.3), jadi tujuan membatasi unduhan adalah memastikan pengguna sudah menyetujui syarat kontribusi dan mendapat versi yang benar, bukan menyembunyikan kode.
+
+**Alur pendaftaran:**
+1. Mahasiswa membuka `/kontribusi` dan memilih "Daftar jadi kontributor". Formulir berisi MK yang bisa ia kontribusikan (multi-pilih dari katalog) dan pernyataan wajib: punya akses sah ke MK itu, hanya memakai sesi login sendiri, menulis soal dengan kata sendiri, tidak mengunggah atau membagikan teks modul, dan setuju pada syarat kontribusi (versi syarat tercatat).
+2. Permohonan masuk ke *Manajemen → Permohonan Kontributor* dengan status diajukan → disetujui / ditolak (dengan catatan).
+3. Saat disetujui, pengguna mendapat peran `penyusun` dan hak mengajukan soal untuk MK yang disetujui saja.
+4. Admin bisa mencabut peran kapan saja. Soal yang sudah terbit tidak ikut terhapus dan atribusi penyusunnya tetap tercatat.
+
+**Akses ekstensi dan panduan (hanya untuk `penyusun` dan `admin`):**
+- Halaman **Kontribusi → Ekstensi & Panduan** (`/kontribusi/ekstensi`). Mahasiswa biasa tidak melihat menunya. Bila mengakses langsung, ia diarahkan ke `/kontribusi` dengan ajakan mendaftar.
+- Isi halaman: tombol unduh versi terbaru, nomor versi, tanggal rilis, ukuran, checksum SHA-256, changelog singkat, dan penanda bila ada versi lama yang ditarik.
+- Unduhan lewat rute terautentikasi `/kontribusi/ekstensi/unduh/{versi}` yang mengalirkan berkas dari penyimpanan privat (`storage/app/private`), bukan dari folder publik. Pengguna yang belum menyetujui syarat kontribusi versi terbaru harus menyetujuinya dulu.
+- Setiap unduhan tercatat di `extension_downloads` (pengguna, versi, waktu) agar admin tahu siapa memakai versi mana dan bisa menginformasikan versi yang ditarik. Pencatatan ini tidak memuat apa pun tentang aktivitas membaca modul.
+- **Rilis ekstensi** dikelola admin di *Manajemen → Rilis Ekstensi*: unggah zip, isi nomor versi dan changelog, tandai "terbaru" atau "ditarik". Server menghitung checksum dan memastikan versi di `manifest.json` dalam zip sama dengan nomor yang diisi. Versi yang ditarik tidak bisa diunduh.
+- Zip dibuat dari `apps/ut-modul-loader` oleh skrip rilis di repo. Skrip menolak membuat paket bila menemukan pola kunci, token, atau kredensial di berkas.
+- Tahap lanjut (opsional): terbitkan ke Chrome Web Store sebagai *unlisted* dan tampilkan tautannya di halaman yang sama, dengan zip tetap sebagai cadangan. Tautan unlisted bisa diteruskan siapa saja, jadi ini tidak mengubah sifat pembatasan di atas.
+
+**Halaman panduan** (konten dari berkas markdown di repo, mis. `docs/panduan-kontributor.md`, dirender di halaman yang sama dan ditautkan dari README ekstensi). Isi minimum:
+1. **Prasyarat:** Chrome desktop, akun UT aktif, hak akses ke MK yang akan dikontribusikan.
+2. **Pasang:** unduh dan ekstrak zip, buka `chrome://extensions`, aktifkan Mode pengembang, pilih *Muat yang belum dikemas* lalu pilih folder hasil ekstrak, sematkan ikon di toolbar. Sertakan cara memperbarui ke versi baru dan cara memeriksa checksum.
+3. **Pakai:** login ke Library UT di Chrome sendiri, buka buku BMP di reader, klik ikon ekstensi, pilih modul, tunggu progres, ekspor ke Markdown. Data tersimpan lokal di komputer pengguna.
+4. **Susun soal:** gunakan teks hanya sebagai bahan, tulis soal dan pembahasan dengan kata sendiri, cantumkan sitasi "Modul X KB Y (hlm. X.YY)", ikuti skema per jenis soal (dengan contoh JSON), lalu unggah lewat Impor JSON sebagai draf. Jelaskan aturan validator dan apa yang dicek peninjau.
+5. **Aturan:** ringkasan §5 dalam bahasa sederhana. Jangan membagikan hasil ekspor atau teks modul, jangan mengunggahnya ke platform, jangan memakai sesi atau akun orang lain, jangan mengakali pembatasan reader.
+6. **Pemecahan masalah:** reader tidak terbaca, ekstensi versi lama, halaman tidak termuat, dan cara melapor ke admin.
+
+**Data (tambahan skema `apps/web`):**
+- `contributor_applications` — `user_id`, `status`, `statement_version`, `reviewed_by`, `review_note`, timestamp.
+- `contributor_courses` — pivot pengguna ↔ MK yang disetujui untuk dikontribusikan.
+- `extension_releases` — `version`, `file_path`, `sha256`, `size`, `changelog`, `status` (`latest` / `available` / `revoked`), `released_at`.
+- `extension_downloads` — `user_id`, `release_id`, `created_at`.
+- `users` tidak mendapat kolom baru untuk akses library UT. Tidak ada data akun UT, NIM, atau kredensial di bagian mana pun (§5).
+
+**Kriteria penerimaan:**
+- Mahasiswa biasa tidak melihat menu atau tautan unduh, dan akses langsung ke URL unduhan ditolak (403) atau dialihkan.
+- Kontributor yang disetujui melihat versi terbaru, checksum, changelog, dan panduan, bisa mengunduh, dan unduhannya tercatat.
+- Pengguna yang belum menyetujui syarat kontribusi versi terbaru diminta menyetujuinya sebelum bisa mengunduh.
+- Admin bisa mengunggah rilis baru dan menarik rilis lama. Rilis yang ditarik tidak bisa diunduh.
+- Mencabut peran kontributor langsung menutup akses halaman dan unduhan, tanpa menghapus soal yang sudah terbit.
+- Kontributor hanya bisa mengajukan soal untuk MK yang disetujui.
+- Tidak ada rute atau kolom yang menerima teks modul mentah. Impor hanya menerima skema soal.
+- Paket zip tidak mengandung kunci, token, atau kredensial, dan skrip rilis menolak build yang melanggar.
+- Uji otomatis mencakup akses per peran, pencatatan unduhan, penarikan versi, dan pencabutan peran.
+
+**Pertanyaan terbuka (perlu diputuskan pemilik produk sebelum dikerjakan):**
+- **Verifikasi:** cukup pernyataan diri ditambah tinjauan, atau wajib lolos satu paket soal contoh dulu.
+- **Lisensi:** hak pakai apa yang diberikan kontributor ke platform, dan apakah soal boleh dipakai ulang pihak lain. Karena soal turunan dari BMP, perlu mekanisme takedown dan, jangka panjang, kerja sama resmi dengan UT.
+- **Atribusi:** nama kontributor tampil di soal atau opsional.
+- **Insentif:** lencana dan hitungan kontribusi saja, atau ada manfaat lain.
+- **Distribusi:** zip dari server saja, atau juga Chrome Web Store *unlisted*.
+
+**Di luar scope bagian ini:** verifikasi akses library UT, pengiriman otomatis dari ekstensi ke server, telemetri aktivitas baca di ekstensi, dan peninjauan sejawat antar kontributor (cukup alur review admin dulu).
+
 ## 5. Batasan Keras (Non-Negotiable)
 
 Ini bukan preferensi desain — ini syarat yang tidak boleh dilanggar oleh fitur apa pun ke depannya, termasuk oleh AI assistant yang melanjutkan pengembangan:
@@ -161,7 +228,7 @@ Rasional: UU No. 27/2022 (PDP), hak cipta UT atas BMP, dan syarat akses perpusta
 
 ## 6. Roadmap / Open Questions
 
-Status per 2026-12-05:
+Status per 2026-12-07:
 
 - **(A) Alat authoring** — *sebagian*: alur pembuatan soal sudah lewat panel (form per jenis, impor JSON sebagai draf, review). Yang belum: mempercepat `ut-modul-loader` dan alur pembuatan soal dari teks yang diekstrak, supaya menambah MK baru atau menggenapkan bank soal existing (lihat §4.1) lebih cepat.
 - ~~**(B) Skema SaaS**~~ — **selesai** (`apps/web`, lihat §4.1 mode server): database (akun mahasiswa terpisah dari akun UT, enrolment MK, bank soal, histori per pengguna) + alur "pilih MK → langsung simulasi" dengan gating akses per mahasiswa.
@@ -169,6 +236,7 @@ Status per 2026-12-05:
 - ~~**(D) Admin Dashboard**~~ — **selesai** (lihat tabel status §4.3). Catatan asli: Logisnya menyusul setelah (A) atau bersamaan dengan (B), karena fitur CRUD bank soal & review kontributor baru benar-benar perlu begitu penyusunan soal tidak lagi dikerjakan manual lewat script sekali-jalan seperti sekarang.
 
 - ~~**(E) Profil pengguna & rekomendasi MK**~~ — **selesai** (lihat §4.4). Prasyarat skala ke banyak program studi dan semester.
+- **(F) Akun kontributor & akses ekstensi** — *belum dikerjakan* (spesifikasi di §4.5): pendaftaran dan persetujuan kontributor, halaman Ekstensi & Panduan dengan unduhan terkendali, rilis ekstensi yang dikelola admin. Lima pertanyaan terbuka di §4.5 (verifikasi, lisensi, atribusi, insentif, distribusi) perlu dijawab pemilik produk sebelum implementasi. Ini jalur skala bank soal ke program studi lain, melengkapi (A).
 
 ## 7. Kriteria Sukses
 
@@ -177,3 +245,4 @@ Status per 2026-12-05:
 - Histori pengerjaan tersimpan dan bisa diakses lintas device oleh mahasiswa yang sama.
 - Begitu Admin Dashboard ada: perubahan bank soal lewat dashboard selalu tercatat di audit log, dan tidak ada jalur di dashboard yang menyimpan/menampilkan teks modul mentah.
 - Begitu §4.4 ada: pengguna dari program studi mana pun langsung melihat MK relevan tanpa pencarian manual, dan permintaan bank soal yang belum tersedia terekam untuk admin.
+- Begitu §4.5 ada: mahasiswa yang punya akses modul bisa menjadi kontributor, mendapat ekstensi dan panduan dari akunnya sendiri, dan soal yang mereka ajukan melewati review sebelum terbit. Tidak ada teks modul mentah yang masuk ke server dan tidak ada kredensial di paket ekstensi.
