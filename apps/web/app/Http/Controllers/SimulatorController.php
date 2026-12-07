@@ -73,10 +73,66 @@ class SimulatorController extends Controller
         'https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgg.woff2' => '/fonts/plex-mono-500-v23.woff2',
     ];
 
+    /**
+     * Simulator dipecah saat disajikan: skrip utama (±74 KB) dan CSS utama (±27 KB) menjadi berkas
+     * /aset/simulator-<hash>.js|css yang boleh disimpan browser selamanya. Kunjungan berikutnya ke beranda hanya
+     * mengunduh HTML kecil + data akun. Sumbernya tetap satu index.html (mode mandiri tidak berubah).
+     *
+     * @return array{html: string, js: string, css: string, hash: array{js: string, css: string}}
+     */
+    public static function simulatorParts(): array
+    {
+        static $memo = [];
+        $src = file_get_contents(self::simulatorPath());
+        $key = md5($src);
+        if (isset($memo[$key])) {
+            return $memo[$key];
+        }
+        $biggest = function (string $tag) use ($src) {
+            preg_match_all('/<'.$tag.'>(.*?)<\/'.$tag.'>/s', $src, $m, PREG_OFFSET_CAPTURE);
+
+            return collect($m[0])->sortByDesc(fn ($x) => strlen($x[0]))->first();
+        };
+        $js = $biggest('script');
+        $css = $biggest('style');
+        $out = ['js' => substr($js[0], 8, -9), 'css' => substr($css[0], 7, -8)];
+        $out['hash'] = ['js' => substr(hash('sha256', $out['js']), 0, 12), 'css' => substr(hash('sha256', $out['css']), 0, 12)];
+        // hapus dari belakang dulu agar posisi yang lain tetap benar
+        $html = $src;
+        foreach (collect([$js, $css])->sortByDesc(fn ($x) => $x[1]) as $b) {
+            $html = substr_replace($html, '', $b[1], strlen($b[0]));
+        }
+        // Paling atas di <head>: pemindai pramuat browser langsung mengunduh keduanya; skrip jalan setelah HTML diurai.
+        $html = preg_replace('/(<meta name="viewport"[^>]*>)/', '$1'."\n"
+            .'<link rel="stylesheet" href="/aset/simulator-'.$out['hash']['css'].'.css">'."\n"
+            .'<script defer src="/aset/simulator-'.$out['hash']['js'].'.js"></script>', $html, 1);
+
+        return $memo[$key] = $out + ['html' => $html];
+    }
+
+    /** URL aset simulator saat ini, untuk diambil di latar dari halaman Masuk/Daftar/Pilih MK. */
+    public static function assetUrls(): array
+    {
+        $h = self::simulatorParts()['hash'];
+
+        return ['/aset/simulator-'.$h['css'].'.css', '/aset/simulator-'.$h['js'].'.js'];
+    }
+
+    public function asset(string $hash, string $ext)
+    {
+        $p = self::simulatorParts();
+        abort_unless(hash_equals($p['hash'][$ext], $hash), 404);
+
+        return response($p[$ext])
+            ->header('Content-Type', ($ext === 'js' ? 'application/javascript' : 'text/css').'; charset=utf-8')
+            ->header('Cache-Control', 'public, max-age=31536000, immutable');
+    }
+
     private function inject(string $var, array $cfg)
     {
         $tag = '<script>window.'.$var.'='.json_encode($cfg, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE).'</script>';
-        $html = preg_replace('/<script>/', $tag."\n<script>", file_get_contents(self::simulatorPath()), 1);
+        // data akun sebelum skrip apa pun (skrip utama defer membacanya saat jalan)
+        $html = str_replace('</head>', $tag."\n</head>", self::simulatorParts()['html']);
         // Font dari server sendiri (public/fonts, OFL): tanpa koneksi ke host lain.
         $html = str_replace(array_keys(self::FONTS), array_values(self::FONTS), $html);
 
