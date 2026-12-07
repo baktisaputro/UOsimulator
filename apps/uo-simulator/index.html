@@ -48,7 +48,7 @@ h2{font-size:21px;margin:28px 0 12px}
 .course .meta{color:var(--mute);font-size:14px}
 .course .act{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
 .btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:500}
-.btn:hover{border-color:var(--blue)}
+@media(hover:hover){.btn:hover{border-color:var(--blue)}}
 .btn.pri{background:var(--blueBg);border-color:var(--blueBg);color:var(--onBlue)}
 .btn.warn{background:var(--yellow);border-color:var(--yellow);color:#1b1b1b}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -171,9 +171,12 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
  .opt,.bub,.btn,.mode{transition:background-color .15s,border-color .15s,transform .12s,box-shadow .15s}
  .opt:not(:disabled):active,.btn:not(:disabled):active,.bub:active{transform:scale(.98)}
  .bub.cur{transform:scale(1.08)}
- .course{transition:transform .15s,box-shadow .15s}.course:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,30,60,.08)}
+ .course{transition:transform .15s,box-shadow .15s}
  .fb{animation:rise .3s ease-out both}
- .feat{transition:transform .15s,box-shadow .15s}.feat:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,30,60,.08)}
+ .feat{transition:transform .15s,box-shadow .15s}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .course:hover,.feat:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,30,60,.08)}
 }
 /* mode gelap: @media alih-alih light-dark() agar jalan di browser lama */
 @media (prefers-color-scheme: dark){:root{--bg:#0f1522;--card:#172033;--ink:#e7ecf5;--mute:#9aa6bd;--line:#2a3550;--blue:#7ea6ff;--blueBg:#2b4fa8;--green:#4cc58a;--greenBg:#173a2a;--red:#ff8a80;--redBg:#3d1d1b;--yellowBg:#3a3214;--grey:#26304a}
@@ -249,7 +252,7 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
 .opt .l{width:32px;height:32px;border:0;background:var(--oc,var(--o0));color:#fff;font-size:15px;border-radius:10px}
 .opt.sq .l{border-radius:8px}
 .opt.o0{--oc:var(--o0)}.opt.o1{--oc:var(--o1)}.opt.o2{--oc:var(--o2)}.opt.o3{--oc:var(--o3)}.opt.o4{--oc:var(--o4)}
-.opt:not(:disabled):hover{border-color:var(--oc,var(--blue))}
+@media(hover:hover){.opt:not(:disabled):hover{border-color:var(--oc,var(--blue))}}
 .opt[aria-pressed=true]{border-color:var(--oc,var(--blue));background:color-mix(in srgb,var(--oc,var(--blue)) 10%,var(--card));box-shadow:0 3px 0 var(--oc,var(--blue))}
 .opt[aria-pressed=true] .l{background:var(--oc,var(--blue))}
 .opt.good{box-shadow:0 3px 0 var(--green)}.opt.good .l{background:var(--green)}
@@ -307,6 +310,52 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
  .exam .qnav #next,.exam .qnav #check{flex:1 1 auto}
  .exam .qnav .lbl{display:none}
  body.examing main{padding-bottom:110px}
+}
+
+/* ===== HP: komposisi & tipografi =====
+   Catatan: elemen dengan transform/animasi transform menjadi acuan posisi bagi anak position:fixed.
+   Karena bar navigasi soal (.qnav) ada di dalam kartu soal, animasi kartu di HP hanya memakai opacity. */
+@media(max-width:600px){
+ body{font-size:16px;line-height:1.5}
+ main{padding:16px 14px 48px}
+ h1{font-size:25px;line-height:1.15;margin-bottom:6px}
+ h2{font-size:19px;margin:24px 0 10px}
+ .lead{font-size:15px;margin-bottom:16px}
+ .card{padding:16px;border-radius:14px}
+ .note,.meta{font-size:13.5px}
+ .top{padding:8px 14px;min-height:56px}
+ .top .brand{font-size:17px}
+ /* kartu soal: fokus ke teks soal & pilihan */
+ .qcard.enter,.qcard.enter.back{animation-name:fadeIn}
+ @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+ .qcard{border-top-width:5px}
+ .qhead{gap:6px;margin-bottom:8px;font-size:13px}
+ .qhead>b{font-size:15px!important}
+ .qhead .pill{font-size:12.5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .tbadge{font-size:12.5px;padding:3px 10px 3px 4px}.tbadge i{width:18px;height:18px;font-size:11px}
+ .how{font-size:13.5px;line-height:1.45;padding:8px 10px;margin-bottom:12px;border-radius:8px}
+ .qtext{font-size:17px;line-height:1.5;margin-bottom:14px;font-weight:500}
+ .ce div{font-size:16px;padding:8px 10px}
+ .stmts{font-size:16px}
+ .opt{font-size:16px;line-height:1.4;padding:11px 12px;gap:10px;min-height:52px;margin-bottom:10px}
+ .opt .l{width:28px;height:28px;font-size:14px;border-radius:8px}
+ .tfrow{font-size:15.5px;padding:10px}
+ .fbx{font-size:15.5px;line-height:1.5}.fbx .t{font-size:17px}
+ /* bar navigasi menempel di dasar layar + ruang agar pilihan terakhir tidak pernah tertutup */
+ .exam .qnav{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+ .exam .qnav .btn{min-height:48px;font-size:16px}
+ .exam .qnav #prev,.exam .qnav #flag{width:48px;padding:0}
+ body.examing main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ html:has(body.examing){scroll-padding-bottom:96px}
+ .lju h3{font-size:15px}.counts{font-size:13.5px}
+ .bubbles{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}.bub{height:44px}
+ /* hasil & beranda */
+ .score{padding:18px}.score .n{font-size:64px}
+ .tri b{font-size:20px}
+ .course .name{font-size:17px}
+ .modes{gap:8px}.mode{padding:12px}.mode b{font-size:16px}.mode span{font-size:13.5px}
+ .heroCta .btn{min-height:48px}
+ table{font-size:14px}
 }
 </style>
 </head>

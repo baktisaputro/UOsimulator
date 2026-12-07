@@ -16,7 +16,7 @@
     </select>
     <span class="note">Program studi Anda belum ada? Pilih yang terdekat atau lewati dulu.</span>
   </label>
-  <label>Semester <span class="note" style="font-weight:400">(opsional)</span>
+  <label><span>Semester <span class="note" style="font-weight:400">(opsional)</span></span>
     <select name="semester">
       <option value="">Tidak diisi</option>
       @for ($i = 1; $i <= 14; $i++)<option value="{{ $i }}" @selected(old('semester', $user->semester) == $i)>Semester {{ $i }}</option>@endfor
