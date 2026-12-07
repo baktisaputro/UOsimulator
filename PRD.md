@@ -362,7 +362,18 @@ Spesifikasi awal: yang dibangun sekarang hanya **perolehan dan pencatatan poin**
 
 ### 4.7 Ekstensi untuk Kontributor — spesifikasi (belum dibangun)
 
-**Status:** belum dibangun; spesifikasi untuk agent Mobimku. Dasarnya adalah tinjauan kode ekstensi v0.2.0 (7 Des 2026).
+**Status (7 Des 2026):** **tahap 1 sudah dibangun** sebagai ekstensi **0.3.0** (PR feat/ekstensi-tahap1). Isinya:
+- Tab Modul, Tersimpan, Kontribusi, dan Bantuan, dengan peran tablist, panah, dan Home/End. Diagnostik pindah ke Bantuan.
+- Kartu "Langkah berikut" setelah ekspor.
+- Cek pembaruan lewat `GET /ekstensi/versi.json` (publik, CORS hanya di jalur itu, tanpa cookie). Banner merah untuk versi ditarik dan banner info untuk versi baru; kegagalan jaringan diam.
+- Aksesibilitas: progres dan toast dibacakan pembaca layar, penanda status bertulisan.
+- Panduan dengan "Mulai cepat", "Pemecahan masalah" (gejala → penyebab → langkah), dan daftar isi beranchor.
+- Halaman `/privasi-ekstensi` dan `docs/ekstensi-store.md` (tujuan tunggal, justifikasi izin, materi listing).
+- **Izin manifest tidak berubah.**
+
+Yang belum: tangkapan layar atau GIF nyata, tahap 2 (menunggu keputusan dan prototipe), nama ekstensi, dan akun Chrome Web Store.
+
+Dasar spesifikasi: tinjauan kode ekstensi v0.2.0 (7 Des 2026).
 
 **Kondisi sekarang (v0.2.0):** ekstensi sudah ramah untuk membaca dan mengekspor modul. Popup menuntun per keadaan (bukan di situs UT, perlu muat ulang, belum login, di rak buku, di reader) dengan satu tombol utama per keadaan, ada progres cincin, pilih modul, simpan lokal, unduh Markdown, mode gelap, dan fokus keyboard yang terlihat. Yang belum ada untuk kontributor:
 - Tidak ada hubungan ke platform. Izin host hanya Kotobee, jadi tidak ada tautan ke dasbor kontribusi, panduan, atau langkah sesudah ekspor.
@@ -1055,7 +1066,7 @@ Status per 2026-12-07:
 - **(F) Akun kontributor & akses ekstensi** — *selesai; formulir menunggu teks Perjanjian final dan SMTP untuk email* (§4.5): verifikasi email dan S&K saat registrasi, formulir permohonan kontributor (nama, program studi, semester, kontak, S&K + Perjanjian Kontributor) dengan notifikasi dan persetujuan di dasbor admin, penghubung dari permintaan bank soal (ajakan di keadaan kosong, papan peluang, laporan Permintaan vs Pasokan), halaman Ekstensi & Panduan dengan unduhan terkendali, rilis ekstensi yang dikelola admin. Pertanyaan terbuka di §4.5 (verifikasi, lisensi, atribusi, distribusi) perlu dijawab pemilik produk sebelum implementasi. Ini jalur skala bank soal ke program studi lain, melengkapi (A).
 - **(G) Poin kontribusi — fondasi** — *selesai* (§4.6; bonus dan papan peringkat belum): buku besar poin yang hanya ditambah, aturan perolehan dan penarikan, tampilan saldo kontributor, laporan admin. Dikerjakan bersama atau segera setelah (F), karena poin hanya timbul dari soal kontributor yang terbit.
 - **(H) Penukaran poin** — *ditunda* sampai model langganan (bulanan atau top-up) dan batas biaya diputuskan, serta syarat poin dan kredit ditinjau ringan. Hanya penukaran internal (kredit akun, masa langganan); tidak ada hadiah tunai, barang, atau voucher pihak ketiga. Rancangan datanya sudah disiapkan di §4.6 agar (G) tidak perlu diubah.
-- **(I) Ekstensi untuk kontributor** — *belum dikerjakan* (spesifikasi di §4.7). **Tahap 1** (tab Kontribusi dan Bantuan, kartu langkah berikut, cek pembaruan lewat `versi.json`, aksesibilitas, panduan mulai cepat, kesiapan store) tidak butuh izin baru dan bisa langsung dikerjakan. **Tahap 2** (ringkasan akun hanya-baca) menunggu prototipe cookie sesi dan dibatalkan bila butuh token tersimpan. Listing Chrome Web Store (Private) ditunda sampai berkas kesiapan siap dan akun pengembang tersedia.
+- **(I) Ekstensi untuk kontributor** — *tahap 1 selesai 7 Des 2026 sebagai 0.3.0 (lihat status §4.7); tahap 2 dan listing store menunggu keputusan.* (spesifikasi di §4.7). **Tahap 1** (tab Kontribusi dan Bantuan, kartu langkah berikut, cek pembaruan lewat `versi.json`, aksesibilitas, panduan mulai cepat, kesiapan store) tidak butuh izin baru dan bisa langsung dikerjakan. **Tahap 2** (ringkasan akun hanya-baca) menunggu prototipe cookie sesi dan dibatalkan bila butuh token tersimpan. Listing Chrome Web Store (Private) ditunda sampai berkas kesiapan siap dan akun pengembang tersedia.
 - **(J) Afiliasi & atribusi undangan — fondasi** — *selesai 7 Des 2026 (lihat status §4.8)* (spesifikasi di §4.8): kode personal dan kampanye, tautan undangan, pelekatan pengundang ↔ akun yang diundang, halaman Undang teman, laporan dan pengelolaan di admin. Tidak bergantung pada pembayaran dan bisa langsung dikerjakan.
 - **(K) Manfaat afiliasi** — *ditunda*: trial untuk penerima kode dan imbalan untuk pengundang saat pengguna yang diundang membeli langganan atau kredit. Bergantung pada batas fitur gratis dan berbayar, model langganan atau top-up, dan sistem pembayaran (H). Imbalan tetap hanya internal (kredit akun atau masa langganan). Aturan dan angkanya masih bisa berubah dan diputuskan terpisah.
 - **(L) Berbagi akun & keamanan akun, tahap awal** — *selesai 7 Des 2026 (lihat status §4.9); bagian F tetap ditunda.* (spesifikasi di §4.9). Berbagi akun mahasiswa ditoleransi, tidak ditegakkan, dan akun yang ditandai hanya menerima pesan ramah. **Bisa langsung:** sesi aktif per perangkat (memperbaiki penimpaan ujian yang berjalan), label "akun aktif", dan keamanan akun dasar (2FA admin dan penyusun, ganti password mencabut sesi lain). **Setelah (J) dan (M):** ajakan "Belajar bersama?" dan pesan untuk akun yang ditandai berbagi (B2) yang mengarah ke afiliasi, dengan teks manfaat dari konfigurasi sampai (K) diputuskan. **Ditunda:** opsi penegakan (batas perangkat, verifikasi perangkat baru lewat email, laporan akun dipakai bersama), dengan pemicu di §4.9.

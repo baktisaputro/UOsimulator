@@ -61,9 +61,28 @@ class Contributor
         return self::render(config('kontributor.agreement_file'));
     }
 
+    /**
+     * Panduan dengan id pada setiap judul ## (mis. #mulai-cepat, #pemecahan-masalah) dan daftar isi di atasnya,
+     * agar tombol Bantuan di ekstensi bisa membuka bagian yang relevan (PRD §4.7).
+     */
     public static function guide(): HtmlString
     {
-        return self::render(config('kontributor.guide_file'));
+        $toc = [];
+        $html = preg_replace_callback('#<h2>(.*?)</h2>#s', function ($m) use (&$toc) {
+            $text = trim(strip_tags($m[1]));
+            $id = Str::slug(preg_replace('/^\d+\.\s*/', '', html_entity_decode($text)));
+            $toc[] = [$id, $text];
+
+            return '<h2 id="'.e($id).'">'.$m[1].'</h2>';
+        }, (string) self::render(config('kontributor.guide_file')));
+        $nav = $toc ? '<nav class="toc" aria-label="Daftar isi panduan"><b>Daftar isi</b><ol>'.implode('', array_map(fn ($t) => '<li><a href="#'.e($t[0]).'">'.$t[1].'</a></li>', $toc)).'</ol></nav>' : '';
+
+        return new HtmlString($nav.$html);
+    }
+
+    public static function extensionPrivacy(): HtmlString
+    {
+        return self::render('privasi-ekstensi.md');
     }
 
     /** Formulir kontributor dibuka hanya bila Perjanjian sudah lengkap (tidak ada penanda [[PERLU DIISI ...]]). */

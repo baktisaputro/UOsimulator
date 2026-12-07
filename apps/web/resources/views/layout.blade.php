@@ -57,6 +57,8 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8
 .nt.rd{opacity:.8}.nt .btns{flex:none}
 .code-big{font-size:26px;letter-spacing:.06em;font-family:ui-monospace,monospace}
 input[readonly]{background:var(--bg)}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:18px 0}.toc ol{margin:6px 0 0;padding-left:20px}.toc li{margin:3px 0}
+.doc h2[id]{scroll-margin-top:16px}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 @media(max-width:520px){.top .nv{display:none}}
 /* mode gelap: @media alih-alih light-dark() agar jalan di browser lama */

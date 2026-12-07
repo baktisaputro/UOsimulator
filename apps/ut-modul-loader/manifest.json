@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "UT Modul Loader",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Ambil teks modul BMP yang Anda buka di reader Perpustakaan Digital UT, dengan akun mahasiswa Anda sendiri, untuk bahan belajar.",
   "permissions": ["storage", "unlimitedStorage", "webNavigation"],
   "host_permissions": ["https://univterbuka.kotobee.com/*"],

@@ -62,6 +62,7 @@ with sync_playwright() as pw:
             p.goto(BASE + '/'); p.wait_for_selector('h1'); check(p, 'beranda-tamu', tag)
             p.fill('#q', 'bisnis'); p.wait_for_selector('#res [role=option]'); check(p, 'beranda-cari', tag)
             p.goto(BASE + '/masuk'); check(p, 'masuk', tag)
+            p.goto(BASE + '/privasi-ekstensi'); check(p, 'privasi-ekstensi', tag)
             register(p, f'ui-{sz}-{scheme}-{int(time.time()*1000)}@contoh.id'); check(p, 'beranda', tag)
             p.goto(BASE + '/mata-kuliah'); check(p, 'mata-kuliah', tag)
             p.goto(BASE + '/pemberitahuan'); check(p, 'pemberitahuan', tag)

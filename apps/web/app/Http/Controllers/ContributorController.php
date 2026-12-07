@@ -179,10 +179,26 @@ class ContributorController extends Controller
     }
 
     /** Halaman publik teks S&K dan Perjanjian (ditautkan dari form daftar & formulir kontributor). */
+    /**
+     * PRD §4.7: versi ekstensi untuk cek pembaruan dari popup. Publik, tanpa login dan tanpa data pengguna; hanya jalur
+     * ini yang diberi CORS terbuka sehingga ekstensi tidak butuh izin host baru.
+     */
+    public function extensionVersions()
+    {
+        $data = [
+            'latest' => ExtensionRelease::where('status', 'latest')->value('version'),
+            'revoked' => ExtensionRelease::where('status', 'revoked')->orderBy('id')->pluck('version')->values(),
+            'download' => url('/kontribusi/ekstensi'),
+        ];
+
+        return response()->json($data)->header('Access-Control-Allow-Origin', '*')->header('Cache-Control', 'public, max-age=900');
+    }
+
     public function doc(string $which)
     {
         return view('dokumen', match ($which) {
             'syarat' => ['title' => 'Syarat & Ketentuan', 'html' => Contributor::tos()],
+            'privasi-ekstensi' => ['title' => 'Kebijakan privasi ekstensi', 'html' => Contributor::extensionPrivacy()],
             default => ['title' => 'Perjanjian Kontributor', 'html' => Contributor::agreement()],
         });
     }
