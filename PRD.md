@@ -161,18 +161,48 @@ Jika semester tidak diisi, lewati tingkat 2–3 dan tampilkan MK program studi d
 - **Kontributor adalah peran `penyusun` yang sudah ada**, dengan label UI "Kontributor". Tidak ada peran baru dan tidak ada sistem login terpisah. Mahasiswa mengajukan, admin menyetujui. Kontributor tidak bisa menerbitkan soal sendiri (admin menerbitkan, sesuai alur review §4.3) dan tidak melihat data mahasiswa.
 - **Platform tidak memverifikasi akses library UT** dan tidak boleh mencoba, karena itu berarti menyentuh sesi atau kredensial pengguna (§5.1–5.2). Dasar kepercayaan adalah pernyataan diri, ditambah kualitas pekerjaan yang diperiksa peninjau lewat sitasi halaman modul.
 - **Ekstensi tidak pernah mengirim apa pun ke server.** Alurnya selalu: baca di sesi sendiri → ekspor lokal → susun soal dengan kata sendiri → unggah manual lewat Impor JSON sebagai draf. Server hanya menerima skema soal, tidak pernah teks modul mentah (§5.4).
-- **Pembatasan unduhan adalah tata kelola, bukan keamanan.** Ekstensi tidak berisi rahasia (tidak ada kunci API, token, atau accesskey, §5.3), jadi tujuan membatasi unduhan adalah memastikan pengguna sudah menyetujui syarat kontribusi dan mendapat versi yang benar, bukan menyembunyikan kode.
+- **Pembatasan unduhan adalah tata kelola, bukan keamanan.** Ekstensi tidak berisi rahasia (tidak ada kunci API, token, atau accesskey, §5.3), jadi tujuan membatasi unduhan adalah memastikan pengguna sudah menyetujui Perjanjian Kontributor dan mendapat versi yang benar, bukan menyembunyikan kode.
 
-**Alur pendaftaran:**
-1. Mahasiswa membuka `/kontribusi` dan memilih "Daftar jadi kontributor". Formulir berisi MK yang bisa ia kontribusikan (multi-pilih dari katalog) dan pernyataan wajib: punya akses sah ke MK itu, hanya memakai sesi login sendiri, menulis soal dengan kata sendiri, tidak mengunggah atau membagikan teks modul, dan setuju pada syarat kontribusi (versi syarat tercatat).
-2. Permohonan masuk ke *Manajemen → Permohonan Kontributor* dengan status diajukan → disetujui / ditolak (dengan catatan).
-3. Saat disetujui, pengguna mendapat peran `penyusun` dan hak mengajukan soal untuk MK yang disetujui saja.
-4. Admin bisa mencabut peran kapan saja. Soal yang sudah terbit tidak ikut terhapus dan atribusi penyusunnya tetap tercatat.
+**Alur pendaftaran** (dua tahap: registrasi pengguna biasa, lalu permohonan kontributor):
+
+1. **Registrasi pengguna biasa.** Sudah ada (nama, email, password). Tambahan yang dibutuhkan: (a) centang persetujuan **Syarat & Ketentuan** umum dengan versi tercatat, dan (b) verifikasi email lewat tautan. Keduanya belum ada di aplikasi saat ini (`User` belum memakai verifikasi email, dan form daftar belum punya persetujuan S&K). **Prasyarat teknis:** verifikasi email butuh SMTP sungguhan di produksi, sedangkan `.env.example` masih memakai `MAIL_MAILER=log`.
+2. **Profil** (§4.4) tetap opsional dan tidak diwajibkan untuk menjadi kontributor.
+3. **Formulir "Daftar jadi kontributor"** di `/kontribusi`, bisa diisi pengguna mana pun yang sudah login dan email-nya terverifikasi. Isian yang sudah diketahui (nama, program studi, semester dari profil) diisikan otomatis dan bisa diubah:
+
+| Isian | Wajib | Catatan |
+|---|---|---|
+| Nama lengkap | Ya | Diisikan dari akun. Dipakai untuk komunikasi, dan untuk atribusi bila atribusi diaktifkan |
+| Program studi di UT | Ya | Pilih dari katalog `programs` (§4.4). Ada opsi "Lainnya" dengan isian bebas bila programnya belum ada di katalog |
+| Semester | Ya | Angka 1–14 |
+| Email kontak | Ya | Diketik ulang sebagai konfirmasi dan harus sama persis dengan email akun yang sudah terverifikasi |
+| Nomor WhatsApp | Tidak | Format Indonesia dinormalisasi (+62). Hanya untuk dihubungi admin soal permohonan dan kontribusi, tidak ditampilkan ke pengguna lain |
+| MK yang ingin dikontribusikan | Tidak | Multi-pilih dari katalog. Menjadi usulan awal cakupan bagi admin |
+| Persetujuan Syarat & Ketentuan | Ya | Centang (versi tercatat) |
+| Persetujuan Perjanjian Kontributor | Ya | Centang terpisah. Teks lengkap tampil dan harus bisa dibaca sebelum bisa dicentang |
+
+Tidak ada NIM, kata sandi UT, atau data akun UT di formulir ini (§5).
+
+4. **Perjanjian Kontributor** (teks disusun bersama pemilik produk dan ditinjau ringan, versinya tercatat). Isi minimum:
+   - **Bukan bocoran soal.** Soal yang diajukan adalah soal latihan yang disusun dari modul, bukan soal ujian sebenarnya (UAS atau ujian resmi UT). Kontributor tidak mengajukan soal yang ia ketahui atau peroleh dari ujian asli atau sumber yang tidak sah. Platform tidak menjanjikan kesamaan dengan soal ujian.
+   - **Akses sah dan sesi sendiri.** Kontributor punya akses sah ke modul yang ia pakai dan hanya membaca lewat sesi login miliknya sendiri.
+   - **Kata sendiri, tanpa teks modul mentah.** Kontributor tidak mengunggah atau membagikan teks modul maupun hasil ekspor ekstensi, dan tidak mengakali pembatasan akses atau DRM.
+   - **Kebenaran isi.** Kontributor bertanggung jawab atas akurasi soal, kunci, dan sitasi, serta bersedia merevisi bila diminta peninjau.
+   - **Hak dan penarikan.** Kontributor memberi hak pakai atas soal yang ia ajukan kepada platform (rincian mengikuti keputusan lisensi di pertanyaan terbuka). Platform berhak menolak atau menarik soal, termasuk bila ada keberatan dari pemegang hak, dan poin terkait dibatalkan.
+   - **Poin.** Tidak bernilai tunai, tidak bisa dipindahtangankan, bisa dibatalkan (§4.6).
+   - **Satu orang satu akun** dan data pendaftaran yang benar.
+   - **Pencabutan peran** bila terjadi pelanggaran.
+   - **Data pribadi.** Nama dan kontak diproses hanya untuk verifikasi permohonan dan komunikasi soal kontribusi (UU PDP No. 27/2022), tidak dijual atau dibagikan.
+   - **Independen.** Platform ini bukan layanan resmi UT dan tidak berafiliasi dengan UT.
+5. **Notifikasi ke admin** saat permohonan masuk: (a) badge angka di menu *Manajemen → Permohonan Kontributor*, memakai pola yang sama dengan badge "Perlu ditinjau" di Bank Soal, (b) widget "Permohonan kontributor menunggu" di dasbor, (c) notifikasi database Filament (ikon lonceng) ke semua admin, (d) email ke admin sebagai opsi konfigurasi, nonaktif secara bawaan.
+6. **Keputusan admin** di halaman detail permohonan yang menampilkan semua isian: **Setujui** (wajib menetapkan cakupan MK, diisikan dari usulan pemohon) atau **Tolak** (catatan wajib). Keduanya tercatat di audit log (pelaku, waktu, keputusan).
+7. **Setelah keputusan.** Pemohon melihat statusnya di `/kontribusi` (menunggu, disetujui, ditolak dengan catatan) dan diberi tahu lewat notifikasi di aplikasi dan email. Disetujui: pengguna mendapat peran `penyusun`, hak mengajukan soal untuk MK dalam cakupan, dan akses ke halaman Ekstensi & Panduan. Ditolak: peran tidak berubah dan pemohon boleh mengajukan ulang (isian terisi dari permohonan sebelumnya). Hanya satu permohonan berstatus menunggu per pengguna.
+8. **Pencabutan.** Admin bisa mencabut peran kapan saja (status `revoked`, peran kembali `mahasiswa`). Soal yang sudah terbit tidak ikut terhapus dan atribusi penyusunnya tetap tercatat.
+9. **Versi baru perjanjian** mewajibkan kontributor menyetujui ulang sebelum bisa mengajukan soal baru atau mengunduh ekstensi.
 
 **Akses ekstensi dan panduan (hanya untuk `penyusun` dan `admin`):**
 - Halaman **Kontribusi → Ekstensi & Panduan** (`/kontribusi/ekstensi`). Mahasiswa biasa tidak melihat menunya. Bila mengakses langsung, ia diarahkan ke `/kontribusi` dengan ajakan mendaftar.
 - Isi halaman: tombol unduh versi terbaru, nomor versi, tanggal rilis, ukuran, checksum SHA-256, changelog singkat, dan penanda bila ada versi lama yang ditarik.
-- Unduhan lewat rute terautentikasi `/kontribusi/ekstensi/unduh/{versi}` yang mengalirkan berkas dari penyimpanan privat (`storage/app/private`), bukan dari folder publik. Pengguna yang belum menyetujui syarat kontribusi versi terbaru harus menyetujuinya dulu.
+- Unduhan lewat rute terautentikasi `/kontribusi/ekstensi/unduh/{versi}` yang mengalirkan berkas dari penyimpanan privat (`storage/app/private`), bukan dari folder publik. Pengguna yang belum menyetujui Perjanjian Kontributor versi terbaru harus menyetujuinya dulu.
 - Setiap unduhan tercatat di `extension_downloads` (pengguna, versi, waktu) agar admin tahu siapa memakai versi mana dan bisa menginformasikan versi yang ditarik. Pencatatan ini tidak memuat apa pun tentang aktivitas membaca modul.
 - **Rilis ekstensi** dikelola admin di *Manajemen → Rilis Ekstensi*: unggah zip, isi nomor versi dan changelog, tandai "terbaru" atau "ditarik". Server menghitung checksum dan memastikan versi di `manifest.json` dalam zip sama dengan nomor yang diisi. Versi yang ditarik tidak bisa diunduh.
 - Zip dibuat dari `apps/ut-modul-loader` oleh skrip rilis di repo. Skrip menolak membuat paket bila menemukan pola kunci, token, atau kredensial di berkas.
@@ -187,16 +217,27 @@ Jika semester tidak diisi, lewati tingkat 2–3 dan tampilkan MK program studi d
 6. **Pemecahan masalah:** reader tidak terbaca, ekstensi versi lama, halaman tidak termuat, dan cara melapor ke admin.
 
 **Data (tambahan skema `apps/web`):**
-- `contributor_applications` — `user_id`, `status`, `statement_version`, `reviewed_by`, `review_note`, timestamp.
+- `contributor_applications` — `user_id`, `status` (`pending` / `approved` / `rejected` / `revoked`), `full_name`, `program_id` (nullable), `program_other` (nullable), `semester`, `contact_email`, `whatsapp` (nullable), `terms_version`, `agreement_version`, `accepted_at`, `reviewed_by`, `reviewed_at`, `review_note`, timestamp. Isian dipotret saat diajukan: mengubah profil tidak mengubah permohonan, dan sebaliknya.
+- `contributor_application_courses` — MK yang diusulkan pemohon (opsional).
 - `contributor_courses` — pivot pengguna ↔ MK yang disetujui untuk dikontribusikan.
+- `users.terms_accepted_version` dan `users.terms_accepted_at` — persetujuan S&K umum saat registrasi. Alamat IP tidak disimpan (minimasi data) kecuali diputuskan lain.
 - `extension_releases` — `version`, `file_path`, `sha256`, `size`, `changelog`, `status` (`latest` / `available` / `revoked`), `released_at`.
 - `extension_downloads` — `user_id`, `release_id`, `created_at`.
-- `users` tidak mendapat kolom baru untuk akses library UT. Tidak ada data akun UT, NIM, atau kredensial di bagian mana pun (§5).
+- Tidak ada kolom untuk akses library UT. Tidak ada data akun UT, NIM, atau kredensial di bagian mana pun (§5). Nomor WhatsApp hanya ada di `contributor_applications` dan hanya terlihat admin.
 
 **Kriteria penerimaan:**
+- Registrasi meminta persetujuan S&K umum dan email pengguna terverifikasi lewat tautan sebelum bisa mengajukan permohonan kontributor.
+- Formulir kontributor tidak bisa dikirim tanpa nama, program studi, semester, email konfirmasi yang sama persis dengan email akun, serta kedua persetujuan dicentang. Nomor WhatsApp opsional dan divalidasi formatnya bila diisi. Tidak ada kolom NIM atau data akun UT.
+- Teks Perjanjian Kontributor tampil lengkap sebelum bisa dicentang dan memuat pernyataan bahwa soal bukan bocoran soal ujian sebenarnya.
+- Satu pengguna hanya bisa punya satu permohonan berstatus menunggu.
+- Permohonan baru memunculkan badge angka di menu admin, widget di dasbor, dan notifikasi database ke semua admin.
+- Admin bisa menyetujui (dengan menetapkan cakupan MK) atau menolak (catatan wajib). Keduanya tercatat di audit log dan pemohon diberi tahu.
+- Persetujuan memberi peran `penyusun` dan membuka halaman Ekstensi & Panduan. Penolakan tidak mengubah peran dan pemohon boleh mengajukan ulang.
+- Versi S&K dan Perjanjian yang disetujui tersimpan. Versi baru perjanjian mewajibkan persetujuan ulang sebelum mengajukan soal atau mengunduh.
+- Data kontak pemohon (email kontak, WhatsApp) hanya terlihat admin, tidak oleh kontributor atau mahasiswa lain.
 - Mahasiswa biasa tidak melihat menu atau tautan unduh, dan akses langsung ke URL unduhan ditolak (403) atau dialihkan.
 - Kontributor yang disetujui melihat versi terbaru, checksum, changelog, dan panduan, bisa mengunduh, dan unduhannya tercatat.
-- Pengguna yang belum menyetujui syarat kontribusi versi terbaru diminta menyetujuinya sebelum bisa mengunduh.
+- Pengguna yang belum menyetujui Perjanjian Kontributor versi terbaru diminta menyetujuinya sebelum bisa mengunduh.
 - Admin bisa mengunggah rilis baru dan menarik rilis lama. Rilis yang ditarik tidak bisa diunduh.
 - Mencabut peran kontributor langsung menutup akses halaman dan unduhan, tanpa menghapus soal yang sudah terbit.
 - Kontributor hanya bisa mengajukan soal untuk MK yang disetujui.
@@ -210,6 +251,9 @@ Jika semester tidak diisi, lewati tingkat 2–3 dan tampilkan MK program studi d
 - **Atribusi:** nama kontributor tampil di soal atau opsional.
 - **Insentif:** diputuskan arahnya di §4.6 (poin kontribusi dengan buku besar sejak awal, penukaran menyusul). Pertanyaan terbuka tersisa ada di §4.6.
 - **Distribusi:** zip dari server saja, atau juga Chrome Web Store *unlisted*.
+- **Retensi kontak:** berapa lama email kontak dan nomor WhatsApp pada permohonan yang ditolak disimpan sebelum dihapus.
+- **Teks hukum:** S&K umum dan Perjanjian Kontributor perlu ditulis dan ditinjau ringan sebelum formulir dibuka. Draf awal bisa disusun dari poin-poin di atas.
+- **SMTP produksi:** akun email pengirim di hosting yang dipakai untuk verifikasi dan notifikasi.
 
 **Di luar scope bagian ini:** verifikasi akses library UT, pengiriman otomatis dari ekstensi ke server, telemetri aktivitas baca di ekstensi, dan peninjauan sejawat antar kontributor (cukup alur review admin dulu).
 
@@ -239,7 +283,7 @@ Jika semester tidak diisi, lewati tingkat 2–3 dan tampilkan MK program studi d
 - Batas poin per kontributor per hari dan per minggu (konfigurasi).
 - Tidak ada poin atas review diri sendiri.
 - Penyesuaian manual oleh admin wajib berisi alasan dan tercatat di audit log (§4.3).
-- Satu orang satu akun adalah syarat dalam syarat kontribusi. Platform tidak bisa memverifikasinya, jadi pelanggaran ditangani lewat pencabutan peran dan penarikan poin.
+- Satu orang satu akun adalah syarat dalam Perjanjian Kontributor. Platform tidak bisa memverifikasinya, jadi pelanggaran ditangani lewat pencabutan peran dan penarikan poin.
 
 **Data (tambahan skema `apps/web`):**
 - `point_ledger` — **hanya ditambah, tidak pernah diubah atau dihapus**: `user_id`, `delta` (bisa negatif), `reason` (`soal_terbit`, `bonus_kualitas`, `soal_ditarik`, `penyesuaian_admin`, kelak `penukaran`), `question_id` (nullable), `available_at`, `created_by` (nullable, untuk penyesuaian admin), `note`, `created_at`.
@@ -255,7 +299,7 @@ Jika semester tidak diisi, lewati tingkat 2–3 dan tampilkan MK program studi d
 - Penukaran poin menjadi kredit adalah satu transaksi atomik: satu baris negatif di `point_ledger` (`reason = penukaran`) dan satu baris positif di `credit_ledger`, dengan kurs dari konfigurasi yang berversi.
 - Bila langganan bulanan: penukaran bisa berupa penambahan masa langganan (hari). Bila top-up: berupa penambahan kredit. Keduanya dicatat di `point_redemptions` (`user_id`, `type`, `points`, `payload`, `status`, `created_at`) sehingga tipe baru bisa ditambah tanpa mengubah buku besar.
 - **Hanya penukaran internal.** Keputusan produk: tidak ada hadiah tunai, barang fisik, atau voucher pihak ketiga. Manfaat poin sepenuhnya berada di dalam platform (kredit akun dan masa langganan). Status penukaran di `point_redemptions` tetap dipakai untuk pencatatan dan koreksi.
-- Syarat poin masuk ke syarat kontribusi dan wajib disetujui kontributor: poin dan kredit hasil penukaran tidak bernilai tunai, tidak bisa dikembalikan menjadi uang, tidak dipindahtangankan, bisa dibatalkan saat pelanggaran, dan kemungkinan punya masa berlaku. Bila kredit juga bisa dibeli lewat top-up, kredit dari poin harus dibedakan dari kredit berbayar (mis. kolom `source` di `credit_ledger`) agar tidak ikut masuk perhitungan refund.
+- Syarat poin masuk ke Perjanjian Kontributor dan wajib disetujui kontributor: poin dan kredit hasil penukaran tidak bernilai tunai, tidak bisa dikembalikan menjadi uang, tidak dipindahtangankan, bisa dibatalkan saat pelanggaran, dan kemungkinan punya masa berlaku. Bila kredit juga bisa dibeli lewat top-up, kredit dari poin harus dibedakan dari kredit berbayar (mis. kolom `source` di `credit_ledger`) agar tidak ikut masuk perhitungan refund.
 
 **Kriteria penerimaan (untuk bagian yang dibangun sekarang):**
 - Soal dari kontributor yang diterbitkan admin menambah satu baris `soal_terbit` sesuai `point_rules` aktif, dengan `available_at` di masa depan sesuai masa tunda.
@@ -301,7 +345,7 @@ Status per 2026-12-07:
 - ~~**(D) Admin Dashboard**~~ — **selesai** (lihat tabel status §4.3). Catatan asli: Logisnya menyusul setelah (A) atau bersamaan dengan (B), karena fitur CRUD bank soal & review kontributor baru benar-benar perlu begitu penyusunan soal tidak lagi dikerjakan manual lewat script sekali-jalan seperti sekarang.
 
 - ~~**(E) Profil pengguna & rekomendasi MK**~~ — **selesai** (lihat §4.4). Prasyarat skala ke banyak program studi dan semester.
-- **(F) Akun kontributor & akses ekstensi** — *belum dikerjakan* (spesifikasi di §4.5): pendaftaran dan persetujuan kontributor, halaman Ekstensi & Panduan dengan unduhan terkendali, rilis ekstensi yang dikelola admin. Pertanyaan terbuka di §4.5 (verifikasi, lisensi, atribusi, distribusi) perlu dijawab pemilik produk sebelum implementasi. Ini jalur skala bank soal ke program studi lain, melengkapi (A).
+- **(F) Akun kontributor & akses ekstensi** — *belum dikerjakan* (spesifikasi di §4.5): verifikasi email dan S&K saat registrasi, formulir permohonan kontributor (nama, program studi, semester, kontak, S&K + Perjanjian Kontributor) dengan notifikasi dan persetujuan di dasbor admin, halaman Ekstensi & Panduan dengan unduhan terkendali, rilis ekstensi yang dikelola admin. Pertanyaan terbuka di §4.5 (verifikasi, lisensi, atribusi, distribusi) perlu dijawab pemilik produk sebelum implementasi. Ini jalur skala bank soal ke program studi lain, melengkapi (A).
 - **(G) Poin kontribusi — fondasi** — *belum dikerjakan* (spesifikasi di §4.6): buku besar poin yang hanya ditambah, aturan perolehan dan penarikan, tampilan saldo kontributor, laporan admin. Dikerjakan bersama atau segera setelah (F), karena poin hanya timbul dari soal kontributor yang terbit.
 - **(H) Penukaran poin** — *ditunda* sampai model langganan (bulanan atau top-up) dan batas biaya diputuskan, serta syarat poin dan kredit ditinjau ringan. Hanya penukaran internal (kredit akun, masa langganan); tidak ada hadiah tunai, barang, atau voucher pihak ketiga. Rancangan datanya sudah disiapkan di §4.6 agar (G) tidak perlu diubah.
 
