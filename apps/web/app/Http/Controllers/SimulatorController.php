@@ -30,7 +30,7 @@ class SimulatorController extends Controller
         $cfg = [
             'api' => url('/api'),
             'csrf' => csrf_token(),
-            'user' => ['name' => $user->name],
+            'user' => ['id' => $user->id, 'name' => $user->name],
             'links' => array_filter([
                 'courses' => url('/mata-kuliah'),
                 'profile' => url('/profil'),
