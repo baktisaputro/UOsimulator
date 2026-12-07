@@ -29,6 +29,10 @@ mkdir -p "$STAGE/app/resources/simulator"
 cp "$REPO/apps/uo-simulator/index.html" "$STAGE/app/resources/simulator/index.html"
 mkdir -p "$STAGE/app/resources/kontributor"; cp "$REPO"/docs/syarat-ketentuan.md "$REPO"/docs/perjanjian-kontributor.md "$REPO"/docs/panduan-kontributor.md "$STAGE/app/resources/kontributor/"
 echo "$REV" > "$STAGE/app/REVISION"
+# Paket ekstensi dari apps/ut-modul-loader (ditolak bila ada pola kredensial); didaftarkan saat deploy oleh uo:rilis-ekstensi.
+python3 "$REPO/scripts/rilis-ekstensi.py" >/dev/null
+mkdir -p "$STAGE/app/resources/extension"
+cp "$REPO/dist/ut-modul-loader-$(python3 -c "import json;print(json.load(open('$REPO/apps/ut-modul-loader/manifest.json'))['version'])").zip" "$STAGE/app/resources/extension/ut-modul-loader.zip"
 
 docker run --rm -v "$STAGE/app:/app" -w /app -e COMPOSER_HOME=/tmp/c composer:2 \
   composer install --no-dev --optimize-autoloader --classmap-authoritative --no-interaction --no-progress -q --ignore-platform-req=ext-intl
