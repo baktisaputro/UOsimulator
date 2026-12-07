@@ -10,6 +10,11 @@ use Illuminate\Support\Facades\Route;
 // Tamu: landing page publik; sudah login: simulator.
 Route::get('/', [SimulatorController::class, 'page'])->middleware('device');
 // Beranda publik (PRD §4.14): indeks MK berversi dan sinyal pencarian tanpa hasil.
+// Skrip dan CSS utama simulator berversi hash (lihat SimulatorController::simulatorParts): tanpa sesi/cookie, cache selamanya.
+Route::get('/aset/simulator-{hash}.{ext}', [SimulatorController::class, 'asset'])->where(['hash' => '[0-9a-f]{12}', 'ext' => 'js|css'])
+    ->withoutMiddleware([\Illuminate\Session\Middleware\StartSession::class, \Illuminate\Session\Middleware\AuthenticateSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class, \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
+        \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class, \Illuminate\Cookie\Middleware\EncryptCookies::class]);
 Route::get('/mk-indeks.json', [\App\Http\Controllers\CatalogController::class, 'index'])->middleware('throttle:60,1');
 Route::post('/cari-kosong', [\App\Http\Controllers\CatalogController::class, 'miss'])->middleware('throttle:20,1');
 Route::get('/berhenti-langganan/{user}/{category}', [\App\Http\Controllers\NotificationController::class, 'unsubscribe'])->name('notifikasi.berhenti')->middleware(['signed', 'throttle:20,1']);

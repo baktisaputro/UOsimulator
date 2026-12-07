@@ -8,6 +8,10 @@
 <style id="uofont" media="print">@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/plex-sans-v23.woff2) format("woff2")}</style>
 <!-- Font baru diaktifkan setelah halaman selesai dimuat: di koneksi lambat font 45 KB tidak berebut bandwidth dengan HTML. Sampai itu, font sistem. -->
 <script>addEventListener('load',function(){document.getElementById('uofont').media='all'})</script>
+<!-- Halaman ini hampir selalu dilewati sebelum beranda simulator: ambil skrip & CSS simulator (berversi, disimpan selamanya)
+     di latar setelah halaman selesai dimuat, kecuali mode hemat data/2G. Beranda pertama setelah masuk jadi tanpa unduhan besar. -->
+<script>addEventListener('load',function(){var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;
+setTimeout(function(){@json(\App\Http\Controllers\SimulatorController::assetUrls()).forEach(function(u){try{fetch(u,{credentials:'same-origin'})['catch'](function(){})}catch(e){}})},1500)})</script>
 <style>
 :root{color-scheme:light dark;--bg:#f3f5f9;--card:#fff;--ink:#141b2b;--mute:#5b6579;
 --line:#dde2ec;--blue:#163f94;--blueBg:#163f94;--red:#b3261e;--redBg:#fbe9e7;
