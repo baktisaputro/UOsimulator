@@ -215,14 +215,14 @@ Jika semester tidak diisi, lewati tingkat 2–3 dan tampilkan MK program studi d
 
 ### 4.6 Poin Kontribusi — fondasi (belum dibangun)
 
-**Status:** belum dibangun; spesifikasi untuk agent Mobimku. Yang dibangun sekarang hanya **perolehan dan pencatatan poin**. Penukaran poin (ke kredit akun, masa langganan, atau hadiah lain) sengaja ditunda karena model langganan belum diputuskan (bulanan atau top-up), tetapi rancangan di bawah dibuat agar tidak perlu diubah ketika penukaran ditambahkan.
+**Status:** belum dibangun; spesifikasi untuk agent Mobimku. Yang dibangun sekarang hanya **perolehan dan pencatatan poin**. Penukaran poin (ke kredit akun atau masa langganan) sengaja ditunda karena model langganan belum diputuskan (bulanan atau top-up), tetapi rancangan di bawah dibuat agar tidak perlu diubah ketika penukaran ditambahkan.
 
 **Mengapa sekarang:** poin yang tidak tercatat sejak kontributor pertama tidak bisa direkonstruksi. Mencatat sejak awal juga memberi data nyata (berapa soal terbit per kontributor, berapa yang ditarik) untuk menentukan nilai poin dan hadiah nanti.
 
 **Prinsip:**
 - **Poin atas hasil, bukan volume.** Poin hanya timbul dari soal yang lolos validasi otomatis *dan* diterbitkan admin lewat review (§4.3). Soal yang hanya diajukan tidak menghasilkan poin.
 - **Tidak ada poin atas aktivitas ekstensi.** Jumlah halaman dibaca, modul diekspor, atau waktu pemakaian ekstensi tidak pernah dihitung. Ekstensi juga tidak mengukur hal itu. Insentif atas volume pengambilan teks akan mendorong perilaku yang dilarang §5.
-- **Poin bukan uang.** Tidak bisa ditarik tunai, tidak bisa dipindahtangankan antar akun, tidak ada token kripto atau aset yang bisa diperdagangkan. Poin dan kredit akun dimodelkan terpisah (lihat Penukaran).
+- **Poin bukan uang.** Tidak bisa ditarik tunai, tidak bisa dipindahtangankan antar akun, tidak ada token kripto atau aset yang bisa diperdagangkan. Tidak ada hadiah tunai, barang fisik, atau voucher pihak ketiga; satu-satunya manfaat adalah di dalam platform. Poin dan kredit akun dimodelkan terpisah (lihat Penukaran).
 - **Dapat dibatalkan.** Soal yang ditarik karena salah atau melanggar membatalkan poinnya lewat baris koreksi, bukan dengan menghapus riwayat.
 
 **Aturan perolehan** (nilai disimpan di tabel konfigurasi, bukan di kode, sehingga bisa diubah admin tanpa deploy):
@@ -254,8 +254,8 @@ Jika semester tidak diisi, lewati tingkat 2–3 dan tampilkan MK program studi d
 - **Kredit akun** adalah saldo pemakaian di dalam platform. Dimodelkan sebagai buku besar kedua (`credit_ledger`) yang juga hanya ditambah, terpisah dari poin.
 - Penukaran poin menjadi kredit adalah satu transaksi atomik: satu baris negatif di `point_ledger` (`reason = penukaran`) dan satu baris positif di `credit_ledger`, dengan kurs dari konfigurasi yang berversi.
 - Bila langganan bulanan: penukaran bisa berupa penambahan masa langganan (hari). Bila top-up: berupa penambahan kredit. Keduanya dicatat di `point_redemptions` (`user_id`, `type`, `points`, `payload`, `status`, `created_at`) sehingga tipe baru bisa ditambah tanpa mengubah buku besar.
-- Hadiah lain (barang, voucher pihak ketiga) diproses manual oleh admin lebih dulu lewat status `point_redemptions`.
-- Syarat poin (tidak bernilai tunai, tidak dipindahtangankan, bisa dibatalkan saat pelanggaran, kemungkinan masa berlaku) masuk ke syarat kontribusi dan wajib disetujui kontributor.
+- **Hanya penukaran internal.** Keputusan produk: tidak ada hadiah tunai, barang fisik, atau voucher pihak ketiga. Manfaat poin sepenuhnya berada di dalam platform (kredit akun dan masa langganan). Status penukaran di `point_redemptions` tetap dipakai untuk pencatatan dan koreksi.
+- Syarat poin masuk ke syarat kontribusi dan wajib disetujui kontributor: poin dan kredit hasil penukaran tidak bernilai tunai, tidak bisa dikembalikan menjadi uang, tidak dipindahtangankan, bisa dibatalkan saat pelanggaran, dan kemungkinan punya masa berlaku. Bila kredit juga bisa dibeli lewat top-up, kredit dari poin harus dibedakan dari kredit berbayar (mis. kolom `source` di `credit_ledger`) agar tidak ikut masuk perhitungan refund.
 
 **Kriteria penerimaan (untuk bagian yang dibangun sekarang):**
 - Soal dari kontributor yang diterbitkan admin menambah satu baris `soal_terbit` sesuai `point_rules` aktif, dengan `available_at` di masa depan sesuai masa tunda.
@@ -272,11 +272,11 @@ Jika semester tidak diisi, lewati tingkat 2–3 dan tampilkan MK program studi d
 - Nilai poin per jenis soal, dan lamanya masa tunda.
 - Masa berlaku poin (tanpa kedaluwarsa, atau mis. 12 bulan).
 - Model langganan (bulanan atau top-up) dan kurs poin ke kredit atau masa langganan.
-- Siapa yang membiayai hadiah dan berapa anggarannya.
+- Batas biaya: berapa kredit atau hari langganan yang sanggup ditanggung platform dari penukaran poin.
 - Apakah papan peringkat dibuka.
-- **Tinjauan hukum dan pajak** sebelum penukaran yang bernilai ekonomi diaktifkan. Semakin bernilai hadiahnya, semakin kuat kesan eksploitasi komersial atas materi turunan BMP. Jalur jangka panjang yang paling aman tetap kerja sama resmi dengan UT.
+- **Tinjauan ringan atas syarat poin dan kredit** sebelum penukaran diaktifkan (bukan tinjauan penuh, karena tidak ada uang atau barang yang keluar). Risiko hukum dan pajak jauh lebih kecil dengan penukaran internal, tetapi tidak nol: kredit tetap bernilai bagi pengguna, dan soal turunan BMP tetap berada di wilayah hak cipta UT berapa pun bentuk imbalannya. Jalur jangka panjang yang paling aman tetap kerja sama resmi dengan UT.
 
-**Di luar scope bagian ini:** penukaran itu sendiri, sistem langganan atau pembayaran, tingkatan/level kontributor, dan poin untuk mahasiswa non-kontributor.
+**Di luar scope bagian ini:** penukaran itu sendiri, sistem langganan atau pembayaran, tingkatan/level kontributor, poin untuk mahasiswa non-kontributor, dan hadiah tunai, barang fisik, atau voucher pihak ketiga (tidak direncanakan).
 
 ## 5. Batasan Keras (Non-Negotiable)
 
@@ -303,7 +303,7 @@ Status per 2026-12-07:
 - ~~**(E) Profil pengguna & rekomendasi MK**~~ — **selesai** (lihat §4.4). Prasyarat skala ke banyak program studi dan semester.
 - **(F) Akun kontributor & akses ekstensi** — *belum dikerjakan* (spesifikasi di §4.5): pendaftaran dan persetujuan kontributor, halaman Ekstensi & Panduan dengan unduhan terkendali, rilis ekstensi yang dikelola admin. Pertanyaan terbuka di §4.5 (verifikasi, lisensi, atribusi, distribusi) perlu dijawab pemilik produk sebelum implementasi. Ini jalur skala bank soal ke program studi lain, melengkapi (A).
 - **(G) Poin kontribusi — fondasi** — *belum dikerjakan* (spesifikasi di §4.6): buku besar poin yang hanya ditambah, aturan perolehan dan penarikan, tampilan saldo kontributor, laporan admin. Dikerjakan bersama atau segera setelah (F), karena poin hanya timbul dari soal kontributor yang terbit.
-- **(H) Penukaran poin** — *ditunda* sampai model langganan (bulanan atau top-up) dan anggaran hadiah diputuskan, serta tinjauan hukum/pajak selesai. Rancangan datanya sudah disiapkan di §4.6 agar (G) tidak perlu diubah.
+- **(H) Penukaran poin** — *ditunda* sampai model langganan (bulanan atau top-up) dan batas biaya diputuskan, serta syarat poin dan kredit ditinjau ringan. Hanya penukaran internal (kredit akun, masa langganan); tidak ada hadiah tunai, barang, atau voucher pihak ketiga. Rancangan datanya sudah disiapkan di §4.6 agar (G) tidak perlu diubah.
 
 ## 7. Kriteria Sukses
 
