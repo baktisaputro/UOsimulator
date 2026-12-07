@@ -46,6 +46,10 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8
 .opps .row{gap:12px}.opps .row:first-child{padding-top:0}
 .notice-row{display:flex;gap:10px;align-items:flex-start}.notice-row>div{flex:1}.notice-row .x{background:none;border:0;font-size:22px;line-height:1;color:inherit;cursor:pointer;padding:0 4px}
 .linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;font:inherit;cursor:pointer}.consent{margin-top:16px}
+.bal{display:flex;gap:12px;margin-bottom:12px}.bal div{flex:1;background:var(--bg);border-radius:12px;padding:12px 14px}.bal b{display:block;font-size:28px;line-height:1.1}.bal span{color:var(--mute);font-size:14px}
+.hist summary{cursor:pointer;font-weight:600;color:var(--blue);margin-top:6px}.ledger{list-style:none;padding:0;margin-top:8px}
+.ledger li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);margin:0}.ledger li:last-child{border-bottom:0}
+.ledger .d{font-weight:700;min-width:44px;color:var(--green)}.ledger .d.neg{color:var(--red)}.ledger .w{flex:1}.ledger li>.note{text-align:right;font-size:13px}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 @media(max-width:520px){.top .nv{display:none}}
 /* mode gelap: @media alih-alih light-dark() agar jalan di browser lama */

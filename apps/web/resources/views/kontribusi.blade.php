@@ -21,7 +21,24 @@
         <button class="btn">Setujui</button></form>
     </div>
   @endif
-  @yield('points')
+  <div class="card pts">
+    <h2 class="h2">Poin kontribusi</h2>
+    <div class="bal">
+      <div><b>{{ number_format($balance['available'], 0, ',', '.') }}</b><span>tersedia</span></div>
+      <div><b>{{ number_format($balance['pending'], 0, ',', '.') }}</b><span>tertunda</span></div>
+    </div>
+    <p class="note">Poin didapat dari soal Anda yang <b>diterbitkan</b> admin, dan tertunda {{ $pointRules['tunda'] }} hari sebelum tersedia. Soal yang ditarik membatalkan poinnya. Poin tidak bisa ditukar uang; penukaran ke manfaat di dalam UO Simulator akan diumumkan kemudian.</p>
+    @if ($entries->isNotEmpty())
+      <details class="hist"><summary>Riwayat poin</summary>
+        <ul class="plain ledger">@foreach ($entries as $e)
+          <li><span class="d {{ $e->delta < 0 ? 'neg' : '' }}">{{ $e->delta > 0 ? '+' : '' }}{{ $e->delta }}</span>
+            <span class="w">{{ \App\Models\PointEntry::REASONS[$e->reason] ?? $e->reason }}@if ($e->question) · <b>{{ $e->question->ext_id }}</b> ({{ $e->question->course?->code }})@endif
+              @if ($e->note)<br><span class="note">{{ $e->note }}</span>@endif</span>
+            <span class="note">{{ $e->created_at->translatedFormat('j M Y') }}@if ($e->isPending())<br>tersedia {{ $e->available_at->translatedFormat('j M') }}@endif</span></li>
+        @endforeach</ul>
+      </details>
+    @endif
+  </div>
   <div class="card">
     <h2 class="h2">Mata kuliah Anda</h2>
     @if ($approvedCourses === null)

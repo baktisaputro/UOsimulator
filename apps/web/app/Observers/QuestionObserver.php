@@ -5,6 +5,7 @@ namespace App\Observers;
 use App\Models\Question;
 use App\Models\QuestionAudit;
 use App\Support\Opportunities;
+use App\Support\Points;
 use App\Support\QuestionValidator;
 use Illuminate\Auth\Access\AuthorizationException;
 
@@ -54,8 +55,16 @@ class QuestionObserver
         if (! $changes) {
             return;
         }
-        if (($changes['status'][1] ?? null) === Question::PUBLISHED && $q->course) {
-            Opportunities::notifyReady($q->course);
+        if (isset($changes['status'])) {
+            [$from, $to] = $changes['status'];
+            if ($to === Question::PUBLISHED) {
+                Points::onPublished($q);
+                if ($q->course) {
+                    Opportunities::notifyReady($q->course);
+                }
+            } elseif ($from === Question::PUBLISHED) {
+                Points::onUnpublished($q, (Question::STATUSES[$to] ?? $to).($q->review_note ? ": {$q->review_note}" : ''));
+            }
         }
         $onlyStatus = ! array_diff(array_keys($changes), ['status', 'reviewer_id', 'review_note']);
         $action = QuestionAudit::$context['action'] ?? ($onlyStatus ? 'status' : 'updated');
@@ -64,6 +73,9 @@ class QuestionObserver
 
     public function deleted(Question $q): void
     {
+        if ($q->status === Question::PUBLISHED) {
+            Points::onUnpublished($q, 'Soal dihapus');
+        }
         $this->log($q, 'deleted', ['snapshot' => [$q->toSimulator() + ['status' => $q->status], null]]);
     }
 
