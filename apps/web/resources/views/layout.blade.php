@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@yield('title') · UO Simulator</title>
 <!-- Font IBM Plex (OFL) dari server sendiri; tanpa koneksi ke host lain. -->
-<style>@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/plex-sans-v23.woff2) format("woff2")}</style>
+<style id="uofont" media="print">@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/plex-sans-v23.woff2) format("woff2")}</style>
+<!-- Font baru diaktifkan setelah halaman selesai dimuat: di koneksi lambat font 45 KB tidak berebut bandwidth dengan HTML. Sampai itu, font sistem. -->
+<script>addEventListener('load',function(){document.getElementById('uofont').media='all'})</script>
 <style>
 :root{color-scheme:light dark;--bg:#f3f5f9;--card:#fff;--ink:#141b2b;--mute:#5b6579;
 --line:#dde2ec;--blue:#163f94;--blueBg:#163f94;--red:#b3261e;--redBg:#fbe9e7;
