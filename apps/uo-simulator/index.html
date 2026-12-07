@@ -40,7 +40,17 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 @media(max-width:520px){.top{gap:8px}.top .btn{min-height:38px;padding:6px 12px;font-size:14px}}
 .timer{font:500 22px/1 "IBM Plex Mono",monospace;background:rgba(255,255,255,.14);padding:8px 12px;border-radius:8px;white-space:nowrap}
 .acct{display:flex;gap:14px;align-items:center;font-size:15px}.acct a,.acct button{color:inherit;background:none;border:0;padding:6px 0;text-decoration:none;opacity:.9;cursor:pointer}.acct a:hover,.acct button:hover{opacity:1;text-decoration:underline}
-.timer.low{background:var(--yellow);color:#1b1b1b}
+/* pewaktu (PRD §4.12 A5, A2): angka + bilah sisa waktu; ketuk untuk menyembunyikan */
+.timer{position:relative;overflow:hidden;color:inherit;border:0;cursor:pointer;min-height:40px}
+.timer .tb{position:absolute;left:0;bottom:0;height:4px;background:#4cd18a;transition:width 1s linear,background-color .6s}
+.timer .tb.mid{background:#ffc928}.timer .tb.low{background:#ff7a6e}
+.timer.off{font:500 15px/1 "IBM Plex Sans",system-ui,sans-serif}
+.tmsg{font-size:14px;white-space:nowrap}.tmsg:empty{display:none}
+/* status simpan dan koneksi (PRD §4.12 A7) */
+.sync{font-size:13px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:4px 8px;border-radius:99px}
+.sync .s{display:none}
+.sync.off{background:var(--yellow);color:#1b1b1b;font-weight:600}
+@media(max-width:520px){.sync .lbl{display:none}.sync .s{display:inline}.sync:not(.off) .s{display:none}.tmsg{font-size:13px}}
 main{max-width:1180px;margin:0 auto;padding:24px max(4vw,16px) 64px}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
 h2{font-size:21px;margin:28px 0 12px}
@@ -109,6 +119,10 @@ textarea{width:100%;min-height:160px;border:1px solid var(--line);border-radius:
 .bub{height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--grey);font:500 13px "IBM Plex Mono",monospace;position:relative}
 .bub.ans{background:var(--green);border-color:var(--green);color:#fff}
 .bub.flag{box-shadow:0 0 0 3px var(--yellow)}
+.bub.ans::after,.lg.ans::after{content:"✓";position:absolute;right:-3px;bottom:-4px;font:700 10px/14px system-ui,sans-serif;width:15px;height:15px;border-radius:50%;background:var(--card);color:var(--green);border:1px solid var(--green)}
+.bub.flag::before,.lg.flag::before{content:"?";position:absolute;right:-4px;top:-5px;font:700 11px/16px system-ui,sans-serif;width:16px;height:16px;border-radius:50%;background:var(--yellow);color:#1b1b1b;z-index:1}
+.legend .lg{position:relative;display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:6px;vertical-align:-4px;border:1.5px solid var(--line);background:var(--grey)}
+.legend .lg.ans{background:var(--green);border-color:var(--green)}.legend .lg.cur{background:var(--blueBg);border-color:var(--blueBg)}
 .bub.flag:not(.ans){background:var(--yellowBg)}
 .bub.cur,.bub.cur.flag,.bub.cur.ans{background:var(--blueBg);border-color:var(--blueBg);color:#fff}
 .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mute);margin-top:12px}
@@ -125,7 +139,7 @@ textarea{width:100%;min-height:160px;border:1px solid var(--line);border-radius:
 .bar{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 10px;align-items:center;font-size:14px}
 .bar .track{grid-column:1/-1;height:10px;border-radius:6px;background:var(--grey);overflow:hidden}
 .bar .fill{height:100%;background:var(--green);border-radius:6px}
-.bar .fill.weak{background:var(--red)}
+.bar .fill.weak{background:#c98a00}
 .bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rev{border-top:1px solid var(--line);padding:14px 0}
 .rev .st{font-weight:600}
@@ -157,14 +171,14 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
 .tchip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc)}
 .typemix{display:flex;flex-wrap:wrap;gap:6px}
 /* progres & batas minimum */
-.prog{height:4px;background:rgba(255,255,255,.18);position:sticky;top:0;z-index:5}
-.prog>div{height:100%;background:var(--yellow);width:0}
+.prog{height:4px;background:var(--line);position:sticky;top:0;z-index:5}
+.prog>div{height:100%;background:var(--blue);width:0}
 .meter{position:relative;height:14px;border-radius:8px;background:var(--grey);margin:28px 0 8px}
 .meter .fill{height:100%;border-radius:8px;background:var(--green)}
-.meter .fill.low{background:var(--red)}.meter .fill.mid{background:#e0a000}
+.meter .fill.low{background:#c98a00}.meter .fill.mid{background:#e0a000}
 .meter .mk{position:absolute;top:-24px;bottom:-4px;border-left:2px dashed var(--ink);font-size:12px;white-space:nowrap;padding-left:4px;color:var(--mute)}
 .verdict{display:inline-block;font-weight:600;padding:4px 12px;border-radius:99px;font-size:14px}
-.verdict.ok{background:var(--greenBg);color:var(--green)}.verdict.mid{background:var(--yellowBg);color:#7a5600}.verdict.low{background:var(--redBg);color:var(--red)}
+.verdict.ok{background:var(--greenBg);color:var(--green)}.verdict.mid{background:var(--yellowBg);color:#7a5600}.verdict.low{background:var(--yellowBg);color:#7a5600}
 .fmt{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:860px){.exam{grid-template-columns:1fr}.lju{position:static}.result-top{grid-template-columns:1fr}}
 @media(max-width:600px){.qnav .btn{flex:1 1 auto}.qnav .sp{display:none}}
@@ -375,7 +389,7 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
   <span class="sp"></span>
   <a class="btn" id="navLogin" hidden>Masuk</a>
   <button class="btn pri" id="navCta" hidden>Mulai simulasi</button>
-  <span class="timer" id="timer" hidden></span>
+  <span class="sync" id="sync" hidden role="status" aria-live="polite"></span><span class="tmsg" id="tmsg" role="status" aria-live="polite"></span><button class="timer" id="timer" type="button" hidden></button>
   <nav class="acct" id="acct" hidden></nav>
 </header>
 <div class="prog" id="prog" hidden><div></div></div>
@@ -428,7 +442,45 @@ async function api(method,path,body,ms){const ac=window.AbortController?new Abor
   if(r.status===401||r.status===419){location.reload();throw new Error('sesi berakhir')}
   if(!r.ok){const er=new Error('server menjawab HTTP '+r.status);er.status=r.status;throw er}if(r.status===204)return null;
   const t=await r.text();try{return JSON.parse(t)}catch(e){throw new Error('respons server bukan JSON ('+t.length+' byte): '+t.slice(0,80).replace(/\s+/g,' '))}}
-function syncFail(){storeNote='Gagal menyimpan ke server. Periksa koneksi; jawaban sesi berjalan tetap tersimpan di halaman ini.';const n=document.getElementById('storeNote');if(n)n.textContent=storeNote}
+/* ---------- simpan dan sinkron (PRD §4.12 A7) ----------
+   Mode server: setiap perubahan langsung ditulis ke antrean di perangkat (localStorage, per akun),
+   lalu dikirim ke server. Bila gagal (offline, server sibuk), dicoba lagi otomatis dan saat koneksi
+   kembali; memuat ulang halaman tidak menghilangkan jawaban yang belum terkirim. */
+const SY={st:'ok',t:null,wait:2000,busy:false,back:0,
+  key(){return'pend:'+(API&&API.user&&API.user.id||'x')},
+  get(){return local.get(SY.key())||{a:{}}},
+  put(p){if(p.hasOwnProperty('act')||Object.keys(p.a).length)local.set(SY.key(),p);else local.del(SY.key())},
+  has(){const p=SY.get();return p.hasOwnProperty('act')||Object.keys(p.a).length>0},
+  act(s){const p=SY.get();p.act=s||null;p.actAt=Date.now();SY.put(p)},
+  att(h){const p=SY.get();p.a[h.id]=h;SY.put(p);SY.flush()},
+  dropAct(at){const p=SY.get();if(p.actAt===at){delete p.act;delete p.actAt;SY.put(p)}},
+  permanent(e){return e&&e.status>=400&&e.status<500&&e.status!==408&&e.status!==429},
+  async flush(){if(SY.busy||!API)return;clearTimeout(SY.t);if(!SY.has()){SY.set('ok');return}
+    SY.busy=true;const slow=setTimeout(()=>{if(SY.busy&&SY.st!=='off')SY.set('saving')},700);let fail=null;
+    try{let p=SY.get();
+      for(const id of Object.keys(p.a)){try{await api('POST','/attempts',{h:p.a[id]},20000)}catch(e){if(!SY.permanent(e))throw e;fail=e}
+        p=SY.get();delete p.a[id];SY.put(p)}
+      p=SY.get();if(p.hasOwnProperty('act')){const s=p.act,at=p.actAt;
+        try{await(s?api('PUT','/active',{s},20000):api('DELETE','/active',null,20000))}
+        catch(e){if(e&&e.status===409){SY.dropAct(at);movedAway(s)}else if(SY.permanent(e))fail=e;else throw e}
+        SY.dropAct(at)}
+      SY.busy=false;clearTimeout(slow);
+      if(SY.has())return SY.flush();
+      SY.wait=2000;if(fail)return syncFail();
+      if(SY.st==='off'){SY.set('back');SY.back=setTimeout(()=>{if(SY.st==='back')SY.set('ok')},5000)}else SY.set('ok')}
+    catch(e){SY.busy=false;clearTimeout(slow);if(e&&e.message==='sesi berakhir')return;
+      SY.set('off');SY.t=setTimeout(()=>SY.flush(),SY.wait);SY.wait=Math.min(SY.wait*2,30000)}},
+  set(st){SY.st=st;SY.paint()},
+  paint(){const el=document.getElementById('sync');if(!el)return;const st=SY.st,ex=S.route&&S.route.v==='exam';
+    el.hidden=!(ex||st==='off'||st==='back');el.className='sync'+(st==='off'?' off':'');
+    const T={ok:['✓','Tersimpan','Tersimpan'],saving:['↻','Menyimpan…','Menyimpan'],off:['⚠','Terputus · jawaban aman di perangkat ini','Terputus'],back:['✓','Tersambung lagi · jawaban aman','Tersambung']}[st]||['✓','Tersimpan','Tersimpan'];
+    el.innerHTML=`<span aria-hidden="true">${T[0]}</span><span class="lbl">${T[1]}</span><span class="s">${T[2]}</span>`;
+    el.setAttribute('aria-label',T[1]);el.title=st==='off'?'Koneksi ke server terputus. Jawaban Anda tersimpan di perangkat ini dan akan dikirim otomatis saat koneksi kembali.':'';
+    const n=document.getElementById('syncNote');if(n)n.textContent=SY.note()},
+  note(){return SY.st==='off'?'Koneksi terputus. Jawaban Anda aman di perangkat ini dan dikirim otomatis saat koneksi kembali. Anda dapat terus mengerjakan.':'Jawaban tersimpan otomatis. Muat ulang halaman tidak mengulang pewaktu.'}};
+addEventListener('online',()=>{SY.wait=2000;SY.flush()});
+addEventListener('offline',()=>{if(API)SY.set('off')});
+function syncFail(){if(API)SY.set('ok');storeNote='Sebagian data tidak diterima server, jadi tidak disimpan di akun. Hubungi admin bila ini terus terjadi.';const n=document.getElementById('storeNote');if(n)n.textContent=storeNote}
 const queue={};
 function dbWrite(id,fn){const prev=queue[id]||Promise.resolve();const p=prev.then(fn).catch(()=>{});queue[id]=p;return p}
 async function initDb(){
@@ -447,19 +499,22 @@ async function initDb(){
 }
 function mergeHist(a,b){const m=new Map();for(const h of [...a,...b])m.set(h.id,h);return [...m.values()].sort((x,y)=>y.at-x.at)}
 let saveT=null;
-function saveActive(now){if(!API)local.set('active',S.active);clearTimeout(saveT);
-  const go=()=>{if(API){const s=S.active;dbWrite('active',()=>(s?api('PUT','/active',{s}):api('DELETE','/active')).catch(e=>e&&e.status===409?movedAway(s):syncFail()));return}if(!col)return;const s=S.active;dbWrite('active',()=>s?col.doc('active').set({s}):col.doc('active').delete())};
+function saveActive(now){if(!API)local.set('active',S.active);else SY.act(S.active);clearTimeout(saveT);
+  const go=()=>{if(API){SY.flush();return}if(!col)return;const s=S.active;dbWrite('active',()=>s?col.doc('active').set({s}):col.doc('active').delete())};
   if(now)go();else saveT=setTimeout(go,700)}
 /* Sesi ini sudah dilanjutkan di perangkat lain (PRD §4.9 A): hentikan di sini agar tidak saling menimpa. */
 function movedAway(s){if(!S.active||S.active.id!==s.id)return;S.active=null;stopTimer();go({v:'home'});
   alertBox('Simulasi dilanjutkan di perangkat lain','Simulasi '+s.code+' sekarang dikerjakan di perangkat lain. Jawaban yang Anda isi di perangkat ini setelah simulasi dipindahkan tidak tersimpan. Untuk mengerjakannya lagi di sini, pilih Lanjutkan di sini pada beranda.')}
-function addHistory(h){S.history=[h,...S.history];if(API){dbWrite(h.id,()=>api('POST','/attempts',{h}).catch(syncFail));return}local.set('history',S.history.slice(0,200));if(col)dbWrite(h.id,()=>col.doc(h.id).set(h))}
+function addHistory(h){S.history=[h,...S.history];if(API){SY.att(h);return}local.set('history',S.history.slice(0,200));if(col)dbWrite(h.id,()=>col.doc(h.id).set(h))}
 
 /* ---------- data ---------- */
 async function loadData(){
   /* Mode tamu (Laravel, belum login): hanya ringkasan MK untuk landing; tanpa bank soal/kunci. */
   if(PUB){S.courses=PUB.courses||[];S.banks={};S.history=[];S.active=null;storeNote='';return}
   if(API){let d=API.boot;if(!d){try{d=await api('GET','/bootstrap',null,25000)}catch(e){if(e.message==='sesi berakhir')throw e;loadMsg('Koneksi lambat, mencoba lagi…');d=await api('GET','/bootstrap',null,40000)}}S.courses=d.courses;S.banks=d.banks||{};S.history=d.history||[];S.active=d.active||null;S.others=d.otherSessions||[];S.notices=d.notices||[];
+    {const p=SY.get();Object.values(p.a).forEach(h=>{if(!S.history.some(x=>x.id===h.id))S.history.unshift(h)});
+     if(p.hasOwnProperty('act'))S.active=p.act;
+     if(SY.has())setTimeout(()=>SY.flush(),300)}
     storeNote='Riwayat tersimpan di akun Anda dan bisa dibuka dari perangkat lain.';return}
   S.courses=await fetch('data/courses.json').then(r=>r.json());
   for(const c of S.courses)if(c.file){try{S.banks[c.code]=await fetch(c.file).then(r=>r.json())}catch(e){}}
@@ -560,7 +615,7 @@ let dbStarted=false;
 function go(r){if(PUB&&r.v!=='landing'){location.href=PUB.links.register+(r.code?'?mk='+encodeURIComponent(r.code):'');return}S.route=r;if(r.v!=='landing'&&!dbStarted){dbStarted=true;initDb()}render();window.scrollTo(0,0)}
 $('#home').onclick=()=>go({v:PUB?'landing':'home'});
 $('#navCta').onclick=()=>go({v:'home'});
-function render(){const v=S.route.v;document.body.classList.toggle('examing',v==='exam');stopTimer();timerEl.hidden=true;$('#prog').hidden=v!=='exam';if(v!=='exam')lastPos=-1;
+function render(){const v=S.route.v;document.body.classList.toggle('examing',v==='exam');stopTimer();timerEl.hidden=true;if(v!=='exam')$('#tmsg').textContent='';SY.paint();$('#prog').hidden=v!=='exam';if(v!=='exam')lastPos=-1;
   $('#navlinks').hidden=v!=='landing';$('#navCta').hidden=v!=='landing';$('#navLogin').hidden=!(PUB&&v==='landing');
   if(v==='setup'&&needBank(S.route.code))return;if(v==='exam'&&S.active&&needBank(S.active.code))return;
   if(v==='result'){const h=S.history.find(x=>x.id===S.route.id);if(h&&(needBank(h.code)||needAttempt(h)))return}
@@ -744,9 +799,22 @@ function vSetup(){const code=S.route.code,B=bank(code);crumb.textContent=B.code+
 /* ---------- timer ---------- */
 function stopTimer(){if(S.tick){clearInterval(S.tick);S.tick=null}}
 function fmt(ms){const t=Math.max(0,Math.ceil(ms/1000));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+/* Pewaktu (PRD §4.12 A5, A2): tampil secara baku, ketuk untuk menyembunyikan (pilihan diingat).
+   Bilah di bawah angka menyusut: hijau > 50%, kuning 50–20%, merah < 20%. Peringatan 10 dan 1 menit
+   berupa teks tenang, tanpa bunyi atau kedip, tetap muncul walau angka disembunyikan. */
+let tmsgT=0;
 function startTimer(){const s=S.active;if(!s.deadlineAt)return;timerEl.hidden=false;
-  const f=()=>{const left=s.deadlineAt-Date.now();timerEl.textContent=fmt(left);timerEl.classList.toggle('low',left<5*60000);
-    if(left<=0){stopTimer();alertBox('Waktu habis','Jawaban dikunci dan dinilai otomatis.');finishSession()}};f();S.tick=setInterval(f,1000)}
+  const total=Math.max(1,s.deadlineAt-(s.startedAt||s.deadlineAt-1));let last=s.deadlineAt-Date.now();
+  const f=()=>{const left=s.deadlineAt-Date.now(),hid=local.get('timerHidden')===true,ratio=Math.max(0,left/total);
+    const stage=ratio>0.5?'':ratio>0.2?'mid':'low';
+    timerEl.className='timer'+(hid?' off':'');
+    timerEl.setAttribute('aria-label',hid?'Tampilkan sisa waktu':'Sisa waktu '+fmt(left)+'. Ketuk untuk menyembunyikan');
+    timerEl.innerHTML=hid?'<span aria-hidden="true">⏱</span> Waktu':`${fmt(left)}<i class="tb ${stage}" style="width:${(ratio*100).toFixed(1)}%"></i>`;
+    for(const m of[10,1])if(total>m*60000*1.5&&last>m*60000&&left<=m*60000){const t=$('#tmsg');t.textContent=`Sisa waktu ${m} menit.`;clearTimeout(tmsgT);tmsgT=setTimeout(()=>{t.textContent=''},15000)}
+    last=left;
+    if(left<=0){stopTimer();finishSession();alertBox('Waktu habis','Jawaban Anda sudah tersimpan dan langsung dinilai. Berikut hasilnya.')}};
+  timerEl.onclick=()=>{local.set('timerHidden',!(local.get('timerHidden')===true));f()};
+  f();S.tick=setInterval(f,1000)}
 
 /* ---------- lembar soal ---------- */
 function vExam(){const s=S.active;if(!s)return go({v:'home'});
@@ -775,22 +843,22 @@ function vExam(){const s=S.active;if(!s)return go({v:'home'});
     else{const ok=isCorrect(q,a),st=s.streak||0;fb=`<div class="fbx ${ok?'good':'bad'}" role="status"><div class="t"><span class="ic">${ok?'✓':'✕'}</span>${ok?'Benar!':isAnswered(q,a)?'Belum tepat':'Belum dijawab'}${ok&&st>=2?`<span class="streak">${st} benar beruntun</span>`:''}</div>${!ok?`<div style="margin-bottom:6px"><b>Kunci:</b> ${esc(keyText(q,s.order[id]))}</div>`:''}${esc(q.exp)}<span class="src">Rujukan: ${esc(q.src)}</span></div>`}}
   const n=s.qids.length,answered=s.qids.filter(x=>isAnswered(qById(s.code,x),s.answers[x])).length,flagged=s.qids.filter(x=>s.flags[x]).length;
   const moved=s.pos!==lastPos,dirBack=s.pos<lastPos;lastPos=s.pos;
-  $('#prog').hidden=false;$('#prog>div').style.width=(answered/n*100)+'%';
+  $('#prog').hidden=false;$('#prog>div').style.width=(answered/n*100)+'%';$('#prog').setAttribute('aria-label',`${answered} dari ${n} soal terjawab`);
   app.innerHTML=`<div class="exam"><section class="card qcard t-${q.type} ${moved?'enter':''} ${dirBack?'back':''}">
-   <div class="qhead"><b style="color:var(--ink);font-size:16px">Soal ${s.pos+1} <span class="note">/ ${n}</span></b>${badge(q.type)}<span class="pill">M${q.mod} KB${q.kb} · ${esc(q.topic)}</span></div>
+   <div class="qhead"><b style="color:var(--ink);font-size:16px">Soal ${s.pos+1} <span class="note">dari ${n}</span></b>${badge(q.type)}<span class="pill">M${q.mod} KB${q.kb} · ${esc(q.topic)}</span></div>
    <div class="how t-${q.type}"><span>${TYPES[q.type].how}</span></div>
    ${body}${opts}${fb}
    <div class="qnav"><button class="btn" id="prev" aria-label="Sebelumnya" ${s.pos===0?'disabled':''}>‹<span class="lbl"> Sebelumnya</span></button>
-   <button class="btn ${s.flags[id]?'warn':''}" id="flag" aria-pressed="${!!s.flags[id]}" aria-label="Tandai untuk ditinjau">⚑<span class="lbl"> ${s.flags[id]?'Ditandai':'Tandai'}</span></button>
+   <button class="btn ${s.flags[id]?'warn':''}" id="flag" aria-pressed="${!!s.flags[id]}" aria-label="Ragu-ragu, tandai untuk ditinjau lagi"><b aria-hidden="true">?</b><span class="lbl"> Ragu-ragu</span></button>
    <span class="sp"></span>
    ${s.mode==='belajar'&&!locked&&!instant?'<button class="btn pri" id="check">Periksa</button>':''}<button class="btn ${s.mode==='belajar'&&!locked&&!instant?'':'pri'}" id="next">${s.pos===n-1?'Selesai':'Berikutnya ›'}</button></div>
   </section>
   <aside class="card lju"><h3>Lembar jawaban</h3>
-   <div class="counts"><span>Terjawab <b>${answered}</b></span><span>Kosong <b>${n-answered}</b></span><span>Ditandai <b>${flagged}</b></span></div>
-   <div class="bubbles">${s.qids.map((x,i)=>{const qq=qById(s.code,x);return`<button class="bub ${i===s.pos?'cur':''} ${isAnswered(qq,s.answers[x])?'ans':''} ${s.flags[x]?'flag':''}" data-j="${i}" aria-label="Soal ${i+1}">${i+1}</button>`}).join('')}</div>
-   <div class="legend"><span><i style="background:var(--blueBg)"></i>Aktif</span><span><i style="background:var(--green)"></i>Dijawab</span><span><i style="background:var(--grey);border:1px solid var(--line)"></i>Kosong</span><span><i style="background:var(--yellow)"></i>Ditandai</span></div>
+   <div class="counts"><span>Terjawab <b>${answered}</b></span><span>Kosong <b>${n-answered}</b></span><span>Ragu-ragu <b>${flagged}</b></span></div>
+   <div class="bubbles">${s.qids.map((x,i)=>{const qq=qById(s.code,x);return`<button class="bub ${i===s.pos?'cur':''} ${isAnswered(qq,s.answers[x])?'ans':''} ${s.flags[x]?'flag':''}" data-j="${i}" aria-label="Soal ${i+1}${isAnswered(qq,s.answers[x])?', terjawab':', kosong'}${s.flags[x]?', ragu-ragu':''}">${i+1}</button>`}).join('')}</div>
+   <div class="legend"><span><i class="lg cur"></i>Soal ini</span><span><i class="lg ans"></i>Terjawab</span><span><i class="lg"></i>Kosong</span><span><i class="lg flag"></i>Ragu-ragu</span></div>
    <button class="btn pri" id="submit" style="width:100%;margin-top:14px">Kumpulkan</button>
-   <p class="note">Jawaban tersimpan otomatis. Muat ulang halaman tidak mengulang timer.</p></aside></div>`;
+   <p class="note" id="syncNote">${API?SY.note():'Jawaban tersimpan otomatis. Muat ulang halaman tidak mengulang pewaktu.'}</p></aside></div>`;
   const markChecked=()=>{showFb=true;s.checked[id]=true;s.streak=isCorrect(q,s.answers[id])?(s.streak||0)+1:0};
   const set=v=>{s.answers[id]=v;if(instant)markChecked();saveActive();vExam()};
   app.querySelectorAll('.opt[data-o]').forEach(b=>b.onclick=()=>{const o=+b.dataset.o;
@@ -806,9 +874,16 @@ function vExam(){const s=S.active;if(!s)return go({v:'home'});
   $('#submit').onclick=confirmSubmit;
   if(showFb){showFb=false;const f=$('.fbx,.fb');if(f)f.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
 let showFb=false;
-function confirmSubmit(){const s=S.active,n=s.qids.length;const ans=s.qids.filter(x=>isAnswered(qById(s.code,x),s.answers[x])).length,fl=s.qids.filter(x=>s.flags[x]).length;
-  dlg.innerHTML=`<h2 style="margin-top:0">Kumpulkan jawaban?</h2><p>Terjawab <b>${ans}</b> · Belum dijawab <b>${n-ans}</b> · Ditandai <b>${fl}</b></p><p class="note">Pengumpulan bersifat final. Soal yang tidak dijawab bernilai 0 dan tetap dihitung.</p><div class="qnav"><button class="btn" id="dno">Kembali ke soal</button><span class="sp"></span><button class="btn pri" id="dyes">Kumpulkan</button></div>`;
-  dlg.showModal();$('#dno').onclick=()=>dlg.close();$('#dyes').onclick=()=>{dlg.close();finishSession()}}
+function confirmSubmit(){const s=S.active,n=s.qids.length;const isA=x=>isAnswered(qById(s.code,x),s.answers[x]);
+  const empty=s.qids.map((x,i)=>isA(x)?-1:i).filter(i=>i>=0),flag=s.qids.map((x,i)=>s.flags[x]?i:-1).filter(i=>i>=0),ans=n-empty.length;
+  const jump=i=>{dlg.close();s.pos=i;saveActive();vExam()};
+  dlg.innerHTML=`<h2 style="margin-top:0">Kumpulkan jawaban?</h2>
+   <p>Terjawab <b>${ans}</b> dari ${n} · Kosong <b>${empty.length}</b> · Ragu-ragu <b>${flag.length}</b></p>
+   ${empty.length||flag.length?`<p style="display:flex;gap:8px;flex-wrap:wrap">${empty.length?`<button class="btn" id="dje">Lihat soal kosong pertama (No. ${empty[0]+1})</button>`:''}${flag.length?`<button class="btn" id="djf">Lihat soal ragu-ragu pertama (No. ${flag[0]+1})</button>`:''}</p>`:''}
+   <p class="note">Setelah dikumpulkan, jawaban tidak bisa diubah. Soal yang kosong bernilai 0.${s.deadlineAt?' Sisa waktu tetap berjalan selama Anda meninjau.':''}</p>
+   <div class="qnav"><button class="btn" id="dno">Kembali ke soal</button><span class="sp"></span><button class="btn pri" id="dyes">Kumpulkan sekarang</button></div>`;
+  dlg.showModal();$('#dno').onclick=()=>dlg.close();$('#dyes').onclick=()=>{dlg.close();finishSession()};
+  const je=$('#dje'),jf=$('#djf');if(je)je.onclick=()=>jump(empty[0]);if(jf)jf.onclick=()=>jump(flag[0])}
 function alertBox(t,m){dlg.innerHTML=`<h2 style="margin-top:0">${esc(t)}</h2><p>${esc(m)}</p><div class="qnav"><span class="sp"></span><button class="btn pri" id="dok">OK</button></div>`;try{dlg.showModal()}catch(e){}$('#dok').onclick=()=>dlg.close()}
 
 /* ---------- hasil ---------- */
@@ -827,18 +902,23 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id);if(!h)return go(
   const trend=S.history.filter(x=>x.code===h.code).slice(0,10).reverse();
   const T=target(),M=minOf(h.code),lvl=h.score>=T?'ok':h.score>=M?'mid':'low';
   const byType={};(h.qids||[]).forEach(id=>{const q=qById(h.code,id);if(!q||q.type==='essay')return;const a=(h.answers||{})[id];const r=byType[q.type]=byType[q.type]||{c:0,t:0};r.t++;if(isCorrect(q,a))r.c++});
-  app.innerHTML=`<h1>${lvl==='ok'?'Di atas target Anda':lvl==='mid'?`Lewat batas minimum ${M}%, belum capai target`:`Di bawah batas minimum ${M}%`}</h1>
-  <p class="lead">${esc(B.name)} · ${esc(MODES[h.mode].t)} · ${new Date(h.at).toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short'})} · durasi ${fmt(h.durationSec*1000)}${prev?` · simulasi sebelumnya ${prev.score} (${h.score>=prev.score?'+':''}${Math.round((h.score-prev.score)*10)/10})`:''}</p>
+  /* PRD §4.12 A8–A9: kemajuan dan kekuatan dulu, lalu satu langkah berikutnya; bahasa fokus pada soal. */
+  const strong=mods.filter(([,v])=>v.t&&v.c/v.t>=0.6).sort((a,b)=>b[1].c/b[1].t-a[1].c/a[1].t).slice(0,2);
+  const delta=prev?Math.round((h.score-prev.score)*10)/10:null;
+  app.innerHTML=`<h1>Anda menjawab benar ${h.correct} dari ${h.total} soal</h1>
+  <p class="lead">${prev?(delta>0?`Naik ${delta} poin dari simulasi sebelumnya (${prev.score}). `:delta===0?`Sama dengan simulasi sebelumnya (${prev.score}). `:`Simulasi sebelumnya ${prev.score}; hasil tiap simulasi wajar naik turun. `):''}${strong.length?`Paling dikuasai: ${strong.map(([m,v])=>`M${m} ${esc(B.modules[m])} (${Math.round(v.c/v.t*100)}%)`).join(', ')}.`:''}</p>
+  <p class="note" style="margin-top:-6px">${esc(B.name)} · ${esc(MODES[h.mode].t)} · ${new Date(h.at).toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short'})} · durasi ${fmt(h.durationSec*1000)}</p>
   <div class="result-top"><div class="score"><span class="s">Nilai objektif</span><span class="n" id="scoreN">0</span><span class="s">${h.correct} benar dari ${h.total} soal</span>
    <div class="tri"><div><b>${h.correct}</b>Benar</div><div><b>${h.wrong}</b>Salah</div><div><b>${h.blank}</b>Kosong</div></div>
    ${es.length?`<p class="s" style="margin:12px 0 0">Esai (penilaian mandiri): ${esGot}/${esMax} poin rubrik. Dipisah dari nilai objektif.</p>`:''}</div>
    <div class="card"><h2 style="margin-top:0">Penguasaan per modul</h2><div class="bars">${mods.map(([m,v])=>{const p=v.t?Math.round(v.c/v.t*100):0;return`<div class="bar"><span>M${m} · ${esc(B.modules[m])}</span><span class="v">${v.c}/${v.t} · ${p}%</span><div class="track"><div class="fill ${p<60?'weak':''}" data-w="${p}" style="width:0"></div></div></div>`}).join('')}</div>
    ${weak.length?`<p class="note" style="margin-top:14px">Rekomendasi: ulangi Rangkuman dan Tes Formatif modul ${weak.join(', ')} di BMP, lalu pilih Ulangi soal yang salah.</p>`:`<p class="note" style="margin-top:14px">Semua modul di atas 60%. Coba mode Ujian penuh ${fmtOf(h.code).n} soal.</p>`}</div></div>
-  <div class="card" style="margin-top:16px"><span class="verdict ${lvl}">${lvl==='ok'?'Aman':lvl==='mid'?'Waspada':'Kritis'}</span>
+  <div class="card" style="margin-top:16px"><span class="verdict ${lvl}">${lvl==='ok'?'✓ Di atas target':lvl==='mid'?'✓ Lewat batas minimum':'! Di bawah batas minimum'}</span>
    <div class="meter"><div class="fill ${lvl==='ok'?'':lvl}" data-w="${h.score}" style="width:0"></div><span class="mk" style="left:${M}%">Batas ${M}%</span><span class="mk" style="left:${T}%">Target ${T}</span></div>
-   <p class="note" style="margin:0">${lvl==='low'?`Jika UAS di bawah ${M}% benar, nilai tutorial tidak ikut dihitung. Fokus dulu ke modul dengan penguasaan di bawah 60%.`:lvl==='mid'?`Nilai tutorial sudah ikut dihitung pada kondisi ini. Butuh sekitar ${Math.max(1,Math.ceil(T/100*h.total)-h.correct)} jawaban benar lagi untuk mencapai target.`:'Pertahankan dengan simulasi mode Ujian penuh dan ulangi soal yang salah secara berkala.'}</p>
+   <p class="note" style="margin:0">${lvl==='low'?`Hasil ini bahan belajar, bukan nilai akhir. Di UAS, bila jawaban benar di bawah ${M}%, nilai tutorial tidak ikut dihitung. Langkah berikutnya: ulangi soal yang salah, lalu pelajari modul dengan penguasaan di bawah 60%.`:lvl==='mid'?`Nilai tutorial sudah ikut dihitung pada kondisi ini. Butuh sekitar ${Math.max(1,Math.ceil(T/100*h.total)-h.correct)} jawaban benar lagi untuk mencapai target.`:'Pertahankan dengan simulasi mode Ujian penuh dan ulangi soal yang salah secara berkala.'}</p>
    <h2 style="font-size:17px;margin:18px 0 10px">Akurasi per jenis soal</h2><div class="bars">${Object.entries(byType).map(([t,v])=>{const p=Math.round(v.c/v.t*100);return`<div class="bar t-${t}"><span>${chip(t)}</span><span class="v">${v.c}/${v.t} · ${p}%</span><div class="track"><div class="fill" data-w="${p}" style="width:0;background:var(--tc)"></div></div></div>`}).join('')}</div></div>
-  <div class="qnav"><button class="btn pri" id="rem" ${h.wrongIds.length?'':'disabled'}>Ulangi soal yang salah (${h.wrongIds.length})</button><button class="btn" id="again">Simulasi baru</button><span class="sp"></span><button class="btn" id="hm">Beranda</button></div>
+  <div class="qnav">${h.wrongIds.length?`<button class="btn pri" id="rem">Ulangi soal yang salah (${h.wrongIds.length})</button><button class="btn" id="again">Simulasi baru</button>`:'<button class="btn pri" id="again">Simulasi baru</button>'}<span class="sp"></span><button class="btn" id="hm">Beranda</button></div>
+  <p class="note" style="margin:6px 0 0">Terima kasih sudah berlatih. Pembahasan setiap soal ada di bawah.</p>
   ${trend.length>1?`<h2>Perkembangan nilai</h2><div class="card"><div class="bars">${trend.map(t=>`<div class="bar"><span>${new Date(t.at).toLocaleDateString('id-ID',{day:'numeric',month:'short'})} · ${esc(MODES[t.mode].t)}</span><span class="v">${t.score}</span><div class="track"><div class="fill ${t.score<T?'weak':''}" data-w="${t.score}" style="width:0"></div></div></div>`).join('')}</div></div>`:''}
   <h2>Pembahasan</h2><div class="tabs">${['salah','kosong','benar','semua'].map(t=>`<button data-tab="${t}" aria-pressed="${revTab===t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
   <div class="card">${list.length?list.map(r=>{const ok=isCorrect(r.q,r.a),an=isAnswered(r.q,r.a);const ord=(h.order||{})[r.q.id];
@@ -850,7 +930,7 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id);if(!h)return go(
   countUp($('#scoreN'),h.score);growBars();
   app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{revTab=b.dataset.tab;vResult()});
   $('#hm').onclick=()=>go({v:'home'});$('#again').onclick=()=>go({v:'setup',code:h.code});
-  $('#rem').onclick=()=>{const qs=h.wrongIds;const now=Date.now();const order={};qs.forEach(id=>{const q=qById(h.code,id);if(q.type==='single'||q.type==='multiple')order[id]=shuffle(q.opts.map((_,i)=>i))});
+  const rb=$('#rem');if(rb)rb.onclick=()=>{const qs=h.wrongIds;const now=Date.now();const order={};qs.forEach(id=>{const q=qById(h.code,id);if(q.type==='single'||q.type==='multiple')order[id]=shuffle(q.opts.map((_,i)=>i))});
     S.active={id:'s'+now,code:h.code,mode:'belajar',qids:shuffle(qs),order,answers:{},flags:{},checked:{},essay:{},pos:0,startedAt:now,deadlineAt:null,status:'active'};saveActive(true);go({v:'exam'})}}
 
 /* ---------- akun (mode server) ---------- */
