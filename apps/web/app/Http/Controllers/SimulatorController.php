@@ -54,7 +54,7 @@ class SimulatorController extends Controller
     }
 
     /**
-     * Landing page publik untuk tamu: simulator yang sama dalam mode tamu (window.UO_PUBLIC).
+     * Landing page publik untuk tamu (PRD §4.14): halaman Blade tersendiri dengan data window.UO_PUBLIC untuk pencarian.
      * Hanya ringkasan MK (nama, format, jumlah soal terbit & valid) — tanpa isi soal maupun kunci.
      */
     private function landing()
@@ -64,7 +64,8 @@ class SimulatorController extends Controller
             'links' => ['register' => url('/daftar'), 'login' => url('/masuk'), 'terms' => url('/syarat'), 'contribute' => url('/kontribusi'), 'miss' => url('/cari-kosong')],
         ];
 
-        return $this->inject('UO_PUBLIC', $cfg);
+        // Halaman ringan yang dirender di server (bukan simulator 100 KB): isi tampil sejak byte pertama di HP lambat.
+        return response()->view('beranda', ['cfg' => $cfg])->header('Cache-Control', 'no-store');
     }
 
     private const FONTS = [
