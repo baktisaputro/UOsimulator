@@ -481,4 +481,27 @@ class ContributorTest extends TestCase
         $this->assertNotContains($q->ext_id, collect($this->ekma->fresh()->toBank()['questions'])->pluck('id'));
         $this->assertFalse($k->can('update', $q->fresh()));
     }
+
+    public function test_rilis_ekstensi_otomatis_saat_deploy_idempoten(): void
+    {
+        $zip = function (string $v, string $extra = '') {
+            $p = $this->zip($v, $extra);
+            $z = new ZipArchive;
+            $z->open($p);
+            $z->addFromString('CHANGELOG.md', "# Changelog\n\n## $v\n\n- Perubahan $v\n\n## 0.0.1\n\n- lama\n");
+            $z->close();
+
+            return $p;
+        };
+        $this->artisan('uo:rilis-ekstensi', ['zip' => $zip('0.2.0')])->expectsOutputToContain('diterbitkan')->assertSuccessful();
+        $this->artisan('uo:rilis-ekstensi', ['zip' => $zip('0.2.0')])->expectsOutputToContain('sudah terdaftar')->assertSuccessful();
+        $r = ExtensionRelease::sole();
+        $this->assertSame(['latest', '- Perubahan 0.2.0'], [$r->status, $r->changelog]);
+        Storage::disk('local')->assertExists($r->file_path);
+
+        $this->artisan('uo:rilis-ekstensi', ['zip' => $zip('0.3.0', 'const API_KEY="x";')])->assertFailed();
+        $this->artisan('uo:rilis-ekstensi', ['zip' => $zip('0.3.0')])->assertSuccessful();
+        $this->assertSame(['0.2.0' => 'available', '0.3.0' => 'latest'], ExtensionRelease::orderBy('version')->pluck('status', 'version')->all());
+        $this->artisan('uo:rilis-ekstensi', ['zip' => '/tidak/ada.zip'])->assertSuccessful();
+    }
 }

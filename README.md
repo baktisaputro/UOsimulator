@@ -27,7 +27,7 @@ Setiap MK punya bank soal (`apps/uo-simulator/data/*.json`) berisi 50 soal objek
 
 ### `apps/ut-modul-loader`
 
-> Distribusi hanya ke kontributor yang disetujui, lewat halaman **Kontribusi → Ekstensi & panduan**. Panduan pemasangan & pemakaian: [`docs/panduan-kontributor.md`](docs/panduan-kontributor.md). Paket rilis: `python3 scripts/rilis-ekstensi.py`.
+> Distribusi hanya ke kontributor yang disetujui, lewat halaman **Kontribusi → Ekstensi & panduan**. Panduan pemasangan & pemakaian: [`docs/panduan-kontributor.md`](docs/panduan-kontributor.md). Rilis **otomatis saat deploy**: zip dibangun dari folder ini dan terbit sebagai rilis terbaru bila `version` di `manifest.json` naik (catatan rilis dari `CHANGELOG.md`). Paket manual: `python3 scripts/rilis-ekstensi.py`.
 
 Ekstensi Chrome yang dipakai untuk membantu penyusunan bank soal: membaca isi modul BMP di reader digital UT (`univterbuka.kotobee.com`) **lewat sesi login mahasiswa sendiri**, lalu menampilkannya untuk dibaca/diekspor sebagai bahan penyusunan soal.
 
