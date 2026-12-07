@@ -131,7 +131,7 @@ Jika semester tidak diisi, lewati tingkat 2–3 dan tampilkan MK program studi d
 - `course_requests` — permintaan "beri tahu saya": `user_id`, `program_id`, `course_id` (nullable bila belum ada MK-nya), `created_at`. Unik per `user_id` + `program_id` + `course_id`.
 - `enrolments` tetap dipakai apa adanya.
 
-**Keadaan kosong (program studi belum punya bank soal):** tampilkan "Bank soal untuk program studi ini belum tersedia" dengan tombol "Beri tahu saya saat siap". Klik menyimpan satu baris `course_requests`. Ini sinyal permintaan nyata untuk admin.
+**Keadaan kosong (program studi belum punya bank soal):** tampilkan "Bank soal untuk program studi ini belum tersedia" dengan tombol "Beri tahu saya saat siap". Klik menyimpan satu baris `course_requests`. Ini sinyal permintaan nyata untuk admin. (Penghubung ke kontributor, yaitu ajakan "Bantu susun soalnya" dan papan peluang, ada di §4.5.)
 
 **Admin (tambahan §4.3):**
 - Kelola katalog program studi, dan pemetaan MK ↔ program studi + semester saran.
@@ -201,6 +201,13 @@ Tidak ada NIM, kata sandi UT, atau data akun UT di formulir ini (§5).
 9. **Versi baru perjanjian** mewajibkan kontributor menyetujui ulang sebelum bisa mengajukan soal baru atau mengunduh ekstensi.
 10. **Daftar tunggu dan kontak.** Admin bisa menyaring permohonan berstatus daftar tunggu per program studi dan MK, dan membandingkannya dengan laporan *Permintaan Bank Soal* (§4.4), untuk memilih siapa yang diundang ketika ada kebutuhan kontributor. Undangan lewat kontak yang diberikan hanya dikirim ke pemohon yang mencentang izin dihubungi lagi. Pemohon lain hanya diberi tahu di dalam aplikasi lewat akun mereka. Pemohon bisa mencabut izin kapan saja dari `/kontribusi`, dan kontaknya langsung dihapus. Kontak pemohon yang tidak memberi izin dihapus setelah masa simpan tertentu sejak keputusan (diputuskan pemilik produk). Catatan permohonan lainnya (nama, program studi, semester, status, catatan admin) tetap tersimpan untuk audit dan pencegahan pengajuan ganda. Penghapusan berjalan otomatis lewat perintah terjadwal dan tercatat di audit log.
 
+**Penghubung: permintaan bank soal → peluang kontributor.** Permintaan "Beri tahu saya" (`course_requests`, §4.4) adalah sinyal kebutuhan, kontributor adalah pasokan. Platform menghubungkan keduanya:
+1. **Dari keadaan kosong (§4.4).** Di bawah tombol "Beri tahu saya saat siap", tampilkan ajakan "Punya akses ke modul MK ini? Bantu susun soalnya". Tautannya membuka formulir kontributor dengan program studi dan MK yang diminta sudah terisi (sebagai usulan cakupan).
+2. **Papan peluang di `/kontribusi`**, terlihat oleh semua pengguna yang login. Isinya daftar MK dan program studi yang belum punya bank soal atau belum mencapai target soal, diurutkan menurut jumlah permintaan. Yang ditampilkan hanya angka agregat ("N mahasiswa menunggu"), tidak pernah identitas peminta, dan angka baru tampil di atas ambang kecil yang bisa dikonfigurasi agar tidak mengarah ke individu. Tombol "Saya bisa bantu" membuka formulir apply untuk non-kontributor. Untuk kontributor yang cakupannya belum mencakup MK itu, tombolnya mengajukan **tambahan cakupan** lewat formulir singkat tanpa mengisi ulang identitas.
+3. **Laporan admin "Permintaan vs Pasokan"** per program studi dan MK: jumlah permintaan, kontributor yang disetujui, pemohon di daftar tunggu, soal terbit dibanding target. Kesenjangan (permintaan tinggi, pasokan nol) ditandai. Dari sini admin memutuskan MK mana yang diprioritaskan dan siapa yang diundang dari daftar tunggu (langkah 10), dan laporannya bisa diekspor CSV.
+4. **Penutup siklus.** Saat bank soal untuk MK yang diminta berstatus tersedia, pengguna yang menekan "Beri tahu saya" diberi tahu di dalam aplikasi (banner di beranda). Pemberitahuan email tetap di luar scope sampai SMTP produksi siap.
+5. **Insentif opsional (§4.6).** Admin bisa mengaktifkan bonus poin untuk MK berstatus permintaan tinggi yang belum punya bank soal. Bonus tetap hanya cair untuk soal yang lolos review.
+
 **Akses ekstensi dan panduan (hanya untuk `penyusun` dan `admin`):**
 - Halaman **Kontribusi → Ekstensi & Panduan** (`/kontribusi/ekstensi`). Mahasiswa biasa tidak melihat menunya. Bila mengakses langsung, ia diarahkan ke `/kontribusi` dengan ajakan mendaftar.
 - Isi halaman: tombol unduh versi terbaru, nomor versi, tanggal rilis, ukuran, checksum SHA-256, changelog singkat, dan penanda bila ada versi lama yang ditarik.
@@ -222,6 +229,7 @@ Tidak ada NIM, kata sandi UT, atau data akun UT di formulir ini (§5).
 - `contributor_applications` — `user_id`, `status` (`pending` / `approved` / `rejected` / `waitlisted` / `revoked`), `full_name`, `program_id` (nullable), `program_other` (nullable), `semester`, `contact_email` (nullable setelah dihapus), `whatsapp` (nullable), `allow_recontact` (boolean, bawaan false), `recontact_consented_at` (nullable), `contact_purged_at` (nullable), `terms_version`, `agreement_version`, `accepted_at`, `reviewed_by`, `reviewed_at`, `review_note`, timestamp. Isian dipotret saat diajukan: mengubah profil tidak mengubah permohonan, dan sebaliknya.
 - `contributor_application_courses` — MK yang diusulkan pemohon (opsional).
 - `contributor_courses` — pivot pengguna ↔ MK yang disetujui untuk dikontribusikan.
+- `contributor_scope_requests` — permintaan tambahan cakupan dari kontributor yang sudah disetujui: `user_id`, `course_id`, `status` (`pending` / `approved` / `rejected`), `reviewed_by`, `review_note`, timestamp. Bila disetujui, menambah baris di `contributor_courses`.
 - `users.terms_accepted_version` dan `users.terms_accepted_at` — persetujuan S&K umum saat registrasi. Alamat IP tidak disimpan (minimasi data) kecuali diputuskan lain.
 - `extension_releases` — `version`, `file_path`, `sha256`, `size`, `changelog`, `status` (`latest` / `available` / `revoked`), `released_at`.
 - `extension_downloads` — `user_id`, `release_id`, `created_at`.
@@ -236,6 +244,11 @@ Tidak ada NIM, kata sandi UT, atau data akun UT di formulir ini (§5).
 - Admin bisa menyetujui (dengan menetapkan cakupan MK), menolak (catatan wajib), atau memasukkan ke daftar tunggu. Semuanya tercatat di audit log dan pemohon diberi tahu.
 - Izin dihubungi lagi tidak tercentang secara bawaan. Pemohon yang tidak mencentangnya tidak pernah menerima undangan lewat kontaknya, dan kontaknya dihapus setelah masa simpan. Pemohon yang mencentangnya bisa mencabut izin dari `/kontribusi`, dan kontaknya langsung dihapus.
 - Admin bisa menyaring daftar tunggu per program studi dan MK, dan tombol undang hanya aktif untuk pemohon yang memberi izin.
+- Keadaan kosong program studi atau MK tanpa bank soal menampilkan ajakan menjadi kontributor, dan tautannya mengisi program studi dan MK yang diminta.
+- Papan peluang hanya menampilkan angka agregat permintaan di atas ambang yang dikonfigurasi. Tidak ada identitas atau kontak peminta yang terlihat oleh kontributor atau mahasiswa lain.
+- Kontributor bisa mengajukan tambahan cakupan MK dari papan peluang, dan baru bisa mengajukan soal untuk MK itu setelah admin menyetujui.
+- Laporan "Permintaan vs Pasokan" menandai MK dengan permintaan tinggi dan pasokan nol, dan bisa diekspor CSV.
+- Pengguna yang meminta pemberitahuan melihat banner di beranda saat bank soal untuk MK itu tersedia.
 - Persetujuan memberi peran `penyusun` dan membuka halaman Ekstensi & Panduan. Penolakan tidak mengubah peran dan pemohon boleh mengajukan ulang.
 - Versi S&K dan Perjanjian yang disetujui tersimpan. Versi baru perjanjian mewajibkan persetujuan ulang sebelum mengajukan soal atau mengunduh.
 - Data kontak pemohon (email kontak, WhatsApp) hanya terlihat admin, tidak oleh kontributor atau mahasiswa lain.
@@ -276,6 +289,7 @@ Tidak ada NIM, kata sandi UT, atau data akun UT di formulir ini (§5).
 **Aturan perolehan** (nilai disimpan di tabel konfigurasi, bukan di kode, sehingga bisa diubah admin tanpa deploy):
 - `soal_terbit`: poin saat soal berstatus terbit, dengan bobot per jenis soal (objektif, kombinasi/analisis, essay).
 - `bonus_kualitas` (opsional, tahap berikutnya): tambahan bila soal sudah dikerjakan minimal N kali dan tidak ada laporan salah.
+- `bonus_permintaan` (opsional, diaktifkan admin): tambahan untuk soal pada MK berstatus permintaan tinggi yang belum punya bank soal (§4.5). Tetap hanya cair setelah soal terbit lewat review.
 - Tidak ada poin untuk soal duplikat dalam satu MK (teks soal sama persis), soal yang ditolak, atau soal yang gagal validasi.
 - Peninjau non-admin (bila suatu hari ada) bisa mendapat poin `review_selesai`. Belum berlaku selama review dilakukan admin.
 
@@ -349,7 +363,7 @@ Status per 2026-12-07:
 - ~~**(D) Admin Dashboard**~~ — **selesai** (lihat tabel status §4.3). Catatan asli: Logisnya menyusul setelah (A) atau bersamaan dengan (B), karena fitur CRUD bank soal & review kontributor baru benar-benar perlu begitu penyusunan soal tidak lagi dikerjakan manual lewat script sekali-jalan seperti sekarang.
 
 - ~~**(E) Profil pengguna & rekomendasi MK**~~ — **selesai** (lihat §4.4). Prasyarat skala ke banyak program studi dan semester.
-- **(F) Akun kontributor & akses ekstensi** — *belum dikerjakan* (spesifikasi di §4.5): verifikasi email dan S&K saat registrasi, formulir permohonan kontributor (nama, program studi, semester, kontak, S&K + Perjanjian Kontributor) dengan notifikasi dan persetujuan di dasbor admin, halaman Ekstensi & Panduan dengan unduhan terkendali, rilis ekstensi yang dikelola admin. Pertanyaan terbuka di §4.5 (verifikasi, lisensi, atribusi, distribusi) perlu dijawab pemilik produk sebelum implementasi. Ini jalur skala bank soal ke program studi lain, melengkapi (A).
+- **(F) Akun kontributor & akses ekstensi** — *belum dikerjakan* (spesifikasi di §4.5): verifikasi email dan S&K saat registrasi, formulir permohonan kontributor (nama, program studi, semester, kontak, S&K + Perjanjian Kontributor) dengan notifikasi dan persetujuan di dasbor admin, penghubung dari permintaan bank soal (ajakan di keadaan kosong, papan peluang, laporan Permintaan vs Pasokan), halaman Ekstensi & Panduan dengan unduhan terkendali, rilis ekstensi yang dikelola admin. Pertanyaan terbuka di §4.5 (verifikasi, lisensi, atribusi, distribusi) perlu dijawab pemilik produk sebelum implementasi. Ini jalur skala bank soal ke program studi lain, melengkapi (A).
 - **(G) Poin kontribusi — fondasi** — *belum dikerjakan* (spesifikasi di §4.6): buku besar poin yang hanya ditambah, aturan perolehan dan penarikan, tampilan saldo kontributor, laporan admin. Dikerjakan bersama atau segera setelah (F), karena poin hanya timbul dari soal kontributor yang terbit.
 - **(H) Penukaran poin** — *ditunda* sampai model langganan (bulanan atau top-up) dan batas biaya diputuskan, serta syarat poin dan kredit ditinjau ringan. Hanya penukaran internal (kredit akun, masa langganan); tidak ada hadiah tunai, barang, atau voucher pihak ketiga. Rancangan datanya sudah disiapkan di §4.6 agar (G) tidak perlu diubah.
 
