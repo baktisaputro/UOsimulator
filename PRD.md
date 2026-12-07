@@ -208,10 +208,75 @@ Jika semester tidak diisi, lewati tingkat 2–3 dan tampilkan MK program studi d
 - **Verifikasi:** cukup pernyataan diri ditambah tinjauan, atau wajib lolos satu paket soal contoh dulu.
 - **Lisensi:** hak pakai apa yang diberikan kontributor ke platform, dan apakah soal boleh dipakai ulang pihak lain. Karena soal turunan dari BMP, perlu mekanisme takedown dan, jangka panjang, kerja sama resmi dengan UT.
 - **Atribusi:** nama kontributor tampil di soal atau opsional.
-- **Insentif:** lencana dan hitungan kontribusi saja, atau ada manfaat lain.
+- **Insentif:** diputuskan arahnya di §4.6 (poin kontribusi dengan buku besar sejak awal, penukaran menyusul). Pertanyaan terbuka tersisa ada di §4.6.
 - **Distribusi:** zip dari server saja, atau juga Chrome Web Store *unlisted*.
 
 **Di luar scope bagian ini:** verifikasi akses library UT, pengiriman otomatis dari ekstensi ke server, telemetri aktivitas baca di ekstensi, dan peninjauan sejawat antar kontributor (cukup alur review admin dulu).
+
+### 4.6 Poin Kontribusi — fondasi (belum dibangun)
+
+**Status:** belum dibangun; spesifikasi untuk agent Mobimku. Yang dibangun sekarang hanya **perolehan dan pencatatan poin**. Penukaran poin (ke kredit akun, masa langganan, atau hadiah lain) sengaja ditunda karena model langganan belum diputuskan (bulanan atau top-up), tetapi rancangan di bawah dibuat agar tidak perlu diubah ketika penukaran ditambahkan.
+
+**Mengapa sekarang:** poin yang tidak tercatat sejak kontributor pertama tidak bisa direkonstruksi. Mencatat sejak awal juga memberi data nyata (berapa soal terbit per kontributor, berapa yang ditarik) untuk menentukan nilai poin dan hadiah nanti.
+
+**Prinsip:**
+- **Poin atas hasil, bukan volume.** Poin hanya timbul dari soal yang lolos validasi otomatis *dan* diterbitkan admin lewat review (§4.3). Soal yang hanya diajukan tidak menghasilkan poin.
+- **Tidak ada poin atas aktivitas ekstensi.** Jumlah halaman dibaca, modul diekspor, atau waktu pemakaian ekstensi tidak pernah dihitung. Ekstensi juga tidak mengukur hal itu. Insentif atas volume pengambilan teks akan mendorong perilaku yang dilarang §5.
+- **Poin bukan uang.** Tidak bisa ditarik tunai, tidak bisa dipindahtangankan antar akun, tidak ada token kripto atau aset yang bisa diperdagangkan. Poin dan kredit akun dimodelkan terpisah (lihat Penukaran).
+- **Dapat dibatalkan.** Soal yang ditarik karena salah atau melanggar membatalkan poinnya lewat baris koreksi, bukan dengan menghapus riwayat.
+
+**Aturan perolehan** (nilai disimpan di tabel konfigurasi, bukan di kode, sehingga bisa diubah admin tanpa deploy):
+- `soal_terbit`: poin saat soal berstatus terbit, dengan bobot per jenis soal (objektif, kombinasi/analisis, essay).
+- `bonus_kualitas` (opsional, tahap berikutnya): tambahan bila soal sudah dikerjakan minimal N kali dan tidak ada laporan salah.
+- Tidak ada poin untuk soal duplikat dalam satu MK (teks soal sama persis), soal yang ditolak, atau soal yang gagal validasi.
+- Peninjau non-admin (bila suatu hari ada) bisa mendapat poin `review_selesai`. Belum berlaku selama review dilakukan admin.
+
+**Aturan penarikan dan penundaan:**
+- Poin yang baru diperoleh berstatus **tertunda** sampai `available_at` (waktu terbit + masa tunda, bawaan ditentukan pemilik produk). Masa tunda memberi ruang bagi temuan kesalahan atau keberatan pemegang hak sebelum poin bisa dipakai.
+- Bila soal ditarik, dibuat baris negatif `soal_ditarik` sebesar poin awal. Saldo boleh menjadi negatif sementara.
+
+**Batas anti-penyalahgunaan:**
+- Batas poin per kontributor per hari dan per minggu (konfigurasi).
+- Tidak ada poin atas review diri sendiri.
+- Penyesuaian manual oleh admin wajib berisi alasan dan tercatat di audit log (§4.3).
+- Satu orang satu akun adalah syarat dalam syarat kontribusi. Platform tidak bisa memverifikasinya, jadi pelanggaran ditangani lewat pencabutan peran dan penarikan poin.
+
+**Data (tambahan skema `apps/web`):**
+- `point_ledger` — **hanya ditambah, tidak pernah diubah atau dihapus**: `user_id`, `delta` (bisa negatif), `reason` (`soal_terbit`, `bonus_kualitas`, `soal_ditarik`, `penyesuaian_admin`, kelak `penukaran`), `question_id` (nullable), `available_at`, `created_by` (nullable, untuk penyesuaian admin), `note`, `created_at`.
+- `point_rules` — `reason`, `question_type` (nullable), `points`, `effective_from`, `active`. Perubahan nilai membuat baris baru agar riwayat aturan terjaga.
+- Saldo tersedia = jumlah `delta` dengan `available_at <= sekarang`. Saldo tertunda = sisanya. Tidak ada kolom saldo yang bisa diedit.
+
+**Tampilan:** halaman `/kontribusi` menampilkan saldo tersedia dan tertunda, serta riwayat dengan alasan dan tautan ke soalnya. Papan peringkat bersifat opsional dan default mati. Bila diaktifkan, kontributor harus ikut serta secara eksplisit.
+
+**Admin:** laporan poin per kontributor (diperoleh, tertunda, dibatalkan), ekspor CSV, formulir penyesuaian manual dengan alasan wajib, dan pengelolaan `point_rules`.
+
+**Penukaran (ditunda, dirancang netral terhadap model langganan):**
+- **Kredit akun** adalah saldo pemakaian di dalam platform. Dimodelkan sebagai buku besar kedua (`credit_ledger`) yang juga hanya ditambah, terpisah dari poin.
+- Penukaran poin menjadi kredit adalah satu transaksi atomik: satu baris negatif di `point_ledger` (`reason = penukaran`) dan satu baris positif di `credit_ledger`, dengan kurs dari konfigurasi yang berversi.
+- Bila langganan bulanan: penukaran bisa berupa penambahan masa langganan (hari). Bila top-up: berupa penambahan kredit. Keduanya dicatat di `point_redemptions` (`user_id`, `type`, `points`, `payload`, `status`, `created_at`) sehingga tipe baru bisa ditambah tanpa mengubah buku besar.
+- Hadiah lain (barang, voucher pihak ketiga) diproses manual oleh admin lebih dulu lewat status `point_redemptions`.
+- Syarat poin (tidak bernilai tunai, tidak dipindahtangankan, bisa dibatalkan saat pelanggaran, kemungkinan masa berlaku) masuk ke syarat kontribusi dan wajib disetujui kontributor.
+
+**Kriteria penerimaan (untuk bagian yang dibangun sekarang):**
+- Soal dari kontributor yang diterbitkan admin menambah satu baris `soal_terbit` sesuai `point_rules` aktif, dengan `available_at` di masa depan sesuai masa tunda.
+- Soal yang hanya diajukan, ditolak, atau tidak valid tidak menghasilkan poin.
+- Menarik soal terbit menambah baris negatif dan tidak mengubah baris lama.
+- Tidak ada rute atau perintah yang mengubah atau menghapus baris `point_ledger`.
+- Batas harian dan mingguan berlaku. Soal duplikat dalam MK yang sama tidak mendapat poin.
+- Penyesuaian manual wajib berisi alasan dan muncul di audit log.
+- Kontributor hanya melihat poin miliknya. Mahasiswa biasa tidak melihat halaman poin.
+- Tidak ada pencatatan atau poin yang berasal dari aktivitas ekstensi.
+- Uji otomatis mencakup perolehan, penundaan, penarikan, batas, dan saldo tersedia vs tertunda.
+
+**Pertanyaan terbuka (perlu diputuskan pemilik produk):**
+- Nilai poin per jenis soal, dan lamanya masa tunda.
+- Masa berlaku poin (tanpa kedaluwarsa, atau mis. 12 bulan).
+- Model langganan (bulanan atau top-up) dan kurs poin ke kredit atau masa langganan.
+- Siapa yang membiayai hadiah dan berapa anggarannya.
+- Apakah papan peringkat dibuka.
+- **Tinjauan hukum dan pajak** sebelum penukaran yang bernilai ekonomi diaktifkan. Semakin bernilai hadiahnya, semakin kuat kesan eksploitasi komersial atas materi turunan BMP. Jalur jangka panjang yang paling aman tetap kerja sama resmi dengan UT.
+
+**Di luar scope bagian ini:** penukaran itu sendiri, sistem langganan atau pembayaran, tingkatan/level kontributor, dan poin untuk mahasiswa non-kontributor.
 
 ## 5. Batasan Keras (Non-Negotiable)
 
@@ -236,7 +301,9 @@ Status per 2026-12-07:
 - ~~**(D) Admin Dashboard**~~ — **selesai** (lihat tabel status §4.3). Catatan asli: Logisnya menyusul setelah (A) atau bersamaan dengan (B), karena fitur CRUD bank soal & review kontributor baru benar-benar perlu begitu penyusunan soal tidak lagi dikerjakan manual lewat script sekali-jalan seperti sekarang.
 
 - ~~**(E) Profil pengguna & rekomendasi MK**~~ — **selesai** (lihat §4.4). Prasyarat skala ke banyak program studi dan semester.
-- **(F) Akun kontributor & akses ekstensi** — *belum dikerjakan* (spesifikasi di §4.5): pendaftaran dan persetujuan kontributor, halaman Ekstensi & Panduan dengan unduhan terkendali, rilis ekstensi yang dikelola admin. Lima pertanyaan terbuka di §4.5 (verifikasi, lisensi, atribusi, insentif, distribusi) perlu dijawab pemilik produk sebelum implementasi. Ini jalur skala bank soal ke program studi lain, melengkapi (A).
+- **(F) Akun kontributor & akses ekstensi** — *belum dikerjakan* (spesifikasi di §4.5): pendaftaran dan persetujuan kontributor, halaman Ekstensi & Panduan dengan unduhan terkendali, rilis ekstensi yang dikelola admin. Pertanyaan terbuka di §4.5 (verifikasi, lisensi, atribusi, distribusi) perlu dijawab pemilik produk sebelum implementasi. Ini jalur skala bank soal ke program studi lain, melengkapi (A).
+- **(G) Poin kontribusi — fondasi** — *belum dikerjakan* (spesifikasi di §4.6): buku besar poin yang hanya ditambah, aturan perolehan dan penarikan, tampilan saldo kontributor, laporan admin. Dikerjakan bersama atau segera setelah (F), karena poin hanya timbul dari soal kontributor yang terbit.
+- **(H) Penukaran poin** — *ditunda* sampai model langganan (bulanan atau top-up) dan anggaran hadiah diputuskan, serta tinjauan hukum/pajak selesai. Rancangan datanya sudah disiapkan di §4.6 agar (G) tidak perlu diubah.
 
 ## 7. Kriteria Sukses
 
@@ -246,3 +313,4 @@ Status per 2026-12-07:
 - Begitu Admin Dashboard ada: perubahan bank soal lewat dashboard selalu tercatat di audit log, dan tidak ada jalur di dashboard yang menyimpan/menampilkan teks modul mentah.
 - Begitu §4.4 ada: pengguna dari program studi mana pun langsung melihat MK relevan tanpa pencarian manual, dan permintaan bank soal yang belum tersedia terekam untuk admin.
 - Begitu §4.5 ada: mahasiswa yang punya akses modul bisa menjadi kontributor, mendapat ekstensi dan panduan dari akunnya sendiri, dan soal yang mereka ajukan melewati review sebelum terbit. Tidak ada teks modul mentah yang masuk ke server dan tidak ada kredensial di paket ekstensi.
+- Begitu §4.6 ada: setiap soal kontributor yang terbit tercatat sebagai poin di buku besar yang tidak bisa diubah, poin ditarik bila soal ditarik, dan tidak ada poin yang berasal dari aktivitas pengambilan modul.
