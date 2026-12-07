@@ -14,9 +14,9 @@ Route::get('/perjanjian-kontributor', [ContributorController::class, 'doc'])->de
 
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/masuk', [AuthController::class, 'login'])->middleware('throttle:6,1');
+    Route::post('/masuk', [AuthController::class, 'login'])->middleware('throttle:'.config('simulator.auth_per_minute').',1');
     Route::get('/daftar', [AuthController::class, 'showRegister']);
-    Route::post('/daftar', [AuthController::class, 'register'])->middleware('throttle:6,1');
+    Route::post('/daftar', [AuthController::class, 'register'])->middleware('throttle:'.config('simulator.auth_per_minute').',1');
 });
 
 Route::middleware('auth')->group(function () {

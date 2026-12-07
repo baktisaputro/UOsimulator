@@ -32,8 +32,9 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8
 .btn.sm{width:auto;min-height:36px;padding:6px 12px;font-size:14px}
 .grp{margin:22px 0 8px;font-size:15px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .row{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
-.row .t{flex:1}.row .chk{margin:0}
+.row{flex-wrap:wrap}.row .t{flex:1 1 240px;overflow-wrap:anywhere}.row .chk{margin:0} /* nama MK panjang: aksi turun ke bawah, bukan memeras teks */
 .notice{background:#fff4cc;border:1px solid var(--yellow);border-radius:12px;padding:14px 16px;margin-bottom:16px;color:#1b1b1b}
+.notice a{color:#163f94} /* kotak tetap terang di mode gelap, jadi tautannya biru tua */
 .search{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:inherit;font:inherit;margin-bottom:6px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}.btns .btn{flex:1}
 .h2{font-size:18px;margin:0 0 10px}.plain{margin:0;padding-left:18px}.plain li{margin:4px 0}

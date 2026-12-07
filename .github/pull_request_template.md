@@ -18,3 +18,5 @@
 - [ ] Halaman admin baru punya penjelas satu kalimat di bawah judul; keadaan kosong menjelaskan langkah berikutnya.
 - [ ] Tidak ada banner atau modal yang muncul selama ujian berjalan.
 - [ ] Diuji di HP (viewport ±375 px) dengan jaringan lambat.
+- [ ] Pemeriksaan **Pagar mutu** (CI) lolos; tangkapan layar di artefak `tangkapan-layar-ui` sudah ditinjau.
+- [ ] Ikon memakai set Lucide (`ic()` di simulator) atau Heroicons bawaan Filament di admin, selalu disertai teks.

@@ -170,4 +170,13 @@ class StudentApiTest extends TestCase
         $this->actingAs($admin);
         \Livewire\Livewire::test(\App\Filament\Widgets\OverviewStats::class)->assertSee('Kemudahan simulasi')->assertSee('3 / 5')->assertSee('dari 2 jawaban');
     }
+
+    public function test_masuk_dibatasi_enam_kali_per_menit_secara_bawaan(): void
+    {
+        $this->assertSame(6, config('simulator.auth_per_minute'));
+        for ($i = 0; $i < 6; $i++) {
+            $this->post('/masuk', ['email' => 'tidak@ada.id', 'password' => 'salah'])->assertStatus(302);
+        }
+        $this->post('/masuk', ['email' => 'tidak@ada.id', 'password' => 'salah'])->assertStatus(429);
+    }
 }

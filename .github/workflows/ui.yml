@@ -1,0 +1,76 @@
+# Pagar mutu (PRD §4.13 C): feature test Laravel + pemeriksaan UI dengan Playwright.
+# Berjalan pada setiap pull request ke main dan push ke main. Tangkapan layar diunggah sebagai artefak.
+name: Pagar mutu
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mutu-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tes:
+    name: Feature test
+    runs-on: ubuntu-24.04
+    defaults: { run: { working-directory: apps/web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'sqlite3, pdo_sqlite, intl, zip', coverage: none }
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan test
+
+  ui:
+    name: UI (HP 360/390, laptop, terang/gelap)
+    runs-on: ubuntu-24.04
+    env:
+      UO_ADMIN_EMAIL: admin@ci.invalid
+      UO_ADMIN_PASS: kata-sandi-ci-saja
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'sqlite3, pdo_sqlite, intl, zip', coverage: none }
+      - name: Siapkan aplikasi dengan basis data uji kosong
+        working-directory: apps/web
+        run: |
+          composer install --no-interaction --no-progress --prefer-dist
+          cp .env.example .env
+          echo 'UO_AUTH_PER_MINUTE=120' >> .env   # skrip mendaftar banyak akun uji dari satu IP
+          php artisan key:generate
+          touch database/database.sqlite
+          php artisan migrate --force
+          php artisan uo:import-banks
+          php artisan db:seed --class=UiCheckSeeder --force
+      - name: Jalankan server
+        working-directory: apps/web
+        run: |
+          php artisan serve --host=127.0.0.1 --port=8188 > /tmp/serve.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS -o /dev/null http://127.0.0.1:8188/ && exit 0; sleep 1; done
+          cat /tmp/serve.log; exit 1
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Pasang Playwright dan axe-core (versi dikunci)
+        run: |
+          pip install playwright==1.60.0
+          python -m playwright install --with-deps chromium
+          npm pack axe-core@4.14.1 --silent && tar xzf axe-core-4.14.1.tgz
+      - name: Periksa UI
+        env:
+          UO_BASE: http://127.0.0.1:8188
+          UO_AXE: package/axe.min.js
+          UO_SHOTS: ui-shots
+        run: python scripts/ui-check.py
+      - name: Log server bila gagal
+        if: failure()
+        run: tail -n 80 /tmp/serve.log; tail -n 80 apps/web/storage/logs/laravel.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: tangkapan-layar-ui, path: ui-shots, retention-days: 14 }
