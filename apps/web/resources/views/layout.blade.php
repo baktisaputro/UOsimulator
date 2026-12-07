@@ -55,6 +55,8 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8
 .ledger .d{font-weight:700;min-width:44px;color:var(--green)}.ledger .d.neg{color:var(--red)}.ledger .w{flex:1}.ledger li>.note{text-align:right;font-size:13px}
 .top .bell{position:relative;display:inline-flex;padding:6px;font-size:15px}.bell .bc{position:absolute;top:-2px;right:-4px;background:var(--yellow);color:#1b1b1b;border-radius:99px;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 4px}
 .nt.rd{opacity:.8}.nt .btns{flex:none}
+.code-big{font-size:26px;letter-spacing:.06em;font-family:ui-monospace,monospace}
+input[readonly]{background:var(--bg)}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 @media(max-width:520px){.top .nv{display:none}}
 /* mode gelap: @media alih-alih light-dark() agar jalan di browser lama */

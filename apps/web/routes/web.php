@@ -16,6 +16,9 @@ Route::get('/berhenti-langganan/{user}/{category}', [\App\Http\Controllers\Notif
 Route::get('/syarat', [ContributorController::class, 'doc'])->defaults('which', 'syarat');
 Route::get('/perjanjian-kontributor', [ContributorController::class, 'doc'])->defaults('which', 'perjanjian');
 
+// PRD §4.8: tautan undangan pendek
+Route::get('/r/{code}', [\App\Http\Controllers\ReferralController::class, 'link'])->where('code', '[A-Za-z0-9\-]{3,32}')->middleware('throttle:30,1');
+
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/masuk', [AuthController::class, 'login'])->middleware('throttle:'.config('simulator.auth_per_minute').',1');
@@ -30,6 +33,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/permintaan', [EnrolmentController::class, 'request'])->middleware('throttle:20,1');
     Route::get('/profil', [ProfileController::class, 'edit']);
     Route::post('/profil', [ProfileController::class, 'update']);
+    Route::get('/undang', [\App\Http\Controllers\ReferralController::class, 'index']);
+    Route::post('/profil/kode-undangan', [\App\Http\Controllers\ReferralController::class, 'claim'])->middleware('throttle:10,1');
 
     // PRD §4.5: kontributor & ekstensi
     Route::get('/kontribusi', [ContributorController::class, 'index']);

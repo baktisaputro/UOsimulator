@@ -47,7 +47,12 @@ class AuthController extends Controller
 
         $ready = $mk && $mk->questions()->where('status', \App\Models\Question::PUBLISHED)->exists();
 
-        return view('auth.register', ['mk' => $mk, 'mkReady' => $ready]);
+        // PRD §4.8: kode dari ?ref= diingat di sesi first-party; kolom tetap bisa diubah atau dikosongkan.
+        if ($request->filled('ref')) {
+            ReferralController::remember($request, \App\Support\Referrals::normalize($request->query('ref')));
+        }
+
+        return view('auth.register', ['mk' => $mk, 'mkReady' => $ready, 'ref' => ReferralController::remembered($request)]);
     }
 
     public function register(Request $request)
@@ -57,6 +62,7 @@ class AuthController extends Controller
             'email' => ['required', 'email', 'max:190', 'unique:users,email'],
             'password' => ['required', 'confirmed', Password::min(8)],
             'accept_tos' => ['accepted'],
+            'ref' => ['nullable', 'string', 'max:32'],
         ], [
             'accept_tos.accepted' => 'Setujui Syarat & Ketentuan untuk mendaftar.',
             'email.unique' => 'Email ini sudah terdaftar. Silakan masuk.',
@@ -72,10 +78,19 @@ class AuthController extends Controller
         if ($mk = Course::where('is_active', true)->where('code', (string) $request->input('mk'))->first()) {
             $user->courses()->attach($mk);
         }
+        // Atribusi undangan: kode yang tidak berlaku tidak menggagalkan pendaftaran (PRD §4.8).
+        $refMsg = null;
+        $ref = \App\Support\Referrals::normalize($data['ref'] ?? '');
+        if ($ref !== '') {
+            $via = ReferralController::remembered($request) === $ref ? 'link' : 'form';
+            $err = \App\Support\Referrals::attach($user, $ref, $via);
+            $refMsg = $err ? "$err Akun Anda tetap dibuat, tanpa kode undangan." : 'Anda bergabung lewat undangan.';
+        }
+        $request->session()->forget('ref');
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect('/profil');
+        return redirect('/profil')->with('status', $refMsg);
     }
 
     public function verifyNotice(Request $request)
