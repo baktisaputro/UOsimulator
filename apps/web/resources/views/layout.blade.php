@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@yield('title') · UO Simulator</title>
 <!-- Font IBM Plex (OFL) dari server sendiri; tanpa koneksi ke host lain. -->
-<link rel="preload" href="/fonts/plex-sans-v23.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/plex-sans-v23.woff2) format("woff2")}</style>
 <style>
 :root{color-scheme:light dark;--bg:#f3f5f9;--card:#fff;--ink:#141b2b;--mute:#5b6579;

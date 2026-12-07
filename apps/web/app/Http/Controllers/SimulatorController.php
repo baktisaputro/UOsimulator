@@ -72,7 +72,6 @@ class SimulatorController extends Controller
         $html = preg_replace('/<script>/', $tag."\n<script>", file_get_contents(self::simulatorPath()), 1);
         // Font dari server sendiri (public/fonts, OFL): tanpa koneksi ke host lain.
         $html = str_replace(array_keys(self::FONTS), array_values(self::FONTS), $html);
-        $html = preg_replace('/<title>/', '<link rel="preload" href="/fonts/plex-sans-v23.woff2" as="font" type="font/woff2" crossorigin>'."\n<title>", $html, 1);
 
         return response($html)
             ->header('Content-Type', 'text/html; charset=utf-8')
