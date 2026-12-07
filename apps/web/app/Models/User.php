@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable implements FilamentUser
+class User extends Authenticatable implements FilamentUser, \Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication, \Filament\Auth\MultiFactor\App\Contracts\HasAppAuthenticationRecovery
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
@@ -22,7 +22,7 @@ class User extends Authenticatable implements FilamentUser
     /** `role` sengaja tidak fillable: peran hanya diubah admin, bukan lewat form pendaftaran. */
     protected $fillable = ['name', 'email', 'password'];
 
-    protected $hidden = ['password', 'remember_token'];
+    protected $hidden = ['password', 'remember_token', 'app_authentication_secret', 'app_authentication_recovery_codes'];
 
     protected function casts(): array
     {
@@ -31,13 +31,39 @@ class User extends Authenticatable implements FilamentUser
             'password' => 'hashed',
             'profiled_at' => 'datetime',
             'semester' => 'integer',
+            'app_authentication_secret' => 'encrypted',
+            'app_authentication_recovery_codes' => 'encrypted:array',
         ];
+    }
+
+    // PRD §4.9 E: 2FA aplikasi autentikator untuk panel (admin & penyusun), dengan kode pemulihan.
+    public function getAppAuthenticationSecret(): ?string { return $this->app_authentication_secret; }
+
+    public function saveAppAuthenticationSecret(#[\SensitiveParameter] ?string $secret): void
+    {
+        $this->app_authentication_secret = $secret;
+        $this->save();
+        \App\Models\QuestionAudit::create(['user_id' => $this->id, 'user_name' => $this->name, 'action' => 'keamanan', 'note' => $secret ? '2FA diaktifkan' : '2FA dimatikan']);
+    }
+
+    public function getAppAuthenticationHolderName(): string { return $this->email; }
+
+    public function getAppAuthenticationRecoveryCodes(): ?array { return $this->app_authentication_recovery_codes; }
+
+    public function saveAppAuthenticationRecoveryCodes(?array $codes): void
+    {
+        $this->app_authentication_recovery_codes = $codes;
+        $this->save();
     }
 
     protected static function booted(): void
     {
         // Peran kontributor dicabut lewat form mana pun: daftar MK kontribusinya ikut dikosongkan.
         static::updated(function (self $u) {
+            // PRD §4.9 E: penggantian kata sandi (halaman pengaturan maupun profil panel) tercatat di audit log.
+            if ($u->wasChanged('password')) {
+                \App\Models\QuestionAudit::create(['user_id' => $u->id, 'user_name' => $u->name, 'action' => 'keamanan', 'note' => 'Kata sandi diganti; sesi lain dicabut']);
+            }
             if ($u->wasChanged('role') && $u->getOriginal('role') === 'penyusun' && $u->role === 'mahasiswa') {
                 $u->contributorCourses()->detach();
             }

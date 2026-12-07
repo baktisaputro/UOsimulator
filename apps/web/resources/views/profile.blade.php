@@ -42,7 +42,7 @@
       <button class="btn ghost">Pakai kode</button>
     </form>
   @endif
-  <p class="note" style="margin-bottom:0"><a href="/undang">Undang teman belajar</a></p>
+  <p class="note" style="margin-bottom:0"><a href="/undang">Undang teman belajar</a> · <a href="/pengaturan/kata-sandi">Ganti kata sandi</a> · <a href="/pengaturan/notifikasi">Pengaturan pemberitahuan</a></p>
 </div>
 @endunless
 @endsection

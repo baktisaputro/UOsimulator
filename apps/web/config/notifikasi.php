@@ -51,12 +51,12 @@ return [
         // dipakai (J) dan (L)
         'afiliasi.teman_daftar' => ['category' => 'afiliasi', 'priority' => 'info', 'ttl' => 30, 'url' => '/undang',
             'title' => 'Teman Anda mendaftar', 'body' => 'Seseorang mendaftar memakai kode undangan Anda. Terima kasih sudah mengajak.'],
-        'berbagi.pesan' => ['category' => 'berbagi', 'priority' => 'info', 'ttl' => 14, 'url' => '/pengaturan/perangkat',
-            'title' => 'Akun Anda dipakai di beberapa perangkat', 'body' => ':message'],
-        'berbagi.peran_khusus' => ['category' => 'akun', 'priority' => 'penting', 'ttl' => 30, 'url' => '/pengaturan/perangkat',
+        'berbagi.pesan' => ['category' => 'berbagi', 'priority' => 'penting', 'ttl' => 7, 'url' => '/undang',
+            'title' => 'Belajar bersama teman?', 'body' => ':message'],
+        'berbagi.peran_khusus' => ['category' => 'akun', 'priority' => 'penting', 'ttl' => 30, 'url' => '/pengaturan/kata-sandi',
             'title' => 'Akun :role sebaiknya tidak dibagikan', 'body' => ':message'],
-        'akun.perangkat_baru' => ['category' => 'akun', 'priority' => 'info', 'ttl' => 30, 'url' => '/pengaturan/perangkat',
-            'title' => 'Masuk dari perangkat baru', 'body' => 'Akun Anda baru saja dipakai masuk dari :device. Bila bukan Anda, ganti kata sandi.'],
+        'akun.kata_sandi_diganti' => ['category' => 'akun', 'priority' => 'info', 'ttl' => 30, 'url' => '/pengaturan/kata-sandi',
+            'title' => 'Kata sandi diganti', 'body' => 'Kata sandi akun Anda baru saja diganti dan semua perangkat lain dikeluarkan. Bila bukan Anda, hubungi admin.'],
     ],
 
     // Anti-spam: paling banyak N notifikasi per pengguna per kategori per jam; tipe sama + kunci sama tidak diulang dalam jendela ini.

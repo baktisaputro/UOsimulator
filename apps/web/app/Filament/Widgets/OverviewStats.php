@@ -34,7 +34,7 @@ class OverviewStats extends StatsOverviewWidget
         $daily = collect($r->daily());
 
         return [
-            Stat::make('Mahasiswa', $o['students'])->description("+{$o['new_students']} baru dalam 30 hari")->descriptionIcon('heroicon-m-user-plus')->icon('heroicon-o-users'),
+            Stat::make('Akun mahasiswa', $o['students'])->description("+{$o['new_students']} baru dalam 30 hari")->descriptionIcon('heroicon-m-user-plus')->icon('heroicon-o-users'),
             Stat::make('Akun aktif', $o['active_students'])->description('mengerjakan minimal 1 simulasi')->icon('heroicon-o-bolt'),
             Stat::make('Simulasi', $o['sessions'])->chart($daily->pluck('sessions')->all())->color('primary')->icon('heroicon-o-play'),
             Stat::make('Rata-rata nilai', $o['avg_score'] ?? '–')
@@ -42,8 +42,20 @@ class OverviewStats extends StatsOverviewWidget
                 ->color($o['avg_score'] === null ? 'gray' : ($o['avg_score'] >= 60 ? 'success' : ($o['avg_score'] >= Reports::PASS ? 'warning' : 'danger')))
                 ->icon('heroicon-o-chart-bar'),
             $this->easeStat(),
+            $this->sharingStat(),
             ...$q,
         ];
+    }
+
+    /** PRD §4.9 B2/B: akun yang ditandai dipakai bersama (angka agregat) dan efektivitas ajakan (30 hari). */
+    private function sharingStat(): Stat
+    {
+        $ev = \Illuminate\Support\Facades\DB::table('invite_prompt_stats')->where('day', '>=', now()->subDays(30)->toDateString())
+            ->selectRaw('event, sum(n) as n')->groupBy('event')->pluck('n', 'event');
+
+        return Stat::make('Akun dipakai bersama', \App\Support\AccountSignals::flaggedCount())
+            ->description('ditandai, hanya pesan ramah · ajakan 30 hari: '.(int) ($ev['tampil'] ?? 0).' tampil, '.((int) ($ev['bagikan'] ?? 0) + (int) ($ev['salin'] ?? 0)).' dibagikan')
+            ->icon('heroicon-o-device-phone-mobile');
     }
 
     /** PRD §4.12 D/E: rata-rata jawaban "Seberapa mudah simulasi ini?" (anonim, 30 hari). */

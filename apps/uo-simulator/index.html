@@ -291,6 +291,7 @@ ul.res[hidden]{display:none}
 /* menu akun ringkas */
 .acct .bell{position:relative;display:inline-flex;padding:6px;opacity:1}.acct .bell .lc{width:22px;height:22px}.bell .bc{position:absolute;top:-2px;right:-4px;background:var(--yellow);color:#1b1b1b;border-radius:99px;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 4px}
 body.examing .acct .bell{display:none}
+.ajak{margin:16px 0}.ajak .ajh{display:flex;align-items:center;gap:8px}.ajak .ajh b{flex:1}.ajak .x{background:none;border:0;color:inherit;cursor:pointer;padding:6px;min-width:36px;min-height:36px;display:grid;place-items:center}.ajak .acts{display:flex;gap:10px;flex-wrap:wrap}
 .menu{position:relative}
 .menu summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 6px 4px 4px;border-radius:99px;background:rgba(255,255,255,.12)}
 .menu summary::-webkit-details-marker{display:none}
@@ -720,6 +721,21 @@ const NT={at:0,busy:false,
       if(S.route.v==='home'&&had!==JSON.stringify(fresh))vHome()}catch(e){}finally{NT.busy=false}}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.route&&S.route.v==='home')NT.refresh()});
 
+/* ---------- ajakan "Belajar bersama?" (PRD §4.9 B) ----------
+   Lembut, bisa ditutup, tidak pernah saat ujian (hanya dirender di beranda/hasil). Setelah ditutup, diam selama snoozeDays
+   (localStorage). Teks generik, tidak menyebut deteksi berbagi akun. Penghitung agregat tanpa identitas. */
+const AJ={key(){return 'ajak:'+(API&&API.user?API.user.id:'')},
+  on(){const I=API&&API.invite;if(!I||!I.link)return false;const t=local.get(AJ.key());return !t||Date.now()-t>(I.snoozeDays||14)*864e5},
+  ping(p,e){if(!API)return;fetch(API.api+'/ajakan',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':API.csrf,'X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({p,e})}).catch(()=>{})},
+  text(){return 'Latihan UAS UT bareng, yuk. Bikin akun sendiri di UO Simulator supaya progres dan riwayat kita tidak tercampur: '+API.invite.link},
+  html(p){if(!AJ.on())return '';setTimeout(()=>AJ.ping(p,'tampil'),0);const I=API.invite;
+    return `<div class="card ajak" data-ajak-box="${p}"><div class="ajh"><b>Belajar bersama?</b><button class="x" data-ajak="tutup" data-p="${p}" aria-label="Tutup ajakan">${ic('x',2)}</button></div>
+    <p class="note" style="margin:4px 0 10px">Ajak teman membuat akun sendiri lewat tautan Anda. Tiap orang punya progres, riwayat, dan latihan ulang sendiri. ${esc(I.copy||'')}</p>
+    <div class="acts"><a class="btn pri" data-ajak="bagikan" data-p="${p}" href="https://wa.me/?text=${encodeURIComponent(AJ.text())}" target="_blank" rel="noopener noreferrer">Bagikan</a><button class="btn" data-ajak="salin" data-p="${p}">Salin teks</button></div></div>`}};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-ajak]');if(!b)return;const ev=b.dataset.ajak,p=b.dataset.p;AJ.ping(p,ev);
+  if(ev==='tutup'){local.set(AJ.key(),Date.now());const box=b.closest('.ajak');if(box)box.remove()}
+  else if(ev==='salin'){try{await navigator.clipboard.writeText(AJ.text());b.textContent='Tersalin'}catch(_){b.textContent='Gagal menyalin'}}});
+
 /* ---------- beranda ---------- */
 function vHome(){crumb.textContent='';setTimeout(()=>NT.refresh(),0);
   const a=S.active;
@@ -744,6 +760,7 @@ function vHome(){crumb.textContent='';setTimeout(()=>NT.refresh(),0);
   app.innerHTML=`${banner}<h1>${first?`Halo, ${esc(first)}. Siap latihan?`:'Simulasi ujian dari BMP Anda'}</h1><p class="lead">Pilih mata kuliah, lalu kerjakan dalam mode Ujian, Belajar, atau Evaluasi. Setiap pembahasan menunjuk ke modul, kegiatan belajar, dan halaman BMP sumbernya.</p>
   ${sessions}
   ${!a&&!S.history.length&&!(S.others||[]).length&&S.courses.length?`<div class="banner ses"><div><b>Pertama kali?</b><br><span class="note">Coba dulu 5 soal selama 5 menit untuk mengenal tampilan ujian. Hasilnya tidak dicatat.</span></div><div class="acts"><button class="btn pri" id="trialHome">Coba dulu</button></div></div>`:''}
+  ${S.history.length?AJ.html('beranda'):''}
   ${S.courses.length?`<div class="grid">${cards}</div>`:`<div class="empty">Belum ada mata kuliah yang Anda pilih. ${API&&API.links.courses?`<a href="${esc(API.links.courses)}">Pilih mata kuliah</a>`:''}</div>`}
   <h2>Batas minimum nilai</h2><div class="card rise"><div class="form" style="margin-top:0;align-items:end">
    <div><b>Batas minimum UAS: 30% benar</b> (kecuali MK yang menampilkan batas lain).<br><span class="note">Nilai tutorial (Tuton/TTM/tugas) baru ikut dihitung ke nilai akhir jika jawaban UAS minimal 30% benar. Di bawah itu, nilai akhir hanya dari UAS.</span></div>
@@ -927,6 +944,7 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id)||(S.trial&&S.tri
    <div class="easeRow" role="group" aria-label="Skala 1 sangat sulit sampai 5 sangat mudah">${[1,2,3,4,5].map(v=>`<button class="btn" data-ease="${v}" aria-label="${v}${v===1?', sangat sulit':v===5?', sangat mudah':''}">${v}</button>`).join('')}</div>
    <div class="easeLbl note"><span>Sangat sulit</span><span>Sangat mudah</span></div>
    <p class="note" style="margin:6px 0 0">Jawaban disimpan tanpa nama atau akun Anda, untuk memperbaiki simulator.</p></div>`:''}
+  ${API&&!h.trial?AJ.html('hasil'):''}
   ${trend.length>1?`<h2>Perkembangan nilai</h2><div class="card"><div class="bars">${trend.map(t=>`<div class="bar"><span>${new Date(t.at).toLocaleDateString('id-ID',{day:'numeric',month:'short'})} · ${esc(MODES[t.mode].t)}</span><span class="v">${t.score}</span><div class="track"><div class="fill ${t.score<T?'weak':''}" data-w="${t.score}" style="width:0"></div></div></div>`).join('')}</div></div>`:''}
   <h2>Pembahasan</h2><div class="tabs">${['salah','kosong','benar','semua'].map(t=>`<button data-tab="${t}" aria-pressed="${revTab===t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
   <div class="card">${list.length?list.map(r=>{const ok=isCorrect(r.q,r.a),an=isAnswered(r.q,r.a);const ord=(h.order||{})[r.q.id];
@@ -946,7 +964,7 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id)||(S.trial&&S.tri
 /* ---------- akun (mode server) ---------- */
 if(API){const n=$('#acct');n.hidden=false;const L2=API.links||{};
   const nm=API.user.name||'Akun';
-  n.innerHTML=`${L2.notices?`<a class="bell" id="bell" href="${esc(L2.notices)}"></a>`:''}<details class="menu"><summary aria-label="Menu akun"><span class="av">${esc(nm.trim().charAt(0).toUpperCase())}</span><span class="nm">${esc(nm)}</span></summary><div class="dd">${L2.courses?`<a href="${esc(L2.courses)}">Pilih mata kuliah</a>`:''}${L2.profile?`<a href="${esc(L2.profile)}">Profil</a>`:''}${L2.notifSettings?`<a href="${esc(L2.notifSettings)}">Pengaturan pemberitahuan</a>`:''}${L2.invite?`<a href="${esc(L2.invite)}">Undang teman</a>`:''}${L2.contribute?`<a href="${esc(L2.contribute)}">Kontribusi soal</a>`:''}${L2.admin?`<a href="${esc(L2.admin)}">Panel admin</a>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}</div></details>`;
+  n.innerHTML=`${L2.notices?`<a class="bell" id="bell" href="${esc(L2.notices)}"></a>`:''}<details class="menu"><summary aria-label="Menu akun"><span class="av">${esc(nm.trim().charAt(0).toUpperCase())}</span><span class="nm">${esc(nm)}</span></summary><div class="dd">${L2.courses?`<a href="${esc(L2.courses)}">Pilih mata kuliah</a>`:''}${L2.profile?`<a href="${esc(L2.profile)}">Profil</a>`:''}${L2.notifSettings?`<a href="${esc(L2.notifSettings)}">Pengaturan pemberitahuan</a>`:''}${L2.password?`<a href="${esc(L2.password)}">Ganti kata sandi</a>`:''}${L2.invite?`<a href="${esc(L2.invite)}">Undang teman</a>`:''}${L2.contribute?`<a href="${esc(L2.contribute)}">Kontribusi soal</a>`:''}${L2.admin?`<a href="${esc(L2.admin)}">Panel admin</a>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}</div></details>`;
   NT.paint();const m=n.querySelector('.menu');document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))m.open=false})}
 
 /* ---------- mulai ---------- */

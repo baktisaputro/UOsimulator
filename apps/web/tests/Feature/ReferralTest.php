@@ -52,6 +52,7 @@ class ReferralTest extends TestCase
         $this->assertSame($a->id, $r->inviter_id);
         $this->assertSame(1, $a->notifications()->where('type_code', 'afiliasi.teman_daftar')->count());
         // pengundang hanya melihat angka, tanpa identitas
+        $this->flushSession();
         $page = $this->actingAs($a)->get('/undang')->assertOk();
         $this->assertSame(1, Referrals::invitedCount($a));
         $page->assertDontSee('baru@contoh.id');

@@ -34,6 +34,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfileController::class, 'edit']);
     Route::post('/profil', [ProfileController::class, 'update']);
     Route::get('/undang', [\App\Http\Controllers\ReferralController::class, 'index']);
+    Route::get('/pengaturan/kata-sandi', [\App\Http\Controllers\SecurityController::class, 'edit']);
+    Route::post('/pengaturan/kata-sandi', [\App\Http\Controllers\SecurityController::class, 'update'])->middleware('throttle:6,1');
     Route::post('/profil/kode-undangan', [\App\Http\Controllers\ReferralController::class, 'claim'])->middleware('throttle:10,1');
 
     // PRD §4.5: kontributor & ekstensi
@@ -65,6 +67,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/attempts', [SimulatorController::class, 'storeAttempt'])->middleware('throttle:60,1');
         Route::get('/pemberitahuan', [\App\Http\Controllers\NotificationController::class, 'api']);
         Route::post('/kemudahan', [SimulatorController::class, 'storeEase'])->middleware('throttle:20,1');
+        Route::post('/ajakan', [\App\Http\Controllers\SecurityController::class, 'invitePing'])->middleware('throttle:30,1');
         Route::put('/active', [SimulatorController::class, 'putActive'])->middleware('throttle:240,1');
         Route::delete('/active', [SimulatorController::class, 'deleteActive']);
         Route::delete('/active/{id}', [SimulatorController::class, 'deleteSession'])->whereNumber('id');

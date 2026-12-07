@@ -10,3 +10,4 @@ Artisan::command('inspire', function () {
 // PRD §4.5: retensi kontak pemohon kontributor. Di hosting dijalankan lewat cron harian (deploy/harian.sh).
 \Illuminate\Support\Facades\Schedule::command('uo:hapus-kontak')->daily();
 \Illuminate\Support\Facades\Schedule::command('uo:rapikan-notifikasi')->daily();
+\Illuminate\Support\Facades\Schedule::command('uo:evaluasi-berbagi')->daily();

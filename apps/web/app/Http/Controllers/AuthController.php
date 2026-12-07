@@ -60,7 +60,7 @@ class AuthController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:190', 'unique:users,email'],
-            'password' => ['required', 'confirmed', Password::min(8)],
+            'password' => ['required', 'confirmed', SecurityController::passwordRule()],
             'accept_tos' => ['accepted'],
             'ref' => ['nullable', 'string', 'max:32'],
         ], [
@@ -68,6 +68,7 @@ class AuthController extends Controller
             'email.unique' => 'Email ini sudah terdaftar. Silakan masuk.',
             'password.confirmed' => 'Konfirmasi password tidak sama.',
             'password.min' => 'Password minimal 8 karakter.',
+            'password.uncompromised' => 'Password ini pernah bocor di situs lain. Pilih password lain.',
         ]);
         $user = User::create(['name' => $data['name'], 'email' => $data['email'], 'password' => $data['password']]);
         $user->forceFill(['terms_accepted_version' => Contributor::tosVersion(), 'terms_accepted_at' => now()])->save();

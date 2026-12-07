@@ -30,7 +30,7 @@ class ProgramUsers extends TableWidget
             ->defaultSort('users_count', 'desc')
             ->columns([
                 TextColumn::make('name')->label('Program studi')->description(fn (Program $record) => $record->faculty),
-                TextColumn::make('users_count')->label('Mahasiswa')->sortable(),
+                TextColumn::make('users_count')->label('Akun')->sortable(),
                 TextColumn::make('courses_count')->label('MK tersedia')->sortable(),
                 TextColumn::make('requests_count')->label('Permintaan bank soal')->sortable(),
             ])

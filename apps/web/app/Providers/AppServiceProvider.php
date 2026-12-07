@@ -28,6 +28,12 @@ class AppServiceProvider extends ServiceProvider
                 $n->expires_at = isset($d['expires_at']) ? \Illuminate\Support\Carbon::parse($d['expires_at']) : null;
             }
         });
+        // PRD §4.9 E: masuk tercatat di audit log (tanpa IP).
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Auth\Events\Login::class, function ($e) {
+            if ($e->user instanceof \App\Models\User) {
+                \App\Models\QuestionAudit::create(['user_id' => $e->user->id, 'user_name' => $e->user->name, 'action' => 'keamanan', 'note' => 'Masuk'.($e->remember ? ' (ingat saya)' : '')]);
+            }
+        });
         // Log pengiriman email (tanpa isi pesan).
         $log = function ($e, string $status) {
             if ($e->channel !== 'mail' || ! $e->notification instanceof \App\Notifications\UserNotice) {
