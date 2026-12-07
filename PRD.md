@@ -1036,6 +1036,15 @@ Status per 2026-12-07:
 - **(P) Perkakas desain dan pagar mutu UI** — *belum dikerjakan* (spesifikasi di §4.13). Pilih set ikon, pasang pekerjaan CI dengan Playwright (tangkapan layar HP, galat konsol, aksesibilitas, keadaan terburuk), dan jalankan audit baca-saja (Impeccable `audit` dan `critique`, serta skill animasi dan `break-ui` terpilih) sebagai masukan untuk (N) dan (O). Aturan memakai skill pihak ketiga ada di §4.13 B.
 - **(Q) Rombak beranda publik** — *belum dikerjakan* (spesifikasi di §4.14). Judul pendek, pencarian MK sebagai aksi utama yang skala ke ratusan MK, penelusuran per program studi, permintaan MK baru dari hasil kosong, hapus elemen berpola "buatan AI" (deretan angka, kartu fitur, kolom merah-hijau, pita ajakan), dan tidak ada program studi atau semester yang tertulis tetap. Bisa dikerjakan setelah (N), berdampingan dengan (O).
 
+**Urutan pengerjaan yang disarankan** (rekomendasi, bukan komitmen jadwal; pemilik produk boleh mengubah):
+0. **Prasyarat operasional (bukan fitur):** isi bagian 5 Perjanjian Kontributor atau sembunyikan halamannya, aktifkan SMTP dan `UO_VERIFY_EMAIL`, hapus akun uji dari dasbor, perbaiki jumlah soal PRD versus bank, arahkan `/login` ke `/masuk`. Ini membuka formulir kontributor dan membersihkan angka.
+1. **(O) Kenyamanan ujian.** Dampak terbesar pada kepercayaan mahasiswa (simpan otomatis, pewaktu yang bisa disembunyikan, ikhtisar soal). Sudah ada cabang yang berjalan.
+2. **(P) Pagar mutu UI: CI Playwright dan set ikon.** Kecil, dikerjakan sebelum perubahan UI berikutnya agar setiap perubahan ikut terperiksa (galat konsol, HP 360 px, kontras). Menyiapkan tangkapan layar asli untuk (Q).
+3. **(Q) Rombak beranda publik.** Bergantung pada glosarium (N) dan ikon (P). Termasuk indeks pencarian MK dan tombol "Minta ditambahkan", yang juga memberi sinyal permintaan untuk kontributor.
+4. **(M) Sistem notifikasi umum**, lalu **(J) afiliasi**, lalu **(L) berbagi akun dan keamanan.** Urutan ini karena pesan akun ditandai (L) dan ajakan "Belajar bersama?" memakai sistem pemberitahuan (M) serta kode undangan (J).
+5. **(I) Ekstensi untuk kontributor, tahap 1.** Tidak bergantung pada yang lain dan dapat berjalan paralel kapan saja. Tahap 2 menunggu bukti bahwa sesi platform bisa dipakai tanpa menyimpan token.
+6. **(H) dan (K)** menunggu keputusan model langganan.
+
 ## 7. Kriteria Sukses
 
 - Mahasiswa bisa menyelesaikan simulasi penuh untuk 6 MK dengan soal yang relevan dan rujukan modul yang bisa ditelusuri ulang.
