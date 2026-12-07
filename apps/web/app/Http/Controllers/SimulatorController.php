@@ -167,6 +167,19 @@ class SimulatorController extends Controller
         return $res;
     }
 
+    /** PRD §4.12 D: satu butir kemudahan (1–5), disimpan tanpa identitas pengguna. */
+    public function storeEase(Request $request)
+    {
+        $v = $request->validate([
+            'score' => 'required|integer|between:1,5',
+            'code' => 'nullable|string|max:20',
+            'mode' => 'nullable|in:ujian,belajar,evaluasi',
+        ]);
+        \App\Models\EaseRating::create(['score' => $v['score'], 'course_code' => $v['code'] ?? null, 'mode' => $v['mode'] ?? null]);
+
+        return response()->noContent();
+    }
+
     public function storeAttempt(Request $request)
     {
         $h = $request->validate([

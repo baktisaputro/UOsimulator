@@ -41,7 +41,26 @@ class OverviewStats extends StatsOverviewWidget
                 ->description($o['pass_rate'] !== null ? "{$o['pass_rate']}% simulasi mencapai batas minimum MK" : 'belum ada simulasi')
                 ->color($o['avg_score'] === null ? 'gray' : ($o['avg_score'] >= 60 ? 'success' : ($o['avg_score'] >= Reports::PASS ? 'warning' : 'danger')))
                 ->icon('heroicon-o-chart-bar'),
+            $this->easeStat(),
             ...$q,
         ];
+    }
+
+    /** PRD §4.12 D/E: rata-rata jawaban "Seberapa mudah simulasi ini?" (anonim, 30 hari). */
+    private function easeStat(): Stat
+    {
+        $rows = \App\Models\EaseRating::where('created_at', '>=', now()->subDays(30))
+            ->selectRaw('score, count(*) as n')->groupBy('score')->pluck('n', 'score');
+        $n = (int) $rows->sum();
+        if ($n === 0) {
+            return Stat::make('Kemudahan simulasi', '–')->description('belum ada jawaban (skala 1 sulit – 5 mudah)')->icon('heroicon-o-face-smile');
+        }
+        $avg = round($rows->map(fn ($c, $s) => $c * $s)->sum() / $n, 1);
+        $dist = collect(range(1, 5))->map(fn ($s) => (int) ($rows[$s] ?? 0));
+
+        return Stat::make('Kemudahan simulasi', str_replace('.', ',', (string) $avg).' / 5')
+            ->description("dari {$n} jawaban · 1 sulit – 5 mudah")
+            ->chart($dist->all())->color($avg >= 4 ? 'success' : ($avg >= 3 ? 'warning' : 'danger'))
+            ->icon('heroicon-o-face-smile');
     }
 }
