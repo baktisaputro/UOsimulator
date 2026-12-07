@@ -18,6 +18,23 @@ setTimeout(function(){@json(\App\Http\Controllers\SimulatorController::assetUrls
 --green:#1d7a4c;--greenBg:#e3f4ea;--yellow:#ffc928}
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
 .top{background:var(--blueBg);color:#fff;padding:12px max(4vw,16px);display:flex;align-items:center;gap:14px}
+/* Header melayang, sama dengan simulator: latar agak tembus + blur, bayangan tipis setelah digulir. */
+.top{position:sticky;top:0;z-index:30;min-height:60px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px;background:rgba(22,63,148,.94);-webkit-backdrop-filter:saturate(160%) blur(12px);backdrop-filter:saturate(160%) blur(12px);transition:box-shadow .2s ease}
+
+.top a.brand{display:inline-flex;align-items:center;gap:10px}
+.mark{width:28px;height:28px;flex:none;border-radius:8px;background:#fff;display:inline-grid;grid-template-columns:repeat(2,8px);gap:3px;place-content:center;vertical-align:middle}
+.mark i{width:8px;height:8px;border-radius:50%;border:1.6px solid #163f94}.mark i.f{background:#163f94}.mark i.y{background:#ffc928;border-color:#ffc928}
+body.scrolled .top{box-shadow:0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(8,20,60,.22)}
+html{scroll-padding-top:76px}
+.menu{position:relative}.menu summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:6px 10px 6px 6px;border-radius:99px;background:rgba(255,255,255,.12);min-height:44px;min-width:44px}
+.menu summary::-webkit-details-marker{display:none}
+.menu .av{width:32px;height:32px;border-radius:50%;background:var(--yellow);color:#1b1b1b;display:grid;place-items:center;font-weight:700}
+.menu .nm{font-size:15px;max-width:14ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu .dd{position:absolute;right:0;top:calc(100% + 8px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px;min-width:220px;box-shadow:0 14px 34px rgba(10,20,50,.18);display:grid}
+.top .menu .dd a,.top .menu .dd button{display:block;text-align:left;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none;background:none;border:0;font:inherit;font-size:15px;font-weight:400;opacity:1;cursor:pointer;width:100%}
+.top .menu .dd a:hover,.top .menu .dd button:hover{background:var(--bg)}
+.menu .dd hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+.menu .dd .only-hp{display:none}
 .top a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}.top .sp{flex:1}.top form button{background:none;border:0;color:#fff;font:inherit;cursor:pointer;opacity:.9}
 main{max-width:@yield('width', '440px');margin:40px auto;padding:0 16px}
 h1{font-size:28px;line-height:1.15;margin:0 0 6px}.lead{color:var(--mute);margin:0 0 20px}
@@ -64,19 +81,26 @@ input[readonly]{background:var(--bg)}
 .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:18px 0}.toc ol{margin:6px 0 0;padding-left:20px}.toc li{margin:3px 0}
 .doc h2[id]{scroll-margin-top:16px}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-@media(max-width:520px){.top .nv{display:none}}
+@media(max-width:640px){.top .nv{display:none}.menu .nm{display:none}.menu summary{padding-right:6px}.menu .dd .only-hp{display:block}}
 /* mode gelap: @media alih-alih light-dark() agar jalan di browser lama */
+@media (prefers-color-scheme: dark){.top{background:rgba(31,58,128,.92)}}
 @media (prefers-color-scheme: dark){:root{--bg:#0f1522;--card:#172033;--ink:#e7ecf5;--mute:#9aa6bd;--line:#2a3550;--blue:#7ea6ff;--blueBg:#2b4fa8;--red:#ff8a80;--redBg:#3d1d1b;--green:#4cc58a;--greenBg:#173a2a}}
 </style>
 </head>
 <body>
-<header class="top"><a href="/">UO Simulator</a><span class="sp"></span>
-@auth<nav class="nv"><a href="/mata-kuliah">Mata kuliah</a><a href="/profil">Profil</a><a href="/kontribusi">Kontribusi</a></nav>@php $uoUnread = \App\Http\Controllers\NotificationController::unread(auth()->user()); @endphp<a class="bell" href="/pemberitahuan" aria-label="Pemberitahuan{{ $uoUnread ? ", $uoUnread belum dibaca" : '' }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>@if ($uoUnread)<span class="bc">{{ $uoUnread > 9 ? '9+' : $uoUnread }}</span>@endif</a><form method="post" action="/keluar">@csrf<button>Keluar</button></form>@endauth
+<header class="top"><a class="brand" href="/"><span class="mark" aria-hidden="true"><i class="f"></i><i></i><i></i><i class="y"></i></span>UO Simulator</a><span class="sp"></span>
+@auth<nav class="nv"><a href="/mata-kuliah">Mata kuliah</a><a href="/profil">Profil</a><a href="/kontribusi">Kontribusi</a></nav>@php $uoUnread = \App\Http\Controllers\NotificationController::unread(auth()->user()); @endphp<a class="bell" href="/pemberitahuan" aria-label="Pemberitahuan{{ $uoUnread ? ", $uoUnread belum dibaca" : '' }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>@if ($uoUnread)<span class="bc">{{ $uoUnread > 9 ? '9+' : $uoUnread }}</span>@endif</a><details class="menu"><summary aria-label="Menu akun"><span class="av" aria-hidden="true">{{ mb_strtoupper(mb_substr(trim(auth()->user()->name) ?: 'A', 0, 1)) }}</span><span class="nm">{{ auth()->user()->name }}</span></summary>
+<div class="dd"><a href="/">Beranda simulator</a><a class="only-hp" href="/mata-kuliah">Pilih mata kuliah</a><a class="only-hp" href="/profil">Profil</a><a class="only-hp" href="/kontribusi">Kontribusi soal</a>
+<a href="/pengaturan/notifikasi">Pengaturan pemberitahuan</a><a href="/pengaturan/kata-sandi">Ganti kata sandi</a><a href="/undang">Undang teman</a>@if (auth()->user()->isAuthor())<a href="/admin">Panel admin</a>@endif
+<hr><form method="post" action="/keluar" style="margin:0">@csrf<button>Keluar</button></form></div></details>@endauth
+@guest<nav class="nv" style="display:flex"><a href="/masuk">Masuk</a><a href="/daftar">Daftar</a></nav>@endguest
 </header>
 <main>
 @if ($errors->any())<div class="err">{{ $errors->first() }}</div>@endif
 @if (session('status'))<div class="ok">{{ session('status') }}</div>@endif
 @yield('content')
 </main>
+<script>(function(){var t=0;function f(){t=0;document.body.classList.toggle('scrolled',scrollY>4)}addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(f)},{passive:true});f();
+var m=document.querySelector('.top .menu');if(m)document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false})})()</script>
 </body>
 </html>

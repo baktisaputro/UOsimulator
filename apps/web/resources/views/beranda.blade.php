@@ -56,7 +56,7 @@ a{color:var(--blue)}:focus-visible{outline:3px solid var(--yellow);outline-offse
 .mast .sp{flex:1}
 .mast a.lk{color:#fff;text-decoration:none;font-weight:500;padding:10px 6px;min-height:44px;display:inline-flex;align-items:center}
 .mast a.cta{background:#fff;color:#163f94;text-decoration:none;font-weight:600;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center}
-.hgrid{display:grid;gap:32px;padding:28px 0 40px}
+.hgrid{display:grid;gap:32px;padding:16px 0 40px}
 .hero h1{font-size:clamp(31px,7.6vw,50px);line-height:1.08;letter-spacing:-.025em;margin:0 0 14px;max-width:17ch;font-weight:700;text-wrap:balance}
 .hero .lead{color:var(--heroMute);font-size:clamp(16px,2.2vw,19px);margin:0 0 26px;max-width:46ch}
 .lsearch{position:relative;max-width:560px}
@@ -85,7 +85,13 @@ a{color:var(--blue)}:focus-visible{outline:3px solid var(--yellow);outline-offse
   .shot-hero{display:block;justify-self:end;transform:rotate(1.5deg)}
   .lju{display:grid;grid-template-columns:repeat(6,22px);gap:12px;left:46%;bottom:-40px}
 }
-@media (max-width:420px){.mast a.lk{display:none}}
+/* Bilah atas melayang: menyatu dengan pita biru di atas, berlatar tembus + blur dan berbayang setelah digulir. */
+.mastbar{position:sticky;top:0;z-index:30;background:var(--hero);color:#fff;padding-top:env(safe-area-inset-top);transition:background-color .2s ease,box-shadow .2s ease}
+body.scrolled .mastbar{background:rgba(22,63,148,.9);-webkit-backdrop-filter:saturate(160%) blur(12px);backdrop-filter:saturate(160%) blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(8,20,60,.22)}
+@media (prefers-color-scheme: dark){body.scrolled .mastbar{background:rgba(20,39,90,.9)}}
+.mast{min-height:60px}
+html{scroll-padding-top:76px}
+@media (max-width:380px){.mast .xs{display:none}.mast a.cta{padding:0 14px}.mast a.lk{padding:10px 4px}}
 /* isi */
 main{padding:8px 0 24px}
 section{padding:40px 0 8px}
@@ -130,15 +136,17 @@ select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12p
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="deco" aria-hidden="true"><div class="lju">@foreach ([1,0,1,1,0,1,0,1,0,0,1,1,1,0,1,0,1,0] as $f)<i class="{{ $f ? 'f' : '' }}"></i>@endforeach</div></div>
-  <div class="wrap">
+<div class="mastbar"><div class="wrap">
     <nav class="mast" aria-label="Utama">
       <a class="brand" href="/"><span class="mark" aria-hidden="true"><i class="f"></i><i></i><i></i><i class="y"></i></span>UO Simulator</a>
       <span class="sp"></span>
       <a class="lk" id="navLogin" href="{{ $L['login'] }}">Masuk</a>
-      <a class="cta" href="{{ $L['register'] }}">Daftar gratis</a>
+      <a class="cta" href="{{ $L['register'] }}">Daftar<span class="xs"> gratis</span></a>
     </nav>
+</div></div>
+<header class="hero">
+  <div class="deco" aria-hidden="true"><div class="lju">@foreach ([1,0,1,1,0,1,0,1,0,0,1,1,1,0,1,0,1,0] as $f)<i class="{{ $f ? 'f' : '' }}"></i>@endforeach</div></div>
+  <div class="wrap">
     <div class="hgrid">
       <div>
         <h1>Latihan UAS untuk mata kuliah UT Anda</h1>
@@ -231,6 +239,7 @@ select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12p
   Tersedia untuk {{ $cfg['total'] }} mata kuliah.
 </div></footer>
 
+<script>(function(){var t=0;function f(){t=0;document.body.classList.toggle('scrolled',scrollY>8)}addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(f)},{passive:true});f()})()</script>
 <script>window.UO_PUBLIC={!! json_encode($cfg, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) !!}</script>
 <script>
 (function(){
