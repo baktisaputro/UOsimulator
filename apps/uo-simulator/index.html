@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UO Simulator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Font tidak menahan tampilan: dimuat sebagai "print" lalu diaktifkan; sementara itu pakai font sistem. -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"></noscript>
 <style>
 /* VOICE: tenang dan jelas seperti ruang ujian; tidak ada yang mengalihkan dari soal.
    IDEA: lembar jawaban ujian UT (LJU): navigasi soal berupa bulatan yang terisi.
@@ -449,22 +452,41 @@ function addHistory(h){S.history=[h,...S.history];if(API){dbWrite(h.id,()=>api('
 async function loadData(){
   /* Mode tamu (Laravel, belum login): hanya ringkasan MK untuk landing; tanpa bank soal/kunci. */
   if(PUB){S.courses=PUB.courses||[];S.banks={};S.history=[];S.active=null;storeNote='';return}
-  if(API){let d;try{d=await api('GET','/bootstrap',null,25000)}catch(e){if(e.message==='sesi berakhir')throw e;loadMsg('Koneksi lambat, mencoba lagi…');d=await api('GET','/bootstrap',null,40000)}S.courses=d.courses;S.banks=d.banks||{};S.history=d.history||[];S.active=d.active||null;S.notices=d.notices||[];
+  if(API){let d=API.boot;if(!d){try{d=await api('GET','/bootstrap',null,25000)}catch(e){if(e.message==='sesi berakhir')throw e;loadMsg('Koneksi lambat, mencoba lagi…');d=await api('GET','/bootstrap',null,40000)}}S.courses=d.courses;S.banks=d.banks||{};S.history=d.history||[];S.active=d.active||null;S.notices=d.notices||[];
     storeNote='Riwayat tersimpan di akun Anda dan bisa dibuka dari perangkat lain.';return}
   S.courses=await fetch('data/courses.json').then(r=>r.json());
   for(const c of S.courses)if(c.file){try{S.banks[c.code]=await fetch(c.file).then(r=>r.json())}catch(e){}}
   S.history=local.get('history')||[];S.active=local.get('active');
 }
 const bank=code=>S.banks[code];
+const sumOf=code=>{const c=S.courses.find(x=>x.code===code);return c&&c.sum||null};
+/* Mode server: bank per MK diambil terpisah (URL berversi → disimpan browser, kunjungan berikutnya tanpa unduhan). */
+const bankReq={};
+function ensureBank(code){if(bank(code))return Promise.resolve(bank(code));if(!API)return Promise.reject(new Error('bank soal '+code+' tidak ada'));
+  if(bankReq[code])return bankReq[code];const c=S.courses.find(x=>x.code===code);
+  const path='/bank/'+encodeURIComponent(code)+(c&&c.v?'?v='+c.v:'');
+  return bankReq[code]=api('GET',path,null,25000).catch(e=>{if(e.message==='sesi berakhir')throw e;return api('GET',path,null,40000)})
+    .then(b=>{S.banks[code]=b;return b},e=>{delete bankReq[code];throw e})}
+let homeT=null;
+function preloadBanks(){if(!API)return;for(const c of S.courses)if(c.v&&!bank(c.code))ensureBank(c.code).then(()=>{
+  /* Lengkapi kartu beranda (cakupan soal, remedial) setelah bank tiba, tanpa mengganggu yang sedang diketik. */
+  clearTimeout(homeT);homeT=setTimeout(()=>{if(S.route.v==='home'&&!(document.activeElement&&document.activeElement.id==='tgt'))vHome()},150)}).catch(()=>{})}
+/* Rute yang butuh isi bank: tunggu bank MK itu saja, dengan pesan dan Coba lagi bila gagal. */
+function needBank(code){if(!code||bank(code))return false;const r=S.route;
+  app.innerHTML='<p class="lead">Memuat bank soal '+esc(code)+'…</p>';
+  ensureBank(code).then(()=>{if(S.route===r)render()},e=>{if(S.route!==r||e.message==='sesi berakhir')return;reportError('bank',e);
+    app.innerHTML=`<div class="empty"><b>Bank soal ${esc(code)} gagal dimuat.</b><br>Penyebab: ${esc(e.message)}<br><button class="btn pri" id="retry" style="margin-top:12px">Coba lagi</button> <button class="btn" id="bhome" style="margin-top:12px">Beranda</button></div>`;
+    $('#retry').onclick=()=>render();$('#bhome').onclick=()=>go({v:'home'})});
+  return true}
 /* Ringkasan satu MK untuk landing: dari bank soal (mandiri) atau dari ringkasan server (tamu). */
 function landInfo(c){const B=bank(c.code);
   if(B){const f=fmtOf(c.code);return{ready:true,name:B.name,n:f.n,minutes:f.minutes,obj:B.questions.filter(q=>q.type!=='essay').length,es:B.questions.filter(q=>q.type==='essay').length}}
   if(PUB&&c.obj)return{ready:true,name:c.name,n:Math.min(c.n||50,c.obj),minutes:c.minutes||60,obj:c.obj,es:c.es||0};
   return{ready:false,name:c.name}}
-const minOf=code=>{const b=bank(code);return b&&Number.isFinite(+b.minScore)&&b.minScore!==null?+b.minScore:MIN_UAS};
+const minOf=code=>{const b=bank(code)||sumOf(code);return b&&Number.isFinite(+b.minScore)&&b.minScore!==null?+b.minScore:MIN_UAS};
 const MIN_UAS=30;
 const target=()=>local.get('target')||60;
-function fmtOf(code){const c=S.courses.find(x=>x.code===code)||{};const B=bank(code)||{};const e=B.exam||{};const obj=(B.questions||[]).filter(q=>q.type!=='essay').length||50;const n=e.n||c.n||50;return{n:Math.min(n,obj),target:n,minutes:e.minutes||c.minutes||60,calc:!!(e.calc||c.calc)}}
+function fmtOf(code){const c=S.courses.find(x=>x.code===code)||{};const B=bank(code)||{};const Sm=c.sum||{};const e=B.exam||Sm.exam||{};const obj=(B.questions?B.questions.filter(q=>q.type!=='essay').length:Sm.obj)||50;const n=e.n||c.n||50;return{n:Math.min(n,obj),target:n,minutes:e.minutes||c.minutes||60,calc:!!(e.calc||c.calc)}}
 const qById=(code,id)=>bank(code).questions.find(q=>q.id===id);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
@@ -524,6 +546,8 @@ $('#home').onclick=()=>go({v:PUB?'landing':'home'});
 $('#navCta').onclick=()=>go({v:'home'});
 function render(){const v=S.route.v;document.body.classList.toggle('examing',v==='exam');stopTimer();timerEl.hidden=true;$('#prog').hidden=v!=='exam';if(v!=='exam')lastPos=-1;
   $('#navlinks').hidden=v!=='landing';$('#navCta').hidden=v!=='landing';$('#navLogin').hidden=!(PUB&&v==='landing');
+  if(v==='setup'&&needBank(S.route.code))return;if(v==='exam'&&S.active&&needBank(S.active.code))return;
+  if(v==='result'){const h=S.history.find(x=>x.id===S.route.id);if(h&&needBank(h.code))return}
   if(v==='landing')return vLanding();if(v==='home')return vHome();if(v==='setup')return vSetup();if(v==='exam')return vExam();if(v==='result')return vResult()}
 
 /* ---------- landing ---------- */
@@ -630,12 +654,13 @@ function vHome(){crumb.textContent='Administrasi Bisnis · Semester 5';
   const a=S.active;
   const notes=(S.notices||[]).map(n=>`<div class="banner notice"><div><b>${esc(n.title)}</b><br><span class="note">${esc(n.body)}</span></div><span class="sp"></span>${n.url?`<a class="btn pri" href="${esc(n.url)}">Buka</a>`:''}<button class="btn" data-notice="${esc(n.id)}" aria-label="Tutup pemberitahuan">Tutup</button></div>`).join('');
   const banner=notes+(a?`<div class="banner"><div><b>Sesi ${esc(MODES[a.mode].t)} ${esc(a.code)} belum selesai.</b><br><span class="note">${Object.keys(a.answers).length} dari ${a.qids.length} soal terjawab${a.deadlineAt?' · sisa waktu tetap berjalan':''}.</span></div><span class="sp"></span><button class="btn pri" id="resume">Lanjutkan sesi</button></div>`:'');
-  const cards=S.courses.map(c=>{const B=bank(c.code);const h=S.history.filter(x=>x.code===c.code);const last=h[0];const st=B?qStats(c.code):null;
-    const nObj=B?B.questions.filter(q=>q.type!=='essay').length:0,nEs=B?B.questions.length-nObj:0;
+  const cards=S.courses.map(c=>{const FB=bank(c.code),Sm=c.sum;const h=S.history.filter(x=>x.code===c.code);const last=h[0];const st=FB?qStats(c.code):null;
+    const B=FB?{name:FB.name,mods:Object.keys(FB.modules).length,types:[...new Set(FB.questions.map(q=>q.type))]}:Sm;
+    const nObj=FB?FB.questions.filter(q=>q.type!=='essay').length:Sm?Sm.obj:0,nEs=FB?FB.questions.length-nObj:Sm?Sm.es:0;
     const lv=last?(last.score>=target()?'ok':last.score>=minOf(c.code)?'mid':'low'):'';
     return `<article class="card course"><div class="top2"><span class="code">${esc(c.code)}</span>${last?`<span class="chip-score ${lv}" title="Nilai terakhir">${last.score}</span>`:''}</div><span class="name">${esc(B?B.name:(c.name||'Bank soal sedang disusun'))}</span>
-    <span class="meta">${B?`${nObj} soal objektif · ${nEs} esai · ${Object.keys(B.modules).length} modul`:'BMP tersedia di Perpustakaan Digital UT'}</span>
-    ${B?`<span class="meta">Format simulasi: <b>${fmtOf(c.code).n} soal · ${fmtOf(c.code).minutes} menit</b>${fmtOf(c.code).calc?' · banyak hitungan':''}${minOf(c.code)!==MIN_UAS?` · batas minimal <b>${minOf(c.code)}%</b>`:''}</span><span class="typemix">${[...new Set(B.questions.map(q=>q.type))].map(chip).join('')}</span>`:''}
+    <span class="meta">${B?`${nObj} soal objektif · ${nEs} esai · ${B.mods} modul`:'BMP tersedia di Perpustakaan Digital UT'}</span>
+    ${B?`<span class="meta">Format simulasi: <b>${fmtOf(c.code).n} soal · ${fmtOf(c.code).minutes} menit</b>${fmtOf(c.code).calc?' · banyak hitungan':''}${minOf(c.code)!==MIN_UAS?` · batas minimal <b>${minOf(c.code)}%</b>`:''}</span><span class="typemix">${B.types.map(chip).join('')}</span>`:''}
     ${last?`<span class="meta">Terakhir: <b>${last.score}</b> (${esc(MODES[last.mode].t)}, ${new Date(last.at).toLocaleDateString('id-ID')})</span>`:''}
     ${st?`<div class="cov"><span>Sudah muncul <b>${st.seenCount}/${st.objTotal}</b> soal${st.review.length?` · <b style="color:var(--red)">${st.review.length} perlu diulang</b>`:''}</span><div class="track"><div style="width:${st.objTotal?Math.round(st.seenCount/st.objTotal*100):0}%"></div></div></div>`:''}
     ${B?'':'<span><span class="pill">Menyusul</span></span>'}
@@ -822,9 +847,10 @@ async function boot(){app.setAttribute('data-wait','1');app.innerHTML='<p class=
     /* Mode server (Laravel) berarti pengguna sudah login di hulu, jadi tidak perlu landing page.
        Mode artifact/anonim: pengunjung baru lihat landing dulu; yang sudah pernah pakai (ada histori/sesi lokal) langsung ke dashboard. */
     const returning=!!API||S.history.length>0||!!S.active;
-    if(S.active&&S.active.deadlineAt&&Date.now()>=S.active.deadlineAt){finishSession()}
+    if(S.active&&S.active.deadlineAt&&Date.now()>=S.active.deadlineAt){await ensureBank(S.active.code);finishSession()}
     else if(returning){go({v:'home'})}
     else render();
+    preloadBanks();
   }catch(e){clearTimeout(slow);window.__uoBooted=true;if(e&&e.message==='sesi berakhir')return;reportError('boot',e);
     const why=e&&e.message?e.message:String(e);const off=navigator.onLine===false;
     app.innerHTML=`<div class="empty"><b>Bank soal gagal dimuat.</b><br>${off?'Perangkat sedang offline. Periksa koneksi internet.':'Penyebab: '+esc(why)}<br><button class="btn pri" id="retry" style="margin-top:12px">Coba lagi</button></div>`;

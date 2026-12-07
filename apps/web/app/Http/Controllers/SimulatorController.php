@@ -37,6 +37,8 @@ class SimulatorController extends Controller
                 'admin' => $user->isAuthor() ? url('/admin') : null,
                 'logout' => url('/keluar'),
             ]),
+            // Beranda dirender langsung dari data ini (tanpa menunggu bank soal); bank per MK diambil di latar.
+            'boot' => $this->bootData($user, false),
         ];
 
         return $this->inject('UO_API', $cfg);
@@ -68,28 +70,72 @@ class SimulatorController extends Controller
             ->header('Cache-Control', 'no-store');
     }
 
-    /** Semua yang dibutuhkan simulator saat dibuka: MK yang diikuti + bank soal terbit, riwayat, sesi aktif. */
-    public function bootstrap(Request $request)
+    /** Versi bank = hash isinya; dipakai di URL bank supaya browser boleh menyimpannya selamanya. */
+    public static function bankVersion(array $bank): string
     {
-        $user = $request->user();
+        return substr(hash('sha256', json_encode($bank)), 0, 16);
+    }
+
+    /**
+     * Data awal simulator: MK yang diikuti (+ ringkasan & versi bank), riwayat, sesi aktif, pemberitahuan.
+     * $withBanks: sertakan isi bank (endpoint lama /api/bootstrap); halaman memakai false.
+     */
+    private function bootData($user, bool $withBanks): array
+    {
         $courses = $user->courses()->where('is_active', true)->with('modules')->orderBy('code')->get();
         $banks = [];
+        $list = [];
         foreach ($courses as $c) {
             $bank = $c->toBank();
-            if (count($bank['questions'])) {
+            $row = ['code' => $c->code, 'libCode' => $c->lib_code, 'name' => $c->name];
+            if ($qs = $bank['questions']) {
+                $types = array_column($qs, 'type');
+                $obj = count(array_filter($types, fn ($t) => $t !== 'essay'));
+                $row['v'] = self::bankVersion($bank);
+                $row['sum'] = ['name' => $bank['name'], 'obj' => $obj, 'es' => count($types) - $obj, 'mods' => count($bank['modules']),
+                    'types' => array_values(array_unique($types)), 'exam' => $bank['exam'], 'minScore' => $bank['minScore']];
                 $banks[$c->code] = $bank;
             }
+            $list[] = $row;
         }
 
-        return response()->json([
-            'courses' => $courses->map(fn ($c) => ['code' => $c->code, 'libCode' => $c->lib_code, 'name' => $c->name])->values(),
-            'banks' => (object) $banks,
+        return [
+            'courses' => $list,
+            ...($withBanks ? ['banks' => (object) $banks] : []),
             'history' => $user->attempts()->latest('finished_at')->limit(200)->pluck('data'),
             'active' => ActiveSession::find($user->id)?->data,
             // Pemberitahuan di aplikasi (keputusan permohonan, bank soal yang diminta sudah tersedia, dll.)
             'notices' => $user->unreadNotifications()->where('type', \App\Notifications\UserNotice::class)->latest()->limit(3)->get()
                 ->map(fn ($n) => ['id' => $n->id, 'title' => $n->data['title'] ?? '', 'body' => $n->data['body'] ?? '', 'url' => $n->data['url'] ?? null])->values(),
-        ]);
+        ];
+    }
+
+    /** Endpoint lama (semua bank sekaligus); tetap ada untuk kompatibilitas. */
+    public function bootstrap(Request $request)
+    {
+        return response()->json($this->bootData($request->user(), true));
+    }
+
+    /**
+     * Bank satu MK. URL membawa ?v=<hash isi>: bila cocok, boleh disimpan browser selamanya (immutable),
+     * jadi kunjungan berikutnya tanpa unduhan. Bank berubah → hash baru → URL baru. Hanya untuk MK yang diikuti.
+     */
+    public function bank(Request $request, string $code)
+    {
+        $course = $this->enrolledCourse($request, $code);
+        abort_unless($course->is_active, 404);
+        $bank = $course->load('modules')->toBank();
+        abort_unless(count($bank['questions']), 404, 'Bank soal belum tersedia.');
+        $v = self::bankVersion($bank);
+        $res = response()->json($bank)->setEtag($v)->setPrivate();
+        if ($request->query('v') === $v) {
+            $res->setMaxAge(31536000)->setImmutable();
+        } else {
+            $res->headers->addCacheControlDirective('no-cache');
+        }
+        $res->isNotModified($request);
+
+        return $res;
     }
 
     public function storeAttempt(Request $request)
