@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan UAS untuk mata kuliah UT Anda | UO Simulator</title>
+<meta name="description" content="Soal latihan disusun dari BMP, lengkap dengan pembahasan dan rujukan halaman. Gratis.">
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f9;--card:#fff;--ink:#141b2b;--mute:#5b6579;--line:#dde2ec;--blue:#163f94;--onBlue:#fff;--focus:#163f94;--soft:#e9edf6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1522;--card:#172033;--ink:#e7ecf5;--mute:#9aa6bd;--line:#2a3550;--blue:#7ea6ff;--onBlue:#0f1522;--focus:#7ea6ff;--soft:#1d2842}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.note-proto{background:var(--soft);color:var(--mute);font-size:13px;text-align:center;padding:8px 12px}
+header.m{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+header.m b{font-size:17px}
+header.m nav{display:flex;gap:18px;font-size:15px}
+h1{font-size:clamp(28px,5.2vw,38px);line-height:1.2;margin:40px 0 12px;letter-spacing:-.01em}
+.lead{color:var(--mute);font-size:18px;margin:0 0 28px;max-width:52ch}
+.search{position:relative}
+.search label{display:block;font-weight:600;margin-bottom:8px}
+.search input{width:100%;height:54px;font:inherit;font-size:17px;padding:0 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.search input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+.sub{margin:10px 0 0;font-size:15px;color:var(--mute)}
+ul.res{list-style:none;margin:8px 0 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+ul.res[hidden]{display:none}
+ul.res li{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:baseline;padding:13px 16px;border-top:1px solid var(--line);cursor:pointer;min-height:48px}
+ul.res li:first-child{border-top:0}
+ul.res li[aria-selected=true],ul.res li:hover{background:var(--soft)}
+.code{font:500 14px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute)}
+.nm{font-weight:600}
+.meta{font-size:14px;color:var(--mute);text-align:right}
+.ask{display:block!important;padding:14px 16px;border-top:1px solid var(--line);font-size:15px;background:var(--card)}
+.btn{display:inline-block;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--blue);background:var(--blue);color:var(--onBlue);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.line{background:transparent;color:var(--blue)}
+section{margin-top:56px}
+h2{font-size:21px;margin:0 0 12px}
+.browse{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.browse label{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
+select{min-height:44px;font:inherit;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.rows{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.rows a{font-weight:600;text-decoration:none;color:var(--ink)}
+.rows a:hover{text-decoration:underline}
+dl{margin:0;display:grid;gap:10px}
+dt{font-weight:600}
+dd{margin:0;color:var(--mute)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.shot{aspect-ratio:9/16;max-height:340px;border:1px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);font-size:14px;padding:16px}
+@media(max-width:560px){.shots{grid-template-columns:1fr}.shot{aspect-ratio:16/9}}
+footer{margin:64px 0 40px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+.vh{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="note-proto">Prototipe tampilan. Daftar mata kuliah di bawah adalah data contoh untuk memperlihatkan perilaku pencarian, bukan data produksi.</div>
+<div class="wrap">
+<header class="m"><b>UO Simulator</b><nav><a href="#">Masuk</a><a href="#">Daftar</a></nav></header>
+
+<main>
+<h1>Latihan UAS untuk mata kuliah UT Anda</h1>
+<p class="lead">Soal latihan disusun dari BMP, lengkap dengan pembahasan dan rujukan halaman. Gratis.</p>
+
+<div class="search">
+  <label for="q">Cari mata kuliah atau kode, mis. EKMA4483</label>
+  <input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="res" aria-autocomplete="list" placeholder="Ketik nama atau kode">
+  <ul id="res" class="res" role="listbox" hidden></ul>
+  <p class="vh" id="live" aria-live="polite"></p>
+  <p class="sub">Belum punya akun? <a href="#">Daftar gratis</a></p>
+</div>
+
+<section aria-labelledby="tl">
+  <h2 id="tl">Telusuri per program studi</h2>
+  <div class="browse">
+    <div><label for="prodi">Program studi</label><select id="prodi"></select></div>
+    <div><label for="smt">Semester</label><select id="smt"><option value="">Semua</option></select></div>
+  </div>
+  <ul id="rows" class="rows"></ul>
+  <p class="sub" id="more"></p>
+</section>
+
+<section aria-labelledby="cs">
+  <h2 id="cs">Contoh tampilan</h2>
+  <div class="shots">
+    <div class="shot" role="img" aria-label="Tempat tangkapan layar asli layar simulasi">Tangkapan layar asli: layar simulasi<br>(dibuat otomatis oleh CI)</div>
+    <div class="shot" role="img" aria-label="Tempat tangkapan layar asli halaman hasil">Tangkapan layar asli: halaman hasil dengan rujukan BMP</div>
+  </div>
+  <p class="sub">Setiap pembahasan menunjuk ke modul, kegiatan belajar, dan halaman BMP sumbernya.</p>
+</section>
+
+<section aria-labelledby="md">
+  <h2 id="md">Tiga mode latihan</h2>
+  <dl>
+    <div><dt>Ujian</dt><dd>Waktu berjalan seperti UAS. Jawaban dinilai di akhir.</dd></div>
+    <div><dt>Belajar</dt><dd>Pembahasan muncul setelah Anda menjawab.</dd></div>
+    <div><dt>Evaluasi</dt><dd>Soal dipilih dari bagian yang masih lemah.</dd></div>
+  </dl>
+</section>
+
+<section aria-labelledby="ct">
+  <h2 id="ct">Yang perlu Anda ketahui</h2>
+  <p>UO Simulator adalah alat belajar independen buatan mahasiswa dan tidak berafiliasi dengan Universitas Terbuka. Kami tidak pernah meminta kata sandi UT Anda, dan riwayat latihan hanya milik Anda. Selengkapnya di <a href="#">Privasi</a> dan <a href="#">Syarat</a>.</p>
+</section>
+</main>
+
+<footer>
+  <nav><a href="#">Syarat</a><a href="#">Privasi</a><a href="#">Jadi kontributor</a><a href="#">Kontak</a></nav>
+  Tersedia untuk <span id="count"></span> mata kuliah.
+</footer>
+</div>
+
+<script>
+// Data contoh. Di produksi: indeks ringkas dari server (kode, nama, program studi, semester, bank soal).
+const P1='Ilmu Administrasi Bisnis',P2='Manajemen',P3='Akuntansi';
+const D=[
+['ADBI4441','Praktik Bisnis di Indonesia',P1,5,1,'50 soal · 60 mnt'],
+['ADBI4211','Manajemen Risiko dan Asuransi',P1,5,1,'50 soal · 60 mnt'],
+['ADPU4341','Teori Organisasi',P1,5,1,'50 soal · 60 mnt'],
+['EKMA4483','e-Bisnis',P1,5,1,'56 soal · 60 mnt'],
+['FSAB4104','Corporate Governance (Tata Kelola Korporasi)',P1,5,1,'38 soal · 60 mnt'],
+['FSAB4306','Etika dan Hukum Bisnis',P1,5,1,'38 soal · 60 mnt']];
+const extra=[['Pengantar Bisnis',P1,1],['Manajemen Pemasaran',P2,3],['Manajemen Keuangan',P2,4],['Manajemen SDM',P2,3],['Perilaku Organisasi',P2,2],['Akuntansi Biaya',P3,4],['Pengantar Akuntansi',P3,1],['Akuntansi Keuangan Menengah',P3,3],['Perpajakan',P3,5],['Auditing',P3,6],['Sistem Informasi Manajemen',P2,5],['Manajemen Strategik',P2,7]];
+extra.forEach((e,i)=>D.push(['CTH'+(1100+i*37),e[0]+' (contoh)',e[1],e[2],0,'Bank soal belum tersedia']));
+const $=s=>document.querySelector(s),norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
+const q=$('#q'),res=$('#res'),live=$('#live');let cur=-1,items=[];
+$('#count').textContent=D.filter(d=>d[4]).length;
+function row(d,id){const ok=d[4];return `<li role="option" id="${id}" data-code="${d[0]}"><span class="code">${d[0]}</span><span class="nm">${d[1]}</span><span class="meta">${d[5]}</span></li>`}
+function search(){const t=norm(q.value);cur=-1;
+  if(!t){res.hidden=true;q.setAttribute('aria-expanded','false');live.textContent='';return}
+  items=D.filter(d=>norm(d[0]+' '+d[1]).includes(t)).sort((a,b)=>b[4]-a[4]);
+  const shown=items.slice(0,8);
+  res.innerHTML=shown.map((d,i)=>row(d,'o'+i)).join('')+
+   (items.length>8?`<li class="ask" role="presentation"><a href="#">Lihat semua (${items.length})</a></li>`:'')+
+   `<li class="ask" role="presentation">${items.length?'Tidak menemukan MK Anda?':'Tidak ada hasil untuk “'+q.value.replace(/[<>&]/g,'')+'”.'} <a href="#">Minta ditambahkan</a></li>`;
+  res.hidden=false;q.setAttribute('aria-expanded','true');
+  live.textContent=items.length+' mata kuliah ditemukan';}
+q.addEventListener('input',search);
+q.addEventListener('keydown',e=>{const o=[...res.querySelectorAll('[role=option]')];if(!o.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();cur=(cur+(e.key==='ArrowDown'?1:-1)+o.length)%o.length;o.forEach((x,i)=>x.setAttribute('aria-selected',i===cur));q.setAttribute('aria-activedescendant',o[cur].id)}
+  if(e.key==='Enter'&&cur>=0){e.preventDefault();pick(o[cur])}
+  if(e.key==='Escape'){res.hidden=true;q.setAttribute('aria-expanded','false')}});
+res.addEventListener('click',e=>{const li=e.target.closest('[role=option]');if(li)pick(li)});
+function pick(li){const d=D.find(x=>x[0]===li.dataset.code);alert(d[4]?'Buka pengaturan simulasi '+d[0]:'Buka formulir permintaan: '+d[0])}
+// Telusuri
+const prodi=$('#prodi'),smt=$('#smt');
+[...new Set(D.map(d=>d[2]))].forEach(p=>prodi.add(new Option(p,p)));
+function fillSmt(){const s=[...new Set(D.filter(d=>d[2]===prodi.value).map(d=>d[3]))].sort((a,b)=>a-b);smt.innerHTML='<option value="">Semua</option>'+s.map(x=>`<option>${x}</option>`).join('')}
+function list(){const r=D.filter(d=>d[2]===prodi.value&&(!smt.value||d[3]==smt.value));
+  $('#rows').innerHTML=r.slice(0,10).map(d=>`<li><span class="code">${d[0]}</span><a href="#">${d[1]}</a><span class="meta">${d[5]}</span></li>`).join('');
+  $('#more').innerHTML=r.length>10?`Menampilkan 10 dari ${r.length}. <a href="#">Lihat semua</a>`:r.length?`${r.length} mata kuliah`:'Belum ada mata kuliah.'}
+prodi.onchange=()=>{fillSmt();list()};smt.onchange=list;fillSmt();list();
+</script>
+</body>
+</html>
