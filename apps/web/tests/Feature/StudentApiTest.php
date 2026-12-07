@@ -82,4 +82,21 @@ class StudentApiTest extends TestCase
         $this->deleteJson('/api/active')->assertNoContent();
         $this->assertNull($this->getJson('/api/bootstrap')->json('active'));
     }
+
+    public function test_perintah_hapus_akun_hanya_untuk_mahasiswa(): void
+    {
+        $m = User::factory()->create(['email' => 'uji-hapus@contoh.invalid']);
+        $m->courses()->attach(Course::where('code', 'EKMA4483')->first());
+        $adm = User::factory()->create(['email' => 'adm@contoh.invalid']);
+        $adm->forceFill(['role' => 'admin'])->save();
+
+        $this->artisan('uo:hapus-akun', ['email' => ['uji-hapus@contoh.invalid', 'adm@contoh.invalid', 'tidakada@contoh.invalid']])
+            ->expectsOutputToContain('dihapus: uji-hapus@contoh.invalid')
+            ->expectsOutputToContain('DITOLAK: adm@contoh.invalid')
+            ->expectsOutputToContain('tidak ada: tidakada@contoh.invalid')
+            ->assertFailed();
+        $this->assertNull(User::where('email', 'uji-hapus@contoh.invalid')->first());
+        $this->assertNotNull(User::where('email', 'adm@contoh.invalid')->first());
+        $this->assertSame(0, \Illuminate\Support\Facades\DB::table('enrolments')->where('user_id', $m->id)->count());
+    }
 }

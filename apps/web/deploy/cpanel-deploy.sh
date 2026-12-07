@@ -4,6 +4,7 @@
 #   deploy/cpanel-deploy.sh setup   # sekali: buat database + subdomain
 #   deploy/cpanel-deploy.sh         # build + unggah + pasang
 #   deploy/cpanel-deploy.sh role <email> <mahasiswa|penyusun|admin> [email-baru]
+#   deploy/cpanel-deploy.sh hapus <email> [email ...]   # hapus akun mahasiswa (mis. akun uji)
 set -euo pipefail
 CFG=~/.config/uosim; CP="$CFG/cp.sh"; source "$CFG/deploy.env"
 WEB="$(cd "$(dirname "$0")/.." && pwd)"; U="$CPANEL_USER"; H="/home/$U"
@@ -66,6 +67,7 @@ ENV
   "$CP" uapi DomainInfo/single_domain_data domain="$SUB.$ROOT" | python3 -c "import sys,json;print(json.load(sys.stdin)['data']['documentroot'])" > "$TMP/docroot"
   echo "- docroot subdomain: $(cat "$TMP/docroot")"; upload "$D" "$TMP/docroot" docroot
   [ -s "${ROLE_FILE:-/dev/null}" ] && { echo "- perubahan peran"; upload "$D" "$ROLE_FILE" role; }
+  [ -s "${DELETE_FILE:-/dev/null}" ] && { echo "- hapus akun"; upload "$D" "$DELETE_FILE" hapus; }
   echo "- pasang cron sekali-jalan"; KEY=$("$CP" api2 Cron add_line minute='*' hour='*' day='*' month='*' weekday='*' command="$cron_cmd" | python3 -c "import sys,json;print(json.load(sys.stdin)['cpanelresult']['data'][0]['linekey'])")
   echo -n "- menunggu cron"; for i in $(seq 1 30); do sleep 10; echo -n .
     if "$CP" uapi Fileman/get_file_information path="$D/done-$REV" | grep -q '"type"'; then break; fi; done; echo
@@ -74,4 +76,6 @@ ENV
   ;;
 role)
   F=$(mktemp); printf '%s %s %s\n' "$2" "$3" "${4:-}" > "$F"; ROLE_FILE="$F" "$0" deploy; rm -f "$F" ;;
+hapus)
+  shift; F=$(mktemp); printf '%s\n' "$@" > "$F"; DELETE_FILE="$F" "$0" deploy; rm -f "$F" ;;
 esac
