@@ -6,7 +6,7 @@
 <h1>Ekstensi &amp; panduan</h1>
 <p class="lead">UT Modul Loader membaca modul yang Anda buka di reader Perpustakaan Digital UT, lewat sesi login Anda sendiri, dan menyimpannya hanya di komputer Anda. Ekstensi tidak mengirim apa pun ke server ini.</p>
 
-<div class="card">
+<div class="card" id="unduh">
   @if (! $latest)
     <p>Belum ada rilis ekstensi. Admin akan mengunggahnya segera.</p>
   @elseif (! $accepted)
@@ -36,4 +36,5 @@
 </div>
 
 <div class="doc guide">{{ $guide }}</div>
+<p class="note"><a href="/privasi-ekstensi">Kebijakan privasi ekstensi</a></p>
 @endsection

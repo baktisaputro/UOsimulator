@@ -1,5 +1,23 @@
 # Panduan kontributor
 
+Versi panduan mengikuti ekstensi 0.3.0. Perubahan tiap versi ada di catatan rilis di atas.
+
+## Mulai cepat
+
+1. **Pasang ekstensi.** Unduh zip di halaman ini, ekstrak, lalu muat lewat `chrome://extensions` (Mode pengembang, lalu *Muat yang belum dikemas*). Langkah lengkapnya ada di bagian "Pasang ekstensi".
+2. **Buka modul.** Login ke Perpustakaan Digital UT dengan akun Anda sendiri, pilih buku BMP, lalu klik **Read**.
+3. **Ambil modul.** Klik ikon UT Modul Loader, pilih modul, lalu klik **Ambil**. Biarkan tab reader tetap aktif sampai selesai.
+4. **Tulis soal.** Baca hasil unduhan, lalu tulis soal dengan kata-kata Anda sendiri. Setiap soal wajib punya rujukan modul, kegiatan belajar, dan halaman.
+5. **Impor dan ajukan.** Di panel UO Simulator, buka **Bank Soal**, impor atau buat soal sebagai draf, lalu klik **Ajukan tinjauan**.
+
+**Sebelum mengunggah soal, periksa:**
+
+- [ ] Kalimat soal dan pembahasan adalah tulisan Anda sendiri, bukan salinan modul.
+- [ ] Kunci jawaban benar menurut modul, dan rujukan halamannya tepat.
+- [ ] Pilihan pengecoh masuk akal dan tidak ada dua jawaban benar (kecuali jenis jawaban ganda).
+- [ ] Tidak ada teks modul, nama orang, atau data pribadi di soal.
+
+
 ## 1. Prasyarat
 
 - **Chrome versi desktop** (Windows, macOS, Linux, atau ChromeOS). Ekstensi tidak bisa dipakai di HP.
@@ -74,7 +92,22 @@ Jenis soal lain memakai kolom yang sama dengan form **Soal baru**: `multiple` (`
 
 ## 6. Pemecahan masalah
 
-- **Reader tidak terbaca / progres berhenti.** Muat ulang tab reader, pastikan Anda masih login, lalu ulangi. Jangan pindah tab selama proses.
-- **Ekstensi versi lama.** Lihat nomor versi di `chrome://extensions` dan bandingkan dengan versi terbaru di halaman ini.
-- **Halaman tidak termuat atau impor ditolak.** Baca pesan galatnya: biasanya kode MK belum disetujui untuk Anda atau berkas JSON tidak sesuai contoh.
-- **Lapor ke admin.** Sertakan versi ekstensi, browser, dan langkah yang Anda lakukan. Jangan kirim teks modul atau tangkapan layar halaman modul.
+Format: **gejala**, lalu penyebab yang paling mungkin, lalu langkahnya.
+
+- **Progres berhenti atau reader tidak terbaca.**
+  Penyebab: tab reader dipindah, sesi login UT berakhir, atau halaman belum termuat penuh.
+  Langkah: muat ulang tab reader, pastikan masih login, buka lagi bukunya, lalu ulangi. Jangan pindah tab selama proses.
+- **Popup menampilkan "Muat ulang halaman sekali".**
+  Penyebab: tab dibuka sebelum ekstensi terpasang atau diperbarui.
+  Langkah: klik **Muat ulang tab** di popup.
+- **Daftar modul kosong.**
+  Penyebab: daftar isi reader belum termuat.
+  Langkah: buka panel **Chapters** di reader sekali, lalu klik ikon ekstensi lagi.
+- **Banner merah "Versi ini ditarik" atau banner "Versi baru tersedia".**
+  Penyebab: ada perbaikan penting atau versi baru.
+  Langkah: unduh zip terbaru di halaman ini, ekstrak dan timpa folder lama, lalu klik muat ulang (↻) pada kartu ekstensi di `chrome://extensions`.
+- **Impor soal ditolak.**
+  Penyebab: kode MK belum disetujui untuk Anda, atau berkas JSON tidak sesuai contoh.
+  Langkah: baca pesan galatnya. Ajukan *Tambah MK* di halaman Kontribusi bila MK belum ada di cakupan Anda.
+- **Lapor ke admin.**
+  Sertakan versi ekstensi (tombol **Salin info versi** di tab Bantuan), versi Chrome, dan langkah yang Anda lakukan. Jangan kirim teks modul atau tangkapan layar halaman modul.

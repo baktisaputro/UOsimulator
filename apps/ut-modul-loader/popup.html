@@ -10,14 +10,17 @@
     <img src="icons/icon32.png" alt="" width="28" height="28">
     <div class="brand"><b>UT Modul Loader</b><span id="sub">Memeriksa tab…</span></div>
     <button class="lib" id="lib" title="Buka halaman Library Perpustakaan Digital UT">Library</button>
-    <span class="dot" id="dot" title="Status"></span>
+    <span class="dot" id="dot" role="img" aria-label="Status: memeriksa"></span>
   </header>
-  <nav class="tabs" id="tabs">
-    <button data-tab="main" aria-selected="true">Modul</button>
-    <button data-tab="saved" aria-selected="false">Tersimpan</button>
-    <button data-tab="diag" aria-selected="false">Diagnostik</button>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Bagian ekstensi">
+    <button role="tab" id="t-main" data-tab="main" aria-selected="true" aria-controls="view" tabindex="0">Modul</button>
+    <button role="tab" id="t-saved" data-tab="saved" aria-selected="false" aria-controls="view" tabindex="-1">Tersimpan</button>
+    <button role="tab" id="t-kontrib" data-tab="kontrib" aria-selected="false" aria-controls="view" tabindex="-1">Kontribusi</button>
+    <button role="tab" id="t-help" data-tab="help" aria-selected="false" aria-controls="view" tabindex="-1">Bantuan</button>
   </nav>
-  <main id="view"></main>
+  <div id="upd"></div>
+  <main id="view" role="tabpanel" aria-labelledby="t-main" tabindex="-1"></main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="popup.js"></script>
 </body>
 </html>
