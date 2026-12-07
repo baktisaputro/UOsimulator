@@ -9,6 +9,17 @@
 set -euo pipefail
 CFG=~/.config/uosim; CP="$CFG/cp.sh"; source "$CFG/deploy.env"
 WEB="$(cd "$(dirname "$0")/.." && pwd)"; U="$CPANEL_USER"; H="/home/$U"
+# Pengaman: setiap subperintah yang memasang rilis (termasuk role/hapus) membangun dari working tree. Tolak bila
+# working tree kotor atau HEAD bukan origin/main, supaya kode yang belum disetujui tidak ikut terpasang.
+# (Insiden 7 Des 2026: "hapus" akun uji ikut memasang pekerjaan yang belum selesai.) Lewati dengan UO_DEPLOY_ANY=1.
+case "${1:-deploy}" in setup|cron-harian) ;; *)
+  if [ "${UO_DEPLOY_ANY:-0}" != 1 ]; then
+    REPO_ROOT="$(git -C "$WEB" rev-parse --show-toplevel)"
+    [ -z "$(git -C "$REPO_ROOT" status --porcelain)" ] || { echo "DITOLAK: working tree kotor. Commit/stash dulu (atau UO_DEPLOY_ANY=1)." >&2; exit 1; }
+    git -C "$REPO_ROOT" fetch -q origin main
+    [ "$(git -C "$REPO_ROOT" rev-parse HEAD)" = "$(git -C "$REPO_ROOT" rev-parse origin/main)" ] || { echo "DITOLAK: HEAD bukan origin/main. Deploy hanya dari main yang sudah di-merge (atau UO_DEPLOY_ANY=1)." >&2; exit 1; }
+  fi ;;
+esac
 SUB="${UO_SUBDOMAIN:?isi UO_SUBDOMAIN di deploy.env, mis. uo}"; ROOT="${UO_ROOTDOMAIN:-glogor.com}"
 ok(){ python3 -c "import sys,json;d=json.load(sys.stdin);r=d.get('cpanelresult',d);e=r.get('errors') or r.get('error') or ((r.get('data') or [{}])[0].get('reason') if isinstance(r.get('data'),list) and r.get('data') and not r['data'][0].get('result',1) else None);print('  ERR:',e) if e else print('  ok');sys.exit(1 if e else 0)"; }
 setvar(){ grep -q "^$1=" "$CFG/deploy.env" && sed -i "s|^$1=.*|$1=$2|" "$CFG/deploy.env" || echo "$1=$2" >> "$CFG/deploy.env"; }
