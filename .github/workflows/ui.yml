@@ -43,6 +43,7 @@ jobs:
         run: |
           composer install --no-interaction --no-progress --prefer-dist
           cp .env.example .env
+          echo 'UO_AUTH_PER_MINUTE=120' >> .env   # skrip mendaftar banyak akun uji dari satu IP
           php artisan key:generate
           touch database/database.sqlite
           php artisan migrate --force
