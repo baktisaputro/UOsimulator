@@ -26,7 +26,7 @@ setTimeout(function(){@json(\App\Http\Controllers\SimulatorController::assetUrls
 .mark i{width:8px;height:8px;border-radius:50%;border:1.6px solid #163f94}.mark i.f{background:#163f94}.mark i.y{background:#ffc928;border-color:#ffc928}
 body.scrolled .top{box-shadow:0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(8,20,60,.22)}
 html{scroll-padding-top:76px}
-.menu{position:relative}.menu summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 10px 4px 4px;border-radius:99px;background:rgba(255,255,255,.12);min-height:40px}
+.menu{position:relative}.menu summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:6px 10px 6px 6px;border-radius:99px;background:rgba(255,255,255,.12);min-height:44px;min-width:44px}
 .menu summary::-webkit-details-marker{display:none}
 .menu .av{width:32px;height:32px;border-radius:50%;background:var(--yellow);color:#1b1b1b;display:grid;place-items:center;font-weight:700}
 .menu .nm{font-size:15px;max-width:14ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -81,7 +81,7 @@ input[readonly]{background:var(--bg)}
 .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:18px 0}.toc ol{margin:6px 0 0;padding-left:20px}.toc li{margin:3px 0}
 .doc h2[id]{scroll-margin-top:16px}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-@media(max-width:640px){.top .nv{display:none}.menu .nm{display:none}.menu summary{padding-right:4px}.menu .dd .only-hp{display:block}}
+@media(max-width:640px){.top .nv{display:none}.menu .nm{display:none}.menu summary{padding-right:6px}.menu .dd .only-hp{display:block}}
 /* mode gelap: @media alih-alih light-dark() agar jalan di browser lama */
 @media (prefers-color-scheme: dark){.top{background:rgba(31,58,128,.92)}}
 @media (prefers-color-scheme: dark){:root{--bg:#0f1522;--card:#172033;--ink:#e7ecf5;--mute:#9aa6bd;--line:#2a3550;--blue:#7ea6ff;--blueBg:#2b4fa8;--red:#ff8a80;--redBg:#3d1d1b;--green:#4cc58a;--greenBg:#173a2a}}
