@@ -442,6 +442,76 @@ Spesifikasi awal: yang dibangun sekarang hanya **perolehan dan pencatatan poin**
 
 **Di luar scope bagian ini:** pengiriman otomatis dari ekstensi ke server, telemetri aktivitas baca, penyimpanan token di ekstensi, listing publik, dan dukungan HP.
 
+### 4.8 Afiliasi & Atribusi Undangan — fondasi (belum dibangun)
+
+**Status:** belum dibangun; spesifikasi untuk agent Mobimku. Yang dibangun sekarang hanya **kode undangan dan hubungan pengundang ↔ akun yang diundang**. Trial untuk penerima, imbalan untuk pengundang, dan sistem pembelian belum diputuskan dan dibahas terpisah (roadmap (K)). Skemanya sengaja netral agar bagian itu bisa ditambahkan atau diubah tanpa membongkar fondasi ini.
+
+**Tujuan:** untuk keperluan pemasaran, setiap akun bisa mengundang orang lain lewat kode atau tautan, dan sistem mencatat dengan rapi siapa yang mengundang siapa, dari kode apa, dan dari kampanye mana. Admin bisa melihat dan mengelola datanya.
+
+**Prinsip:**
+- **Hanya atribusi.** Bagian ini tidak memberi manfaat apa pun (trial, kredit, poin, diskon) dan tidak menanam angka atau aturan imbalan di skema.
+- **Hubungan undangan bersifat satu arah dan tetap.** Satu akun punya paling banyak satu pengundang. Pengguna tidak bisa mengubahnya sendiri. Undangan diri sendiri dan siklus ditolak. Hanya satu tingkat: tidak ada rantai pengundang bertingkat di laporan maupun skema.
+- **Privasi.** Pengundang hanya melihat angka agregat, bukan identitas. Akun yang diundang diberi tahu bahwa ia bergabung lewat undangan. Tidak ada pelacak pihak ketiga, tidak ada sidik jari perangkat, dan alamat IP tidak disimpan pada atribusi.
+- **Selaras §5.** Tidak ada NIM atau data akun UT. Materi pemasaran tidak boleh menyiratkan afiliasi resmi dengan UT atau menjanjikan hasil ujian atau "bocoran soal".
+
+**Jenis kode:**
+- **Personal:** satu per pengguna, dibuat otomatis saat pertama membuka halaman Undang. Formatnya acak dan sulit ditebak (mis. `UO-XXXXXX`), tanpa karakter yang mudah tertukar (0/O, 1/I), dan tidak peka huruf besar-kecil.
+- **Kampanye:** dibuat admin untuk komunitas, kampus, atau kampanye tertentu. Berisi nama, label sumber, batas penggunaan (opsional), masa berlaku (opsional), status aktif, dan pemilik opsional (pengguna mitra) agar angkanya bisa dilihat pemilik.
+
+**Pencatatan atribusi:**
+1. Tautan `/daftar?ref=KODE` dan tautan pendek `/r/KODE` yang mengalihkan ke sana. Kode disimpan sementara di sesi first-party sampai registrasi selesai, dengan batas waktu yang dikonfigurasi.
+2. Form registrasi punya kolom "Kode undangan (opsional)". Kolom terisi otomatis dari tautan dan bisa diubah atau dikosongkan.
+3. Setelah registrasi berhasil, dibuat satu baris `referrals`. Kode yang tidak valid, nonaktif, kedaluwarsa, atau kuotanya habis **tidak menggagalkan registrasi**. Akun tetap dibuat tanpa atribusi, dengan pesan yang jelas.
+4. Pengguna yang belum punya pengundang bisa memasukkan kode dari halaman profil **sekali saja** dan hanya dalam jendela waktu sejak mendaftar (nilai dikonfigurasi).
+5. Ditolak: kode milik diri sendiri, kode dari akun yang sendiri diundang oleh akun ini (mencegah siklus), dan akun yang sudah punya pengundang.
+6. Admin bisa melekatkan atau memindahkan pengundang secara manual dengan alasan wajib (mis. koreksi), tercatat di audit log.
+
+**Model data (tambahan skema `apps/web`):**
+- `referral_codes` — `code` (unik, huruf besar), `type` (`personal` / `campaign`), `user_id` (nullable; pemilik untuk kode personal, pemilik mitra untuk kampanye), `label`, `source_note`, `max_uses` (nullable), `expires_at` (nullable), `active`, `created_by` (nullable), timestamp.
+- `referrals` — `invitee_id` (**unik**, satu pengundang per akun), `inviter_id` (nullable, kosong bila kodenya kampanye tanpa pemilik), `code_id`, `attributed_via` (`link` / `form` / `profile` / `admin`), `attributed_at`, `status` (`active` / `void`), `voided_by`, `voided_at`, `void_reason`. Ada batasan `inviter_id` ≠ `invitee_id`.
+- Tidak ada kolom imbalan, trial, atau pembelian. Bila kelak ada, tabel terpisah (mis. `referral_rewards`) mengacu ke `referrals.id`.
+
+**Tampilan pengguna:**
+- Halaman **Undang teman** (`/undang`): kode personal, tautan, tombol salin dan bagikan (WhatsApp atau salin teks), dan angka "N teman mendaftar". Penjelasan singkat tentang apa yang terjadi saat teman mendaftar, dan bahwa manfaat, bila ada, akan diumumkan lebih dulu. Tidak menjanjikan imbalan.
+- Akun yang diundang melihat di profil bahwa ia bergabung lewat undangan. Nama pengundang tidak ditampilkan. Untuk kode kampanye, yang ditampilkan hanya labelnya.
+- Syarat & Ketentuan mendapat klausul kode undangan: pengundang bisa mendapat manfaat di masa depan, dan yang dibagikan hanya hubungan undangan, bukan identitas atau riwayat latihan. Perubahan ini menaikkan versi S&K.
+
+**Admin (*Manajemen → Afiliasi*):**
+- Kelola kode kampanye (buat, ubah, nonaktifkan) dan nonaktifkan kode personal bila disalahgunakan.
+- Daftar atribusi dengan filter per kode, pengundang, sumber, dan tanggal.
+- Laporan per kode dan per kampanye: pendaftar, email terverifikasi (bila verifikasi aktif), dan yang sudah mengerjakan minimal satu sesi. Ekspor CSV.
+- Aksi **Batalkan atribusi** (alasan wajib) yang tercatat di audit log.
+- Tanda kecurigaan: jumlah pendaftaran per kode per jam melewati ambang (dikonfigurasi). Hanya penanda untuk ditinjau admin, tidak memblokir otomatis.
+- Opsional tahap berikutnya: halaman ringkas hanya-baca bagi pemilik kampanye untuk melihat angka kampanyenya sendiri.
+
+**Anti-penyalahgunaan (fondasi):**
+- Kode acak dengan panjang cukup. Percobaan kode dibatasi lajunya. Kode salah memberi pesan generik.
+- Percobaan melekatkan kode dari profil dan registrasi dibatasi lajunya.
+- Sebagai arah ke depan, bukan implementasi sekarang: imbalan hanya boleh cair setelah pembayaran nyata, bukan saat pendaftaran.
+
+**Kriteria penerimaan:**
+- Pengguna yang login mendapat kode personal yang unik dan tautan yang bisa disalin.
+- Registrasi lewat tautan, `/r/KODE`, atau kolom kode melekatkan tepat satu baris `referrals`, dan satu akun tidak bisa punya dua pengundang.
+- Kode yang tidak valid, nonaktif, kedaluwarsa, atau kuotanya habis tidak menggagalkan registrasi dan tidak melekatkan apa pun.
+- Undangan diri sendiri dan siklus ditolak.
+- Kode dari profil hanya bisa dimasukkan sekali, dalam jendela waktu yang dikonfigurasi, dan hanya bila belum punya pengundang.
+- Pengundang hanya melihat angka agregat, tanpa identitas atau riwayat akun yang diundang.
+- Admin bisa membuat dan menonaktifkan kode kampanye, melihat atribusi, mengekspor CSV, membatalkan atribusi dengan alasan wajib (tercatat di audit log), dan melihat tanda kecurigaan.
+- Skema tidak memuat kolom imbalan, trial, atau pembelian, dan tidak menghalangi penambahannya kelak.
+- Tidak ada pelacak pihak ketiga, dan satu-satunya penyimpanan di browser adalah sesi first-party untuk kode sementara.
+- S&K memuat klausul kode undangan dan versinya naik.
+- Uji otomatis mencakup atribusi lewat tautan, form, profil, dan admin, penolakan undangan diri sendiri dan siklus, kuota dan kedaluwarsa, pembatalan atribusi, privasi angka agregat, dan otorisasi per peran.
+
+**Pertanyaan terbuka (perlu diputuskan pemilik produk):**
+- Panjang jendela waktu untuk memasukkan kode setelah mendaftar, dan batas waktu penyimpanan kode sebelum registrasi.
+- Siapa yang boleh mengundang: semua pengguna, atau hanya yang emailnya terverifikasi (bergantung pada SMTP produksi).
+- Apakah kode kampanye boleh dimiliki mitra yang bisa melihat angkanya.
+- Apakah kode personal boleh dikustomisasi (kode "keren" rawan disalahgunakan, jadi saya sarankan tidak).
+- Definisi "aktif" pada laporan (mis. sudah mengerjakan minimal satu sesi).
+- Teks klausul S&K, dan apakah perubahannya meminta persetujuan ulang.
+
+**Di luar scope bagian ini:** trial untuk penerima, imbalan untuk pengundang, kredit, pembelian, langganan, komisi tunai, skema berjenjang, sidik jari perangkat, dan email pemberitahuan.
+
 ## 5. Batasan Keras (Non-Negotiable)
 
 Ini bukan preferensi desain — ini syarat yang tidak boleh dilanggar oleh fitur apa pun ke depannya, termasuk oleh AI assistant yang melanjutkan pengembangan:
@@ -469,6 +539,8 @@ Status per 2026-12-07:
 - **(G) Poin kontribusi — fondasi** — *selesai* (§4.6; bonus dan papan peringkat belum): buku besar poin yang hanya ditambah, aturan perolehan dan penarikan, tampilan saldo kontributor, laporan admin. Dikerjakan bersama atau segera setelah (F), karena poin hanya timbul dari soal kontributor yang terbit.
 - **(H) Penukaran poin** — *ditunda* sampai model langganan (bulanan atau top-up) dan batas biaya diputuskan, serta syarat poin dan kredit ditinjau ringan. Hanya penukaran internal (kredit akun, masa langganan); tidak ada hadiah tunai, barang, atau voucher pihak ketiga. Rancangan datanya sudah disiapkan di §4.6 agar (G) tidak perlu diubah.
 - **(I) Ekstensi untuk kontributor** — *belum dikerjakan* (spesifikasi di §4.7). **Tahap 1** (tab Kontribusi dan Bantuan, kartu langkah berikut, cek pembaruan lewat `versi.json`, aksesibilitas, panduan mulai cepat, kesiapan store) tidak butuh izin baru dan bisa langsung dikerjakan. **Tahap 2** (ringkasan akun hanya-baca) menunggu prototipe cookie sesi dan dibatalkan bila butuh token tersimpan. Listing Chrome Web Store (Private) ditunda sampai berkas kesiapan siap dan akun pengembang tersedia.
+- **(J) Afiliasi & atribusi undangan — fondasi** — *belum dikerjakan* (spesifikasi di §4.8): kode personal dan kampanye, tautan undangan, pelekatan pengundang ↔ akun yang diundang, halaman Undang teman, laporan dan pengelolaan di admin. Tidak bergantung pada pembayaran dan bisa langsung dikerjakan.
+- **(K) Manfaat afiliasi** — *ditunda*: trial untuk penerima kode dan imbalan untuk pengundang saat pengguna yang diundang membeli langganan atau kredit. Bergantung pada batas fitur gratis dan berbayar, model langganan atau top-up, dan sistem pembayaran (H). Imbalan tetap hanya internal (kredit akun atau masa langganan). Aturan dan angkanya masih bisa berubah dan diputuskan terpisah.
 
 ## 7. Kriteria Sukses
 
@@ -480,3 +552,4 @@ Status per 2026-12-07:
 - Begitu §4.5 ada: mahasiswa yang punya akses modul bisa menjadi kontributor, mendapat ekstensi dan panduan dari akunnya sendiri, dan soal yang mereka ajukan melewati review sebelum terbit. Tidak ada teks modul mentah yang masuk ke server dan tidak ada kredensial di paket ekstensi.
 - Begitu §4.6 ada: setiap soal kontributor yang terbit tercatat sebagai poin di buku besar yang tidak bisa diubah, poin ditarik bila soal ditarik, dan tidak ada poin yang berasal dari aktivitas pengambilan modul.
 - Begitu §4.7 ada: kontributor tahu langkah berikutnya dari dalam popup, bisa menjangkau panduan dan dasbor dalam satu klik, diberi tahu bila versinya ditarik, dan ekstensi tetap tidak mengirim teks modul atau aktivitas baca ke server serta tidak menyimpan token atau kredensial.
+- Begitu §4.8 ada: setiap akun bisa mengundang lewat kode atau tautan, setiap akun yang diundang tercatat tepat satu pengundang dan satu kode, admin bisa melihat dan membatalkan atribusi, dan pengundang tidak pernah melihat identitas akun yang diundang.
