@@ -34,6 +34,14 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8
 .notice{background:#fff4cc;border:1px solid var(--yellow);border-radius:12px;padding:14px 16px;margin-bottom:16px;color:#1b1b1b}
 .search{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:inherit;font:inherit;margin-bottom:6px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}.btns .btn{flex:1}
+.h2{font-size:18px;margin:0 0 10px}.plain{margin:0;padding-left:18px}.plain li{margin:4px 0}
+.pick{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 12px;margin-bottom:18px}.pick .chk{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}.pick .chk:last-child{border-bottom:0}
+.chk input{width:20px;height:20px;flex:none;margin-top:2px}.chk{align-items:flex-start}
+.doc{margin:14px 0;line-height:1.6}.doc summary{cursor:pointer;font-weight:600;color:var(--blue)}.doc h1{font-size:22px;margin:24px 0 8px}.doc h2{font-size:19px;margin:22px 0 8px}.doc h3{font-size:16px;margin:18px 0 6px}
+.doc code,.hash{font-size:13px;background:var(--bg);padding:1px 5px;border-radius:5px;word-break:break-all}.doc pre{background:var(--bg);padding:12px;border-radius:10px;overflow:auto}.doc pre code{padding:0}
+.doc li{margin:4px 0}.guide{margin-top:28px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--greenBg);color:var(--green);vertical-align:middle}.tag.bad{background:var(--redBg);color:var(--red)}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 @media(max-width:520px){.top .nv{display:none}}
 /* mode gelap: @media alih-alih light-dark() agar jalan di browser lama */
 @media (prefers-color-scheme: dark){:root{--bg:#0f1522;--card:#172033;--ink:#e7ecf5;--mute:#9aa6bd;--line:#2a3550;--blue:#7ea6ff;--blueBg:#2b4fa8;--red:#ff8a80;--redBg:#3d1d1b;--green:#4cc58a;--greenBg:#173a2a}}
@@ -41,7 +49,7 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8
 </head>
 <body>
 <header class="top"><a href="/">UO Simulator</a><span class="sp"></span>
-@auth<nav class="nv"><a href="/mata-kuliah">Mata kuliah</a><a href="/profil">Profil</a></nav><form method="post" action="/keluar">@csrf<button>Keluar</button></form>@endauth
+@auth<nav class="nv"><a href="/mata-kuliah">Mata kuliah</a><a href="/profil">Profil</a><a href="/kontribusi">Kontribusi</a></nav><form method="post" action="/keluar">@csrf<button>Keluar</button></form>@endauth
 </header>
 <main>
 @if ($errors->any())<div class="err">{{ $errors->first() }}</div>@endif

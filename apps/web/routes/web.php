@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ContributorController;
 use App\Http\Controllers\EnrolmentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SimulatorController;
@@ -23,6 +24,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/permintaan', [EnrolmentController::class, 'request'])->middleware('throttle:20,1');
     Route::get('/profil', [ProfileController::class, 'edit']);
     Route::post('/profil', [ProfileController::class, 'update']);
+
+    // PRD §4.5: kontributor & ekstensi
+    Route::get('/kontribusi', [ContributorController::class, 'index']);
+    Route::post('/kontribusi', [ContributorController::class, 'apply'])->middleware('throttle:6,1');
+    Route::get('/kontribusi/ekstensi', [ContributorController::class, 'extension']);
+    Route::post('/kontribusi/syarat', [ContributorController::class, 'acceptTerms']);
+    Route::get('/kontribusi/ekstensi/unduh/{version}', [ContributorController::class, 'download'])
+        ->where('version', '[0-9][0-9A-Za-z.\-]*')->middleware('throttle:20,1');
 
     Route::prefix('api')->group(function () {
         Route::get('/bootstrap', [SimulatorController::class, 'bootstrap']);

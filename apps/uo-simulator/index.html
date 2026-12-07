@@ -794,7 +794,7 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id);if(!h)return go(
 /* ---------- akun (mode server) ---------- */
 if(API){const n=$('#acct');n.hidden=false;const L2=API.links||{};
   const nm=API.user.name||'Akun';
-  n.innerHTML=`<details class="menu"><summary aria-label="Menu akun"><span class="av">${esc(nm.trim().charAt(0).toUpperCase())}</span><span class="nm">${esc(nm)}</span></summary><div class="dd">${L2.courses?`<a href="${esc(L2.courses)}">Pilih mata kuliah</a>`:''}${L2.profile?`<a href="${esc(L2.profile)}">Profil</a>`:''}${L2.admin?`<a href="${esc(L2.admin)}">Panel admin</a>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}</div></details>`;
+  n.innerHTML=`<details class="menu"><summary aria-label="Menu akun"><span class="av">${esc(nm.trim().charAt(0).toUpperCase())}</span><span class="nm">${esc(nm)}</span></summary><div class="dd">${L2.courses?`<a href="${esc(L2.courses)}">Pilih mata kuliah</a>`:''}${L2.profile?`<a href="${esc(L2.profile)}">Profil</a>`:''}${L2.contribute?`<a href="${esc(L2.contribute)}">Kontribusi soal</a>`:''}${L2.admin?`<a href="${esc(L2.admin)}">Panel admin</a>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}</div></details>`;
   const m=n.querySelector('.menu');document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))m.open=false})}
 
 /* ---------- mulai ---------- */

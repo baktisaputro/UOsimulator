@@ -15,7 +15,7 @@ class CoursesTable
         return $table
             ->modifyQueryUsing(fn ($query) => $query->withCount([
                 'questions as published_count' => fn ($q) => $q->where('status', 'published'),
-                'questions as pending_count' => fn ($q) => $q->where('status', '!=', 'published'),
+                'questions as pending_count' => fn ($q) => $q->whereIn('status', ['draft', 'review']),
                 'students',
             ]))
             ->defaultSort('code')

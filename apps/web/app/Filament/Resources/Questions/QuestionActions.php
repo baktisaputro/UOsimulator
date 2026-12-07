@@ -8,12 +8,12 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
 
-/** Alur status soal: draf -> perlu ditinjau -> terbit. Hanya admin yang menerbitkan / mengembalikan. */
+/** Alur status soal: draf -> perlu ditinjau -> terbit (-> ditarik). Hanya admin yang menerbitkan / mengembalikan / menarik. */
 class QuestionActions
 {
     public static function all(): array
     {
-        return [self::submit(), self::publish(), self::sendBack(), self::duplicate()];
+        return [self::submit(), self::publish(), self::sendBack(), self::withdraw(), self::duplicate()];
     }
 
     public static function submit(): Action
@@ -30,7 +30,7 @@ class QuestionActions
     public static function publish(): Action
     {
         return Action::make('publish')->label('Terbitkan')->icon('heroicon-o-check-badge')->color('success')
-            ->visible(fn (Question $record) => auth()->user()->isAdmin() && $record->status !== Question::PUBLISHED)
+            ->visible(fn (Question $record) => auth()->user()->isAdmin() && in_array($record->status, [Question::DRAFT, Question::REVIEW], true))
             ->disabled(fn (Question $record) => ! $record->isValid())
             ->tooltip(fn (Question $record) => $record->isValid() ? null : 'Perbaiki dulu: '.implode('; ', $record->issues))
             ->requiresConfirmation()->modalDescription('Soal akan langsung muncul di simulator untuk mahasiswa.')
@@ -49,11 +49,24 @@ class QuestionActions
     {
         return Action::make('sendBack')->label('Kembalikan ke draf')->icon('heroicon-o-arrow-uturn-left')->color('warning')
             ->visible(fn (Question $record) => auth()->user()->isAdmin() && $record->status !== Question::DRAFT)
-            ->schema([Textarea::make('note')->label('Catatan untuk penyusun')->required()->rows(3)])
+            ->schema([Textarea::make('note')->label('Catatan untuk kontributor')->required()->rows(3)])
             ->modalDescription(fn (Question $record) => $record->status === Question::PUBLISHED ? 'Soal terbit akan ditarik dari simulator.' : null)
             ->action(function (Question $record, array $data) {
                 $record->update(['status' => Question::DRAFT, 'reviewer_id' => auth()->id(), 'review_note' => $data['note']]);
                 Notification::make()->title('Soal dikembalikan ke draf')->warning()->send();
+            });
+    }
+
+    /** Tarik soal terbit karena salah/melanggar: keluar dari simulator, poin kontributornya dibatalkan (§4.6). */
+    public static function withdraw(): Action
+    {
+        return Action::make('withdraw')->label('Tarik soal')->icon('heroicon-o-no-symbol')->color('danger')
+            ->visible(fn (Question $record) => auth()->user()->isAdmin() && $record->status === Question::PUBLISHED)
+            ->schema([Textarea::make('note')->label('Alasan penarikan')->required()->rows(3)])
+            ->modalDescription('Soal keluar dari simulator dan tidak bisa diubah kontributor. Gunakan "Kembalikan ke draf" bila soal hanya perlu diperbaiki.')
+            ->action(function (Question $record, array $data) {
+                $record->update(['status' => Question::WITHDRAWN, 'reviewer_id' => auth()->id(), 'review_note' => $data['note']]);
+                Notification::make()->title('Soal ditarik')->warning()->send();
             });
     }
 

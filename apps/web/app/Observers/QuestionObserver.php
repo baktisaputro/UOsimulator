@@ -5,6 +5,7 @@ namespace App\Observers;
 use App\Models\Question;
 use App\Models\QuestionAudit;
 use App\Support\QuestionValidator;
+use Illuminate\Auth\Access\AuthorizationException;
 
 /** Audit log semua perubahan bank soal (PRD §4.3, §7) + status validasi struktur. */
 class QuestionObserver
@@ -13,6 +14,10 @@ class QuestionObserver
 
     public function saving(Question $q): void
     {
+        $user = auth()->user();
+        if ($user && ! $user->isAdmin() && ! $user->canContributeTo($q->course_id)) {
+            throw new AuthorizationException('Anda belum disetujui untuk menyusun soal mata kuliah ini.');
+        }
         $issues = QuestionValidator::check($q);
         $q->issues = $issues ?: null;
     }

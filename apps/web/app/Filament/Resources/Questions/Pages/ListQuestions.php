@@ -36,6 +36,12 @@ class ListQuestions extends ListRecords
                         return;
                     }
                     $user = auth()->user();
+                    $course = \App\Models\Course::where('code', $bank['code'])->first();
+                    if (! $user->isAdmin() && ! $user->canContributeTo($course?->id)) {
+                        Notification::make()->title('Mata kuliah tidak diizinkan')->body("Anda belum disetujui untuk menyusun soal {$bank['code']}.")->danger()->send();
+
+                        return;
+                    }
                     [$new, $upd, $skip] = ImportBanks::importBank($bank, 'draft', authorId: $user->id, updateExisting: $user->isAdmin());
                     Notification::make()->title("{$bank['code']}: $new soal baru (draf)")
                         ->body(($upd ? "$upd diperbarui. " : '').($skip ? "$skip dilewati karena ID sudah ada." : ''))->success()->send();

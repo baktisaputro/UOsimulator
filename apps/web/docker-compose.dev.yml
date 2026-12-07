@@ -6,7 +6,7 @@ services:
     healthcheck: { test: ["CMD", "healthcheck.sh", "--connect"], interval: 3s, retries: 20 }
   app:
     build: { context: ., dockerfile: docker/Dockerfile.dev }
-    volumes: [".:/app", "../uo-simulator:/uo-simulator:ro"]
+    volumes: [".:/app", "../uo-simulator:/uo-simulator:ro", "../../docs:/docs:ro", "../ut-modul-loader:/ut-modul-loader:ro"]
     environment: { COMPOSER_HOME: /tmp/c }
     command: php artisan serve --host=0.0.0.0 --port=8000
     ports: ["127.0.0.1:8188:8000"]
