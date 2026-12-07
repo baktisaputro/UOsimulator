@@ -654,6 +654,89 @@ Masalah saat ini: sesi latihan yang sedang berjalan disimpan satu baris per akun
 
 **Di luar scope bagian ini:** WhatsApp, SMS, notifikasi push browser, notifikasi di ekstensi, percakapan atau obrolan, dan uji A/B pesan.
 
+### 4.11 Prinsip Desain, Bahasa, dan Pengalaman Pengguna — kaidah lintas komponen
+
+**Status:** berlaku untuk semua komponen (simulator, situs, panel admin, ekstensi) dan semua fitur baru. Pekerjaan audit atas UI yang sudah ada tercatat di roadmap (N).
+
+**Prinsip dasar:** semakin mudah produk dipakai, semakin baik pengalamannya. Pengguna kita mahasiswa UT, banyak yang bekerja atau belajar paruh waktu, memakai HP kelas menengah dengan jaringan seluler yang tidak selalu stabil. Mereka tidak seharusnya belajar istilah kita. Istilah, warna, dan simbol harus bisa dipahami pada pandangan pertama tanpa penjelasan.
+
+**A. Bahasa dan istilah**
+1. **Bahasa sehari-hari.** Pakai kata yang umum dipakai pengguna. Hindari istilah internal dan jargon teknis atau ekonomi (mis. cakupan, pasokan, atribusi, ledger, payload, enrolment).
+2. **Sebut siapa dan apa.** Nama menu dan judul halaman menyebut siapa yang melakukan apa ("Permintaan Tambah MK"), bukan konsep abstrak. Tombol berupa kata kerja yang menyebut hasilnya ("Mulai simulasi", "Ajukan tinjauan"), bukan "Submit" atau "Proses".
+3. **Satu konsep, satu istilah** di seluruh produk. Jangan bergantian memakai sinonim (permintaan, permohonan, pengajuan) untuk hal yang berbeda atau sama.
+4. **Pertahankan istilah UT yang sudah dikenal** (MK, BMP, modul, KB, semester, UAS, remedial). Jelaskan singkatan saat pertama muncul di halaman.
+5. **Pesan galat** menjelaskan apa yang terjadi dan apa yang bisa dilakukan berikutnya, tanpa kode teknis. Detail teknis dicatat di log, bukan ditampilkan.
+6. **Penjelas satu kalimat** di bawah judul halaman, terutama di panel admin. Keadaan kosong menjelaskan langkah berikutnya, bukan hanya "Tidak ada data".
+7. **Angka dan satuan jelas.** "38 dari 50 soal", bukan hanya "76%". Tanggal berformat Indonesia (mis. 7 Des 2026), waktu dengan zona yang diberi label.
+8. **Istilah baru wajib masuk glosarium di bawah sebelum dipakai di UI.** Pull request yang menambah istilah ikut memperbarui glosarium.
+
+**B. Warna dan simbol**
+1. **Warna punya arti tetap dan konsisten:** hijau = benar, aman, atau berhasil; merah = salah, bahaya, atau kritis; kuning atau oranye = waspada atau perlu perhatian; biru = aksi utama dan informasi netral; abu-abu = nonaktif atau belum. Arti ini tidak boleh dipakai untuk hal lain.
+2. **Warna kategori tidak boleh memakai warna makna.** Penanda jenis soal, status, atau kategori memakai warna yang tidak bertabrakan dengan hijau dan merah makna, dan selalu disertai ikon atau teks. *Temuan awal:* di beranda produksi, jenis soal "Benar / Salah" berwarna merah muda dan "Sebab-akibat" oranye, yang bisa terbaca sebagai kesalahan atau peringatan.
+3. **Warna tidak pernah menjadi satu-satunya penanda.** Selalu ada teks atau ikon pendamping. Kontras teks minimal 4,5:1 dan komponen antarmuka minimal 3:1, di mode terang maupun gelap.
+4. **Simbol yang dikenal umum, dengan label.** Gunakan simbol yang maknanya universal (✓ berhasil, ✕ tutup atau hapus, ⚠ peringatan, ⓘ informasi, ikon lonceng untuk pemberitahuan, ikon cari, ↻ muat ulang), dan sertakan label teks. Ikon tanpa label hanya untuk simbol yang benar-benar universal. Satu set ikon dengan satu gaya.
+5. **Tombol.** Satu aksi utama per layar (biru penuh), aksi sekunder berupa garis tepi, aksi merusak berwarna merah dengan konfirmasi. Urutan tombol konsisten. Target sentuh minimal 44 px di HP (batas bawah WCAG 2.2 adalah 24 px).
+6. **Hierarki dan tata letak.** Satu tugas utama per layar, judul yang jelas, ruang kosong yang cukup, teks dasar minimal 16 px di HP. Simulator dirancang HP lebih dulu (sudah ada preseden: bar navigasi soal yang menutupi pilihan jawaban di HP sudah diperbaiki).
+7. **Umpan balik atas setiap aksi.** Ada keadaan memuat, berhasil, dan gagal dengan bahasa yang jelas. Tidak boleh ada layar kosong atau macet tanpa penjelasan (preseden: "Memuat bank soal…" yang macet di HP sudah diperbaiki).
+8. **Gerak hormat pada `prefers-reduced-motion`** (sudah berlaku di simulator).
+9. **Satu sistem desain.** Simulator, situs, admin, dan ekstensi memakai token yang sama (warna makna, tipografi, ikon, istilah), disimpan di satu tempat dan bukan disalin per komponen.
+10. **Aksesibilitas:** WCAG 2.2 AA sebagai acuan semua UI (selaras §4.7), fokus keyboard terlihat, label pada semua isian, `lang="id"`, dan teks alternatif untuk gambar bermakna.
+
+**C. Pengujian keterpahaman**
+- Setiap fitur baru yang menghadap pengguna diuji dengan sekitar lima orang yang belum pernah melihatnya, dengan tugas konkret tanpa bantuan (mis. mulai simulasi sebuah MK, lihat hasil, daftar jadi kontributor, temukan panduan ekstensi).
+- Diuji di HP kelas menengah dengan jaringan lambat, bukan hanya di laptop pengembang.
+- Setiap PR yang mengubah UI menyertakan daftar periksa: istilah ada di glosarium, warna sesuai arti, tidak ada informasi yang hanya lewat warna, target sentuh dan kontras terpenuhi.
+
+**D. Glosarium istilah baku** (istilah lama yang masih muncul di UI atau di bagian PRD lain dibaca sebagai istilah baru, dan disesuaikan lewat roadmap (N)):
+
+| Istilah baku | Artinya | Jangan dipakai |
+|---|---|---|
+| MK | Mata kuliah | course, matkul |
+| Bank soal | Kumpulan soal satu MK | dataset, paket soal |
+| Simulasi | Satu kali mengerjakan soal, dalam mode Ujian, Belajar, atau Evaluasi | attempt, sesi (untuk hasil) |
+| Soal terbit | Soal yang sudah ditinjau dan muncul di simulator | published |
+| Kontributor | Mahasiswa yang menyusun soal (peran teknis `penyusun` tampil sebagai "Kontributor") | penyusun, author |
+| Permohonan Kontributor | Pendaftaran untuk menjadi kontributor | aplikasi kontributor |
+| **MK yang boleh saya susun** | MK yang boleh diajukan soalnya oleh kontributor | cakupan, scope |
+| **Permintaan Tambah MK** | Kontributor meminta izin menyusun soal untuk MK lain | Permintaan Cakupan |
+| **Permintaan Mahasiswa (MK Baru)** | Mahasiswa meminta bank soal untuk MK atau program studi yang belum ada | Permintaan Bank Soal |
+| **Kebutuhan vs Ketersediaan Soal** | Perbandingan jumlah peminta dan soal yang tersedia per MK | Permintaan vs Pasokan |
+| Daftar tunggu | Pemohon yang layak tetapi belum dibutuhkan saat ini | waitlist |
+| Poin kontribusi; saldo **tersedia** dan **tertunda** | Tertunda = menunggu masa tunggu sebelum bisa dipakai | ledger, vesting |
+| Kode undangan, Undang teman | Fitur mengundang orang lain | afiliasi, referral (di UI) |
+| Pemberitahuan | Pesan di dalam aplikasi | notifikasi (di UI) |
+| Pengumuman | Pesan dari admin ke banyak pengguna | broadcast |
+| Akun aktif | Akun yang mengerjakan minimal satu simulasi | mahasiswa aktif |
+| **Batas minimum** | Nilai minimum UT (30%) | ambang |
+| MK yang saya ambil | MK yang dipilih pengguna untuk disimulasikan | enrolment |
+| Ulangi soal yang salah | Mode remedial (kata "remedial" boleh disertakan sebagai keterangan) | remedial berbasis histori |
+| Riwayat Perubahan | Catatan siapa mengubah apa dan kapan (boleh ditulis "Audit Log" di panel admin) | audit trail |
+| Ekstensi Chrome | UT Modul Loader | add-on, plugin |
+| Perjanjian Kontributor, Syarat & Ketentuan | Dokumen yang disetujui pengguna | ToS, agreement |
+
+**E. Temuan audit awal (masuk roadmap (N)):**
+- Menu admin "Permintaan Cakupan", "Permintaan vs Pasokan", dan "Permintaan Bank Soal" sulit dibedakan dan memakai istilah yang tidak umum. Usulan: ganti sesuai glosarium dan pecah grup "Manajemen" per alur kerja: **Kontributor** (Permohonan Kontributor, Permintaan Tambah MK, Poin Kontributor, Aturan Poin, Rilis Ekstensi), **Kebutuhan konten** (Permintaan Mahasiswa (MK Baru), Kebutuhan vs Ketersediaan Soal), dan **Manajemen** (Pengguna, Riwayat Sesi, Laporan, Riwayat Perubahan).
+- Kata "ambang" pada dasbor dan pengaturan MK diganti "batas minimum".
+- Warna penanda jenis soal bertabrakan dengan warna makna (bagian B2).
+- Ekstensi: tab Diagnostik berorientasi pengembang, dan penanda status (titik warna, ✓, !) belum disertai teks (selaras §4.7).
+- Tiap halaman admin diberi penjelas satu kalimat di bawah judul.
+
+**Kriteria penerimaan (untuk pekerjaan audit):**
+- Semua teks UI yang menghadap pengguna memakai istilah di glosarium. Istilah lama pada kolom "Jangan dipakai" tidak muncul.
+- Warna penanda kategori tidak memakai warna makna dan selalu disertai ikon atau teks.
+- Tidak ada informasi yang hanya disampaikan lewat warna. Kontras memenuhi AA di mode terang dan gelap.
+- Menu admin dikelompokkan per alur kerja dan setiap halaman punya penjelas satu kalimat.
+- Daftar periksa UX ada di templat pull request.
+- Uji keterpahaman dengan sekitar lima orang atas tugas utama (mulai simulasi, lihat hasil, daftar jadi kontributor, temukan panduan ekstensi) dilakukan, dengan mayoritas menyelesaikannya tanpa bantuan.
+
+**Pertanyaan terbuka (perlu diputuskan pemilik produk):**
+- Sapaan: "Anda" atau "kamu". Saat ini dokumen hukum memakai "Anda" sedangkan simulator lebih santai. Pilih satu dan terapkan di seluruh UI.
+- Nama final menu dan istilah di glosarium di atas (usulan, bisa diubah).
+- Pustaka ikon yang dipakai sebagai satu set.
+- Siapa yang memutuskan istilah baru (disarankan pemilik produk).
+
+**Di luar scope bagian ini:** antarmuka bahasa Inggris, perombakan visual besar, dan sistem desain terpisah di luar token yang sudah ada.
+
 ## 5. Batasan Keras (Non-Negotiable)
 
 Ini bukan preferensi desain — ini syarat yang tidak boleh dilanggar oleh fitur apa pun ke depannya, termasuk oleh AI assistant yang melanjutkan pengembangan:
@@ -685,6 +768,7 @@ Status per 2026-12-07:
 - **(K) Manfaat afiliasi** — *ditunda*: trial untuk penerima kode dan imbalan untuk pengundang saat pengguna yang diundang membeli langganan atau kredit. Bergantung pada batas fitur gratis dan berbayar, model langganan atau top-up, dan sistem pembayaran (H). Imbalan tetap hanya internal (kredit akun atau masa langganan). Aturan dan angkanya masih bisa berubah dan diputuskan terpisah.
 - **(L) Berbagi akun & keamanan akun, tahap awal** — *belum dikerjakan* (spesifikasi di §4.9). Berbagi akun mahasiswa ditoleransi, tidak ditegakkan, dan akun yang ditandai hanya menerima pesan ramah. **Bisa langsung:** sesi aktif per perangkat (memperbaiki penimpaan ujian yang berjalan), label "akun aktif", dan keamanan akun dasar (2FA admin dan penyusun, ganti password mencabut sesi lain). **Setelah (J) dan (M):** ajakan "Belajar bareng?" dan pesan untuk akun yang ditandai berbagi (B2) yang mengarah ke afiliasi, dengan teks manfaat dari konfigurasi sampai (K) diputuskan. **Ditunda:** opsi penegakan (batas perangkat, verifikasi perangkat baru lewat email, laporan akun dipakai bersama), dengan pemicu di §4.9.
 - **(M) Sistem notifikasi** — *belum dikerjakan sebagai sistem umum* (spesifikasi di §4.10; fondasi sebagian ada: tabel `notifications`, `UserNotice`, notifikasi admin Filament). **Bagian dalam aplikasi bisa langsung dikerjakan** (layanan `Notifier`, lonceng, halaman `/pemberitahuan`, preferensi, pengumuman admin, notifikasi di simulator) dan menjadi prasyarat pesan akun berbagi (§4.9 B2), ajakan afiliasi, dan "bank soal tersedia" (§4.5). **Email menunggu SMTP produksi.**
+- **(N) Audit bahasa, warna, dan simbol UI** — *belum dikerjakan* (spesifikasi dan glosarium di §4.11). Menerapkan istilah baku, memperbaiki warna penanda jenis soal yang bertabrakan dengan warna makna, mengelompokkan menu admin per alur kerja, menambah penjelas satu kalimat di tiap halaman admin, dan menambah daftar periksa UX di templat pull request. Bisa langsung dikerjakan, dan sebaiknya selesai sebelum fitur baru (J), (L), (M), (I) menambah lebih banyak istilah dan menu.
 
 ## 7. Kriteria Sukses
 
@@ -699,3 +783,4 @@ Status per 2026-12-07:
 - Begitu §4.8 ada: setiap akun bisa mengundang lewat kode atau tautan, setiap akun yang diundang tercatat tepat satu pengundang dan satu kode, admin bisa melihat dan membatalkan atribusi, dan pengundang tidak pernah melihat identitas akun yang diundang.
 - Begitu §4.9 ada: dua orang yang memakai satu akun tidak lagi saling menimpa ujian yang berjalan, pemakai bersama diajak membuat akun sendiri lewat afiliasi, metrik menyebut "akun aktif", dan akun admin, penyusun, serta kontributor terlindungi 2FA tanpa ada penegakan atau pelacakan perangkat terhadap akun mahasiswa. Akun yang ditandai berbagi menerima pesan yang ramah dan tidak menuduh.
 - Begitu §4.10 ada: semua fitur mengirim pemberitahuan lewat satu sistem, pengguna punya pusat notifikasi dan bisa mengatur kategori opsional, admin bisa membuat pengumuman bersegmen, dan tidak ada pesan yang mengganggu ujian yang sedang berjalan.
+- Begitu §4.11 diterapkan: pengguna dan admin baru bisa menyelesaikan tugas utama tanpa bantuan, istilah konsisten di seluruh produk, warna dan simbol punya arti yang sama di mana pun, dan tidak ada informasi yang hanya disampaikan lewat warna.
