@@ -99,4 +99,31 @@ class StudentApiTest extends TestCase
         $this->assertNotNull(User::where('email', 'adm@contoh.invalid')->first());
         $this->assertSame(0, \Illuminate\Support\Facades\DB::table('enrolments')->where('user_id', $m->id)->count());
     }
+
+    public function test_halaman_membawa_data_awal_tanpa_isi_bank_dan_bank_diambil_per_mk(): void
+    {
+        $u = User::factory()->create();
+        $u->courses()->attach(Course::where('code', 'EKMA4483')->first());
+        $html = $this->actingAs($u)->get('/')->assertOk()->getContent();
+        preg_match('/window\.UO_API=(\{.*?\})<\/script>/s', $html, $m);
+        $boot = json_decode($m[1], true)['boot'];
+        $this->assertArrayNotHasKey('banks', $boot);
+        $c = $boot['courses'][0];
+        $this->assertSame('EKMA4483', $c['code']);
+        $this->assertGreaterThan(0, $c['sum']['obj']);
+        $this->assertSame(16, strlen($c['v']));
+        $this->assertStringNotContainsString('"ans"', $html, 'kunci jawaban tidak ikut di halaman');
+        $this->assertStringNotContainsString('"questions"', $html);
+
+        $r = $this->getJson('/api/bank/EKMA4483?v='.$c['v'])->assertOk();
+        $this->assertSame($c['sum']['obj'], collect($r->json('questions'))->where('type', '!=', 'essay')->count());
+        $this->assertStringContainsString('immutable', $r->headers->get('Cache-Control'));
+        $this->assertStringContainsString('private', $r->headers->get('Cache-Control'));
+        $this->getJson('/api/bank/EKMA4483', ['If-None-Match' => '"'.$c['v'].'"'])->assertStatus(304);
+        $this->assertStringContainsString('no-cache', $this->getJson('/api/bank/EKMA4483?v=lama')->headers->get('Cache-Control'));
+
+        $this->getJson('/api/bank/FSAB4104')->assertForbidden();
+        auth()->logout();
+        $this->getJson('/api/bank/EKMA4483')->assertUnauthorized();
+    }
 }

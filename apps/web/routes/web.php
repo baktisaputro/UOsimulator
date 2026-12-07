@@ -45,6 +45,7 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('api')->group(function () {
         Route::get('/bootstrap', [SimulatorController::class, 'bootstrap']);
+        Route::get('/bank/{code}', [SimulatorController::class, 'bank']);
         Route::post('/attempts', [SimulatorController::class, 'storeAttempt'])->middleware('throttle:60,1');
         Route::put('/active', [SimulatorController::class, 'putActive'])->middleware('throttle:240,1');
         Route::delete('/active', [SimulatorController::class, 'deleteActive']);
