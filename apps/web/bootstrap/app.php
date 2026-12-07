@@ -13,6 +13,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectGuestsTo('/masuk');
         $middleware->redirectUsersTo('/');
+        // Pengenal perangkat belajar (PRD §4.9 A) bukan rahasia; tidak dienkripsi agar tetap stabil.
+        $middleware->encryptCookies(except: [\App\Http\Middleware\DeviceId::COOKIE]);
+        $middleware->alias(['device' => \App\Http\Middleware\DeviceId::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
