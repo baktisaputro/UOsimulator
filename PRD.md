@@ -473,6 +473,7 @@ Spesifikasi awal: yang dibangun sekarang hanya **perolehan dan pencatatan poin**
 
 **Tampilan pengguna:**
 - Halaman **Undang teman** (`/undang`): kode personal, tautan, tombol salin dan bagikan (WhatsApp atau salin teks), dan angka "N teman mendaftar". Penjelasan singkat tentang apa yang terjadi saat teman mendaftar, dan bahwa manfaat, bila ada, akan diumumkan lebih dulu. Tidak menjanjikan imbalan.
+- Ajakan lembut "Belajar bareng?" di dalam aplikasi (halaman hasil, beranda) mengarah ke halaman ini. Spesifikasinya ada di §4.9.
 - Akun yang diundang melihat di profil bahwa ia bergabung lewat undangan. Nama pengundang tidak ditampilkan. Untuk kode kampanye, yang ditampilkan hanya labelnya.
 - Syarat & Ketentuan mendapat klausul kode undangan: pengundang bisa mendapat manfaat di masa depan, dan yang dibagikan hanya hubungan undangan, bukan identitas atau riwayat latihan. Perubahan ini menaikkan versi S&K.
 
@@ -512,6 +513,147 @@ Spesifikasi awal: yang dibangun sekarang hanya **perolehan dan pencatatan poin**
 
 **Di luar scope bagian ini:** trial untuk penerima, imbalan untuk pengundang, kredit, pembelian, langganan, komisi tunai, skema berjenjang, sidik jari perangkat, dan email pemberitahuan.
 
+### 4.9 Berbagi Akun & Keamanan Akun — kebijakan tahap awal (belum dibangun)
+
+**Status:** belum dibangun; spesifikasi untuk agent Mobimku. Berisi keputusan kebijakan tahap awal, satu perbaikan integritas data yang bisa langsung dikerjakan, ajakan ke afiliasi (§4.8), dan daftar opsi penegakan yang ditunda beserta pemicunya.
+
+**Kebijakan tahap awal (keputusan produk, 7 Des 2026):** berbagi **akun mahasiswa** **ditoleransi dan tidak ditegakkan**. Di tahap ini, semakin banyak orang yang mencoba simulator, semakin baik penyebaran informasi dan pemahaman manfaat platform. Yang ingin dicegah bukan berbagi itu sendiri, melainkan (1) rusaknya data karena dua orang saling menimpa, dan (2) hilangnya kesempatan mengubah pemakai bersama menjadi akun terdaftar yang tercatat sebagai undangan.
+
+**Prinsip:**
+- **Toleransi bukan izin tertulis.** Syarat & Ketentuan tetap menyatakan satu orang satu akun. Platform tidak mempromosikan berbagi akun secara terbuka, supaya S&K tetap bisa ditegakkan ketika pemicunya terpenuhi.
+- **Tidak ada penegakan terhadap akun mahasiswa pada tahap ini:** tidak ada batas perangkat login, tidak ada pembatasan fitur, dan tidak ada penalti. Akun yang terdeteksi dipakai bersama hanya menerima **pesan yang ramah dan informatif** (bagian B2), yang mengarahkan ke afiliasi.
+- **Berbagi diarahkan menjadi pertumbuhan lewat afiliasi (§4.8):** pemakai bersama diajak membuat akun sendiri dengan kode undangan pemilik akun.
+- **Pengecualian: akun kontributor, penyusun, dan admin tidak boleh dibagi** (Perjanjian Kontributor §4.5, poin §4.6, hak menerbitkan soal §4.3). Tidak ada toleransi untuk peran ini.
+- **Privasi.** Sinyal jumlah perangkat hanya dipakai untuk metrik agregat. Tidak ada IP, geolokasi, atau sidik jari perangkat yang disimpan untuk keperluan ini. Sinyal berbagi akun hanya berupa angka (jumlah perangkat, tumpang tindih sesi) dan dijelaskan terbuka di halaman privasi. Pesan untuk akun yang ditandai ditulis tidak menuduh.
+
+**A. Sesi aktif per perangkat (perbaikan integritas data, bisa langsung dikerjakan).**
+Masalah saat ini: sesi latihan yang sedang berjalan disimpan satu baris per akun (`active_sessions`, kunci `user_id`) dengan `updateOrCreate` tanpa pengecekan perangkat. Dua orang yang memakai akun yang sama bersamaan diam-diam saling menimpa ujian yang berjalan.
+- `active_sessions` berkunci `(user_id, device_id)`. `device_id` adalah string acak yang dibuat di browser (cookie first-party atau localStorage) dan dikirim ke API lewat header. Ini **bukan sidik jari**: tidak dibuat dari ciri perangkat dan hanya pengenal sesi belajar.
+- Jumlah sesi aktif per akun dibatasi (nilai dikonfigurasi). Bila lewat, yang terlama dihapus.
+- Beranda menampilkan **"Sesi yang belum selesai"**: MK, mode, progres, terakhir aktif, dan penanda "Perangkat ini" atau "Perangkat lain", dengan tombol *Lanjutkan* dan *Hapus*. Melanjutkan sesi dari perangkat lain memindahkan sesi ke perangkat ini, jadi perpindahan HP ke laptop tetap bisa.
+- Migrasi: baris yang sudah ada diberi `device_id` khusus (`legacy`) dan tetap bisa dilanjutkan dari perangkat mana pun.
+- `attempts` (hasil yang sudah selesai) tidak berubah.
+
+**B. Ajakan "Belajar bareng?" yang mengarah ke afiliasi.**
+- Komponen lembut yang bisa ditutup. **Tidak pernah tampil selama ujian berjalan.** Penempatan: halaman hasil, kartu kecil di beranda, dan halaman Undang teman (§4.8).
+- Isi: ajakan agar teman membuat akun sendiri lewat kode undangan pemilik akun, dengan penekanan bahwa tiap orang punya progres, riwayat, dan remedial sendiri sehingga tidak tercampur. Tombol *Bagikan* (WhatsApp atau salin tautan `/r/KODE` milik pengguna) dan *Salin teks*.
+- **Teks manfaat diambil dari konfigurasi** (`referral_benefit_copy`). Selama manfaat (K) belum aktif, teksnya netral dan tanpa janji, mis. "Teman yang mendaftar lewat tautanmu tercatat sebagai undanganmu. Manfaat untuk kalian berdua akan diumumkan." Setelah (K) aktif, teksnya menyebut manfaat dua sisi (trial untuk teman, imbalan untuk pengundang saat teman membeli) sesuai aturan (K).
+- **Kondisi tampil:** untuk semua pengguna, dengan teks yang selalu generik. Frekuensi diatur di sisi browser (localStorage): setelah ditutup, tidak muncul lagi selama jeda yang dikonfigurasi. Akun yang ditandai berbagi mendapat pesan terpisah dan lebih spesifik (bagian B2).
+- **Statistik efektivitas** (opsional): penghitung agregat per penempatan (tampil, klik bagikan, ditutup) tanpa identitas pengguna dan tanpa IP.
+
+**B2. Pesan untuk akun yang ditandai berbagi (keputusan produk, 7 Des 2026).** Akun yang terdeteksi dipakai bersama menerima pesan yang jelas, ramah, dan tidak menuduh. Tujuannya informatif dan mengarahkan ke afiliasi, bukan penegakan. Pesan dikirim lewat sistem notifikasi (§4.10), jadi bagian ini bergantung pada (M).
+- **Sinyal (hanya angka, presisi tinggi, dari `device_id` dan bukan IP).** Akun ditandai bila salah satu terpenuhi: (1) jumlah `device_id` berbeda yang aktif dalam 7 hari mencapai ambang, (2) latihan dari dua perangkat dengan waktu tumpang tindih mencapai ambang dalam 7 hari, atau (3) ambil-alih sesi antar perangkat mencapai ambang dalam 7 hari. Semua ambang dikonfigurasi. Evaluasi berjalan terjadwal (harian), bukan real time. Tanda dihapus otomatis bila sinyal turun di bawah ambang selama jeda yang dikonfigurasi.
+- **Data:** `account_signals` — `user_id`, `type` (`shared_use`), `first_flagged_at`, `last_evaluated_at`, `cleared_at`, `counts` (JSON berisi angka saja: `devices_7d`, `overlaps_7d`, `takeovers_7d`), `message_shown_at`. Tidak ada IP, user agent, atau identitas perangkat di tabel ini.
+- **Tampilan:** banner non-modal di beranda dan satu item di pusat notifikasi (tipe `akun_berbagi`). Tidak pernah tampil selama ujian berjalan. Bisa ditutup, dan selama masih ditandai muncul lagi paling sering sekali per jeda yang dikonfigurasi.
+- **Isi (ramah, tidak menuduh):** akun ini tampaknya dipakai di beberapa perangkat atau oleh beberapa orang, dan itu tidak masalah untuk saat ini. Supaya progres, riwayat, dan remedial masing-masing tidak tercampur, ajak teman membuat akun sendiri lewat kode undanganmu, dengan tombol *Bagikan tautan undangan*. Bila (K) aktif, teks menyebut manfaat dua sisi. Opsional: satu kalimat pengingat bahwa S&K menyatakan satu akun untuk satu orang.
+- **Tidak mengubah apa pun pada akun:** tidak ada pembatasan fitur, tidak ada penalti, dan pesan tidak memengaruhi status akun.
+- **Akun kontributor, penyusun, dan admin yang ditandai** tidak mendapat pesan ramah di atas. Mereka mendapat pesan tegas bahwa akun peran ini tidak boleh dibagi, dan admin menerima notifikasi (§4.10) karena peran ini tidak ditoleransi.
+- **Admin:** jumlah akun yang ditandai ditampilkan sebagai angka agregat di dasbor. Daftar per akun hanya-baca untuk admin bersifat opsional dan tanpa aksi penegakan.
+
+**C. Anti-penyalahgunaan terkait ajakan** (arah untuk (K), bukan implementasi sekarang): ajakan mendorong lebih banyak akun, jadi manfaat tidak boleh bisa dipanen dengan akun tambahan milik satu orang. Karena itu trial hanya untuk email baru yang terverifikasi dan satu trial per email yang dinormalisasi (titik dan `+` pada alias Gmail diabaikan), imbalan pengundang hanya cair setelah pembayaran nyata dan setelah masa tunggu refund, kode milik diri sendiri ditolak (§4.8), dan ada batas imbalan per pengundang. Admin bisa membatalkan atribusi yang mencurigakan (§4.8).
+
+**D. Metrik yang jujur.** Dasbor dan laporan admin memakai label **"akun aktif"**, bukan "mahasiswa aktif", karena yang dihitung adalah akun. Opsional: widget agregat "Perangkat per akun" (1, 2, 3 atau lebih), diperkirakan dari jumlah sesi login aktif per akun, hanya sebagai angka, tanpa daftar akun, agar ukuran berbagi akun diketahui sebelum memutuskan apa pun.
+
+**E. Keamanan akun dasar (tidak terkait toleransi berbagi).**
+- Autentikasi dua langkah wajib untuk admin dan penyusun (dukungan bawaan Filament, versi tepatnya dicek lebih dulu).
+- Ganti password butuh password saat ini dan mencabut semua sesi login lain (bila fitur ganti password belum ada, ditambahkan).
+- Pengecekan password yang sudah bocor saat daftar dan ganti password, dengan perilaku aman bila layanan pengecekan tidak terjangkau.
+- Login baru, ganti password, dan pencabutan sesi tercatat di audit log.
+- Pembatas laju login yang ada tetap berlaku. Peringatan "jangan pakai password UT" tetap ada di registrasi.
+
+**F. Opsi penegakan yang ditunda, dengan pemicunya.**
+- **Opsi:** batas jumlah perangkat login dan halaman "Perangkat saya", verifikasi perangkat baru lewat kode email (perangkat diingat sekitar 30 hari lewat cookie, butuh SMTP), notifikasi login dari perangkat baru, tindakan bertahap atas akun yang ditandai (peringatan, paksa login ulang dan ganti password, kunci sementara dengan jalur banding), dan paket kelompok berbayar untuk belajar bersama.
+- **Pemicu meninjau ulang:** sistem langganan atau trial mulai aktif ((H) dan (K)), penyalahgunaan atau beban server yang nyata, atau pengguna mengeluhkan data yang tercampur.
+- **Tidak akan dilakukan:** pemblokiran berdasarkan IP atau lokasi (jaringan seluler dan warnet membuatnya berisik), sidik jari perangkat, mewajibkan nomor telepon, NIM, atau KTP, dan penangguhan otomatis dari satu sinyal.
+
+**Kriteria penerimaan:**
+- Dua perangkat yang memakai akun yang sama bisa memulai simulasi bersamaan tanpa saling menimpa. Tiap sesi tersimpan terpisah.
+- Beranda menampilkan sesi yang belum selesai dari semua perangkat dengan penanda "Perangkat ini" atau "Perangkat lain". Melanjutkan dari perangkat lain memindahkan sesi ke perangkat ini, dan sesi bisa dihapus.
+- Batas jumlah sesi aktif per akun berlaku dan yang terlama dihapus.
+- Sesi lama sebelum migrasi tetap bisa dilanjutkan.
+- Ajakan umum tidak pernah tampil selama ujian berjalan, bisa ditutup, tidak muncul lagi selama jeda, dan teksnya tidak menyebut deteksi berbagi akun.
+- Akun yang sinyalnya melewati ambang menerima pesan akun berbagi di beranda dan pusat notifikasi. Pesan tidak tampil saat ujian, bisa ditutup, dan tidak muncul lagi selama jeda.
+- Sinyal dihitung dari `device_id`. `account_signals` tidak menyimpan IP, user agent, atau identitas perangkat. Tanda dihapus otomatis bila sinyal turun.
+- Pesan akun berbagi ramah, tidak menuduh, memuat tombol bagikan tautan undangan, dan tidak mengubah atau membatasi apa pun pada akun.
+- Akun kontributor, penyusun, atau admin yang ditandai memicu notifikasi ke admin dan mendapat pesan tegas, bukan pesan ramah.
+- Uji otomatis mencakup tiap sinyal dan ambangnya, penghapusan tanda, pesan tidak tampil saat ujian, dan pesan khusus peran.
+- Tombol bagikan membawa tautan `/r/KODE` milik pengguna. Teks manfaat diambil dari konfigurasi, dan tanpa konfigurasi tampil teks netral tanpa janji.
+- Tidak ada IP, geolokasi, atau sidik jari yang disimpan untuk keperluan bagian ini.
+- Dasbor dan laporan memakai label "akun aktif".
+- Autentikasi dua langkah wajib untuk admin dan penyusun. Ganti password mencabut sesi lain. Kejadian keamanan tercatat di audit log.
+- Tidak ada penegakan terhadap akun mahasiswa. Akun kontributor, penyusun, dan admin tidak mendapat toleransi.
+- Uji otomatis mencakup sesi per perangkat, batas sesi, pemindahan sesi, migrasi baris lama, otorisasi per peran, dan kondisi ajakan (tidak tampil saat ujian).
+
+**Pertanyaan terbuka (perlu diputuskan pemilik produk):**
+- Batas jumlah sesi aktif per akun, dan jeda tampil ajakan setelah ditutup.
+- Teks manfaat pada ajakan, yang bergantung pada keputusan (K).
+- Apakah akun yang dipakai di banyak perangkat mendapat ajakan lebih sering.
+- Apakah S&K ditambah kalimat bahwa pemilik akun bertanggung jawab atas pemakaian akunnya.
+- Apakah widget "Perangkat per akun" ditampilkan di admin.
+- Ambang tiap sinyal berbagi akun (jumlah perangkat, tumpang tindih, ambil-alih) dan lama tanda sebelum dihapus otomatis.
+- Jeda tampil pesan akun berbagi, dan apakah pesan menyertakan pengingat S&K.
+- Apakah admin boleh melihat daftar per akun yang ditandai, atau hanya angka agregat.
+
+**Di luar scope bagian ini:** penegakan berbagi akun (bagian F), manfaat afiliasi itu sendiri (K), kartu berbagi skor di media sosial, dan pemisahan riwayat dari akun yang sudah dipakai bersama.
+
+### 4.10 Sistem Notifikasi — spesifikasi (belum dibangun sebagai sistem umum)
+
+**Status:** belum dibangun sebagai sistem umum; spesifikasi untuk agent Mobimku. Fondasi teknisnya sudah ada sebagian: tabel `notifications` (notifikasi database Laravel), kelas `NewContributorApplication` (notifikasi ke admin lewat Filament), kelas `UserNotice` (pemberitahuan umum ke pengguna), dan rute tandai-dibaca `/pemberitahuan/{id}/baca`. Yang belum ada: tampilan pusat notifikasi di luar halaman kontribusi, preferensi pengguna, pengumuman dari admin, email, dan satu pintu bagi semua fitur. Kebutuhan dari fitur lain sudah menumpuk, sehingga tanpa sistem umum tiap fitur akan membuat mekanismenya sendiri.
+
+**Kebutuhan (sumber → penerima):**
+- **Kontributor:** permohonan disetujui, ditolak, atau masuk daftar tunggu; undangan dari daftar tunggu; Perjanjian versi baru perlu disetujui (§4.5); soal terbit, ditarik, atau perlu revisi; poin masuk atau dibatalkan (§4.6); versi ekstensi ditarik.
+- **Mahasiswa:** bank soal untuk MK yang diminta sudah tersedia (§4.5, penutup siklus); pengumuman platform; perubahan S&K.
+- **Afiliasi:** teman mendaftar lewat kode (§4.8), dan kelak trial atau imbalan (K).
+- **Akun berbagi:** pesan akun berbagi (§4.9 B2) dan ajakan "Belajar bareng?".
+- **Admin:** permohonan kontributor baru, soal perlu ditinjau, permintaan tambahan cakupan, akun kontributor atau admin yang ditandai berbagi, tanda kecurigaan afiliasi.
+- **Keamanan (setelah SMTP):** login dari perangkat baru, ganti password.
+
+**Prinsip:**
+- **Satu sistem, banyak sumber.** Semua fitur memanggil satu layanan (`Notifier`). Tidak ada mekanisme notifikasi baru di luar sistem ini.
+- **Kategori wajib dan opsional.** Kategori **wajib** (keamanan, perubahan syarat, keputusan atas permohonan pengguna sendiri, peran tidak boleh dibagi) tidak bisa dimatikan. Kategori **opsional** (pengumuman, ajakan afiliasi, bank soal tersedia, pesan akun berbagi untuk mahasiswa) bisa dimatikan per kategori. Pesan bernuansa promosi lewat email memerlukan persetujuan (opt-in, bawaan mati).
+- **Saluran:** (1) dalam aplikasi: lonceng, halaman `/pemberitahuan`, dan banner; (2) email, menunggu SMTP produksi. WhatsApp, SMS, dan notifikasi push browser tidak dibangun.
+- **Tidak mengganggu ujian.** Tidak ada banner atau modal selama ujian berjalan. Pesan antre sampai ujian selesai.
+- **Privasi.** Isi notifikasi tidak memuat data sensitif, teks soal, atau teks modul. Email tidak memakai pelacak (tanpa pixel pelacak).
+- **Anti-spam.** Pembatas laju per pengguna per kategori, penghapusan duplikat, jeda tampil, dan masa kedaluwarsa (`expires_at`).
+- **Teks manfaat dari konfigurasi.** Tidak ada janji manfaat yang ditanam di kode (§4.8, (K)).
+
+**Komponen:**
+1. **Layanan `Notifier`** sebagai satu pintu: menerima penerima (pengguna, peran, atau segmen), tipe, muatan, dan saluran opsional.
+2. **Katalog tipe notifikasi** (konfigurasi): kode, kategori (wajib atau opsional), saluran bawaan, templat teks Indonesia, prioritas (info atau penting), masa tampil, bisa ditutup atau tidak, dan boleh ditunda saat ujian atau tidak.
+3. **Pusat notifikasi pengguna:** ikon lonceng di header dengan jumlah belum dibaca, halaman `/pemberitahuan` (daftar, tandai dibaca, tandai semua dibaca, hapus), dan banner untuk prioritas penting (satu per waktu, bila ditutup tersembunyi selama jeda). Termasuk di dalam simulator lewat `GET /api/pemberitahuan` (jumlah belum dibaca dan daftar ringkas).
+4. **Preferensi:** halaman `/pengaturan/notifikasi` untuk menghidupkan atau mematikan kategori opsional dan email per kategori.
+5. **Pengumuman admin (broadcast):** *Manajemen → Pengumuman* berisi judul, isi singkat, tautan, segmen (semua, per peran, per program studi, per MK yang diambil, kontributor), jadwal tayang dan kedaluwarsa, prioritas, pratinjau jumlah penerima, dan statistik dibaca atau ditutup. Hanya admin yang bisa membuat, dan tercatat di audit log. Pengumuman disajikan lewat kueri sesuai segmen tanpa menggandakan satu baris per pengguna.
+6. **Notifikasi admin:** melanjutkan notifikasi database Filament dan badge menu yang sudah ada, digabung ke katalog tipe yang sama.
+7. **Email (setelah SMTP):** antre, memakai templat yang sama dengan dalam aplikasi, ada tautan berhenti berlangganan untuk kategori opsional, dan log pengiriman (status, tanpa isi sensitif). Kategori wajib tetap terkirim.
+
+**Data (tambahan skema `apps/web`):**
+- `notifications` bawaan Laravel tetap dipakai untuk notifikasi personal, dengan tambahan `type_code` dan `expires_at` bila belum ada.
+- `notification_preferences` — `user_id`, `category`, `in_app`, `email`.
+- `announcements` — `title`, `body`, `url`, `segment` (JSON), `priority`, `starts_at`, `ends_at`, `created_by`, timestamp.
+- `announcement_reads` — `user_id`, `announcement_id`, `read_at`, `dismissed_at`.
+- `notification_deliveries` — `notification_id`, `channel`, `status`, `sent_at`, `error` (hanya untuk email).
+
+**Kriteria penerimaan:**
+- Semua fitur yang butuh notifikasi (kontributor, poin, afiliasi, bank soal tersedia, akun berbagi) memakai `Notifier`, dan tidak ada mekanisme notifikasi terpisah yang baru.
+- Lonceng menampilkan jumlah belum dibaca. Halaman `/pemberitahuan` bisa menandai dibaca, menandai semua dibaca, dan menghapus.
+- Banner dan modal tidak tampil selama ujian berjalan, dan pesan antre sampai selesai.
+- Kategori wajib tidak bisa dimatikan. Kategori opsional bisa dimatikan dan preferensinya dihormati.
+- Admin bisa membuat pengumuman dengan segmen dan jadwal, melihat pratinjau jumlah penerima, dan melihat statistik dibaca. Segmen diterapkan dengan benar dan tercatat di audit log. Hanya admin yang bisa membuat.
+- Pembatas laju, penghapusan duplikat, dan kedaluwarsa bekerja.
+- Email (setelah SMTP): templat, antrean, tautan berhenti berlangganan untuk kategori opsional, dan log pengiriman. Kategori wajib tetap terkirim, dan tidak ada pelacak.
+- Isi notifikasi tidak memuat data sensitif, teks soal, atau teks modul.
+- Notifikasi admin mencakup permohonan kontributor baru dan akun peran khusus yang ditandai berbagi.
+- Uji otomatis mencakup otorisasi, segmen, preferensi, kedaluwarsa, dan antrean saat ujian.
+
+**Pertanyaan terbuka (perlu diputuskan pemilik produk):**
+- Kategori mana saja yang wajib.
+- Apakah email opt-in bawaannya mati untuk semua kategori opsional.
+- Berapa lama notifikasi disimpan sebelum dihapus otomatis.
+- Siapa selain admin yang boleh membuat pengumuman, bila ada.
+- Apakah banner di dalam aplikasi untuk kategori opsional bawaannya hidup.
+
+**Di luar scope bagian ini:** WhatsApp, SMS, notifikasi push browser, notifikasi di ekstensi, percakapan atau obrolan, dan uji A/B pesan.
+
 ## 5. Batasan Keras (Non-Negotiable)
 
 Ini bukan preferensi desain — ini syarat yang tidak boleh dilanggar oleh fitur apa pun ke depannya, termasuk oleh AI assistant yang melanjutkan pengembangan:
@@ -541,6 +683,8 @@ Status per 2026-12-07:
 - **(I) Ekstensi untuk kontributor** — *belum dikerjakan* (spesifikasi di §4.7). **Tahap 1** (tab Kontribusi dan Bantuan, kartu langkah berikut, cek pembaruan lewat `versi.json`, aksesibilitas, panduan mulai cepat, kesiapan store) tidak butuh izin baru dan bisa langsung dikerjakan. **Tahap 2** (ringkasan akun hanya-baca) menunggu prototipe cookie sesi dan dibatalkan bila butuh token tersimpan. Listing Chrome Web Store (Private) ditunda sampai berkas kesiapan siap dan akun pengembang tersedia.
 - **(J) Afiliasi & atribusi undangan — fondasi** — *belum dikerjakan* (spesifikasi di §4.8): kode personal dan kampanye, tautan undangan, pelekatan pengundang ↔ akun yang diundang, halaman Undang teman, laporan dan pengelolaan di admin. Tidak bergantung pada pembayaran dan bisa langsung dikerjakan.
 - **(K) Manfaat afiliasi** — *ditunda*: trial untuk penerima kode dan imbalan untuk pengundang saat pengguna yang diundang membeli langganan atau kredit. Bergantung pada batas fitur gratis dan berbayar, model langganan atau top-up, dan sistem pembayaran (H). Imbalan tetap hanya internal (kredit akun atau masa langganan). Aturan dan angkanya masih bisa berubah dan diputuskan terpisah.
+- **(L) Berbagi akun & keamanan akun, tahap awal** — *belum dikerjakan* (spesifikasi di §4.9). Berbagi akun mahasiswa ditoleransi, tidak ditegakkan, dan akun yang ditandai hanya menerima pesan ramah. **Bisa langsung:** sesi aktif per perangkat (memperbaiki penimpaan ujian yang berjalan), label "akun aktif", dan keamanan akun dasar (2FA admin dan penyusun, ganti password mencabut sesi lain). **Setelah (J) dan (M):** ajakan "Belajar bareng?" dan pesan untuk akun yang ditandai berbagi (B2) yang mengarah ke afiliasi, dengan teks manfaat dari konfigurasi sampai (K) diputuskan. **Ditunda:** opsi penegakan (batas perangkat, verifikasi perangkat baru lewat email, laporan akun dipakai bersama), dengan pemicu di §4.9.
+- **(M) Sistem notifikasi** — *belum dikerjakan sebagai sistem umum* (spesifikasi di §4.10; fondasi sebagian ada: tabel `notifications`, `UserNotice`, notifikasi admin Filament). **Bagian dalam aplikasi bisa langsung dikerjakan** (layanan `Notifier`, lonceng, halaman `/pemberitahuan`, preferensi, pengumuman admin, notifikasi di simulator) dan menjadi prasyarat pesan akun berbagi (§4.9 B2), ajakan afiliasi, dan "bank soal tersedia" (§4.5). **Email menunggu SMTP produksi.**
 
 ## 7. Kriteria Sukses
 
@@ -553,3 +697,5 @@ Status per 2026-12-07:
 - Begitu §4.6 ada: setiap soal kontributor yang terbit tercatat sebagai poin di buku besar yang tidak bisa diubah, poin ditarik bila soal ditarik, dan tidak ada poin yang berasal dari aktivitas pengambilan modul.
 - Begitu §4.7 ada: kontributor tahu langkah berikutnya dari dalam popup, bisa menjangkau panduan dan dasbor dalam satu klik, diberi tahu bila versinya ditarik, dan ekstensi tetap tidak mengirim teks modul atau aktivitas baca ke server serta tidak menyimpan token atau kredensial.
 - Begitu §4.8 ada: setiap akun bisa mengundang lewat kode atau tautan, setiap akun yang diundang tercatat tepat satu pengundang dan satu kode, admin bisa melihat dan membatalkan atribusi, dan pengundang tidak pernah melihat identitas akun yang diundang.
+- Begitu §4.9 ada: dua orang yang memakai satu akun tidak lagi saling menimpa ujian yang berjalan, pemakai bersama diajak membuat akun sendiri lewat afiliasi, metrik menyebut "akun aktif", dan akun admin, penyusun, serta kontributor terlindungi 2FA tanpa ada penegakan atau pelacakan perangkat terhadap akun mahasiswa. Akun yang ditandai berbagi menerima pesan yang ramah dan tidak menuduh.
+- Begitu §4.10 ada: semua fitur mengirim pemberitahuan lewat satu sistem, pengguna punya pusat notifikasi dan bisa mengatur kategori opsional, admin bisa membuat pengumuman bersegmen, dan tidak ada pesan yang mengganggu ujian yang sedang berjalan.
