@@ -1,16 +1,33 @@
 @extends('layout')
 @section('title', 'Kontribusi')
-@section('width', '640px')
+@section('width', '680px')
 @section('content')
 <h1>Kontribusi soal</h1>
+
+@foreach ($notices as $n)
+  <div class="ok notice-row"><div><b>{{ $n->data['title'] ?? '' }}</b><br><span>{{ $n->data['body'] ?? '' }}</span></div>
+    <form method="post" action="/pemberitahuan/{{ $n->id }}/baca">@csrf<button class="x" aria-label="Tutup pemberitahuan">×</button></form></div>
+@endforeach
+
 @if ($isContributor)
   <p class="lead">Anda kontributor. Soal yang Anda susun masuk sebagai draf, lalu ditinjau admin sebelum terbit di simulator.</p>
+  @if (! $agreementAccepted)
+    <div class="card">
+      <h2 class="h2">Perjanjian Kontributor diperbarui</h2>
+      <p class="note">Setujui versi {{ $agreementVersion }} sebelum mengajukan soal baru atau mengunduh ekstensi.</p>
+      <div class="legal" tabindex="0">{{ $agreement }}</div>
+      <form method="post" action="/kontribusi/perjanjian">@csrf<input type="hidden" name="back" value="kontribusi">
+        <label class="chk"><input type="checkbox" name="agree" value="1" required> <span>Saya sudah membaca dan menyetujui Perjanjian Kontributor versi {{ $agreementVersion }}.</span></label>
+        <button class="btn">Setujui</button></form>
+    </div>
+  @endif
+  @yield('points')
   <div class="card">
     <h2 class="h2">Mata kuliah Anda</h2>
     @if ($approvedCourses === null)
       <p class="note">Admin: semua mata kuliah.</p>
     @elseif ($approvedCourses->isEmpty())
-      <p class="note">Belum ada mata kuliah yang disetujui. Hubungi admin.</p>
+      <p class="note">Belum ada mata kuliah dalam cakupan Anda. Ajukan tambahan cakupan dari daftar "Dibutuhkan" di bawah.</p>
     @else
       <ul class="plain">@foreach ($approvedCourses as $c)<li><b>{{ $c->code }}</b> · {{ $c->name }}</li>@endforeach</ul>
     @endif
@@ -20,36 +37,105 @@
     </div>
   </div>
 @else
-  <p class="lead">Punya akses ke modul UT dan ingin membantu menyusun soal untuk mata kuliah Anda? Daftar jadi kontributor. Setelah disetujui admin, Anda mendapat ekstensi pembaca modul beserta panduannya.</p>
-  @if ($application?->status === 'submitted')
-    <div class="notice"><b>Permohonan sedang ditinjau.</b> Diajukan {{ $application->created_at->translatedFormat('j F Y') }} untuk {{ $application->courses()->pluck('code')->join(', ') }}.</div>
-  @else
-    @if ($application?->status === 'rejected')
-      <div class="err"><b>Permohonan sebelumnya ditolak.</b> {{ $application->review_note }} Anda boleh mengajukan lagi.</div>
-    @endif
+  <p class="lead">Punya akses ke modul UT dan ingin membantu menyusun soal latihan untuk mata kuliah Anda? Daftar jadi kontributor. Setelah disetujui admin, Anda mendapat ekstensi pembaca modul beserta panduannya.</p>
+
+  @php($st = $application?->status)
+  @if ($st === 'pending')
+    <div class="notice"><b>Permohonan menunggu keputusan admin.</b> Diajukan {{ $application->created_at->translatedFormat('j F Y') }}. Anda akan diberi tahu di halaman ini.</div>
+  @elseif ($st === 'waitlisted')
+    <div class="notice"><b>Permohonan Anda masuk daftar tunggu.</b> Permohonan Anda layak, tetapi belum dibutuhkan saat ini. Kami menyimpannya untuk dipertimbangkan nanti.@if ($application->review_note)<br><span class="note">Catatan admin: {{ $application->review_note }}</span>@endif</div>
+  @elseif ($st === 'rejected')
+    <div class="err"><b>Permohonan sebelumnya ditolak.</b> {{ $application->review_note }} Anda boleh mengajukan lagi; isian di bawah sudah terisi dari permohonan sebelumnya.</div>
+  @elseif ($st === 'revoked')
+    <div class="err"><b>Status kontributor Anda sudah dicabut.</b> Hubungi admin bila ada pertanyaan.</div>
+  @endif
+
+  @if ($st !== 'pending' && $st !== 'waitlisted' && $st !== 'revoked')
     @if (! $open)
-      <div class="notice">Pendaftaran kontributor <b>belum dibuka</b>: syarat kontribusi masih disiapkan. Silakan kembali lagi nanti.</div>
+      <div class="notice">Pendaftaran kontributor <b>belum dibuka</b>: Perjanjian Kontributor masih disiapkan. Silakan kembali lagi nanti.</div>
+    @elseif ($needsVerify)
+      <div class="notice"><b>Verifikasi email Anda dulu.</b> Formulir kontributor terbuka setelah email {{ $user->email }} terverifikasi.
+        <form method="post" action="/email/verifikasi" style="margin-top:10px">@csrf<button class="btn sm">Kirim tautan verifikasi</button></form></div>
     @else
-      <form class="card" method="post" action="/kontribusi">@csrf
-        <h2 class="h2">Mata kuliah yang bisa Anda kontribusikan</h2>
+      <form class="card" method="post" action="/kontribusi" id="apply">@csrf
+        <h2 class="h2">Daftar jadi kontributor</h2>
+        <label>Nama lengkap<input type="text" name="full_name" value="{{ old('full_name', $prefill['full_name']) }}" required maxlength="100" autocomplete="name"></label>
+        @php($prog = old('program', $prefill['program_id'] ?: ($prefill['program_other'] ? 'lainnya' : '')))
+        <label>Program studi di UT
+          <select name="program" required data-prog>
+            <option value="">Pilih program studi</option>
+            @foreach ($programs as $faculty => $list)
+              <optgroup label="{{ $faculty }}">@foreach ($list as $p)<option value="{{ $p->id }}" @selected((string) $prog === (string) $p->id)>{{ $p->name }}</option>@endforeach</optgroup>
+            @endforeach
+            <option value="lainnya" @selected($prog === 'lainnya')>Lainnya (belum ada di daftar)</option>
+          </select></label>
+        <label data-other @if ($prog !== 'lainnya') hidden @endif>Nama program studi<input type="text" name="program_other" value="{{ old('program_other', $prefill['program_other']) }}" maxlength="120"></label>
+        <label>Semester
+          <select name="semester" required><option value="">Pilih semester</option>
+            @for ($i = 1; $i <= 14; $i++)<option value="{{ $i }}" @selected((int) old('semester', $prefill['semester']) === $i)>Semester {{ $i }}</option>@endfor
+          </select></label>
+        <label>Ketik ulang email akun Anda<input type="email" name="contact_email" value="{{ old('contact_email') }}" required autocomplete="off" placeholder="{{ $user->email }}">
+          <span class="note">Harus sama dengan email akun. Dipakai admin untuk menghubungi Anda soal permohonan.</span></label>
+        <label><span>Nomor WhatsApp <span class="note" style="font-weight:400">(opsional)</span></span><input type="tel" name="whatsapp" value="{{ old('whatsapp', $prefill['whatsapp']) }}" inputmode="tel" placeholder="0812 3456 7890" autocomplete="tel">
+          <span class="note">Hanya untuk dihubungi admin; tidak ditampilkan ke pengguna lain.</span></label>
+
+        <div class="lbl">Mata kuliah yang ingin Anda kontribusikan <span class="note" style="font-weight:400">(opsional)</span></div>
         <input class="search" type="search" placeholder="Cari kode atau nama mata kuliah" data-filter aria-label="Cari mata kuliah">
+        @php($picked = array_map('intval', old('course_ids', $prefill['course_ids'])))
         <div class="pick">
           @foreach ($courses as $c)
-            <label class="chk" data-row="{{ strtolower($c->code.' '.$c->name) }}"><input type="checkbox" name="course_ids[]" value="{{ $c->id }}" @checked(in_array($c->id, old('course_ids', [])))> <span><b>{{ $c->code }}</b> · {{ $c->name }}</span></label>
+            <label class="chk" data-row="{{ strtolower($c->code.' '.$c->name) }}"><input type="checkbox" name="course_ids[]" value="{{ $c->id }}" @checked(in_array($c->id, $picked, true))> <span><b>{{ $c->code }}</b> · {{ $c->name }}</span></label>
           @endforeach
         </div>
-        <h2 class="h2">Pernyataan</h2>
-        @foreach ($statements as $k => $text)
-          <label class="chk"><input type="checkbox" name="s_{{ $k }}" value="1" @checked(old("s_$k")) required> <span>{{ $text }}</span></label>
-        @endforeach
-        <details class="doc"><summary>Baca syarat kontribusi (versi {{ $termsVersion }})</summary>{{ $terms }}</details>
-        <p class="note">Kami tidak meminta NIM, akun, atau password UT, dan tidak memeriksa akses Anda ke perpustakaan UT. Kualitas soal diperiksa admin lewat rujukan halaman modul.</p>
+
+        <label class="chk"><input type="checkbox" name="allow_recontact" value="1" @checked(old('allow_recontact'))> <span>Boleh hubungi saya lagi bila platform butuh kontributor untuk program studi atau MK saya. <span class="note">Bisa dicabut kapan saja. Tanpa izin ini, kontak Anda dihapus {{ config('kontributor.contact_retention_days') }} hari setelah permohonan diputuskan.</span></span></label>
+
+        <div class="lbl">Perjanjian Kontributor <span class="note" style="font-weight:400">(versi {{ $agreementVersion }})</span></div>
+        <div class="legal" tabindex="0" aria-label="Teks Perjanjian Kontributor">{{ $agreement }}</div>
+        <label class="chk"><input type="checkbox" name="accept_tos" value="1" required @checked(old('accept_tos'))> <span>Saya menyetujui <a href="/syarat" target="_blank">Syarat &amp; Ketentuan</a> (versi {{ $tosVersion }}).</span></label>
+        <label class="chk"><input type="checkbox" name="accept_agreement" value="1" required @checked(old('accept_agreement'))> <span>Saya sudah membaca dan menyetujui <b>Perjanjian Kontributor</b>, termasuk bahwa soal yang saya ajukan adalah soal latihan susunan saya sendiri, <b>bukan bocoran soal ujian</b>.</span></label>
+        <p class="note">Kami tidak meminta NIM, akun, atau password UT, dan tidak memeriksa akses Anda ke perpustakaan UT.</p>
         <button class="btn">Ajukan permohonan</button>
       </form>
       <script>
       document.querySelector('[data-filter]')?.addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('.pick [data-row]').forEach(r=>r.hidden=q&&!r.dataset.row.includes(q))});
+      const sel=document.querySelector('[data-prog]'),oth=document.querySelector('[data-other]');sel?.addEventListener('change',()=>{oth.hidden=sel.value!=='lainnya';oth.querySelector('input').required=sel.value==='lainnya'});
       </script>
     @endif
   @endif
+@endif
+
+@if ($hasConsent)
+  <form method="post" action="/kontribusi/izin" class="note consent">@csrf Anda mengizinkan admin menghubungi Anda lagi. <button class="linkbtn">Cabut izin &amp; hapus kontak saya</button></form>
+@endif
+
+<h2 class="sect">Dibutuhkan kontributor</h2>
+<p class="note" style="margin-top:-6px">Mata kuliah dan program studi yang belum punya bank soal lengkap. Angka menunjukkan jumlah mahasiswa yang menunggu (ditampilkan bila ≥ {{ $board['threshold'] }}).</p>
+@if ($board['courses']->isEmpty() && $board['programs']->isEmpty())
+  <p class="note">Saat ini belum ada kebutuhan baru.</p>
+@else
+  <div class="card opps">
+    @foreach ($board['courses']->take(30) as $o)
+      @php($n = \App\Support\Opportunities::publicCount($o->requests))
+      <div class="row">
+        <div class="t"><b>{{ $o->course->code }}</b> · {{ $o->course->name }}<br>
+          <span class="note">{{ $o->ready }}/{{ $o->target }} soal siap @if ($n)· <b>{{ $n }} mahasiswa menunggu</b>@endif</span></div>
+        @if ($isContributor && $approvedCourses !== null)
+          @if ($approvedCourses->contains('id', $o->course->id))<span class="note">✓ Cakupan Anda</span>
+          @elseif (in_array($o->course->id, $scopePending, true))<span class="note">Menunggu admin</span>
+          @else<form method="post" action="/kontribusi/cakupan">@csrf<button class="btn sm ghost" name="course_id" value="{{ $o->course->id }}">Saya bisa bantu</button></form>@endif
+        @elseif (! $isContributor)
+          <a class="btn sm ghost" href="/kontribusi?mk={{ $o->course->id }}#apply">Saya bisa bantu</a>
+        @endif
+      </div>
+    @endforeach
+    @foreach ($board['programs'] as $o)
+      @php($n = \App\Support\Opportunities::publicCount($o->requests))
+      <div class="row">
+        <div class="t"><b>{{ $o->program->name }}</b><br><span class="note">Program studi belum punya bank soal @if ($n)· <b>{{ $n }} mahasiswa menunggu</b>@endif</span></div>
+        @if (! $isContributor)<a class="btn sm ghost" href="/kontribusi?prodi={{ $o->program->id }}#apply">Saya bisa bantu</a>@endif
+      </div>
+    @endforeach
+  </div>
 @endif
 @endsection

@@ -27,7 +27,7 @@ rsync -a --delete --exclude-from=- "$WEB/" "$STAGE/app/" <<'X'
 X
 mkdir -p "$STAGE/app/resources/simulator"
 cp "$REPO/apps/uo-simulator/index.html" "$STAGE/app/resources/simulator/index.html"
-mkdir -p "$STAGE/app/resources/kontributor"; cp "$REPO"/docs/syarat-kontributor.md "$REPO"/docs/panduan-kontributor.md "$STAGE/app/resources/kontributor/"
+mkdir -p "$STAGE/app/resources/kontributor"; cp "$REPO"/docs/syarat-ketentuan.md "$REPO"/docs/perjanjian-kontributor.md "$REPO"/docs/panduan-kontributor.md "$STAGE/app/resources/kontributor/"
 echo "$REV" > "$STAGE/app/REVISION"
 
 docker run --rm -v "$STAGE/app:/app" -w /app -e COMPOSER_HOME=/tmp/c composer:2 \

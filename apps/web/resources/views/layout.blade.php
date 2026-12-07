@@ -17,7 +17,7 @@ main{max-width:@yield('width', '440px');margin:40px auto;padding:0 16px}
 h1{font-size:28px;line-height:1.15;margin:0 0 6px}.lead{color:var(--mute);margin:0 0 20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
 label{display:flex;flex-direction:column;gap:6px;font-weight:500;margin-bottom:14px}
-input[type=email],input[type=password],input[type=text]{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:inherit;font:inherit}
+input[type=email],input[type=password],input[type=text],input[type=tel]{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:inherit;font:inherit}
 .chk{flex-direction:row;align-items:center;gap:10px;font-weight:400}
 .btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--blueBg);background:var(--blueBg);color:#fff;font:inherit;font-weight:500;cursor:pointer;width:100%}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
@@ -41,6 +41,11 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8
 .doc code,.hash{font-size:13px;background:var(--bg);padding:1px 5px;border-radius:5px;word-break:break-all}.doc pre{background:var(--bg);padding:12px;border-radius:10px;overflow:auto}.doc pre code{padding:0}
 .doc li{margin:4px 0}.guide{margin-top:28px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--greenBg);color:var(--green);vertical-align:middle}.tag.bad{background:var(--redBg);color:var(--red)}
+.legal{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 14px;margin:8px 0 14px;font-size:14.5px;line-height:1.55;background:var(--bg)}.legal h1{font-size:18px}.legal h2{font-size:16px;margin:14px 0 6px}
+.lbl{font-weight:500;margin:4px 0 6px}.sect{font-size:20px;margin:30px 0 8px}main .card+.card,main .notice+.card,main .card+form.card{margin-top:16px}
+.opps .row{gap:12px}.opps .row:first-child{padding-top:0}
+.notice-row{display:flex;gap:10px;align-items:flex-start}.notice-row>div{flex:1}.notice-row .x{background:none;border:0;font-size:22px;line-height:1;color:inherit;cursor:pointer;padding:0 4px}
+.linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;font:inherit;cursor:pointer}.consent{margin-top:16px}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 @media(max-width:520px){.top .nv{display:none}}
 /* mode gelap: @media alih-alih light-dark() agar jalan di browser lama */

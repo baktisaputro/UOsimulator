@@ -15,6 +15,15 @@ class ListQuestions extends ListRecords
 {
     protected static string $resource = QuestionResource::class;
 
+    public function getSubheading(): ?string
+    {
+        $u = auth()->user();
+
+        return ! $u->isAdmin() && ! \App\Support\Contributor::hasAcceptedAgreement($u)
+            ? 'Perjanjian Kontributor diperbarui. Setujui versi terbaru di halaman Kontribusi (/kontribusi) sebelum mengajukan soal baru.'
+            : null;
+    }
+
     protected function getHeaderActions(): array
     {
         return [
@@ -37,6 +46,11 @@ class ListQuestions extends ListRecords
                     }
                     $user = auth()->user();
                     $course = \App\Models\Course::where('code', $bank['code'])->first();
+                    if (! $user->isAdmin() && ! \App\Support\Contributor::hasAcceptedAgreement($user)) {
+                        Notification::make()->title('Setujui Perjanjian Kontributor dulu')->body('Perjanjian diperbarui. Setujui versi terbaru di halaman Kontribusi.')->danger()->send();
+
+                        return;
+                    }
                     if (! $user->isAdmin() && ! $user->canContributeTo($course?->id)) {
                         Notification::make()->title('Mata kuliah tidak diizinkan')->body("Anda belum disetujui untuk menyusun soal {$bank['code']}.")->danger()->send();
 

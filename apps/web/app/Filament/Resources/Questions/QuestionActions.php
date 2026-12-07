@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Questions;
 
 use App\Models\Question;
 use App\Models\QuestionAudit;
+use App\Support\Contributor;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
@@ -20,6 +21,8 @@ class QuestionActions
     {
         return Action::make('submit')->label('Ajukan tinjauan')->icon('heroicon-o-paper-airplane')->color('info')
             ->visible(fn (Question $record) => $record->status === Question::DRAFT)
+            ->disabled(fn () => ! auth()->user()->isAdmin() && ! Contributor::hasAcceptedAgreement(auth()->user()))
+            ->tooltip(fn () => auth()->user()->isAdmin() || Contributor::hasAcceptedAgreement(auth()->user()) ? null : 'Setujui Perjanjian Kontributor versi terbaru di halaman Kontribusi.')
             ->requiresConfirmation()
             ->action(function (Question $record) {
                 $record->update(['status' => Question::REVIEW]);

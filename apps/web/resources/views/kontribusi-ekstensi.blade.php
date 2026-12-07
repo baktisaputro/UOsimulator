@@ -10,11 +10,11 @@
   @if (! $latest)
     <p>Belum ada rilis ekstensi. Admin akan mengunggahnya segera.</p>
   @elseif (! $accepted)
-    <h2 class="h2">Setujui syarat kontribusi dulu</h2>
-    <p class="note">Syarat versi {{ $termsVersion }}. Anda perlu menyetujuinya sekali, dan lagi setiap kali syarat diperbarui.</p>
-    <details class="doc" open><summary>Syarat kontribusi</summary>{{ $terms }}</details>
-    <form method="post" action="/kontribusi/syarat">@csrf
-      <label class="chk"><input type="checkbox" name="agree" value="1" required> <span>Saya sudah membaca dan menyetujui syarat kontribusi versi {{ $termsVersion }}.</span></label>
+    <h2 class="h2">Setujui Perjanjian Kontributor dulu</h2>
+    <p class="note">Versi {{ $agreementVersion }}. Anda perlu menyetujuinya lagi setiap kali perjanjian diperbarui.</p>
+    <div class="legal" tabindex="0">{{ $agreement }}</div>
+    <form method="post" action="/kontribusi/perjanjian">@csrf
+      <label class="chk"><input type="checkbox" name="agree" value="1" required> <span>Saya sudah membaca dan menyetujui Perjanjian Kontributor versi {{ $agreementVersion }}.</span></label>
       <button class="btn">Setujui</button>
     </form>
   @else

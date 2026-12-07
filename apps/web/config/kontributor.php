@@ -1,13 +1,31 @@
 <?php
 
-/** PRD §4.5: syarat & panduan kontributor dibaca dari berkas markdown di repo (docs/). */
+/** PRD §4.5: kontributor, S&K, Perjanjian Kontributor, notifikasi, retensi kontak, papan peluang. */
 return [
-    // Ubah setiap kali isi syarat berubah: kontributor wajib menyetujui ulang sebelum mengunduh ekstensi.
-    'terms_version' => '2026-12-07',
+    // Naikkan versi setiap kali isi teks berubah. Perjanjian versi baru wajib disetujui ulang sebelum
+    // kontributor mengajukan soal atau mengunduh ekstensi.
+    'tos_version' => '2026-12-07',
+    'agreement_version' => '2026-12-07',
+
     // Sumbernya docs/ di root repo; deploy/build.sh menyalinnya ke resources/kontributor/ (lihat App\Support\Contributor::doc).
-    'terms_file' => 'syarat-kontributor.md',
+    'tos_file' => 'syarat-ketentuan.md',
+    'agreement_file' => 'perjanjian-kontributor.md',
     'guide_file' => 'panduan-kontributor.md',
-    // Selama berkas syarat masih memuat penanda ini, pendaftaran kontributor belum dibuka.
+
+    // Selama Perjanjian masih memuat penanda ini, formulir kontributor belum dibuka.
     'unfilled_marker' => '[[PERLU DIISI',
+
+    // Verifikasi email & email notifikasi butuh SMTP produksi. Mati sampai MAIL_* diisi dan sakelar dinyalakan.
+    'verify_email' => (bool) env('UO_VERIFY_EMAIL', false),
+    'send_mail' => (bool) env('UO_SEND_MAIL', false),
+    'admin_mail' => (bool) env('UO_ADMIN_MAIL', false), // email ke admin saat permohonan masuk (bawaan mati)
+
+    // Retensi kontak pemohon (hari) dan masa berlaku izin dihubungi lagi (bulan).
+    'contact_retention_days' => 90,
+    'recontact_valid_months' => 12,
+
+    // Papan peluang: angka permintaan baru ditampilkan bila >= ambang ini.
+    'opportunity_threshold' => (int) env('UO_OPPORTUNITY_THRESHOLD', 3),
+
     'extension_dir' => 'extensions',
 ];

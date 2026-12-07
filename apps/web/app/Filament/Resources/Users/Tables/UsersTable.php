@@ -35,7 +35,7 @@ class UsersTable
                     ->visible(fn (User $record) => $record->role === 'penyusun')->requiresConfirmation()
                     ->modalDescription('Akses ke panel, ekstensi, dan unduhan langsung tertutup. Soal yang sudah terbit dan atribusinya tetap.')
                     ->action(function (User $record) {
-                        Contributor::revoke($record);
+                        Contributor::revoke($record, auth()->user());
                         Notification::make()->title("Peran kontributor {$record->name} dicabut")->success()->send();
                     }),
                 DeleteAction::make(),

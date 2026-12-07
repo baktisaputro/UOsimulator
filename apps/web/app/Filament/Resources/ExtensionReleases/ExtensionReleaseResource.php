@@ -31,7 +31,7 @@ class ExtensionReleaseResource extends Resource
 
     protected static ?string $slug = 'rilis-ekstensi';
 
-    protected static ?int $navigationSort = 8;
+    protected static ?int $navigationSort = 9;
 
     public static function canViewAny(): bool { return auth()->user()?->isAdmin() ?? false; }
     public static function canDelete(Model $record): bool { return false; }

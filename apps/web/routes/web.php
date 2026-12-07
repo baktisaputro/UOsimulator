@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Route;
 
 // Tamu: landing page publik; sudah login: simulator.
 Route::get('/', [SimulatorController::class, 'page']);
+Route::get('/syarat', [ContributorController::class, 'doc'])->defaults('which', 'syarat');
+Route::get('/perjanjian-kontributor', [ContributorController::class, 'doc'])->defaults('which', 'perjanjian');
 
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
@@ -27,11 +29,19 @@ Route::middleware('auth')->group(function () {
 
     // PRD §4.5: kontributor & ekstensi
     Route::get('/kontribusi', [ContributorController::class, 'index']);
-    Route::post('/kontribusi', [ContributorController::class, 'apply'])->middleware('throttle:6,1');
+    Route::post('/kontribusi', [ContributorController::class, 'apply'])->middleware('throttle:10,1');
+    Route::post('/kontribusi/izin', [ContributorController::class, 'withdrawConsent']);
+    Route::post('/kontribusi/cakupan', [ContributorController::class, 'requestScope'])->middleware('throttle:20,1');
+    Route::post('/kontribusi/perjanjian', [ContributorController::class, 'acceptAgreement']);
     Route::get('/kontribusi/ekstensi', [ContributorController::class, 'extension']);
-    Route::post('/kontribusi/syarat', [ContributorController::class, 'acceptTerms']);
     Route::get('/kontribusi/ekstensi/unduh/{version}', [ContributorController::class, 'download'])
         ->where('version', '[0-9][0-9A-Za-z.\-]*')->middleware('throttle:20,1');
+    Route::post('/pemberitahuan/{id}/baca', [ContributorController::class, 'readNotice'])->whereUuid('id');
+
+    // Verifikasi email (aktif bila UO_VERIFY_EMAIL=true, butuh SMTP produksi)
+    Route::get('/email/verifikasi', [AuthController::class, 'verifyNotice'])->name('verification.notice');
+    Route::get('/email/verifikasi/{id}/{hash}', [AuthController::class, 'verify'])->middleware(['signed', 'throttle:6,1'])->name('verification.verify');
+    Route::post('/email/verifikasi', [AuthController::class, 'resendVerification'])->middleware('throttle:3,1')->name('verification.send');
 
     Route::prefix('api')->group(function () {
         Route::get('/bootstrap', [SimulatorController::class, 'bootstrap']);

@@ -33,6 +33,7 @@ class AuthoringTest extends TestCase
         if ($role === 'penyusun') {
             // seperti penyusun lama yang dibackfill migrasi §4.5: boleh semua MK yang ada
             $u->contributorCourses()->sync(\App\Models\Course::pluck('id'));
+            \App\Support\Contributor::acceptAgreement($u);
         }
 
         return $u;
