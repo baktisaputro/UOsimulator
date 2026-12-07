@@ -4,10 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@yield('title') · UO Simulator</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
+<!-- Font IBM Plex (OFL) dari server sendiri; tanpa koneksi ke host lain. -->
+<link rel="preload" href="/fonts/plex-sans-v23.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/plex-sans-v23.woff2) format("woff2")}</style>
 <style>
 :root{color-scheme:light dark;--bg:#f3f5f9;--card:#fff;--ink:#141b2b;--mute:#5b6579;
 --line:#dde2ec;--blue:#163f94;--blueBg:#163f94;--red:#b3261e;--redBg:#fbe9e7;

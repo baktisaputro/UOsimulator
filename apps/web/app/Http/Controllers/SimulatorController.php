@@ -61,11 +61,20 @@ class SimulatorController extends Controller
         return $this->inject('UO_PUBLIC', $cfg);
     }
 
+    private const FONTS = [
+        'https://fonts.gstatic.com/s/ibmplexsans/v23/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxeKYY.woff2' => '/fonts/plex-sans-v23.woff2',
+        'https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgg.woff2' => '/fonts/plex-mono-500-v23.woff2',
+    ];
+
     private function inject(string $var, array $cfg)
     {
         $tag = '<script>window.'.$var.'='.json_encode($cfg, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE).'</script>';
+        $html = preg_replace('/<script>/', $tag."\n<script>", file_get_contents(self::simulatorPath()), 1);
+        // Font dari server sendiri (public/fonts, OFL): tanpa koneksi ke host lain.
+        $html = str_replace(array_keys(self::FONTS), array_values(self::FONTS), $html);
+        $html = preg_replace('/<title>/', '<link rel="preload" href="/fonts/plex-sans-v23.woff2" as="font" type="font/woff2" crossorigin>'."\n<title>", $html, 1);
 
-        return response(preg_replace('/<script>/', $tag."\n<script>", file_get_contents(self::simulatorPath()), 1))
+        return response($html)
             ->header('Content-Type', 'text/html; charset=utf-8')
             ->header('Cache-Control', 'no-store');
     }
@@ -102,12 +111,30 @@ class SimulatorController extends Controller
         return [
             'courses' => $list,
             ...($withBanks ? ['banks' => (object) $banks] : []),
-            'history' => $user->attempts()->latest('finished_at')->limit(200)->pluck('data'),
+            // Di halaman: ringkasan saja (statistik beranda, rotasi, remedial). Detail jawaban diambil saat hasil dibuka.
+            'history' => $user->attempts()->latest('finished_at')->limit(200)->pluck('data')
+                ->map(fn ($h) => $withBanks ? $h : self::attemptSummary($h))->values(),
             'active' => ActiveSession::find($user->id)?->data,
             // Pemberitahuan di aplikasi (keputusan permohonan, bank soal yang diminta sudah tersedia, dll.)
             'notices' => $user->unreadNotifications()->where('type', \App\Notifications\UserNotice::class)->latest()->limit(3)->get()
                 ->map(fn ($n) => ['id' => $n->id, 'title' => $n->data['title'] ?? '', 'body' => $n->data['body'] ?? '', 'url' => $n->data['url'] ?? null])->values(),
         ];
+    }
+
+    /** Bagian berat riwayat (jawaban, urutan opsi, jawaban esai) yang tidak perlu untuk beranda. */
+    public const ATTEMPT_HEAVY = ['answers', 'order', 'essay'];
+
+    public static function attemptSummary(array $h): array
+    {
+        return array_diff_key($h, array_flip(self::ATTEMPT_HEAVY)) + ['lite' => true];
+    }
+
+    /** Detail satu sesi (untuk halaman hasil), hanya milik sendiri. */
+    public function attempt(Request $request, string $id)
+    {
+        $a = $request->user()->attempts()->where('client_id', $id)->firstOrFail();
+
+        return response()->json($a->data)->setPrivate();
     }
 
     /** Endpoint lama (semua bank sekaligus); tetap ada untuk kompatibilitas. */
