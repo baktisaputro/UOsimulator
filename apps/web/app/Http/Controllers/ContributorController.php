@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Course;
 use App\Models\ExtensionDownload;
 use App\Models\ExtensionRelease;
+use App\Models\PointEntry;
+use App\Models\PointRule;
+use App\Support\Points;
 use App\Models\Program;
 use App\Support\Contributor;
 use App\Support\Opportunities;
@@ -49,6 +52,9 @@ class ContributorController extends Controller
             'scopePending' => $user->isAuthor() ? \App\Models\ContributorScopeRequest::where('user_id', $user->id)->where('status', 'pending')->pluck('course_id')->all() : [],
             'board' => Opportunities::board(),
             'hasConsent' => $user->contributorApplications()->where('allow_recontact', true)->whereNull('contact_purged_at')->exists(),
+            'balance' => $user->isAuthor() ? Points::balance($user) : null,
+            'entries' => $user->isAuthor() ? PointEntry::where('user_id', $user->id)->with('question.course')->latest('id')->limit(50)->get() : collect(),
+            'pointRules' => $user->isAuthor() ? ['tunda' => PointRule::value('tunda_hari', null, 14)] : null,
             'notices' => $user->unreadNotifications()->where('type', \App\Notifications\UserNotice::class)->limit(5)->get(),
         ]);
     }
