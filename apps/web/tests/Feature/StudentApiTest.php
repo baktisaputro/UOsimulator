@@ -77,6 +77,7 @@ class StudentApiTest extends TestCase
     {
         $u = User::factory()->create();
         $u->courses()->attach(Course::where('code', 'EKMA4483')->first());
+        $this->withCredentials()->withUnencryptedCookie('uo_dev', str_repeat('a', 24));
         $this->actingAs($u)->putJson('/api/active', ['s' => ['code' => 'EKMA4483', 'pos' => 3]])->assertNoContent();
         $this->assertSame(3, $this->getJson('/api/bootstrap')->json('active.pos'));
         $this->deleteJson('/api/active')->assertNoContent();

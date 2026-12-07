@@ -8,7 +8,7 @@ use App\Http\Controllers\SimulatorController;
 use Illuminate\Support\Facades\Route;
 
 // Tamu: landing page publik; sudah login: simulator.
-Route::get('/', [SimulatorController::class, 'page']);
+Route::get('/', [SimulatorController::class, 'page'])->middleware('device');
 Route::get('/syarat', [ContributorController::class, 'doc'])->defaults('which', 'syarat');
 Route::get('/perjanjian-kontributor', [ContributorController::class, 'doc'])->defaults('which', 'perjanjian');
 
@@ -43,13 +43,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/email/verifikasi/{id}/{hash}', [AuthController::class, 'verify'])->middleware(['signed', 'throttle:6,1'])->name('verification.verify');
     Route::post('/email/verifikasi', [AuthController::class, 'resendVerification'])->middleware('throttle:3,1')->name('verification.send');
 
-    Route::prefix('api')->group(function () {
+    Route::prefix('api')->middleware('device')->group(function () {
         Route::get('/bootstrap', [SimulatorController::class, 'bootstrap']);
         Route::get('/bank/{code}', [SimulatorController::class, 'bank']);
         Route::get('/attempts/{id}', [SimulatorController::class, 'attempt']);
         Route::post('/attempts', [SimulatorController::class, 'storeAttempt'])->middleware('throttle:60,1');
         Route::put('/active', [SimulatorController::class, 'putActive'])->middleware('throttle:240,1');
         Route::delete('/active', [SimulatorController::class, 'deleteActive']);
+        Route::delete('/active/{id}', [SimulatorController::class, 'deleteSession'])->whereNumber('id');
+        Route::post('/active/{id}/ambil', [SimulatorController::class, 'takeSession'])->whereNumber('id')->middleware('throttle:30,1');
         Route::post('/client-log', [SimulatorController::class, 'clientLog'])->middleware('throttle:20,1');
     });
 });

@@ -60,6 +60,8 @@ h2{font-size:21px;margin:28px 0 12px}
 .pill{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--grey);color:var(--mute)}
 .pill.ok{background:var(--greenBg);color:var(--green)}
 .banner+.banner{margin-top:10px}.banner.notice{background:var(--card);border-color:var(--blue)}
+.banner.ses{margin-bottom:10px;background:var(--card);border-color:var(--line)}.banner.ses .pill{margin-left:4px}.banner.ses>div:first-child{flex:1 1 100%}
+.banner.ses .acts{display:flex;align-items:center;gap:12px;width:100%}.btn.quiet{background:none;border-color:transparent;box-shadow:none;color:var(--red);padding-left:4px;padding-right:4px}
 .banner{background:var(--yellowBg);border:1px solid var(--yellow);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
 .banner .sp{flex:1}
 .modes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
@@ -424,7 +426,7 @@ async function api(method,path,body,ms){const ac=window.AbortController?new Abor
   catch(e){if(e&&e.name==='AbortError')throw new Error('server tidak menjawab dalam '+Math.round((ms||30000)/1000)+' detik (koneksi lambat atau terputus)');throw new Error(navigator.onLine===false?'perangkat offline':'koneksi ke server gagal')}
   finally{clearTimeout(tm)}
   if(r.status===401||r.status===419){location.reload();throw new Error('sesi berakhir')}
-  if(!r.ok)throw new Error('server menjawab HTTP '+r.status);if(r.status===204)return null;
+  if(!r.ok){const er=new Error('server menjawab HTTP '+r.status);er.status=r.status;throw er}if(r.status===204)return null;
   const t=await r.text();try{return JSON.parse(t)}catch(e){throw new Error('respons server bukan JSON ('+t.length+' byte): '+t.slice(0,80).replace(/\s+/g,' '))}}
 function syncFail(){storeNote='Gagal menyimpan ke server. Periksa koneksi; jawaban sesi berjalan tetap tersimpan di halaman ini.';const n=document.getElementById('storeNote');if(n)n.textContent=storeNote}
 const queue={};
@@ -446,15 +448,18 @@ async function initDb(){
 function mergeHist(a,b){const m=new Map();for(const h of [...a,...b])m.set(h.id,h);return [...m.values()].sort((x,y)=>y.at-x.at)}
 let saveT=null;
 function saveActive(now){if(!API)local.set('active',S.active);clearTimeout(saveT);
-  const go=()=>{if(API){const s=S.active;dbWrite('active',()=>(s?api('PUT','/active',{s}):api('DELETE','/active')).catch(syncFail));return}if(!col)return;const s=S.active;dbWrite('active',()=>s?col.doc('active').set({s}):col.doc('active').delete())};
+  const go=()=>{if(API){const s=S.active;dbWrite('active',()=>(s?api('PUT','/active',{s}):api('DELETE','/active')).catch(e=>e&&e.status===409?movedAway(s):syncFail()));return}if(!col)return;const s=S.active;dbWrite('active',()=>s?col.doc('active').set({s}):col.doc('active').delete())};
   if(now)go();else saveT=setTimeout(go,700)}
+/* Sesi ini sudah dilanjutkan di perangkat lain (PRD §4.9 A): hentikan di sini agar tidak saling menimpa. */
+function movedAway(s){if(!S.active||S.active.id!==s.id)return;S.active=null;stopTimer();go({v:'home'});
+  alertBox('Simulasi dilanjutkan di perangkat lain','Simulasi '+s.code+' sekarang dikerjakan di perangkat lain. Jawaban yang Anda isi di perangkat ini setelah simulasi dipindahkan tidak tersimpan. Untuk mengerjakannya lagi di sini, pilih Lanjutkan di sini pada beranda.')}
 function addHistory(h){S.history=[h,...S.history];if(API){dbWrite(h.id,()=>api('POST','/attempts',{h}).catch(syncFail));return}local.set('history',S.history.slice(0,200));if(col)dbWrite(h.id,()=>col.doc(h.id).set(h))}
 
 /* ---------- data ---------- */
 async function loadData(){
   /* Mode tamu (Laravel, belum login): hanya ringkasan MK untuk landing; tanpa bank soal/kunci. */
   if(PUB){S.courses=PUB.courses||[];S.banks={};S.history=[];S.active=null;storeNote='';return}
-  if(API){let d=API.boot;if(!d){try{d=await api('GET','/bootstrap',null,25000)}catch(e){if(e.message==='sesi berakhir')throw e;loadMsg('Koneksi lambat, mencoba lagi…');d=await api('GET','/bootstrap',null,40000)}}S.courses=d.courses;S.banks=d.banks||{};S.history=d.history||[];S.active=d.active||null;S.notices=d.notices||[];
+  if(API){let d=API.boot;if(!d){try{d=await api('GET','/bootstrap',null,25000)}catch(e){if(e.message==='sesi berakhir')throw e;loadMsg('Koneksi lambat, mencoba lagi…');d=await api('GET','/bootstrap',null,40000)}}S.courses=d.courses;S.banks=d.banks||{};S.history=d.history||[];S.active=d.active||null;S.others=d.otherSessions||[];S.notices=d.notices||[];
     storeNote='Riwayat tersimpan di akun Anda dan bisa dibuka dari perangkat lain.';return}
   S.courses=await fetch('data/courses.json').then(r=>r.json());
   for(const c of S.courses)if(c.file){try{S.banks[c.code]=await fetch(c.file).then(r=>r.json())}catch(e){}}
@@ -664,7 +669,10 @@ function vLanding(){crumb.textContent='';
 function vHome(){crumb.textContent='Administrasi Bisnis · Semester 5';
   const a=S.active;
   const notes=(S.notices||[]).map(n=>`<div class="banner notice"><div><b>${esc(n.title)}</b><br><span class="note">${esc(n.body)}</span></div><span class="sp"></span>${n.url?`<a class="btn pri" href="${esc(n.url)}">Buka</a>`:''}<button class="btn" data-notice="${esc(n.id)}" aria-label="Tutup pemberitahuan">Tutup</button></div>`).join('');
-  const banner=notes+(a?`<div class="banner"><div><b>Sesi ${esc(MODES[a.mode].t)} ${esc(a.code)} belum selesai.</b><br><span class="note">${Object.keys(a.answers).length} dari ${a.qids.length} soal terjawab${a.deadlineAt?' · sisa waktu tetap berjalan':''}.</span></div><span class="sp"></span><button class="btn pri" id="resume">Lanjutkan sesi</button></div>`:'');
+  const sesRow=(x,mine)=>`<div class="banner ses"><div><b>${esc(x.code)} · ${esc((MODES[x.mode]||{t:x.mode}).t)}</b> <span class="pill">${mine?'Perangkat ini':'Perangkat lain'}</span><br><span class="note">${x.answered} dari ${x.total} soal terjawab${x.deadlineAt?(Date.now()>=x.deadlineAt?' · waktu habis, akan dinilai saat dibuka':' · sisa waktu tetap berjalan'):''}${!mine&&x.updatedAt?' · terakhir aktif '+new Date(x.updatedAt).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):''}</span></div><div class="acts">${mine?'<button class="btn quiet" id="delMine">Hapus</button><span class="sp"></span><button class="btn pri" id="resume">Lanjutkan</button>':`<button class="btn quiet" data-del="${x.id}">Hapus</button><span class="sp"></span><button class="btn pri" data-take="${x.id}">Lanjutkan di sini</button>`}</div></div>`;
+  const others=S.others||[];
+  const sessions=(a||others.length)?`<h2>Simulasi yang belum selesai</h2>${a?sesRow({code:a.code,mode:a.mode,answered:Object.keys(a.answers).length,total:a.qids.length,deadlineAt:a.deadlineAt},true):''}${others.map(x=>sesRow(x,false)).join('')}`:'';
+  const banner=notes;
   const cards=S.courses.map(c=>{const FB=bank(c.code),Sm=c.sum;const h=S.history.filter(x=>x.code===c.code);const last=h[0];const st=FB?qStats(c.code):null;
     const B=FB?{name:FB.name,mods:Object.keys(FB.modules).length,types:[...new Set(FB.questions.map(q=>q.type))]}:Sm;
     const nObj=FB?FB.questions.filter(q=>q.type!=='essay').length:Sm?Sm.obj:0,nEs=FB?FB.questions.length-nObj:Sm?Sm.es:0;
@@ -679,6 +687,7 @@ function vHome(){crumb.textContent='Administrasi Bisnis · Semester 5';
   const hist=S.history.slice(0,8);
   const first=API&&API.user&&API.user.name?API.user.name.trim().split(/\s+/)[0]:'';
   app.innerHTML=`${banner}<h1>${first?`Halo, ${esc(first)}. Siap latihan?`:'Simulasi ujian dari BMP Anda'}</h1><p class="lead">Pilih mata kuliah, lalu kerjakan dalam mode Ujian, Belajar, atau Evaluasi. Setiap pembahasan menunjuk ke modul, kegiatan belajar, dan halaman BMP sumbernya.</p>
+  ${sessions}
   ${S.courses.length?`<div class="grid">${cards}</div>`:`<div class="empty">Belum ada mata kuliah yang Anda pilih. ${API&&API.links.courses?`<a href="${esc(API.links.courses)}">Pilih mata kuliah</a>`:''}</div>`}
   <h2>Ambang nilai</h2><div class="card rise"><div class="form" style="margin-top:0;align-items:end">
    <div><b>Batas minimal UAS: 30% benar</b> (kecuali MK yang menampilkan batas lain).<br><span class="note">Nilai tutorial (Tuton/TTM/tugas) baru ikut dihitung ke nilai akhir jika jawaban UAS minimal 30% benar. Di bawah itu, nilai akhir hanya dari UAS.</span></div>
@@ -690,7 +699,14 @@ function vHome(){crumb.textContent='Administrasi Bisnis · Semester 5';
   app.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>go({v:'setup',code:b.dataset.start}));
   app.querySelectorAll('[data-rem]').forEach(b=>b.onclick=()=>{cfgMem.mode='belajar';cfgMem.minutes=0;go({v:'setup',code:b.dataset.rem,src:'remedial'})});
   app.querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>go({v:'result',id:b.dataset.res}));
-  const r=$('#resume');if(r)r.onclick=()=>go({v:'exam'})}
+  const r=$('#resume');if(r)r.onclick=()=>go({v:'exam'});
+  const dm=$('#delMine');if(dm)dm.onclick=()=>{if(!confirm('Hapus simulasi '+a.code+' yang belum selesai? Jawaban yang sudah Anda isi tidak disimpan.'))return;S.active=null;local.del('active');saveActive(true);vHome()};
+  app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const id=+b.dataset.del;if(!confirm('Hapus simulasi dari perangkat lain ini? Jawaban yang sudah diisi tidak disimpan.'))return;
+    b.disabled=true;api('DELETE','/active/'+id).then(()=>{S.others=S.others.filter(x=>x.id!==id);vHome()},e=>{b.disabled=false;alertBox('Simulasi belum terhapus','Periksa koneksi internet Anda, lalu coba lagi.')})});
+  app.querySelectorAll('[data-take]').forEach(b=>b.onclick=()=>{b.disabled=true;b.textContent='Memindahkan…';
+    api('POST','/active/'+b.dataset.take+'/ambil').then(async d=>{S.active=d.active;S.others=d.otherSessions||[];
+      if(S.active.deadlineAt&&Date.now()>=S.active.deadlineAt){await ensureBank(S.active.code);finishSession()}else go({v:'exam'})},
+      e=>{b.disabled=false;b.textContent='Lanjutkan di sini';alertBox('Simulasi belum bisa dilanjutkan di sini','Periksa koneksi internet Anda, lalu coba lagi. Jawaban yang sudah tersimpan tetap aman.')})})}
 
 /* ---------- pengaturan sesi ---------- */
 const cfgMem={mode:'ujian',n:50,minutes:60,diff:'0',src:'rotasi',mods:null};

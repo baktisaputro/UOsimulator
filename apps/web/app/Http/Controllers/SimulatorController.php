@@ -7,6 +7,8 @@ use App\Models\Attempt;
 use App\Models\Course;
 use App\Models\Question;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
 
 class SimulatorController extends Controller
@@ -38,7 +40,7 @@ class SimulatorController extends Controller
                 'logout' => url('/keluar'),
             ]),
             // Beranda dirender langsung dari data ini (tanpa menunggu bank soal); bank per MK diambil di latar.
-            'boot' => $this->bootData($user, false),
+            'boot' => $this->bootData($user, false, self::device($request)),
         ];
 
         return $this->inject('UO_API', $cfg);
@@ -88,7 +90,7 @@ class SimulatorController extends Controller
      * Data awal simulator: MK yang diikuti (+ ringkasan & versi bank), riwayat, sesi aktif, pemberitahuan.
      * $withBanks: sertakan isi bank (endpoint lama /api/bootstrap); halaman memakai false.
      */
-    private function bootData($user, bool $withBanks): array
+    private function bootData($user, bool $withBanks, ?string $device): array
     {
         $courses = $user->courses()->where('is_active', true)->with('modules')->orderBy('code')->get();
         $banks = [];
@@ -113,7 +115,8 @@ class SimulatorController extends Controller
             // Di halaman: ringkasan saja (statistik beranda, rotasi, remedial). Detail jawaban diambil saat hasil dibuka.
             'history' => $user->attempts()->latest('finished_at')->limit(200)->pluck('data')
                 ->map(fn ($h) => $withBanks ? $h : self::attemptSummary($h))->values(),
-            'active' => ActiveSession::find($user->id)?->data,
+            // Sesi berjalan perangkat ini (lengkap) + sesi perangkat lain (ringkasan, untuk dilanjutkan/dihapus). PRD §4.9 A.
+            ...$this->sessions($user, $device),
             // Pemberitahuan di aplikasi (keputusan permohonan, bank soal yang diminta sudah tersedia, dll.)
             'notices' => $user->unreadNotifications()->where('type', \App\Notifications\UserNotice::class)->latest()->limit(3)->get()
                 ->map(fn ($n) => ['id' => $n->id, 'title' => $n->data['title'] ?? '', 'body' => $n->data['body'] ?? '', 'url' => $n->data['url'] ?? null])->values(),
@@ -139,7 +142,7 @@ class SimulatorController extends Controller
     /** Endpoint lama (semua bank sekaligus); tetap ada untuk kompatibilitas. */
     public function bootstrap(Request $request)
     {
-        return response()->json($this->bootData($request->user(), true));
+        return response()->json($this->bootData($request->user(), true, self::device($request)));
     }
 
     /**
@@ -187,22 +190,81 @@ class SimulatorController extends Controller
         return response()->noContent();
     }
 
+    public static function device(Request $request): ?string
+    {
+        return $request->attributes->get('device_id');
+    }
+
+    private function sessions($user, ?string $device): array
+    {
+        $rows = ActiveSession::where('user_id', $user->id)->latest('updated_at')->get();
+        $mine = $device ? $rows->firstWhere('device_id', $device) : null;
+
+        return [
+            'active' => $mine?->data,
+            'otherSessions' => $rows->reject(fn ($r) => $mine && $r->is($mine))->map->summary($device)->values(),
+        ];
+    }
+
+    /** Simpan sesi berjalan perangkat ini. 409 bila sesi yang sama sudah dilanjutkan di perangkat lain. */
     public function putActive(Request $request)
     {
-        $s = $request->validate(['s' => ['required', 'array'], 's.code' => ['required', 'string', 'max:20']])['s'];
+        $s = $request->validate(['s' => ['required', 'array'], 's.code' => ['required', 'string', 'max:20'], 's.id' => ['nullable', 'string', 'max:60']])['s'];
         $full = $request->input('s');
         abort_if(strlen(json_encode($full)) > 500_000, 413, 'Data sesi terlalu besar.');
         $this->enrolledCourse($request, $s['code']);
-        ActiveSession::updateOrCreate(['user_id' => $request->user()->id], ['data' => $full]);
+        $user = $request->user();
+        $device = self::device($request);
+        $sid = $s['id'] ?? null;
+        if ($sid && ActiveSession::where('user_id', $user->id)->where('sid', $sid)->where('device_id', '!=', $device)->exists()) {
+            return response()->json(['message' => 'Simulasi ini sudah dilanjutkan di perangkat lain.', 'moved' => true], 409);
+        }
+        $row = ActiveSession::updateOrCreate(['user_id' => $user->id, 'device_id' => $device], ['sid' => $sid, 'data' => $full]);
+        // Batas sesi berjalan per akun: hapus yang terlama.
+        ActiveSession::where('user_id', $user->id)->whereKeyNot($row->id)->latest('updated_at')
+            ->skip(max(0, config('simulator.max_active_sessions') - 1))->take(100)->get()->each->delete();
 
         return response()->noContent();
     }
 
+    /** Hapus sesi berjalan perangkat ini (mis. setelah selesai). */
     public function deleteActive(Request $request)
     {
-        ActiveSession::where('user_id', $request->user()->id)->delete();
+        ActiveSession::where('user_id', $request->user()->id)->where('device_id', self::device($request))->delete();
 
         return response()->noContent();
+    }
+
+    /** Hapus satu sesi berjalan milik akun ini (tombol Hapus di daftar sesi). */
+    public function deleteSession(Request $request, int $id)
+    {
+        ActiveSession::where('user_id', $request->user()->id)->whereKey($id)->firstOrFail()->delete();
+
+        return response()->noContent();
+    }
+
+    /**
+     * Lanjutkan sesi dari perangkat lain di perangkat ini. Bila perangkat ini juga punya sesi berjalan,
+     * keduanya bertukar perangkat (tidak ada sesi yang hilang).
+     */
+    public function takeSession(Request $request, int $id)
+    {
+        $user = $request->user();
+        $device = self::device($request);
+        $target = ActiveSession::where('user_id', $user->id)->whereKey($id)->firstOrFail();
+        if ($target->device_id !== $device) {
+            DB::transaction(function () use ($user, $device, $target) {
+                $mine = ActiveSession::where('user_id', $user->id)->where('device_id', $device)->lockForUpdate()->first();
+                $from = $target->device_id === ActiveSession::LEGACY ? ActiveSession::LEGACY.'-'.Str::random(8) : $target->device_id;
+                if ($mine) {
+                    $mine->update(['device_id' => '~tukar']);
+                }
+                $target->update(['device_id' => $device]);
+                $mine?->update(['device_id' => $from]);
+            });
+        }
+
+        return response()->json(['active' => $target->fresh()->data] + $this->sessions($user, $device));
     }
 
     /** Error dari browser pengguna (mis. gagal memuat bank soal), dicatat untuk diagnosa. */
