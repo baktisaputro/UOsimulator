@@ -735,7 +735,7 @@ Masalah saat ini: sesi latihan yang sedang berjalan disimpan satu baris per akun
 
 **Pertanyaan terbuka (perlu diputuskan pemilik produk):**
 - Nama final menu dan istilah di glosarium di atas (usulan, bisa diubah).
-- Pustaka ikon yang dipakai sebagai satu set.
+- Pustaka ikon yang dipakai sebagai satu set (usulan: Lucide, lihat §4.13 A9).
 - Siapa yang memutuskan istilah baru (disarankan pemilik produk).
 
 **Di luar scope bagian ini:** antarmuka bahasa Inggris, perombakan visual besar, dan sistem desain terpisah di luar token yang sudah ada.
@@ -843,6 +843,61 @@ Selain mengurangi tekanan (bagian A), desain juga **menyampaikan pesan** tanpa k
 
 **Di luar scope bagian ini:** proctoring, kamera, atau pengawasan; permainan dan gamifikasi (tidak dipakai di mode Ujian); perubahan isi soal.
 
+### 4.13 Perkakas Desain dan Pagar Mutu UI
+
+**Status:** panduan pemilihan, belum dikerjakan. Berasal dari tinjauan daftar 17 repo desain dan frontend (sebuah postingan Threads, Desember 2026). Setiap repo dinilai terhadap stack kita dan terhadap prinsip §4.11 dan §4.12. Penilaian memakai deskripsi repo di GitHub dan halaman publiknya. Belum ada yang dipasang atau dicoba di repo ini.
+
+**Stack kita (penentu kecocokan):** simulator berupa satu berkas `index.html` dengan CSS dan JavaScript murni, situs dan admin memakai Laravel 12 + Filament + Tailwind 4 (Blade, bukan React). Simulator harus ringan dan cepat di HP kelas menengah (§4.12 C), jadi menambah pustaka berat tidak otomatis baik.
+
+**A. Penilaian**
+
+| # | Repo | Keputusan | Alasan dan cara pakai |
+|---|---|---|---|
+| 1 | UI UX Pro Max | Terbatas | Menghasilkan gaya, palet, dan font. Berguna untuk eksplorasi halaman beranda publik. Jangan dipakai untuk antarmuka simulasi dan admin, karena palet yang dihasilkan bisa bertabrakan dengan token warna makna (§4.11 B). |
+| 2 | Taste Skill | Terbatas | Menahan tampilan "template AI" lewat pengaturan variasi tata letak, gerak, dan kepadatan. Hanya untuk beranda publik, dengan gerak dan kepadatan diset rendah. Gaya "premium dan mencolok" bertentangan dengan UI ujian yang tenang (§4.12). |
+| 3 | Impeccable | **Ya, dengan syarat** | Perintah `audit` (aksesibilitas, kinerja, responsif, tema; temuan diurut P0 sampai P3) dan `critique` (tinjauan UX berskor) cocok untuk pekerjaan (N) dan (O). Syarat keamanan di bagian B. |
+| 4 | Emil Kowalski Skills | **Ya, sebagian** | Pakai `review-animations`, `remove-animations`, `animation-performance`, `break-ui` (menguji data terburuk: nama panjang, daftar kosong), `mobile-native`, dan `learn-taste` (mencatat koreksi desain ke `DESIGN.md`). `find-animation-opportunities` boleh dipakai dengan syarat gerak tetap hemat (§4.12 A2). Jangan memasang semua 19 skill. |
+| 5 | Penpot | Nanti | Alat rancang sumber terbuka. Tidak perlu sekarang. Pertimbangkan bila perlu mockup bersama dengan pemilik produk. |
+| 6 | shadcn/ui | Tidak | Berbasis React, tidak cocok dengan Blade dan simulator berkas tunggal. |
+| 7 | Tailwind CSS | Sudah dipakai | Sudah ada di situs dan admin. Tidak perlu memindahkan simulator ke Tailwind. |
+| 8 | Radix UI | Hanya sebagai rujukan | React. Pola aksesibilitasnya (fokus di dalam dialog, navigasi keyboard, peran ARIA) dijadikan acuan, dan diwujudkan dengan elemen HTML bawaan seperti `<dialog>`. |
+| 9 | Lucide | **Ya (usulan)** | Ikon outline konsisten, SVG, bisa disisipkan langsung tanpa pustaka JavaScript. Menjawab pertanyaan "pustaka ikon" di §4.11. Admin Filament bawaannya memakai set ikon lain, jadi samakan gaya (outline, ukuran, tebal garis) dan pastikan satu gaya di seluruh produk. Mobimku memverifikasi lisensi dan cara pemakaian sebelum dipilih. |
+| 10 | Motion | Tidak | Tidak perlu. Transisi CSS cukup untuk gerak yang hemat dan menghormati `prefers-reduced-motion`. |
+| 11 | Magic UI | Tidak | Efek animasi hiasan yang bertentangan dengan §4.12 dan berbasis React. |
+| 12 | Floating UI | Nanti | Untuk tooltip atau popover yang tidak terpotong layar. Tambahkan hanya bila kebutuhan nyata muncul. |
+| 13 | Sonner | Tidak | Toast React. Sistem pemberitahuan kita sendiri (§4.10) memakai pola serupa dengan kode sendiri. |
+| 14 | dnd kit | Tidak | React, dan tidak ada kebutuhan seret-lepas saat ini. Filament sudah punya pengurutan bawaan. |
+| 15 | Recharts | Tidak | React. Grafik admin memakai bawaan Filament. |
+| 16 | Storybook | Tidak | Berlebihan untuk stack Blade. Alternatif ringan: satu halaman internal yang menampilkan token dan komponen beserta keadaan (memuat, kosong, galat, data panjang). |
+| 17 | Playwright | **Ya** | Membuka peramban sungguhan untuk uji dan tangkapan layar. Menjadi dasar pagar mutu di bagian C. |
+
+**B. Aturan memakai skill atau paket pihak ketiga (berlaku untuk agen pengembang mana pun)**
+- Skill adalah instruksi yang dimuat ke agen, dan sebagian memasang skrip, hook, atau mengunduh biner. Perlakukan seperti dependensi: baca `SKILL.md` dan skrip pemasangnya sebelum memasang, kunci ke satu versi atau commit, dan catat sumbernya.
+- Impeccable, menurut halaman proyeknya, dapat memasang hook yang memindai berkas UI yang diedit, mengunduh mesin biner ke `~/.impeccable/bin/`, mengambil katalog arah visual dari situs mereka, dan pada mode live dapat menjalankan CLI agen dengan persetujuan dimatikan. Jadi: gunakan hanya `audit` dan `critique` (baca-saja, di cabang terpisah), nonaktifkan hook dan mode live, dan tinjau apa yang ditulis ke `.impeccable/` sebelum meng-commit-nya.
+- Skill tidak boleh mengubah §4.11, §4.12, §5, atau token warna makna. Bila saran skill bertentangan dengan PRD, PRD yang berlaku.
+- Tidak ada skill yang mendapat akses ke rahasia produksi (`.env`, kunci, basis data). Tidak ada skill yang dijalankan terhadap sesi masuk mahasiswa atau admin sungguhan.
+- Lisensi diperiksa (Apache 2.0 dan MIT sudah cocok untuk dipakai) dan hasilnya dicatat.
+
+**C. Pagar mutu UI otomatis (usulan terkecil yang bernilai)**
+Satu pekerjaan CI sederhana dengan Playwright (juga menjawab temuan "belum ada CI" dari tinjauan produksi):
+1. Buka halaman kunci (beranda, daftar MK, layar simulasi, hasil, dan satu halaman admin) pada dua ukuran HP (mis. 360 × 640 dan 390 × 844) dan satu ukuran laptop.
+2. Gagal bila ada galat konsol, permintaan jaringan yang gagal, atau teks meluap dari layar.
+3. Jalankan pemeriksaan aksesibilitas otomatis (mis. axe-core) dan gagal pada pelanggaran kontras dan label.
+4. Simpan tangkapan layar sebagai artefak untuk dibandingkan pada pull request.
+5. Uji keadaan terburuk: nama MK panjang, daftar kosong, jaringan lambat, dan jawaban yang belum tersimpan.
+
+Pemeriksaan otomatis menangkap sebagian masalah saja. Uji keterpahaman dengan manusia (§4.11 C) tetap wajib.
+
+**D. Kriteria penerimaan**
+- Pilihan alat di bagian A tercatat dan tidak ada pustaka React yang masuk tanpa keputusan baru.
+- Bila Impeccable atau skill pihak ketiga dipakai, aturan bagian B terpenuhi dan dicatat di pull request.
+- Pekerjaan CI bagian C berjalan pada setiap pull request yang menyentuh UI, dan hasilnya terlihat.
+- Satu set ikon dipilih dan dipakai konsisten (menutup pertanyaan terbuka di §4.11).
+
+**Pertanyaan terbuka:**
+- Apakah beranda publik akan dirombak sehingga UI UX Pro Max dan Taste Skill dipakai (usulan: nanti, setelah (N) dan (O)).
+- Siapa yang meninjau skill pihak ketiga sebelum dipasang (usulan: Mobimku, dengan persetujuan pemilik produk).
+
 ## 5. Batasan Keras (Non-Negotiable)
 
 Ini bukan preferensi desain — ini syarat yang tidak boleh dilanggar oleh fitur apa pun ke depannya, termasuk oleh AI assistant yang melanjutkan pengembangan:
@@ -876,6 +931,7 @@ Status per 2026-12-07:
 - **(M) Sistem notifikasi** — *belum dikerjakan sebagai sistem umum* (spesifikasi di §4.10; fondasi sebagian ada: tabel `notifications`, `UserNotice`, notifikasi admin Filament). **Bagian dalam aplikasi bisa langsung dikerjakan** (layanan `Notifier`, lonceng, halaman `/pemberitahuan`, preferensi, pengumuman admin, notifikasi di simulator) dan menjadi prasyarat pesan akun berbagi (§4.9 B2), ajakan afiliasi, dan "bank soal tersedia" (§4.5). **Email menunggu SMTP produksi.**
 - **(N) Audit bahasa, warna, dan simbol UI** — *sebagian besar selesai (7 Des 2026)*: istilah glosarium di simulator, situs, dan admin; warna penanda jenis soal tanpa warna makna; menu admin per alur kerja (Manajemen, Konten, Kontributor, Kebutuhan konten) dengan penjelas satu kalimat; daftar periksa UX di `.github/pull_request_template.md`. **Belum:** uji keterpahaman dengan sekitar lima orang (perlu pemilik produk), label lonceng bawaan Filament masih "Notifikasi", dan aksesibilitas ekstensi (dikerjakan bersama (I)). Spesifikasi dan glosarium di §4.11. Menerapkan istilah baku, memperbaiki warna penanda jenis soal yang bertabrakan dengan warna makna, mengelompokkan menu admin per alur kerja, menambah penjelas satu kalimat di tiap halaman admin, dan menambah daftar periksa UX di templat pull request. Bisa langsung dikerjakan, dan sebaiknya selesai sebelum fitur baru (J), (L), (M), (I) menambah lebih banyak istilah dan menu.
 - **(O) Penerapan aturan kenyamanan ke simulator** — *belum dikerjakan* (spesifikasi di §4.12). Penunjuk waktu yang bisa disembunyikan, ikhtisar soal dengan penanda ragu-ragu, simpan otomatis dengan indikator koneksi, jalur "Coba dulu", halaman hasil yang suportif, konfirmasi kirim jawaban, anggaran kinerja, dan pertanyaan satu butir setelah simulasi. Mulai dari audit kondisi saat ini terhadap §4.12 A, lalu perbaiki yang paling memengaruhi momen tekanan (gangguan teknis dan hasil) lebih dulu.
+- **(P) Perkakas desain dan pagar mutu UI** — *belum dikerjakan* (spesifikasi di §4.13). Pilih set ikon, pasang pekerjaan CI dengan Playwright (tangkapan layar HP, galat konsol, aksesibilitas, keadaan terburuk), dan jalankan audit baca-saja (Impeccable `audit` dan `critique`, serta skill animasi dan `break-ui` terpilih) sebagai masukan untuk (N) dan (O). Aturan memakai skill pihak ketiga ada di §4.13 B.
 
 ## 7. Kriteria Sukses
 
