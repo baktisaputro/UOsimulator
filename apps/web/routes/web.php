@@ -48,6 +48,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/bank/{code}', [SimulatorController::class, 'bank']);
         Route::get('/attempts/{id}', [SimulatorController::class, 'attempt']);
         Route::post('/attempts', [SimulatorController::class, 'storeAttempt'])->middleware('throttle:60,1');
+        Route::post('/kemudahan', [SimulatorController::class, 'storeEase'])->middleware('throttle:20,1');
         Route::put('/active', [SimulatorController::class, 'putActive'])->middleware('throttle:240,1');
         Route::delete('/active', [SimulatorController::class, 'deleteActive']);
         Route::delete('/active/{id}', [SimulatorController::class, 'deleteSession'])->whereNumber('id');

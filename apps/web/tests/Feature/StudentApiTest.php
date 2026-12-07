@@ -153,4 +153,21 @@ class StudentApiTest extends TestCase
 
         $this->actingAs($b)->getJson('/api/attempts/h9')->assertNotFound();
     }
+
+    public function test_kemudahan_disimpan_tanpa_identitas_dan_tampil_di_dasbor(): void
+    {
+        $u = User::factory()->create();
+        $this->actingAs($u)->postJson('/api/kemudahan', ['score' => 4, 'code' => 'EKMA4483', 'mode' => 'ujian'])->assertNoContent();
+        $this->actingAs($u)->postJson('/api/kemudahan', ['score' => 2])->assertNoContent();
+        $this->actingAs($u)->postJson('/api/kemudahan', ['score' => 9])->assertStatus(422);
+        \Illuminate\Support\Facades\Auth::logout();
+        $this->postJson('/api/kemudahan', ['score' => 3])->assertUnauthorized();
+
+        $this->assertSame(2, \App\Models\EaseRating::count());
+        $this->assertFalse(\Illuminate\Support\Facades\Schema::hasColumn('ease_ratings', 'user_id'));
+
+        $admin = User::factory()->create(['role' => 'admin']);
+        $this->actingAs($admin);
+        \Livewire\Livewire::test(\App\Filament\Widgets\OverviewStats::class)->assertSee('Kemudahan simulasi')->assertSee('3 / 5')->assertSee('dari 2 jawaban');
+    }
 }
