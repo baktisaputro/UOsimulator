@@ -77,6 +77,20 @@ with sync_playwright() as pw:
             p.click('#submit'); p.wait_for_selector('#dlg[open]'); check(p, 'kumpulkan', tag)
             p.click('#dyes'); p.wait_for_selector('#scoreN'); check(p, 'hasil', tag)
             ctx.close()
+        if scheme == 'light':
+            # Regresi pewaktu: setelah beberapa jawaban, "Waktu habis" muncul sekali dan bisa ditutup (dulu terbuka lagi tiap detik).
+            tag = 'hp360-pewaktu'
+            ctx = b.new_context(viewport={'width': 360, 'height': 740}, is_mobile=True, has_touch=True); p = ctx.new_page(); watch(p, tag)
+            register(p, f'ui-pewaktu-{int(time.time()*1000)}@contoh.id'); p.wait_for_selector('#trialHome')
+            p.clock.install(); p.reload(); p.click('#trialHome'); p.wait_for_selector('.qcard')
+            for _ in range(3):
+                if p.locator('.opt').count(): p.locator('.opt').first.click()
+                p.click('#next')
+            p.clock.run_for(5 * 60 * 1000 + 2000); p.wait_for_selector('#dlg[open]', timeout=5000)
+            p.click('#dok'); p.clock.run_for(3000); p.wait_for_timeout(300)
+            if p.evaluate("document.getElementById('dlg').open"): problems.append(f'{tag}: popup "Waktu habis" terbuka lagi setelah ditutup')
+            if not p.locator('#scoreN').count(): problems.append(f'{tag}: hasil tidak tampil setelah waktu habis')
+            ctx.close()
         if ADMIN[0]:
             tag = f'laptop-{scheme}'
             ctx = b.new_context(viewport={'width': 1280, 'height': 800}, color_scheme=scheme); p = ctx.new_page(); watch(p, tag)

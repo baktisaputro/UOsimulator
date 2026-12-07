@@ -829,9 +829,11 @@ function fmt(ms){const t=Math.max(0,Math.ceil(ms/1000));const h=Math.floor(t/360
    Bilah di bawah angka menyusut: hijau > 50%, kuning 50–20%, merah < 20%. Peringatan 10 dan 1 menit
    berupa teks tenang, tanpa bunyi atau kedip, tetap muncul walau angka disembunyikan. */
 let tmsgT=0;
-function startTimer(){const s=S.active;if(!s.deadlineAt)return;timerEl.hidden=false;
+/* Satu pewaktu saja: vExam dipanggil ulang tiap jawaban/pindah soal, jadi pewaktu lama dihentikan dulu.
+   (Dulu tiap panggilan menambah setInterval baru; saat waktu habis pewaktu yatim membuka ulang "Waktu habis" tiap detik.) */
+function startTimer(){stopTimer();const s=S.active;if(!s||!s.deadlineAt)return;timerEl.hidden=false;
   const total=Math.max(1,s.deadlineAt-(s.startedAt||s.deadlineAt-1));let last=s.deadlineAt-Date.now();
-  const f=()=>{const left=s.deadlineAt-Date.now(),hid=local.get('timerHidden')===true,ratio=Math.max(0,left/total);
+  const f=()=>{if(S.active!==s||S.route.v!=='exam'){stopTimer();return}const left=s.deadlineAt-Date.now(),hid=local.get('timerHidden')===true,ratio=Math.max(0,left/total);
     const stage=ratio>0.5?'':ratio>0.2?'mid':'low';
     timerEl.className='timer'+(hid?' off':'');
     timerEl.setAttribute('aria-label',hid?'Tampilkan sisa waktu':'Sisa waktu '+fmt(left)+'. Ketuk untuk menyembunyikan');
