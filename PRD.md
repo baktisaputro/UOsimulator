@@ -740,6 +740,90 @@ Masalah saat ini: sesi latihan yang sedang berjalan disimpan satu baris per akun
 
 **Di luar scope bagian ini:** antarmuka bahasa Inggris, perombakan visual besar, dan sistem desain terpisah di luar token yang sudah ada.
 
+### 4.12 Psikologi Kenyamanan dalam Desain — dari riset ke aturan
+
+**Status:** spesifikasi, belum dikerjakan. Melengkapi §4.11 (bahasa, warna, simbol) dengan dasar psikologis dan aturan terapan. Pekerjaan penerapannya tercatat di roadmap (O).
+
+**Tujuan:** mahasiswa merasa tenang, terkendali, dan percaya diri saat memakai UO Simulator, terutama pada saat yang paling menekan: sebelum mulai, di tengah waktu terbatas, ketika ada gangguan teknis, dan saat melihat hasil. Pengguna kita bukan hanya "pengguna mudah", mereka sedang menyiapkan ujian. Kecemasan ujian adalah kondisi nyata, jadi desain harus mengurangi tekanan yang tidak perlu dan tidak menambahnya.
+
+**Kejujuran bukti.** Aturan di bawah dipilih dari riset yang kuat bila ada, dan ditandai bila bukti lemah atau bercampur. Dua hal yang perlu diwaspadai: (1) klaim populer "biru menenangkan, merah membuat marah" tidak didukung bukti yang konsisten, jadi tidak dijadikan dasar keputusan; (2) beberapa temuan tentang kecemasan ujian daring berasal dari survei kecil (satu studi 2025 memakai 65 mahasiswa dan 9 pengajar), jadi dipakai sebagai arah, lalu diuji pada pengguna kita sendiri (bagian D).
+
+**A. Prinsip dan aturan terapannya**
+
+| # | Prinsip psikologis | Aturan untuk UO |
+|---|---|---|
+| 1 | **Beban kognitif.** Memori kerja terbatas. Semakin banyak pilihan dan informasi, semakin lambat dan semakin melelahkan keputusan (hukum Hick, hukum Miller, teori beban kognitif). | Satu tugas utama per layar. Kelompokkan informasi menjadi potongan kecil, jangan menampilkan puluhan pilihan sekaligus. Sembunyikan hal yang jarang dipakai di balik "Lainnya" (pengungkapan bertahap). Hapus informasi yang tidak membantu keputusan saat itu. Kata "7 ± 2" bukan batas tegas, anggap sebagai pengingat untuk mengelompokkan. |
+| 2 | **Batas waktu respons** (penelitian Nielsen, berbasis persepsi manusia): sekitar 0,1 detik terasa seketika, sekitar 1 detik menjaga alur berpikir, sekitar 10 detik batas perhatian. | Pilih jawaban, pindah soal, dan buka menu merespons nyaris seketika (target di bawah 0,1 detik secara visual). Perpindahan halaman target di bawah 1 detik. Di atas 1 detik tampilkan indikator memuat. Di atas 10 detik tampilkan kemajuan (persen atau tahap), kata yang jelas, dan jalan keluar (Coba lagi, Batalkan). Ukur di HP kelas menengah dengan jaringan lambat (bagian C). |
+| 3 | **Visibilitas status dan kendali pengguna** (heuristik Nielsen 1, 3, 5): orang tenang bila tahu apa yang sedang terjadi dan bisa membatalkan. | Selalu tampilkan: jawaban tersimpan, sedang tersambung atau terputus, dan posisi soal. Tidak ada aksi berdampak tanpa umpan balik. Kirim jawaban memakai konfirmasi dengan ringkasan (jumlah terjawab, kosong, ragu-ragu) dan bisa dibatalkan sebelum final. Tombol berbahaya (Hapus, Akhiri) jauh dari tombol utama dan perlu konfirmasi. |
+| 4 | **Rasa aman datang dari keakraban.** Ketidakpastian tentang platform adalah sumber stres, dan latihan sebelum ujian mengurangi kecemasan (survei: lebih dari 90% mahasiswa menilai latihan di platform membantu; studi Open University melaporkan sesi persiapan mengurangi ketidakpastian). | Sediakan jalur "Coba dulu" yang tidak tercatat dan tanpa konsekuensi untuk mengenal tampilan simulasi sebelum mengerjakan MK pertama. Ikuti konvensi yang sudah dikenal (hukum Jakob): pola navigasi, letak tombol, ikon umum. Jangan mengubah letak tombol utama antar mode tanpa alasan. |
+| 5 | **Tekanan waktu dan kendali atas penunjuk waktu.** Bukti bercampur: sebagian mahasiswa merasa pewaktu membantu mengatur waktu, sebagian merasa terganggu atau tegang. Saran yang berulang di riset dan di LMS besar: beri pilihan menampilkan atau menyembunyikan. | Mode Ujian menampilkan sisa waktu secara default (membantu mengatur waktu), dengan satu tombol jelas untuk menyembunyikannya. Saat disembunyikan, ikon kecil tetap ada dan sisa waktu bisa dilihat sewaktu-waktu. Pilihan diingat per pengguna. Peringatan waktu (mis. 10 menit dan 1 menit tersisa) berupa teks tenang dan bisa diatur, tanpa bunyi, tanpa kedip, tanpa merah menyala. Mode Belajar dan Evaluasi boleh tanpa pewaktu. Pewaktu tidak memakai merah kecuali waktu hampir habis, dan selalu disertai angka. |
+| 6 | **Rasa terkendali pada navigasi.** Navigasi kaku dan tidak bisa mundur dilaporkan sebagai pemicu stres, begitu pula kesulitan melacak kemajuan. | Bebas maju-mundur antar soal. Ikhtisar soal menunjukkan terjawab, kosong, dan "ragu-ragu" (dengan ikon dan teks, bukan hanya warna). Penanda "ragu-ragu" untuk kembali nanti. Hindari menggulir semua soal dalam satu halaman panjang. Soal dikelompokkan per topik atau KB bila relevan (di satu survei, 78,5% mahasiswa lebih suka pengelompokan per topik). |
+| 7 | **Rasa aman data dan tidak kehilangan kemajuan.** Gangguan teknis adalah stresor yang paling sering dilaporkan (sekitar 91% mahasiswa pernah mengalaminya di studi yang sama). | Simpan otomatis setiap jawaban, termasuk saat jaringan putus (antrean lokal dan sinkron ulang). Tampilkan "Tersimpan" dan indikator koneksi. Setelah gangguan, lanjutkan tepat di tempat terakhir, dengan pesan yang menenangkan ("Jawaban Anda aman. Anda dapat melanjutkan"). Kalimat galat tidak menyalahkan pengguna. |
+| 8 | **Umpan balik membentuk keyakinan diri (self-efficacy).** Umpan balik yang menjelaskan alasan lebih membantu daripada sekadar benar atau salah. Dalam eksperimen, umpan balik negatif palsu menurunkan keyakinan diri dan memori. Umpan balik yang menyoroti tugas, bukan diri, lebih aman secara motivasi. | Bahasa yang fokus pada soal, bukan pada orang: "Jawaban yang tepat adalah B, karena …", bukan "Anda salah". Selalu sertakan penjelasan dan langkah berikutnya ("Ulangi soal yang salah"). Tampilkan kemajuan dan kekuatan ("Anda menjawab benar 32 dari 50 soal, naik dari 27 pada percobaan lalu") sebelum kekurangan. Hasil di bawah batas minimum dibahasakan sebagai bahan belajar dengan rencana berikutnya, tanpa kata yang menghakimi dan tanpa merah yang berlebihan. |
+| 9 | **Aturan puncak-akhir (peak-end).** Orang menilai pengalaman terutama dari momen paling intens dan dari bagaimana pengalaman itu berakhir. Momen bingung dan frustrasi ikut menjadi "puncak" yang diingat. | Rancang dengan sengaja momen puncak: soal pertama, gangguan teknis, dan kirim jawaban. Rancang akhir dengan sengaja: halaman hasil yang jelas, ringkas, dan menenangkan, satu langkah berikut yang menonjol, dan ucapan sopan. Jangan mengakhiri sesi dengan layar galat, iklan, atau pesan akun. Perbaiki momen negatif terbesar lebih dulu daripada memoles hal kecil. |
+| 10 | **Estetika dan kegunaan.** Tampilan rapi membuat produk terasa lebih mudah dipakai dan lebih bisa dimaafkan, tetapi efeknya pada kesan pertama dan tidak menggantikan kegunaan nyata. | Tampilan bersih, ruang kosong cukup, tipografi konsisten. Jangan menutupi masalah kegunaan dengan hiasan. Hiasan tidak boleh menambah beban baca atau mengalihkan perhatian selama ujian. |
+| 11 | **Warna: fungsi dan konsistensi, bukan klaim emosi.** Riset warna menunjukkan efek yang bergantung konteks, budaya, dan kombinasi, dan klaim universal sering tidak berdasar. Yang kokoh adalah konvensi fungsi (hijau berhasil, merah bahaya) dan kontras. | Pilih warna karena fungsinya (aturan §4.11 B), bukan karena "warna ini menenangkan". Nada visual keseluruhan tenang: latar netral, aksen terbatas, saturasi sedang, hindari merah dan oranye besar untuk keadaan biasa. Alarm hanya untuk keadaan yang benar-benar perlu. Uji dengan pengguna nyata di mode terang dan gelap. |
+| 12 | **Kenyamanan membaca.** Simulator adalah aktivitas membaca panjang di layar kecil. Survei yang sama menemukan 47,7% mahasiswa lebih suka antarmuka minimalis dan 30,7% lebih suka yang kaya fitur, jadi preferensi beragam. | Teks dasar minimal 16 px di HP, jarak antar baris longgar, panjang baris wajar. Tema terang dan gelap. Pilihan ukuran huruf (tiga tingkat). Soal yang panjang atau bergambar tidak terpotong dan mudah dibaca ulang. Kerapatan tampilan tetap satu pilihan baku, bukan pilihan yang membebani. |
+| 13 | **Kendali motorik dan akses.** Tombol kecil dan rapat menyebabkan salah ketuk, terutama saat bergerak atau tegang. WCAG 2.2 mensyaratkan minimum 24 × 24 piksel (AA) dan menyarankan 44 × 44 bila memungkinkan. | Target sentuh utama minimal 44 × 44 px, dengan jarak yang cukup antar pilihan jawaban. Tidak ada aksi yang hanya bisa lewat geser atau tekan lama. Navigasi keyboard dan pembaca layar didukung (selaras §4.7 dan §4.11). |
+| 14 | **Privasi dan rasa dihargai.** Pengawasan (kamera, pelacakan ketat) meningkatkan kecemasan secara nyata pada banyak mahasiswa. | UO tidak memakai kamera, pelacakan mata, atau penguncian peramban. Jelaskan secara singkat data apa yang disimpan dan mengapa (selaras §4.9 dan §5). Pesan keamanan akun ramah dan tidak menuduh. |
+
+**B. Peta titik tekanan dan tanggapan desain**
+
+| Momen | Perasaan yang sering muncul | Tanggapan desain |
+|---|---|---|
+| Pertama kali datang | Ragu: "Apakah ini untuk saya? Apakah resmi?" | Beranda menyebut jelas untuk siapa (mahasiswa UT), apa yang didapat, dan jalur "Coba dulu". Tampil jelas bahwa ini simulator belajar, bukan afiliasi resmi (selaras bagian disclaimer). |
+| Memilih MK | Kewalahan oleh daftar | MK terkelompok (program studi, semester), pencarian, "MK yang saya ambil" di atas. |
+| Sebelum mulai simulasi | Cemas: "Seperti apa nanti?" | Ringkasan jelas (jumlah soal, durasi, aturan), tombol utama "Mulai simulasi", jalur latihan. Tidak ada kejutan di tengah. |
+| Di tengah simulasi | Tertekan waktu, ragu | Penunjuk waktu dengan kendali (A5), ikhtisar dan penanda ragu (A6), simpan otomatis (A7). |
+| Gangguan teknis | Panik: "Jawaban saya hilang?" | Pesan tenang dan tegas bahwa jawaban aman, lanjutkan di tempat terakhir (A7). |
+| Mengirim jawaban | Takut salah menekan | Konfirmasi dengan ringkasan, bisa dibatalkan sebelum final (A3). |
+| Melihat hasil | Malu, kecewa, atau lega | Hasil yang suportif, penjelasan, dan langkah berikutnya (A8, A9). |
+| Kembali lagi | Malas memulai ulang | Lanjutkan sesi yang belum selesai, "MK yang saya ambil", dan ringkasan kemajuan dari kali terakhir. |
+
+**C. Anggaran kinerja (target, diverifikasi dengan pengukuran)**
+- Umpan balik visual atas ketukan: di bawah 0,1 detik.
+- Pindah soal dan buka halaman utama: di bawah 1 detik pada koneksi seluler menengah.
+- Apa pun yang lebih dari 1 detik menampilkan indikator, dan lebih dari 10 detik menampilkan kemajuan dan jalan keluar.
+- Tidak ada layar kosong tanpa penjelasan.
+- Pengukuran dilakukan di HP kelas menengah dengan jaringan yang dibatasi, bukan di laptop pengembang.
+
+**D. Mengukur kenyamanan, bukan menebak**
+- **Pertanyaan satu butir setelah simulasi:** "Seberapa mudah simulasi ini bagi Anda?" (skala 1 sampai 5), opsional, tanpa data pribadi.
+- **Uji tugas** dengan sekitar lima orang (selaras §4.11 C), diamati langsung, termasuk satu sesi dengan jaringan buruk yang disengaja.
+- **Sinyal perilaku (agregat):** persentase simulasi yang ditinggalkan di tengah, jumlah ketukan berulang pada tombol yang sama, jumlah penyembunyian pewaktu, dan jumlah gangguan sambungan per sesi.
+- **Skala kegunaan baku** (mis. System Usability Scale) pada tonggak besar.
+- Hasil dibahas tiap rilis. Aturan di bagian A diubah bila data kita sendiri menunjukkan sebaliknya.
+
+**E. Kriteria penerimaan (untuk pekerjaan (O))**
+- Mode Ujian punya penunjuk waktu yang bisa disembunyikan, pilihan diingat, dan peringatan waktu yang tenang.
+- Ikhtisar soal (terjawab, kosong, ragu-ragu) tersedia, dan pengguna bebas maju-mundur.
+- Setiap jawaban tersimpan otomatis, termasuk saat jaringan putus, dan pengguna melihat status tersimpan dan koneksi.
+- Jalur "Coba dulu" ada dan tidak mencatat hasil.
+- Halaman hasil memakai bahasa yang fokus pada soal, menyertakan penjelasan dan satu langkah berikutnya, dan tidak memakai merah besar untuk hasil di bawah batas minimum.
+- Konfirmasi kirim jawaban menampilkan ringkasan dan bisa dibatalkan.
+- Anggaran kinerja (C) terpenuhi pada perangkat uji.
+- Pertanyaan satu butir setelah simulasi aktif, dan hasilnya terlihat di dasbor admin secara agregat.
+
+**Pertanyaan terbuka:**
+- Penunjuk waktu tampil atau tersembunyi secara default (usulan: tampil, bisa disembunyikan).
+- Apakah mode Ujian memperbolehkan pewaktu dimatikan sepenuhnya untuk latihan santai.
+- Nada hasil di bawah batas minimum: apakah menampilkan "peringkat" atau persentase sama sekali pada percobaan pertama.
+- Apakah pengukuran perilaku agregat perlu persetujuan pengguna (usulan: agregat tanpa identitas, dijelaskan di halaman privasi).
+
+**Sumber riset yang dipakai:**
+- Nielsen Norman Group, batas waktu respons 0,1 / 1 / 10 detik: https://www.nngroup.com/alertbox/response-times.html
+- Nielsen Norman Group, 10 heuristik usability: https://www.nngroup.com/articles/ten-usability-heuristics/
+- Laws of UX (beban kognitif, hukum Miller, hukum Hick, aturan puncak-akhir): https://lawsofux.com
+- Nielsen Norman Group, aturan puncak-akhir: https://www.nngroup.com/articles/peak-end-rule/
+- Cherif dkk., "Stress by Design? The Influence of Online Exam Interfaces on Student Anxiety", MuC 2025: https://doi.org/10.1145/3743049.3748538
+- Moorman, Warriner, Whitehead, "Can we reduce anxiety of students sitting online exams?", Open University (2025): https://oro.open.ac.uk/102268
+- Pilihan penunjuk waktu pada penilaian daring: SIGCSE 2023, https://sigcse2023.sigcse.org/details/sigcse-ts-2023-papers/55/Providing-a-Choice-of-Time-Trackers-on-Online-Assessments ; dokumentasi LMS (Blackboard, Brightspace) yang menyediakan tombol sembunyikan pewaktu
+- W3C, WCAG 2.2, SC 2.5.8 Target Size (Minimum): https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum
+- Retrieval practice, self-efficacy, dan memori (eksperimen umpan balik negatif): https://pmc.ncbi.nlm.nih.gov/articles/PMC9170123
+- Tinjauan psikologi warna yang bergantung konteks dan budaya: https://uxdesign.cc/misconceptions-around-psychology-of-color-bd04b68c317d
+
+**Di luar scope bagian ini:** proctoring, kamera, atau pengawasan; permainan dan gamifikasi (tidak dipakai di mode Ujian); perubahan isi soal.
+
 ## 5. Batasan Keras (Non-Negotiable)
 
 Ini bukan preferensi desain — ini syarat yang tidak boleh dilanggar oleh fitur apa pun ke depannya, termasuk oleh AI assistant yang melanjutkan pengembangan:
@@ -772,6 +856,7 @@ Status per 2026-12-07:
 - **(L) Berbagi akun & keamanan akun, tahap awal** — *belum dikerjakan* (spesifikasi di §4.9). Berbagi akun mahasiswa ditoleransi, tidak ditegakkan, dan akun yang ditandai hanya menerima pesan ramah. **Bisa langsung:** sesi aktif per perangkat (memperbaiki penimpaan ujian yang berjalan), label "akun aktif", dan keamanan akun dasar (2FA admin dan penyusun, ganti password mencabut sesi lain). **Setelah (J) dan (M):** ajakan "Belajar bersama?" dan pesan untuk akun yang ditandai berbagi (B2) yang mengarah ke afiliasi, dengan teks manfaat dari konfigurasi sampai (K) diputuskan. **Ditunda:** opsi penegakan (batas perangkat, verifikasi perangkat baru lewat email, laporan akun dipakai bersama), dengan pemicu di §4.9.
 - **(M) Sistem notifikasi** — *belum dikerjakan sebagai sistem umum* (spesifikasi di §4.10; fondasi sebagian ada: tabel `notifications`, `UserNotice`, notifikasi admin Filament). **Bagian dalam aplikasi bisa langsung dikerjakan** (layanan `Notifier`, lonceng, halaman `/pemberitahuan`, preferensi, pengumuman admin, notifikasi di simulator) dan menjadi prasyarat pesan akun berbagi (§4.9 B2), ajakan afiliasi, dan "bank soal tersedia" (§4.5). **Email menunggu SMTP produksi.**
 - **(N) Audit bahasa, warna, dan simbol UI** — *belum dikerjakan* (spesifikasi dan glosarium di §4.11). Menerapkan istilah baku, memperbaiki warna penanda jenis soal yang bertabrakan dengan warna makna, mengelompokkan menu admin per alur kerja, menambah penjelas satu kalimat di tiap halaman admin, dan menambah daftar periksa UX di templat pull request. Bisa langsung dikerjakan, dan sebaiknya selesai sebelum fitur baru (J), (L), (M), (I) menambah lebih banyak istilah dan menu.
+- **(O) Penerapan aturan kenyamanan ke simulator** — *belum dikerjakan* (spesifikasi di §4.12). Penunjuk waktu yang bisa disembunyikan, ikhtisar soal dengan penanda ragu-ragu, simpan otomatis dengan indikator koneksi, jalur "Coba dulu", halaman hasil yang suportif, konfirmasi kirim jawaban, anggaran kinerja, dan pertanyaan satu butir setelah simulasi. Mulai dari audit kondisi saat ini terhadap §4.12 A, lalu perbaiki yang paling memengaruhi momen tekanan (gangguan teknis dan hasil) lebih dulu.
 
 ## 7. Kriteria Sukses
 
@@ -787,3 +872,4 @@ Status per 2026-12-07:
 - Begitu §4.9 ada: dua orang yang memakai satu akun tidak lagi saling menimpa ujian yang berjalan, pemakai bersama diajak membuat akun sendiri lewat afiliasi, metrik menyebut "akun aktif", dan akun admin, penyusun, serta kontributor terlindungi 2FA tanpa ada penegakan atau pelacakan perangkat terhadap akun mahasiswa. Akun yang ditandai berbagi menerima pesan yang ramah dan tidak menuduh.
 - Begitu §4.10 ada: semua fitur mengirim pemberitahuan lewat satu sistem, pengguna punya pusat notifikasi dan bisa mengatur kategori opsional, admin bisa membuat pengumuman bersegmen, dan tidak ada pesan yang mengganggu ujian yang sedang berjalan.
 - Begitu §4.11 diterapkan: pengguna dan admin baru bisa menyelesaikan tugas utama tanpa bantuan, istilah konsisten di seluruh produk, warna dan simbol punya arti yang sama di mana pun, dan tidak ada informasi yang hanya disampaikan lewat warna.
+- Begitu §4.12 diterapkan: mahasiswa tidak kehilangan jawaban saat gangguan, bisa mengendalikan penunjuk waktu, dan melihat hasil dengan bahasa yang suportif. Skor kemudahan satu butir setelah simulasi dipantau tiap rilis dengan target yang ditetapkan pemilik produk.
