@@ -767,6 +767,24 @@ Masalah saat ini: sesi latihan yang sedang berjalan disimpan satu baris per akun
 | 13 | **Kendali motorik dan akses.** Tombol kecil dan rapat menyebabkan salah ketuk, terutama saat bergerak atau tegang. WCAG 2.2 mensyaratkan minimum 24 × 24 piksel (AA) dan menyarankan 44 × 44 bila memungkinkan. | Target sentuh utama minimal 44 × 44 px, dengan jarak yang cukup antar pilihan jawaban. Tidak ada aksi yang hanya bisa lewat geser atau tekan lama. Navigasi keyboard dan pembaca layar didukung (selaras §4.7 dan §4.11). |
 | 14 | **Privasi dan rasa dihargai.** Pengawasan (kamera, pelacakan ketat) meningkatkan kecemasan secara nyata pada banyak mahasiswa. | UO tidak memakai kamera, pelacakan mata, atau penguncian peramban. Jelaskan secara singkat data apa yang disimpan dan mengapa (selaras §4.9 dan §5). Pesan keamanan akun ramah dan tidak menuduh. |
 
+**A2. Setiap elemen membawa pesan psikologis (bahasa isyarat visual)**
+
+Selain mengurangi tekanan (bagian A), desain juga **menyampaikan pesan** tanpa kata. Tiap elemen di layar dirancang dengan sengaja agar pesannya benar, konsisten, dan jujur. Contoh patokan yang menjadi acuan seluruh produk: *penunjuk waktu memberi tahu "ada batas waktu", bilah kemajuan memberi tahu "seberapa jauh lagi sampai selesai", dan warna bilah waktu memberi tahu "aman" (hijau) atau "hampir habis" (merah)*.
+
+| Elemen | Pesan yang harus sampai | Aturan |
+|---|---|---|
+| **Penunjuk waktu** | "Ada batas waktu, atur kecepatan Anda." | Selalu dibaca bersama sisa waktu sebagai angka (mis. 24:10). Tidak memberi tekanan lebih dari kenyataan (lihat aturan kejujuran di bawah). |
+| **Bilah sisa waktu** | "Waktu masih aman" sampai "waktu hampir habis". | Bilah menyusut mengikuti sisa waktu. Hijau saat sisa waktu masih longgar, kuning saat perlu mulai memperhatikan, merah hanya saat benar-benar hampir habis. Usulan batas awal (disesuaikan setelah uji): hijau di atas 50%, kuning 50% sampai 20%, merah di bawah 20%. Selalu ada angka dan teks, jadi warna bukan satu-satunya penanda (selaras §4.11 B3). Perubahan warna halus dan tidak berkedip. |
+| **Bilah kemajuan soal** | "Saya sudah sampai mana, berapa lagi." | Bilah mengisi bertambah, bertuliskan "Soal 12 dari 50". Memakai warna netral atau biru (aksi dan informasi), **bukan** hijau-kuning-merah, agar tidak tertukar dengan bilah waktu. Kedua bilah dibedakan bentuk, letak, dan label. Menampilkan "sebentar lagi selesai" memberi dorongan menyelesaikan. |
+| **Warna hijau dan merah** | Hijau: aman, benar, berhasil. Merah: salah, bahaya, kritis. | Arti tetap di seluruh produk (§4.11 B1). Merah dihemat untuk hal yang memang kritis, supaya ketika muncul benar-benar diperhatikan. |
+| **Gerak dan animasi** | "Sistem sedang bekerja" atau "ini penting". | Gerak halus dan singkat. Tidak ada kedip, getar, atau gerak yang menarik perhatian selama mengerjakan soal. Patuh pada `prefers-reduced-motion`. |
+| **Bunyi** | Tidak ada, secara default. | Tidak ada bunyi pada mode Ujian. Peringatan hanya visual dan teks. |
+| **Ukuran dan posisi** | "Ini yang terpenting" atau "ini bisa diabaikan sekarang". | Tombol utama paling menonjol, informasi kedua mengecil. Soal dan jawaban paling besar, kontrol pendukung lebih kecil dan diam di tepi. Letak elemen yang sama tidak berpindah. |
+| **Ruang kosong** | "Tenang, tidak terburu-buru." | Ruang cukup di sekitar soal dan pilihan jawaban, tidak penuh sesak. |
+| **Teks dan nada** | "Kami mendukung Anda." | Sapaan "Anda", kalimat pendek, fokus pada langkah berikutnya (§4.11 A8, §4.12 A8). |
+
+**Aturan kejujuran (tidak memanipulasi).** Pesan psikologis dipakai untuk membantu, bukan menekan atau membujuk dengan cara yang menyesatkan. Tidak ada urgensi palsu (mis. hitung mundur yang tidak benar-benar ada, "tinggal sedikit lagi!" yang tidak berdasar), tidak ada rasa bersalah yang disengaja, dan tidak ada pola desain yang mengelabui (dark pattern). Pewaktu dan warna waktu hanya muncul bila memang ada batas waktu. Mode Belajar tidak menampilkan tekanan waktu.
+
 **B. Peta titik tekanan dan tanggapan desain**
 
 | Momen | Perasaan yang sering muncul | Tanggapan desain |
@@ -796,6 +814,7 @@ Masalah saat ini: sesi latihan yang sedang berjalan disimpan satu baris per akun
 
 **E. Kriteria penerimaan (untuk pekerjaan (O))**
 - Mode Ujian punya penunjuk waktu yang bisa disembunyikan, pilihan diingat, dan peringatan waktu yang tenang.
+- Bilah sisa waktu (menyusut, hijau ke kuning ke merah dengan angka dan teks) dan bilah kemajuan soal ("Soal 12 dari 50", warna netral) tampil terpisah dan tidak bisa tertukar. Tidak ada kedip atau bunyi pada mode Ujian.
 - Ikhtisar soal (terjawab, kosong, ragu-ragu) tersedia, dan pengguna bebas maju-mundur.
 - Setiap jawaban tersimpan otomatis, termasuk saat jaringan putus, dan pengguna melihat status tersimpan dan koneksi.
 - Jalur "Coba dulu" ada dan tidak mencatat hasil.
