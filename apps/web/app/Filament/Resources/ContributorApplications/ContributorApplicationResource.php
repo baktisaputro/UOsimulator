@@ -28,11 +28,13 @@ use Illuminate\Database\Eloquent\Model;
 /** PRD §4.5: Manajemen → Permohonan Kontributor (menunggu → disetujui / ditolak / daftar tunggu; dicabut). */
 class ContributorApplicationResource extends Resource
 {
+    protected static ?string $navigationLabel = 'Permohonan Kontributor';
+
     protected static ?string $model = ContributorApplication::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserPlus;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Manajemen';
+    protected static string|\UnitEnum|null $navigationGroup = 'Kontributor';
 
     protected static ?string $modelLabel = 'permohonan kontributor';
 
@@ -40,7 +42,7 @@ class ContributorApplicationResource extends Resource
 
     protected static ?string $slug = 'permohonan-kontributor';
 
-    protected static ?int $navigationSort = 7;
+    protected static ?int $navigationSort = 1;
 
     public static function canViewAny(): bool { return auth()->user()?->isAdmin() ?? false; }
     public static function canCreate(): bool { return false; }
@@ -68,7 +70,7 @@ class ContributorApplicationResource extends Resource
             Action::make('approve')->label('Setujui')->icon('heroicon-o-check')->color('success')->visible($open)
                 ->fillForm(fn ($record) => ['course_ids' => $record->courses()->pluck('courses.id')->all()])
                 ->schema([
-                    CheckboxList::make('course_ids')->label('Cakupan MK')->required()->columns(2)->searchable()
+                    CheckboxList::make('course_ids')->label('MK yang boleh disusun')->required()->columns(2)->searchable()
                         ->helperText('Diisikan dari usulan pemohon. Kontributor hanya bisa menyusun soal untuk MK yang dicentang.')
                         ->options(fn () => Course::orderBy('code')->get()->mapWithKeys(fn ($c) => [$c->id => "{$c->code} · {$c->name}"])->all()),
                     Textarea::make('note')->label('Catatan (opsional)')->rows(2),
@@ -130,7 +132,7 @@ class ContributorApplicationResource extends Resource
                 TextEntry::make('reviewer.name')->label('Peninjau')->placeholder('—'),
                 TextEntry::make('reviewed_at')->label('Diputuskan')->dateTime('d M Y H:i')->placeholder('—'),
                 TextEntry::make('review_note')->label('Catatan')->placeholder('—'),
-                TextEntry::make('user.contributorCourses.code')->label('Cakupan MK saat ini')->badge()->placeholder('—')->columnSpanFull(),
+                TextEntry::make('user.contributorCourses.code')->label('MK yang boleh disusun saat ini')->badge()->placeholder('—')->columnSpanFull(),
             ]),
         ]);
     }

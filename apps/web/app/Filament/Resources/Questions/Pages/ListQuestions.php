@@ -21,7 +21,7 @@ class ListQuestions extends ListRecords
 
         return ! $u->isAdmin() && ! \App\Support\Contributor::hasAcceptedAgreement($u)
             ? 'Perjanjian Kontributor diperbarui. Setujui versi terbaru di halaman Kontribusi (/kontribusi) sebelum mengajukan soal baru.'
-            : null;
+            : 'Semua soal per MK. Soal baru masuk sebagai draf, ditinjau, lalu terbit di simulator.';
     }
 
     protected function getHeaderActions(): array

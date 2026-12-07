@@ -18,19 +18,21 @@ use Illuminate\Database\Eloquent\Model;
 /** PRD §4.5: permintaan tambahan cakupan MK dari kontributor (lewat papan peluang). */
 class ScopeRequestResource extends Resource
 {
+    protected static ?string $navigationLabel = 'Permintaan Tambah MK';
+
     protected static ?string $model = ContributorScopeRequest::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPlusCircle;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Manajemen';
+    protected static string|\UnitEnum|null $navigationGroup = 'Kontributor';
 
-    protected static ?string $modelLabel = 'permintaan cakupan';
+    protected static ?string $modelLabel = 'permintaan tambah MK';
 
-    protected static ?string $pluralModelLabel = 'permintaan cakupan';
+    protected static ?string $pluralModelLabel = 'permintaan tambah MK';
 
     protected static ?string $slug = 'permintaan-cakupan';
 
-    protected static ?int $navigationSort = 8;
+    protected static ?int $navigationSort = 2;
 
     public static function canViewAny(): bool { return auth()->user()?->isAdmin() ?? false; }
     public static function canCreate(): bool { return false; }
@@ -63,7 +65,7 @@ class ScopeRequestResource extends Resource
                     ->visible(fn ($record) => $record->status === 'pending')->requiresConfirmation()
                     ->action(function ($record) {
                         Contributor::decideScope($record, true, auth()->user());
-                        Notification::make()->title('Cakupan ditambahkan')->success()->send();
+                        Notification::make()->title('MK ditambahkan ke daftar yang boleh disusun')->success()->send();
                     }),
                 Action::make('reject')->label('Tolak')->icon('heroicon-o-x-mark')->color('danger')
                     ->visible(fn ($record) => $record->status === 'pending')
@@ -73,7 +75,7 @@ class ScopeRequestResource extends Resource
                         Notification::make()->title('Permintaan ditolak')->warning()->send();
                     }),
             ])
-            ->emptyStateHeading('Tidak ada permintaan cakupan');
+            ->emptyStateHeading('Tidak ada Permintaan Tambah MK');
     }
 
     public static function getPages(): array

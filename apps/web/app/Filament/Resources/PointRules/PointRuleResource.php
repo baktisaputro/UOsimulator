@@ -23,11 +23,13 @@ use Illuminate\Database\Eloquent\Model;
 /** PRD §4.6: aturan poin berversi. Nilai baru = baris baru; baris lama dinonaktifkan, tidak diubah. */
 class PointRuleResource extends Resource
 {
+    protected static ?string $navigationLabel = 'Aturan Poin';
+
     protected static ?string $model = PointRule::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedAdjustmentsVertical;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Manajemen';
+    protected static string|\UnitEnum|null $navigationGroup = 'Kontributor';
 
     protected static ?string $modelLabel = 'aturan poin';
 
@@ -35,7 +37,7 @@ class PointRuleResource extends Resource
 
     protected static ?string $slug = 'aturan-poin';
 
-    protected static ?int $navigationSort = 10;
+    protected static ?int $navigationSort = 4;
 
     public static function canViewAny(): bool { return auth()->user()?->isAdmin() ?? false; }
     public static function canEdit(Model $record): bool { return false; }

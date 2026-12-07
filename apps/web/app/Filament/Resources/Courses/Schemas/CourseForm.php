@@ -22,7 +22,7 @@ class CourseForm
             Section::make('Format simulasi ujian')->columnSpanFull()->columns(4)->schema([
                 TextInput::make('exam_n')->label('Jumlah soal')->numeric()->minValue(5)->maxValue(100)->default(50)->required(),
                 TextInput::make('exam_minutes')->label('Durasi (menit)')->numeric()->minValue(5)->maxValue(240)->default(60)->required(),
-                TextInput::make('min_score')->label('Ambang nilai minimum (%)')->numeric()->integer()->minValue(0)->maxValue(100)->default(30)->required()
+                TextInput::make('min_score')->label('Batas minimum nilai (%)')->numeric()->integer()->minValue(0)->maxValue(100)->default(30)->required()
                     ->helperText('Batas minimal UAS untuk MK ini. Bawaan UT: 30%.'),
                 Toggle::make('exam_calc')->label('MK hitungan')->inline(false),
                 Toggle::make('is_active')->label('Aktif')->default(true)->inline(false)->helperText('MK nonaktif tidak bisa dipilih mahasiswa.'),

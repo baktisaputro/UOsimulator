@@ -16,19 +16,21 @@ use Illuminate\Database\Eloquent\Model;
 /** Laporan permintaan bank soal (PRD §4.4): jumlah per prodi/MK, terbanyak di atas. */
 class CourseRequestResource extends Resource
 {
+    protected static ?string $navigationLabel = 'Permintaan Mahasiswa (MK Baru)';
+
     protected static ?string $model = CourseRequest::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBellAlert;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Manajemen';
+    protected static string|\UnitEnum|null $navigationGroup = 'Kebutuhan konten';
 
-    protected static ?string $modelLabel = 'permintaan bank soal';
+    protected static ?string $modelLabel = 'permintaan MK baru';
 
-    protected static ?string $pluralModelLabel = 'permintaan bank soal';
+    protected static ?string $pluralModelLabel = 'permintaan mahasiswa (MK baru)';
 
     protected static ?string $slug = 'permintaan';
 
-    protected static ?int $navigationSort = 6;
+    protected static ?int $navigationSort = 1;
 
     public static function canViewAny(): bool { return auth()->user()?->isAdmin() ?? false; }
     public static function canCreate(): bool { return false; }

@@ -25,7 +25,7 @@ class UsersTable
                 TextColumn::make('role')->label('Peran')->badge()->formatStateUsing(fn ($state) => User::ROLES[$state] ?? $state)
                     ->color(fn ($state) => ['admin' => 'danger', 'penyusun' => 'info'][$state] ?? 'gray'),
                 TextColumn::make('courses_count')->label('MK')->numeric(),
-                TextColumn::make('attempts_count')->label('Sesi')->numeric()->sortable(),
+                TextColumn::make('attempts_count')->label('Simulasi')->numeric()->sortable(),
                 TextColumn::make('created_at')->label('Terdaftar')->date('d M Y')->sortable(),
             ])
             ->filters([SelectFilter::make('role')->label('Peran')->options(User::ROLES)])

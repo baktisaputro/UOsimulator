@@ -11,7 +11,7 @@ class SessionsChart extends ChartWidget
 
     protected ?string $heading = 'Aktivitas simulasi';
 
-    protected ?string $description = 'Jumlah sesi per hari dan rata-rata nilainya';
+    protected ?string $description = 'Jumlah simulasi per hari dan rata-rata nilainya';
 
     protected int|string|array $columnSpan = 'full';
 
@@ -41,7 +41,7 @@ class SessionsChart extends ChartWidget
         return [
             'labels' => $d->pluck('label')->all(),
             'datasets' => [
-                ['type' => 'bar', 'label' => 'Sesi', 'data' => $d->pluck('sessions')->all(), 'backgroundColor' => '#163f94', 'yAxisID' => 'y'],
+                ['type' => 'bar', 'label' => 'Simulasi', 'data' => $d->pluck('sessions')->all(), 'backgroundColor' => '#163f94', 'yAxisID' => 'y'],
                 ['type' => 'line', 'label' => 'Rata-rata nilai', 'data' => $d->pluck('avg')->all(), 'borderColor' => '#e0a000', 'backgroundColor' => '#e0a000', 'spanGaps' => true, 'tension' => 0.3, 'yAxisID' => 'y1'],
             ],
         ];
@@ -51,7 +51,7 @@ class SessionsChart extends ChartWidget
     {
         return [
             'scales' => [
-                'y' => ['beginAtZero' => true, 'ticks' => ['precision' => 0], 'title' => ['display' => true, 'text' => 'Sesi']],
+                'y' => ['beginAtZero' => true, 'ticks' => ['precision' => 0], 'title' => ['display' => true, 'text' => 'Simulasi']],
                 'y1' => ['position' => 'right', 'min' => 0, 'max' => 100, 'grid' => ['drawOnChartArea' => false], 'title' => ['display' => true, 'text' => 'Nilai']],
             ],
         ];

@@ -14,4 +14,9 @@ class Dashboard extends BaseDashboard
     {
         return 1;
     }
+
+    public function getSubheading(): ?string
+    {
+        return 'Ringkasan pemakaian simulator dan hal yang perlu Anda tindak lanjuti.';
+    }
 }

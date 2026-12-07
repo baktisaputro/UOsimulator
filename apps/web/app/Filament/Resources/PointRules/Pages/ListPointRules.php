@@ -14,4 +14,9 @@ class ListPointRules extends ListRecords
     {
         return [CreateAction::make()->label('Ubah nilai')];
     }
+
+    public function getSubheading(): ?string
+    {
+        return 'Besar poin per jenis soal, masa tunggu, dan batas harian atau mingguan.';
+    }
 }

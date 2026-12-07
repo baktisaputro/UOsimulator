@@ -211,7 +211,7 @@ class SimulatorController extends Controller
     {
         $s = $request->validate(['s' => ['required', 'array'], 's.code' => ['required', 'string', 'max:20'], 's.id' => ['nullable', 'string', 'max:60']])['s'];
         $full = $request->input('s');
-        abort_if(strlen(json_encode($full)) > 500_000, 413, 'Data sesi terlalu besar.');
+        abort_if(strlen(json_encode($full)) > 500_000, 413, 'Data simulasi terlalu besar.');
         $this->enrolledCourse($request, $s['code']);
         $user = $request->user();
         $device = self::device($request);

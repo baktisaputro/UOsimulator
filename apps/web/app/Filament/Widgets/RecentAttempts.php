@@ -22,7 +22,7 @@ class RecentAttempts extends TableWidget
     public function table(Table $table): Table
     {
         return $table
-            ->heading('Sesi terbaru')
+            ->heading('Simulasi terbaru')
             ->query(Attempt::query()->with(['user', 'course'])->latest('finished_at'))
             ->defaultPaginationPageOption(10)
             ->columns([

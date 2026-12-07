@@ -28,6 +28,8 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->brandName('UO Simulator · Admin')
             ->databaseNotifications()
+            // PRD §4.11 E: menu dikelompokkan per alur kerja.
+            ->navigationGroups(['Manajemen', 'Konten', 'Kontributor', 'Kebutuhan konten'])
             ->databaseNotificationsPolling('60s')
             ->colors(['primary' => Color::Blue])
             ->navigationItems([

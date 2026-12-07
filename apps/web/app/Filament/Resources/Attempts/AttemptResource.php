@@ -18,17 +18,19 @@ use Illuminate\Database\Eloquent\Model;
 /** Riwayat sesi simulasi semua mahasiswa (hanya baca, admin). */
 class AttemptResource extends Resource
 {
+    protected static ?string $navigationLabel = 'Riwayat Simulasi';
+
     protected static ?string $model = Attempt::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;
 
-    protected static ?string $modelLabel = 'sesi';
+    protected static ?string $modelLabel = 'simulasi';
 
-    protected static ?string $pluralModelLabel = 'riwayat sesi';
+    protected static ?string $pluralModelLabel = 'riwayat simulasi';
 
     protected static string|\UnitEnum|null $navigationGroup = 'Manajemen';
 
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 2;
 
     public static function canViewAny(): bool { return auth()->user()?->isAdmin() ?? false; }
     public static function canCreate(): bool { return false; }
@@ -56,7 +58,7 @@ class AttemptResource extends Resource
             ->filters([
                 SelectFilter::make('course_id')->label('Mata kuliah')->relationship('course', 'code'),
                 SelectFilter::make('mode')->options(['ujian' => 'Ujian', 'belajar' => 'Belajar', 'evaluasi' => 'Evaluasi']),
-                Filter::make('below')->label('Di bawah ambang minimum MK')->query(fn (Builder $query) => $query->whereRaw('score < coalesce((select min_score from courses where courses.id = attempts.course_id), ?)', [Reports::PASS])),
+                Filter::make('below')->label('Di bawah batas minimum MK')->query(fn (Builder $query) => $query->whereRaw('score < coalesce((select min_score from courses where courses.id = attempts.course_id), ?)', [Reports::PASS])),
                 Filter::make('period')->schema([
                     DatePicker::make('from')->label('Dari'),
                     DatePicker::make('to')->label('Sampai'),

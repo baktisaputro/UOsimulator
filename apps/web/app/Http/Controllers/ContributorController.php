@@ -129,11 +129,11 @@ class ContributorController extends Controller
         abort_unless($user->role === 'penyusun', 403);
         $c = Course::findOrFail($request->integer('course_id'));
         if ($user->canContributeTo($c->id)) {
-            return back()->with('status', "{$c->code} sudah termasuk cakupan Anda.");
+            return back()->with('status', "{$c->code} sudah termasuk MK yang boleh Anda susun.");
         }
         Contributor::requestScope($user, $c);
 
-        return back()->with('status', "Permintaan cakupan {$c->code} terkirim ke admin.");
+        return back()->with('status', "Permintaan Tambah MK {$c->code} terkirim ke admin.");
     }
 
     public function readNotice(Request $request, string $id)

@@ -15,19 +15,21 @@ use Illuminate\Database\Eloquent\Model;
 /** Audit log semua perubahan bank soal (PRD §4.3): siapa mengubah apa, kapan. Hanya baca, admin. */
 class AuditResource extends Resource
 {
+    protected static ?string $navigationLabel = 'Riwayat Perubahan';
+
     protected static ?string $model = QuestionAudit::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShieldCheck;
 
     protected static string|\UnitEnum|null $navigationGroup = 'Manajemen';
 
-    protected static ?string $modelLabel = 'catatan audit';
+    protected static ?string $modelLabel = 'catatan perubahan';
 
-    protected static ?string $pluralModelLabel = 'audit log';
+    protected static ?string $pluralModelLabel = 'riwayat perubahan';
 
     protected static ?string $slug = 'audit';
 
-    protected static ?int $navigationSort = 5;
+    protected static ?int $navigationSort = 4;
 
     public static function canViewAny(): bool { return auth()->user()?->isAdmin() ?? false; }
     public static function canCreate(): bool { return false; }

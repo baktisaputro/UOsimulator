@@ -16,4 +16,9 @@ class ListCourses extends ListRecords
             CreateAction::make(),
         ];
     }
+
+    public function getSubheading(): ?string
+    {
+        return 'Daftar MK beserta format simulasinya: jumlah soal, durasi, dan batas minimum.';
+    }
 }
