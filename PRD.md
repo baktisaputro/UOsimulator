@@ -53,6 +53,8 @@ Dua komponen yang saling terhubung dalam satu monorepo:
 
 **Fitur:** pemilihan modul per buku, progres pengambilan (badge toolbar + ring di popup), penyimpanan lokal per buku, ekspor ke Markdown, tombol pintas ke halaman Library UT.
 
+**Rencana untuk kontributor:** tab Kontribusi dan Bantuan, kartu langkah berikut, cek pembaruan, perbaikan aksesibilitas, dan panduan mulai cepat (lihat §4.7).
+
 ### 4.3 Admin Dashboard — dibangun (`apps/web`, panel `/admin`)
 
 **Status:** sudah dibangun dengan Laravel 12 + Filament (PR #2). Scope di bawah tetap menjadi acuan; tabel ini mencatat status implementasinya.
@@ -358,6 +360,88 @@ Spesifikasi awal: yang dibangun sekarang hanya **perolehan dan pencatatan poin**
 
 **Di luar scope bagian ini:** penukaran itu sendiri, sistem langganan atau pembayaran, tingkatan/level kontributor, poin untuk mahasiswa non-kontributor, dan hadiah tunai, barang fisik, atau voucher pihak ketiga (tidak direncanakan).
 
+### 4.7 Ekstensi untuk Kontributor — spesifikasi (belum dibangun)
+
+**Status:** belum dibangun; spesifikasi untuk agent Mobimku. Dasarnya adalah tinjauan kode ekstensi v0.2.0 (7 Des 2026).
+
+**Kondisi sekarang (v0.2.0):** ekstensi sudah ramah untuk membaca dan mengekspor modul. Popup menuntun per keadaan (bukan di situs UT, perlu muat ulang, belum login, di rak buku, di reader) dengan satu tombol utama per keadaan, ada progres cincin, pilih modul, simpan lokal, unduh Markdown, mode gelap, dan fokus keyboard yang terlihat. Yang belum ada untuk kontributor:
+- Tidak ada hubungan ke platform. Izin host hanya Kotobee, jadi tidak ada tautan ke dasbor kontribusi, panduan, atau langkah sesudah ekspor.
+- Tab **Diagnostik** berorientasi pengembang, bukan bantuan untuk pengguna.
+- Tidak menampilkan versi terpasang dan tidak memberi tahu bila versinya ditarik atau sudah ada yang baru.
+- Aksesibilitas masih tipis: tab hanya memakai `aria-selected` tanpa peran tab, toast belum `aria-live`, penanda status (✓, !, titik warna) tanpa teks pengganti.
+- Panduan (`docs/panduan-kontributor.md`) hanya teks panjang di halaman platform, tanpa ringkasan "mulai cepat" dan tanpa tautan dari dalam ekstensi.
+
+**Tujuan:** kontributor selalu tahu langkah berikutnya dari dalam popup, bisa menjangkau panduan dan dasbor dalam satu klik, dan tahu bila versinya perlu diperbarui, tanpa mengubah sifat ekstensi sebagai alat baca lokal.
+
+**Prinsip (selaras §5, §4.5, §4.6):**
+- Ekstensi tetap **alat baca lokal**. Tidak mengirim teks modul atau aktivitas baca ke server.
+- **Tidak ada poin dari aktivitas ekstensi.** Jumlah modul diambil, halaman dibaca, atau waktu pemakaian tidak pernah dikirim dan tidak pernah dihitung.
+- **Tidak menyimpan atau membaca token, cookie, atau kredensial** apa pun. Skrip rilis tetap menolak paket yang mengandung pola kunci, token, `document.cookie`, atau `chrome.cookies`.
+- **Izin seminimal mungkin.** Setiap izin baru wajib dijustifikasi dan dicatat di changelog.
+
+**Tahap 1 — Tab Kontribusi dan Bantuan (tanpa izin baru):**
+- Navigasi popup menjadi **Modul | Tersimpan | Kontribusi | Bantuan**. Diagnostik pindah ke dalam Bantuan, di bagian "Pemecahan masalah".
+- **Kontribusi:** tombol yang membuka halaman platform di tab baru: *Dasbor kontribusi* (`/kontribusi`), *Susun & impor soal* (panel), *Panduan lengkap* (`/kontribusi/ekstensi`), dan *Unduh versi terbaru*. Teks pendek menjelaskan bahwa status, poin, dan statistik kontribusi ada di dasbor (perlu login platform). Alamat platform disimpan di satu konstanta agar domain mudah diganti.
+- **Kartu "Langkah berikut"** muncul setelah ekspor selesai: (1) tulis soal dengan kata sendiri disertai sitasi, (2) impor sebagai draf, (3) ajukan tinjauan. Tombol utamanya *Susun & impor soal* dan *Baca panduan*.
+- **Bantuan:** versi terpasang, cek pembaruan, "Mulai cepat" tiga langkah, pemecahan masalah, dan tautan melapor ke admin.
+- **Cek pembaruan:** ekstensi membandingkan versi di `manifest.json` dengan `GET /ekstensi/versi.json`. Berkas ini publik, tanpa login dan tanpa identitas pengguna, berisi `latest` dan daftar `revoked` (dari `extension_releases`, §4.5), dan hanya jalur ini yang diberi header CORS terbuka sehingga ekstensi tidak butuh izin host baru. Bila versi terpasang ada di `revoked`, popup menampilkan banner merah "Versi ini ditarik, segera perbarui" dengan tombol unduh. Bila ada versi lebih baru, banner informasi. Bila jaringan gagal, tidak ada gangguan pada pembacaan modul.
+
+**Tahap 2 — Ringkasan akun hanya-baca (dikerjakan hanya bila prototipenya lolos):**
+- Endpoint `GET /api/kontributor/ringkasan`, hanya baca, hanya JSON, memakai sesi platform yang sudah login di browser. Ekstensi tidak membaca nilai cookie dan tidak menyimpan token. Respons berisi `state` (`guest`, `not_contributor`, `pending`, `waitlisted`, `agreement_needed`, `contributor`), poin tersedia dan tertunda, jumlah soal per status (draf, ditinjau, terbit, perlu revisi atau ditolak), serta versi ekstensi terbaru dan yang ditarik. Respons tidak memuat NIM, kontak, WhatsApp, atau data mahasiswa lain.
+- Tampilan di tab Kontribusi mengikuti `state`: `guest` → "Masuk ke UO Simulator"; `not_contributor` → "Daftar jadi kontributor"; `pending` → "Permohonan Anda sedang ditinjau"; `waitlisted` → "Anda di daftar tunggu"; `agreement_needed` → "Setujui perjanjian versi terbaru"; `contributor` → ringkasan poin dan statistik kontribusi beserta tombol aksi tahap 1.
+- **Prasyarat:** prototipe untuk memastikan cookie sesi platform ikut terkirim dari ekstensi (SameSite, izin host, CORS dengan kredensial). Bila hanya bisa dicapai dengan menyimpan token di ekstensi, tahap 2 **dibatalkan** dan tahap 1 dianggap cukup. Token tersimpan di ekstensi tidak diperbolehkan.
+- **Konsekuensi:** izin host `https://uo.glogor.com/*` ditambahkan (muncul peringatan saat pasang, perlu justifikasi, dicatat di changelog). Server mencatat akses seperti biasa tanpa mencatat apa pun tentang aktivitas baca. Hasil di-cache singkat di sisi ekstensi, dengan tombol *Segarkan*.
+
+**Statistik:**
+- **Statistik baca** (modul tersimpan, jumlah kata) tetap lokal, hanya informasi, tidak dikirim, tidak berpoin, dan tidak dikemas sebagai pencapaian yang mendorong volume.
+- **Statistik kontribusi dan poin** hanya berasal dari server dan hanya bisa dibaca. Tidak ada yang dari ekstensi yang bisa mengubahnya.
+
+**Aksesibilitas ekstensi (acuan WCAG 2.2 AA):**
+- Tab memakai `role="tablist"`, `tab`, dan `tabpanel`, dengan `aria-selected`, navigasi panah kiri/kanan, dan fokus yang dikelola.
+- Toast dan status progres memakai `aria-live="polite"`. Cincin progres memakai `role="progressbar"` dengan nilai.
+- Penanda status (✓, !, titik warna) disertai teks. Informasi tidak boleh hanya disampaikan lewat warna.
+- Kontras teks minimal 4,5:1 di mode terang dan gelap. Target klik minimal 24×24 px. Hormati `prefers-reduced-motion`.
+- Semua aksi bisa dengan keyboard, urutan fokus logis, fokus terlihat (sudah ada).
+- Popup tidak terpotong pada zoom 200%.
+
+**Panduan yang mudah dijangkau:**
+- Bagian **Mulai cepat** (lima langkah, dengan tangkapan layar atau GIF pendek dan teks alternatif) di bagian atas `docs/panduan-kontributor.md`, panduan lengkap di bawahnya. Bahasa sederhana, langkah bernomor, dan daftar periksa "sebelum mengunggah soal".
+- **Pemecahan masalah** berformat gejala → penyebab → langkah.
+- Dirender di `/kontribusi/ekstensi` dengan struktur judul dan daftar isi, nyaman dibaca di HP walau ekstensinya hanya untuk Chrome desktop.
+- Tombol Bantuan di popup membuka panduan pada bagian yang relevan (anchor).
+- Nomor versi panduan dan changelog mengikuti versi ekstensi, dan tampil di halaman yang sama.
+
+**Distribusi dan Chrome Web Store:**
+- **Pilot:** zip dari server (§4.5) untuk kontributor yang terkendali.
+- **Kesiapan store (dikerjakan paralel, tanpa publikasi):** halaman kebijakan privasi publik (`/privasi-ekstensi`) yang menyatakan apa yang disimpan (lokal saja), apa yang tidak dikirim, dan bahwa tidak ada pelacakan. Pernyataan tujuan tunggal ("membaca modul yang dibuka pengguna dengan akunnya sendiri sebagai bahan belajar"). Justifikasi tiap izin. Materi listing (deskripsi, tangkapan layar, ikon). Semuanya disimpan di `docs/`.
+- **Langkah berikutnya:** coba listing **Private** untuk kontributor (penguji tepercaya atau Google Group) agar pemasangan satu klik dan pembaruan otomatis. *Unlisted* bukan pembatas, karena siapa pun yang tahu URL-nya bisa memasang. Listing publik ditunda sampai hubungan dengan UT jelas.
+- **Risiko yang diterima:** semua tingkat visibilitas melewati tinjauan yang sama. Kebijakan store melarang memfasilitasi akses tidak sah ke konten situs, seperti menembus pembatasan login. Ekstensi ini memakai sesi login pengguna sendiri, tetapi peninjau bisa mempertanyakan ekstensi yang mengambil teks dari reader perpustakaan. Hasil tinjauan tidak pasti, jadi siapkan penjelasan dan bukti bahwa kode tidak menyentuh kredensial.
+- **Biaya dan kepemilikan:** akun pengembang berbiaya sekali bayar sebesar US$5, dan sebaiknya atas nama pemilik produk, bukan akun agent.
+- Bila listing ditolak atau ditarik, jalur zip tetap menjadi cadangan.
+
+**Data/server:** satu berkas publik `GET /ekstensi/versi.json` (tahap 1) dan, bila tahap 2 lolos prototipe, `GET /api/kontributor/ringkasan`. Tidak ada tabel baru.
+
+**Kriteria penerimaan (tahap 1, aksesibilitas, panduan, kesiapan store):**
+- Popup punya tab Modul, Tersimpan, Kontribusi, dan Bantuan. Diagnostik tidak lagi menjadi tab utama.
+- Setiap tombol di tab Kontribusi membuka halaman yang benar di tab baru.
+- Kartu "Langkah berikut" muncul setelah ekspor selesai.
+- Cek pembaruan: versi yang ditarik menampilkan banner merah, versi lebih lama dari terbaru menampilkan banner informasi, dan kegagalan jaringan tidak mengganggu.
+- `versi.json` publik, tanpa data pengguna, dan CORS terbuka hanya untuk jalur itu.
+- `manifest.json` tidak menambah izin pada tahap 1 (diperiksa lewat selisih manifest).
+- Skrip rilis tetap lulus dan paket tidak mengandung pola kunci, token, atau kredensial.
+- Aksesibilitas: seluruh popup bisa dioperasikan dengan keyboard, pembaca layar membacakan tab, progres, dan toast, kontras memenuhi AA di mode terang dan gelap, dan tampilan tidak terpotong pada zoom 200%.
+- Panduan punya Mulai cepat dan Pemecahan masalah, dan tombol Bantuan membuka bagian yang relevan.
+- Halaman kebijakan privasi, pernyataan tujuan tunggal, dan justifikasi izin ada di repo.
+- **Bila tahap 2 dikerjakan:** ringkasan menampilkan `state` yang benar untuk keenam kondisi, tidak ada token atau cookie yang disimpan atau dibaca ekstensi, respons tidak memuat kontak atau data mahasiswa lain, dan ekstensi tetap bisa membaca modul saat belum login atau tanpa jaringan.
+
+**Pertanyaan terbuka (perlu diputuskan pemilik produk):**
+- Lanjut ke tahap 2 atau cukup tahap 1 setelah pilot.
+- Siapa pemilik akun pengembang Chrome Web Store dan kapan didaftarkan.
+- Siapa yang membuat tangkapan layar dan GIF untuk panduan (butuh tampilan nyata).
+- **Nama ekstensi.** "UT Modul Loader" bisa disangka alat resmi UT. Pertimbangkan nama yang jelas independen, terutama sebelum masuk store.
+
+**Di luar scope bagian ini:** pengiriman otomatis dari ekstensi ke server, telemetri aktivitas baca, penyimpanan token di ekstensi, listing publik, dan dukungan HP.
+
 ## 5. Batasan Keras (Non-Negotiable)
 
 Ini bukan preferensi desain — ini syarat yang tidak boleh dilanggar oleh fitur apa pun ke depannya, termasuk oleh AI assistant yang melanjutkan pengembangan:
@@ -384,6 +468,7 @@ Status per 2026-12-07:
 - **(F) Akun kontributor & akses ekstensi** — *selesai; formulir menunggu teks Perjanjian final dan SMTP untuk email* (§4.5): verifikasi email dan S&K saat registrasi, formulir permohonan kontributor (nama, program studi, semester, kontak, S&K + Perjanjian Kontributor) dengan notifikasi dan persetujuan di dasbor admin, penghubung dari permintaan bank soal (ajakan di keadaan kosong, papan peluang, laporan Permintaan vs Pasokan), halaman Ekstensi & Panduan dengan unduhan terkendali, rilis ekstensi yang dikelola admin. Pertanyaan terbuka di §4.5 (verifikasi, lisensi, atribusi, distribusi) perlu dijawab pemilik produk sebelum implementasi. Ini jalur skala bank soal ke program studi lain, melengkapi (A).
 - **(G) Poin kontribusi — fondasi** — *selesai* (§4.6; bonus dan papan peringkat belum): buku besar poin yang hanya ditambah, aturan perolehan dan penarikan, tampilan saldo kontributor, laporan admin. Dikerjakan bersama atau segera setelah (F), karena poin hanya timbul dari soal kontributor yang terbit.
 - **(H) Penukaran poin** — *ditunda* sampai model langganan (bulanan atau top-up) dan batas biaya diputuskan, serta syarat poin dan kredit ditinjau ringan. Hanya penukaran internal (kredit akun, masa langganan); tidak ada hadiah tunai, barang, atau voucher pihak ketiga. Rancangan datanya sudah disiapkan di §4.6 agar (G) tidak perlu diubah.
+- **(I) Ekstensi untuk kontributor** — *belum dikerjakan* (spesifikasi di §4.7). **Tahap 1** (tab Kontribusi dan Bantuan, kartu langkah berikut, cek pembaruan lewat `versi.json`, aksesibilitas, panduan mulai cepat, kesiapan store) tidak butuh izin baru dan bisa langsung dikerjakan. **Tahap 2** (ringkasan akun hanya-baca) menunggu prototipe cookie sesi dan dibatalkan bila butuh token tersimpan. Listing Chrome Web Store (Private) ditunda sampai berkas kesiapan siap dan akun pengembang tersedia.
 
 ## 7. Kriteria Sukses
 
@@ -394,3 +479,4 @@ Status per 2026-12-07:
 - Begitu §4.4 ada: pengguna dari program studi mana pun langsung melihat MK relevan tanpa pencarian manual, dan permintaan bank soal yang belum tersedia terekam untuk admin.
 - Begitu §4.5 ada: mahasiswa yang punya akses modul bisa menjadi kontributor, mendapat ekstensi dan panduan dari akunnya sendiri, dan soal yang mereka ajukan melewati review sebelum terbit. Tidak ada teks modul mentah yang masuk ke server dan tidak ada kredensial di paket ekstensi.
 - Begitu §4.6 ada: setiap soal kontributor yang terbit tercatat sebagai poin di buku besar yang tidak bisa diubah, poin ditarik bila soal ditarik, dan tidak ada poin yang berasal dari aktivitas pengambilan modul.
+- Begitu §4.7 ada: kontributor tahu langkah berikutnya dari dalam popup, bisa menjangkau panduan dan dasbor dalam satu klik, diberi tahu bila versinya ditarik, dan ekstensi tetap tidak mengirim teks modul atau aktivitas baca ke server serta tidak menyimpan token atau kredensial.
