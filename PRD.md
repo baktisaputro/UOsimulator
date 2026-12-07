@@ -736,7 +736,7 @@ Masalah saat ini: sesi latihan yang sedang berjalan disimpan satu baris per akun
 
 **Pertanyaan terbuka (perlu diputuskan pemilik produk):**
 - Nama final menu dan istilah di glosarium di atas (usulan, bisa diubah).
-- Pustaka ikon yang dipakai sebagai satu set.
+- Pustaka ikon yang dipakai sebagai satu set (usulan: Lucide, lihat §4.13 A9).
 - Siapa yang memutuskan istilah baru (disarankan pemilik produk).
 
 **Di luar scope bagian ini:** antarmuka bahasa Inggris, perombakan visual besar, dan sistem desain terpisah di luar token yang sudah ada.
@@ -844,6 +844,163 @@ Selain mengurangi tekanan (bagian A), desain juga **menyampaikan pesan** tanpa k
 
 **Di luar scope bagian ini:** proctoring, kamera, atau pengawasan; permainan dan gamifikasi (tidak dipakai di mode Ujian); perubahan isi soal.
 
+### 4.13 Perkakas Desain dan Pagar Mutu UI
+
+**Status:** panduan pemilihan, belum dikerjakan. Berasal dari tinjauan daftar 17 repo desain dan frontend (sebuah postingan Threads, Desember 2026). Setiap repo dinilai terhadap stack kita dan terhadap prinsip §4.11 dan §4.12. Penilaian memakai deskripsi repo di GitHub dan halaman publiknya. Belum ada yang dipasang atau dicoba di repo ini.
+
+**Stack kita (penentu kecocokan):** simulator berupa satu berkas `index.html` dengan CSS dan JavaScript murni, situs dan admin memakai Laravel 12 + Filament + Tailwind 4 (Blade, bukan React). Simulator harus ringan dan cepat di HP kelas menengah (§4.12 C), jadi menambah pustaka berat tidak otomatis baik.
+
+**A. Penilaian**
+
+| # | Repo | Keputusan | Alasan dan cara pakai |
+|---|---|---|---|
+| 1 | UI UX Pro Max | Terbatas | Menghasilkan gaya, palet, dan font. Berguna untuk eksplorasi halaman beranda publik. Jangan dipakai untuk antarmuka simulasi dan admin, karena palet yang dihasilkan bisa bertabrakan dengan token warna makna (§4.11 B). |
+| 2 | Taste Skill | Terbatas | Menahan tampilan "template AI" lewat pengaturan variasi tata letak, gerak, dan kepadatan. Hanya untuk beranda publik, dengan gerak dan kepadatan diset rendah. Gaya "premium dan mencolok" bertentangan dengan UI ujian yang tenang (§4.12). |
+| 3 | Impeccable | **Ya, dengan syarat** | Perintah `audit` (aksesibilitas, kinerja, responsif, tema; temuan diurut P0 sampai P3) dan `critique` (tinjauan UX berskor) cocok untuk pekerjaan (N) dan (O). Syarat keamanan di bagian B. |
+| 4 | Emil Kowalski Skills | **Ya, sebagian** | Pakai `review-animations`, `remove-animations`, `animation-performance`, `break-ui` (menguji data terburuk: nama panjang, daftar kosong), `mobile-native`, dan `learn-taste` (mencatat koreksi desain ke `DESIGN.md`). `find-animation-opportunities` boleh dipakai dengan syarat gerak tetap hemat (§4.12 A2). Jangan memasang semua 19 skill. |
+| 5 | Penpot | Nanti | Alat rancang sumber terbuka. Tidak perlu sekarang. Pertimbangkan bila perlu mockup bersama dengan pemilik produk. |
+| 6 | shadcn/ui | Tidak | Berbasis React, tidak cocok dengan Blade dan simulator berkas tunggal. |
+| 7 | Tailwind CSS | Sudah dipakai | Sudah ada di situs dan admin. Tidak perlu memindahkan simulator ke Tailwind. |
+| 8 | Radix UI | Hanya sebagai rujukan | React. Pola aksesibilitasnya (fokus di dalam dialog, navigasi keyboard, peran ARIA) dijadikan acuan, dan diwujudkan dengan elemen HTML bawaan seperti `<dialog>`. |
+| 9 | Lucide | **Ya (usulan)** | Ikon outline konsisten, SVG, bisa disisipkan langsung tanpa pustaka JavaScript. Menjawab pertanyaan "pustaka ikon" di §4.11. Admin Filament bawaannya memakai set ikon lain, jadi samakan gaya (outline, ukuran, tebal garis) dan pastikan satu gaya di seluruh produk. Mobimku memverifikasi lisensi dan cara pemakaian sebelum dipilih. |
+| 10 | Motion | Tidak | Tidak perlu. Transisi CSS cukup untuk gerak yang hemat dan menghormati `prefers-reduced-motion`. |
+| 11 | Magic UI | Tidak | Efek animasi hiasan yang bertentangan dengan §4.12 dan berbasis React. |
+| 12 | Floating UI | Nanti | Untuk tooltip atau popover yang tidak terpotong layar. Tambahkan hanya bila kebutuhan nyata muncul. |
+| 13 | Sonner | Tidak | Toast React. Sistem pemberitahuan kita sendiri (§4.10) memakai pola serupa dengan kode sendiri. |
+| 14 | dnd kit | Tidak | React, dan tidak ada kebutuhan seret-lepas saat ini. Filament sudah punya pengurutan bawaan. |
+| 15 | Recharts | Tidak | React. Grafik admin memakai bawaan Filament. |
+| 16 | Storybook | Tidak | Berlebihan untuk stack Blade. Alternatif ringan: satu halaman internal yang menampilkan token dan komponen beserta keadaan (memuat, kosong, galat, data panjang). |
+| 17 | Playwright | **Ya** | Membuka peramban sungguhan untuk uji dan tangkapan layar. Menjadi dasar pagar mutu di bagian C. |
+
+**B. Aturan memakai skill atau paket pihak ketiga (berlaku untuk agen pengembang mana pun)**
+- Skill adalah instruksi yang dimuat ke agen, dan sebagian memasang skrip, hook, atau mengunduh biner. Perlakukan seperti dependensi: baca `SKILL.md` dan skrip pemasangnya sebelum memasang, kunci ke satu versi atau commit, dan catat sumbernya.
+- Impeccable, menurut halaman proyeknya, dapat memasang hook yang memindai berkas UI yang diedit, mengunduh mesin biner ke `~/.impeccable/bin/`, mengambil katalog arah visual dari situs mereka, dan pada mode live dapat menjalankan CLI agen dengan persetujuan dimatikan. Jadi: gunakan hanya `audit` dan `critique` (baca-saja, di cabang terpisah), nonaktifkan hook dan mode live, dan tinjau apa yang ditulis ke `.impeccable/` sebelum meng-commit-nya.
+- Skill tidak boleh mengubah §4.11, §4.12, §5, atau token warna makna. Bila saran skill bertentangan dengan PRD, PRD yang berlaku.
+- Tidak ada skill yang mendapat akses ke rahasia produksi (`.env`, kunci, basis data). Tidak ada skill yang dijalankan terhadap sesi masuk mahasiswa atau admin sungguhan.
+- Lisensi diperiksa (Apache 2.0 dan MIT sudah cocok untuk dipakai) dan hasilnya dicatat.
+
+**C. Pagar mutu UI otomatis (usulan terkecil yang bernilai)**
+Satu pekerjaan CI sederhana dengan Playwright (juga menjawab temuan "belum ada CI" dari tinjauan produksi):
+1. Buka halaman kunci (beranda, daftar MK, layar simulasi, hasil, dan satu halaman admin) pada dua ukuran HP (mis. 360 × 640 dan 390 × 844) dan satu ukuran laptop.
+2. Gagal bila ada galat konsol, permintaan jaringan yang gagal, atau teks meluap dari layar.
+3. Jalankan pemeriksaan aksesibilitas otomatis (mis. axe-core) dan gagal pada pelanggaran kontras dan label.
+4. Simpan tangkapan layar sebagai artefak untuk dibandingkan pada pull request.
+5. Uji keadaan terburuk: nama MK panjang, daftar kosong, jaringan lambat, dan jawaban yang belum tersimpan.
+
+Pemeriksaan otomatis menangkap sebagian masalah saja. Uji keterpahaman dengan manusia (§4.11 C) tetap wajib.
+
+**D. Kriteria penerimaan**
+- Pilihan alat di bagian A tercatat dan tidak ada pustaka React yang masuk tanpa keputusan baru.
+- Bila Impeccable atau skill pihak ketiga dipakai, aturan bagian B terpenuhi dan dicatat di pull request.
+- Pekerjaan CI bagian C berjalan pada setiap pull request yang menyentuh UI, dan hasilnya terlihat.
+- Satu set ikon dipilih dan dipakai konsisten (menutup pertanyaan terbuka di §4.11).
+
+**Pertanyaan terbuka:**
+- Apakah beranda publik akan dirombak sehingga UI UX Pro Max dan Taste Skill dipakai (usulan: nanti, setelah (N) dan (O)).
+- Siapa yang meninjau skill pihak ketiga sebelum dipasang (usulan: Mobimku, dengan persetujuan pemilik produk).
+
+### 4.14 Beranda Publik (Rombak)
+
+**Status:** spesifikasi, belum dikerjakan (roadmap (Q)). Beranda publik adalah halaman tamu di simulator (`apps/uo-simulator/index.html`, fungsi `vLanding`). Rombak ini mengikuti §4.11 (bahasa, warna, simbol), §4.12 (kenyamanan), dan §4.13 (perkakas).
+
+**Tujuan satu kalimat:** mahasiswa yang datang menemukan mata kuliah (MK) miliknya dalam beberapa detik dan memulai satu simulasi. Halaman ini bukan brosur produk.
+
+**A. Masalah beranda saat ini**
+
+| Elemen sekarang | Masalah | Tindakan |
+|---|---|---|
+| Label kecil "Untuk mahasiswa UT · Administrasi Bisnis semester 5" | Terlalu spesifik dan kaku. Akan salah begitu program studi dan semester bertambah. Tulisan yang sama tertanam di tempat lain (langkah "Enam MK semester 5…", `crumb` "Administrasi Bisnis · Semester 5" di beranda masuk). | Hapus. Jangan menulis program studi atau semester tertentu di teks tetap. |
+| Judul 17 kata: "Latihan UAS yang terasa seperti ujian sungguhan — bukan sekadar tebak-tebakan." | Panjang, memakai pola "bukan sekadar", tanda pisah, dan janji yang tidak bisa diukur. | Judul pendek (bagian B). |
+| Paragraf pembuka yang padat | Empat klausa sekaligus. | Satu kalimat pendukung. |
+| Deretan angka (jumlah MK, soal objektif, soal esai, 3 mode) | Angka pamer yang cepat usang dan tidak membantu keputusan. Pola "deretan statistik" khas halaman buatan AI. | Hapus. |
+| Kartu simulasi hiasan dengan pewaktu palsu "58:14" | Hiasan, dan isinya palsu. | Ganti tangkapan layar produk yang asli (bagian C5), atau hapus. |
+| "Kenapa ini ada": dua kolom merah "Tanpa" dan hijau "Dengan" | Memakai merah dan hijau (warna makna, §4.11 B1) untuk pemasaran, dan bernada menakut-nakuti. | Hapus. |
+| "Fitur": enam kartu dengan simbol ⏱ ◧ § ◔ ⇄ ▷ | Simbol tanpa arti umum (§4.11 B4), enam kartu seragam, teks setara. | Ganti daftar singkat (bagian C4). |
+| "Cara kerja" tiga langkah bernomor, "Privasi" tiga kartu centang | Pola tiga-tiga yang seragam. | Gabung menjadi teks singkat (C4, C6). |
+| **"Mata kuliah tersedia"** menampilkan semua MK sebagai kartu | **Tidak skala.** Dengan ratusan MK, daftar kartu tidak muat dan tidak membantu. Judulnya juga tidak relevan lagi. | Ganti pencarian dan penelusuran (C2, C3). |
+| Pita ajakan di bawah dengan tombol yang sama | Pengulangan ajakan. | Hapus. |
+| Kartu terangkat saat disorot, kartu muncul bergiliran | Gerak hiasan (§4.12 A2). | Hapus. |
+
+Ciri umum yang membuatnya terasa "buatan AI": tujuh bagian berurutan masing-masing dengan judul dan teks pengantar, kartu seragam, simbol hiasan, deretan angka, kalimat berpola kontras, dan tidak ada satu pun yang spesifik pada pengalaman mahasiswa UT. Rombak ini mengurangi, bukan menambah.
+
+**B. Teks dan judul**
+- **Judul (usulan utama):** "Latihan UAS untuk mata kuliah UT Anda".
+  Alternatif untuk dipilih pemilik produk: "Latihan soal UAS Universitas Terbuka, per mata kuliah" atau "Cari mata kuliah Anda, lalu latihan UAS".
+- **Satu kalimat pendukung:** "Soal latihan disusun dari BMP, lengkap dengan pembahasan dan rujukan halaman. Gratis."
+- Aturan teks: sapaan "Anda" dan register formal (§4.11 A8); kalimat pendek; tidak memakai tanda pisah panjang untuk jeda gaya; tidak memakai pola "bukan sekadar X, tapi Y" atau "bukan A melainkan B"; tidak ada kata penguat tanpa bukti ("terbaik", "revolusioner", "sungguhan"). Setiap klaim harus bisa dibuktikan di produk. Contoh: "jumlah soal dan durasi mengikuti format UAS tiap MK" hanya ditulis bila format tiap MK memang diisi.
+- Tidak ada program studi atau semester tertentu di teks tetap. Bila perlu menyebut cakupan, ambil angkanya dari basis data dan tulis kecil, mis. "Tersedia untuk 6 mata kuliah", yang otomatis menyesuaikan.
+
+**C. Struktur halaman (satu kolom, rata kiri, banyak ruang kosong)**
+
+```
+[Masthead]   UO Simulator                                  Masuk   Daftar
+
+[Hero]       Latihan UAS untuk mata kuliah UT Anda
+             Soal latihan disusun dari BMP, lengkap dengan pembahasan
+             dan rujukan halaman. Gratis.
+
+             [ Cari mata kuliah atau kode, mis. EKMA4483        ]  <- aksi utama
+             Belum punya akun? Daftar gratis
+
+[Hasil]      (muncul saat mengetik)
+             ADBI4441  Praktik Bisnis di Indonesia        50 soal · 60 menit
+             ADBI4211  Manajemen Risiko dan Asuransi      ...
+             Tidak menemukan MK Anda?  Minta ditambahkan
+
+[Telusuri]   Per fakultas atau program studi  ->  semester  ->  daftar MK
+             Baru ditambahkan: (5 MK)
+
+[Contoh]     Dua tangkapan layar asli: layar simulasi dan halaman hasil.
+             "Setiap pembahasan menunjuk ke modul, KB, dan halaman BMP."
+
+[Mode]       Ujian: waktu berjalan. Belajar: pembahasan langsung.
+             Evaluasi: fokus pada bagian yang masih lemah.
+
+[Catatan]    Alat belajar independen, tidak berafiliasi dengan UT.
+             Tidak pernah meminta kata sandi UT Anda. Riwayat hanya milik Anda.
+
+[Footer]     Syarat · Privasi · Jadi kontributor · Kontak
+```
+
+1. **Satu aksi utama di atas lipatan: kolom pencarian MK.** Tinggi minimal 48 px di HP, label jelas, fokus terlihat. Tombol sekunder berupa tautan "Daftar gratis" dan "Masuk".
+2. **Pencarian yang skala ke ratusan MK.** Cari berdasarkan kode atau nama, tidak peka huruf besar dan kecil, toleran terhadap salah ketik kecil dan spasi. Tampilkan paling banyak 8 hasil, ditambah tautan "Lihat semua (N)". Respons visual hampir seketika (§4.12 A2): gunakan indeks ringkas (kode, nama, program studi, ada atau tidaknya bank soal) yang dimuat setelah kolom mendapat fokus dan di-cache. Bila indeks menjadi terlalu besar, pindah ke pencarian di server dengan jeda 200 ms. Pola aksesibilitas: combobox dengan daftar hasil, navigasi panah dan Enter, jumlah hasil diumumkan lewat `aria-live`.
+3. **Penelusuran sebagai pelengkap.** Fakultas atau program studi lalu semester lalu daftar MK, dengan paginasi. Satu bagian "Baru ditambahkan" berisi paling banyak 5 MK. Beranda tidak pernah memuat daftar penuh. Daftar penuh ada di halaman `/mata-kuliah` (pencarian, filter, paginasi).
+   - **Adaptif untuk jumlah kecil.** Bila total MK 12 atau kurang, tampilkan semuanya langsung sebagai baris ringkas di bawah kolom pencarian, tanpa penelusuran. Ambang 12 dapat diatur.
+4. **MK tanpa bank soal terhubung ke permintaan.** Hasil pencarian untuk MK yang belum punya bank soal menampilkan "Bank soal belum tersedia" dan tombol "Minta ditambahkan", yang membuat permintaan mahasiswa (MK Baru) dan memberi peluang bagi kontributor (§4.5). Bila pencarian tidak menemukan apa pun, tawarkan hal yang sama.
+5. **Tangkapan layar asli, bukan gambar rekaan.** Dua gambar (layar simulasi dan halaman hasil dengan rujukan BMP) dibuat dari produk, diperbarui otomatis oleh pekerjaan Playwright (§4.13 C), dengan teks alternatif. Bila belum ada otomatisasinya, bagian ini ditunda, dan jangan diganti gambar tiruan.
+6. **Mode latihan dan catatan kepercayaan sebagai teks singkat,** bukan kartu bergambar. Catatan kepercayaan memuat: independen dan tidak berafiliasi dengan UT, tidak meminta kata sandi UT, soal disusun dari BMP, riwayat tidak dibagikan, dengan tautan ke Privasi dan Syarat. Disclaimer ketidakberafiliasian tetap ada (selaras §5).
+7. **Hapus:** label kecil, deretan angka, kolom Tanpa/Dengan, kartu fitur, langkah bernomor, kartu privasi, pita ajakan, daftar semua MK, kartu pewaktu hiasan, animasi kartu bergiliran dan efek terangkat.
+
+**D. Tampilan**
+- Rata kiri, kolom teks sempit (sekitar 65 karakter), satu warna aksen (biru) hanya untuk aksi utama. Tidak ada gradien, bayangan tebal, kartu di dalam kartu, atau simbol hiasan. Tanpa merah atau hijau pemasaran.
+- Tipografi: satu pasangan huruf yang sudah dipakai, ukuran judul wajar (tidak raksasa), teks dasar minimal 16 px di HP.
+- Ikon hanya bila memberi arti dan selalu berlabel (set ikon dari §4.13 A9).
+- Gerak: hanya perubahan warna pada fokus dan sorot. Patuh pada `prefers-reduced-motion`. Mode gelap tetap didukung.
+- Eksplorasi visual boleh memakai Taste Skill (pengaturan variasi dan gerak rendah) atau UI UX Pro Max, dengan batas §4.13 B. Hasilnya tetap harus lolos daftar ini.
+
+**E. Teknis dan kinerja**
+- Beranda tidak memuat bank soal. Halaman terbaca dan kolom pencarian bisa dipakai dalam 1 detik pada jaringan seluler menengah (anggaran §4.12 C).
+- Judul halaman, deskripsi meta, dan Open Graph yang mencerminkan judul baru, agar tautan yang dibagikan di WhatsApp tampil rapi.
+- **Tahap 2:** halaman publik per MK (`/mata-kuliah/KODE`) berisi nama, program studi, format simulasi, jumlah soal, dan tombol "Coba sekarang", agar mahasiswa yang mencari "latihan soal KODE" menemukan halaman yang tepat. Tidak ada teks BMP atau soal di halaman publik (§5).
+- **Sinyal permintaan:** catat kata kunci pencarian yang tidak menemukan hasil, secara agregat dan tanpa identitas pengguna, sebagai masukan untuk permintaan MK baru dan peluang kontributor. Batasi panjang kata kunci dan jelaskan di halaman Privasi.
+- Beranda masuk (`vHome`): hapus teks tetap "Administrasi Bisnis · Semester 5" dan tampilkan hanya "MK yang saya ambil" (sudah ada di §4.4), bukan semua MK.
+
+**F. Kriteria penerimaan**
+- Judul tidak lebih dari 10 kata, tidak memuat program studi atau semester, dan tidak memakai pola "bukan sekadar".
+- Kolom pencarian ada di atas lipatan pada HP 360 px, bisa dipakai keyboard dan pembaca layar, dan menampilkan hasil nyaris seketika.
+- Pada basis data 500 MK uji, beranda tetap cepat dan tidak menampilkan daftar penuh. Pada 6 MK, semuanya tampil sebagai baris ringkas.
+- MK tanpa bank soal menampilkan tombol "Minta ditambahkan" yang membuat permintaan.
+- Elemen yang dihapus di C7 tidak ada lagi. Tidak ada angka pamer, tidak ada merah atau hijau pemasaran, tidak ada simbol tanpa label.
+- Tidak ada teks tetap yang menyebut program studi atau semester tertentu di beranda publik maupun beranda masuk.
+- Lolos pekerjaan CI Playwright (§4.13 C) di dua ukuran HP dan laptop, mode terang dan gelap.
+- Uji keterpahaman dengan sekitar lima mahasiswa: mayoritas menemukan MK mereka dan memulai simulasi tanpa bantuan dalam kurang dari satu menit (§4.11 C).
+
+**Pertanyaan terbuka:**
+- Pilihan judul (usulan utama atau salah satu alternatif).
+- Apakah menampilkan satu baris angka kecil ("Tersedia untuk N mata kuliah"). Usulan: ya, kecil dan otomatis.
+- Apakah tangkapan layar asli dipasang pada rilis pertama atau menunggu CI Playwright. Usulan: menunggu, tanpa gambar tiruan.
+- Prioritas halaman publik per MK (tahap 2).
+
 ## 5. Batasan Keras (Non-Negotiable)
 
 Ini bukan preferensi desain — ini syarat yang tidak boleh dilanggar oleh fitur apa pun ke depannya, termasuk oleh AI assistant yang melanjutkan pengembangan:
@@ -877,6 +1034,17 @@ Status per 2026-12-07:
 - **(M) Sistem notifikasi** — *belum dikerjakan sebagai sistem umum* (spesifikasi di §4.10; fondasi sebagian ada: tabel `notifications`, `UserNotice`, notifikasi admin Filament). **Bagian dalam aplikasi bisa langsung dikerjakan** (layanan `Notifier`, lonceng, halaman `/pemberitahuan`, preferensi, pengumuman admin, notifikasi di simulator) dan menjadi prasyarat pesan akun berbagi (§4.9 B2), ajakan afiliasi, dan "bank soal tersedia" (§4.5). **Email menunggu SMTP produksi.**
 - **(N) Audit bahasa, warna, dan simbol UI** — *sebagian besar selesai (7 Des 2026)*: istilah glosarium di simulator, situs, dan admin; warna penanda jenis soal tanpa warna makna; menu admin per alur kerja (Manajemen, Konten, Kontributor, Kebutuhan konten) dengan penjelas satu kalimat; daftar periksa UX di `.github/pull_request_template.md`. **Belum:** uji keterpahaman dengan sekitar lima orang (perlu pemilik produk), label lonceng bawaan Filament masih "Notifikasi", dan aksesibilitas ekstensi (dikerjakan bersama (I)). Spesifikasi dan glosarium di §4.11. Menerapkan istilah baku, memperbaiki warna penanda jenis soal yang bertabrakan dengan warna makna, mengelompokkan menu admin per alur kerja, menambah penjelas satu kalimat di tiap halaman admin, dan menambah daftar periksa UX di templat pull request. Bisa langsung dikerjakan, dan sebaiknya selesai sebelum fitur baru (J), (L), (M), (I) menambah lebih banyak istilah dan menu.
 - **(O) Penerapan aturan kenyamanan ke simulator** — *bagian 1 selesai (7 Des 2026)*: antrean simpan di perangkat dengan coba ulang otomatis dan indikator Tersimpan/Terputus; pewaktu yang bisa disembunyikan dengan bilah sisa waktu dan peringatan 10/1 menit; bilah kemajuan biru; penanda Ragu-ragu dengan ikon; konfirmasi kumpulkan dengan lompatan ke soal kosong/ragu-ragu; halaman hasil yang suportif. **Bagian 2 (belum):** jalur "Coba dulu", pertanyaan satu butir setelah simulasi beserta dasbor admin, pengaturan peringatan waktu, dan pengukuran anggaran kinerja. (Spesifikasi di §4.12.) Penunjuk waktu yang bisa disembunyikan, ikhtisar soal dengan penanda ragu-ragu, simpan otomatis dengan indikator koneksi, jalur "Coba dulu", halaman hasil yang suportif, konfirmasi kirim jawaban, anggaran kinerja, dan pertanyaan satu butir setelah simulasi. Mulai dari audit kondisi saat ini terhadap §4.12 A, lalu perbaiki yang paling memengaruhi momen tekanan (gangguan teknis dan hasil) lebih dulu.
+- **(P) Perkakas desain dan pagar mutu UI** — *belum dikerjakan* (spesifikasi di §4.13). Pilih set ikon, pasang pekerjaan CI dengan Playwright (tangkapan layar HP, galat konsol, aksesibilitas, keadaan terburuk), dan jalankan audit baca-saja (Impeccable `audit` dan `critique`, serta skill animasi dan `break-ui` terpilih) sebagai masukan untuk (N) dan (O). Aturan memakai skill pihak ketiga ada di §4.13 B.
+- **(Q) Rombak beranda publik** — *belum dikerjakan* (spesifikasi di §4.14). Judul pendek, pencarian MK sebagai aksi utama yang skala ke ratusan MK, penelusuran per program studi, permintaan MK baru dari hasil kosong, hapus elemen berpola "buatan AI" (deretan angka, kartu fitur, kolom merah-hijau, pita ajakan), dan tidak ada program studi atau semester yang tertulis tetap. Bisa dikerjakan setelah (N), berdampingan dengan (O).
+
+**Urutan pengerjaan yang disarankan** (rekomendasi, bukan komitmen jadwal; pemilik produk boleh mengubah):
+0. **Prasyarat operasional (bukan fitur):** isi bagian 5 Perjanjian Kontributor (draf siap tinjau di `docs/draf-perjanjian-bagian-5.md`) atau sembunyikan halamannya, aktifkan SMTP dan `UO_VERIFY_EMAIL`, hapus akun uji dari dasbor, perbaiki jumlah soal PRD versus bank, arahkan `/login` ke `/masuk`. Ini membuka formulir kontributor dan membersihkan angka.
+1. **(O) Kenyamanan ujian.** Dampak terbesar pada kepercayaan mahasiswa (simpan otomatis, pewaktu yang bisa disembunyikan, ikhtisar soal). Sudah ada cabang yang berjalan.
+2. **(P) Pagar mutu UI: CI Playwright dan set ikon.** Kecil, dikerjakan sebelum perubahan UI berikutnya agar setiap perubahan ikut terperiksa (galat konsol, HP 360 px, kontras). Menyiapkan tangkapan layar asli untuk (Q).
+3. **(Q) Rombak beranda publik.** Bergantung pada glosarium (N) dan ikon (P). Termasuk indeks pencarian MK dan tombol "Minta ditambahkan", yang juga memberi sinyal permintaan untuk kontributor.
+4. **(M) Sistem notifikasi umum**, lalu **(J) afiliasi**, lalu **(L) berbagi akun dan keamanan.** Urutan ini karena pesan akun ditandai (L) dan ajakan "Belajar bersama?" memakai sistem pemberitahuan (M) serta kode undangan (J).
+5. **(I) Ekstensi untuk kontributor, tahap 1.** Tidak bergantung pada yang lain dan dapat berjalan paralel kapan saja. Tahap 2 menunggu bukti bahwa sesi platform bisa dipakai tanpa menyimpan token.
+6. **(H) dan (K)** menunggu keputusan model langganan.
 
 ## 7. Kriteria Sukses
 
@@ -893,3 +1061,4 @@ Status per 2026-12-07:
 - Begitu §4.10 ada: semua fitur mengirim pemberitahuan lewat satu sistem, pengguna punya pusat notifikasi dan bisa mengatur kategori opsional, admin bisa membuat pengumuman bersegmen, dan tidak ada pesan yang mengganggu ujian yang sedang berjalan.
 - Begitu §4.11 diterapkan: pengguna dan admin baru bisa menyelesaikan tugas utama tanpa bantuan, istilah konsisten di seluruh produk, warna dan simbol punya arti yang sama di mana pun, dan tidak ada informasi yang hanya disampaikan lewat warna.
 - Begitu §4.12 diterapkan: mahasiswa tidak kehilangan jawaban saat gangguan, bisa mengendalikan penunjuk waktu, dan melihat hasil dengan bahasa yang suportif. Skor kemudahan satu butir setelah simulasi dipantau tiap rilis dengan target yang ditetapkan pemilik produk.
+- Begitu §4.14 diterapkan: mahasiswa baru menemukan MK mereka lewat pencarian dalam beberapa detik, beranda tetap cepat dan relevan walau MK bertambah menjadi ratusan, dan tidak ada teks tetap yang terikat pada satu program studi atau semester.
