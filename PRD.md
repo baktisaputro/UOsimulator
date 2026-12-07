@@ -290,9 +290,11 @@ Tidak ada NIM, kata sandi UT, atau data akun UT di formulir ini (§5).
 
 **Di luar scope bagian ini:** verifikasi akses library UT, pengiriman otomatis dari ekstensi ke server, telemetri aktivitas baca di ekstensi, dan peninjauan sejawat antar kontributor (cukup alur review admin dulu).
 
-### 4.6 Poin Kontribusi — fondasi (belum dibangun)
+### 4.6 Poin Kontribusi — fondasi
 
-**Status:** belum dibangun; spesifikasi untuk agent Mobimku. Yang dibangun sekarang hanya **perolehan dan pencatatan poin**. Penukaran poin (ke kredit akun atau masa langganan) sengaja ditunda karena model langganan belum diputuskan (bulanan atau top-up), tetapi rancangan di bawah dibuat agar tidak perlu diubah ketika penukaran ditambahkan.
+**Status (2026-12-07): fondasi sudah dibangun.** Nilai awal (bisa diubah admin di *Manajemen → Aturan Poin* tanpa deploy): pilihan ganda, jawaban ganda, sebab-akibat 10; kombinasi, benar/salah 15; esai 20; masa tunda 14 hari; batas 200 per hari dan 600 per minggu (minggu dimulai Senin). Tanpa kedaluwarsa (penukaran belum ada); papan peringkat, `bonus_kualitas`, dan `bonus_permintaan` belum dibangun. Masa tunda dan batas disimpan di `point_rules` sebagai `reason` `tunda_hari` / `batas_harian` / `batas_mingguan`. Soal yang terbit lalu dikembalikan ke draf, ditarik, atau dihapus membatalkan poinnya; diterbitkan ulang memberi poin lagi, tidak pernah dobel. Bila poin awal masih tertunda, baris pembatalannya ikut tertunda pada waktu yang sama.
+
+Spesifikasi awal: yang dibangun sekarang hanya **perolehan dan pencatatan poin**. Penukaran poin (ke kredit akun atau masa langganan) sengaja ditunda karena model langganan belum diputuskan (bulanan atau top-up), tetapi rancangan di bawah dibuat agar tidak perlu diubah ketika penukaran ditambahkan.
 
 **Mengapa sekarang:** poin yang tidak tercatat sejak kontributor pertama tidak bisa direkonstruksi. Mencatat sejak awal juga memberi data nyata (berapa soal terbit per kontributor, berapa yang ditarik) untuk menentukan nilai poin dan hadiah nanti.
 
@@ -380,7 +382,7 @@ Status per 2026-12-07:
 
 - ~~**(E) Profil pengguna & rekomendasi MK**~~ — **selesai** (lihat §4.4). Prasyarat skala ke banyak program studi dan semester.
 - **(F) Akun kontributor & akses ekstensi** — *selesai; formulir menunggu teks Perjanjian final dan SMTP untuk email* (§4.5): verifikasi email dan S&K saat registrasi, formulir permohonan kontributor (nama, program studi, semester, kontak, S&K + Perjanjian Kontributor) dengan notifikasi dan persetujuan di dasbor admin, penghubung dari permintaan bank soal (ajakan di keadaan kosong, papan peluang, laporan Permintaan vs Pasokan), halaman Ekstensi & Panduan dengan unduhan terkendali, rilis ekstensi yang dikelola admin. Pertanyaan terbuka di §4.5 (verifikasi, lisensi, atribusi, distribusi) perlu dijawab pemilik produk sebelum implementasi. Ini jalur skala bank soal ke program studi lain, melengkapi (A).
-- **(G) Poin kontribusi — fondasi** — *belum dikerjakan* (spesifikasi di §4.6): buku besar poin yang hanya ditambah, aturan perolehan dan penarikan, tampilan saldo kontributor, laporan admin. Dikerjakan bersama atau segera setelah (F), karena poin hanya timbul dari soal kontributor yang terbit.
+- **(G) Poin kontribusi — fondasi** — *selesai* (§4.6; bonus dan papan peringkat belum): buku besar poin yang hanya ditambah, aturan perolehan dan penarikan, tampilan saldo kontributor, laporan admin. Dikerjakan bersama atau segera setelah (F), karena poin hanya timbul dari soal kontributor yang terbit.
 - **(H) Penukaran poin** — *ditunda* sampai model langganan (bulanan atau top-up) dan batas biaya diputuskan, serta syarat poin dan kredit ditinjau ringan. Hanya penukaran internal (kredit akun, masa langganan); tidak ada hadiah tunai, barang, atau voucher pihak ketiga. Rancangan datanya sudah disiapkan di §4.6 agar (G) tidak perlu diubah.
 
 ## 7. Kriteria Sukses
