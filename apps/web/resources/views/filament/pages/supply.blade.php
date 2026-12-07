@@ -35,4 +35,15 @@
   @endif
   <p class="uo-mute" style="margin-top:.75rem">Pemohon di daftar tunggu bisa disaring per program studi dan MK di <a href="{{ \App\Filament\Resources\ContributorApplications\ContributorApplicationResource::getUrl('index') }}?filters[status][value]=waitlisted" style="text-decoration:underline">Permohonan Kontributor</a>.</p>
 </x-filament::section>
+<x-filament::section>
+  <x-slot name="heading">Pencarian tanpa hasil di beranda (30 hari)</x-slot>
+  <x-slot name="description">Kata kunci yang diketik pengunjung tetapi tidak cocok dengan MK mana pun. Dicatat tanpa identitas, sebagai petunjuk MK yang perlu ditambahkan.</x-slot>
+  @if ($misses->isEmpty())
+    <p class="uo-mute">Belum ada pencarian tanpa hasil.</p>
+  @else
+    <table class="uo-tbl"><thead><tr><th>Kata kunci</th><th class="n">Jumlah</th><th>Terakhir</th></tr></thead><tbody>
+      @foreach ($misses as $m)<tr><td>{{ $m->term }}</td><td class="n">{{ $m->hits }}</td><td>{{ \Illuminate\Support\Carbon::parse($m->last_at)->diffForHumans() }}</td></tr>@endforeach
+    </tbody></table>
+  @endif
+</x-filament::section>
 </x-filament-panels::page>

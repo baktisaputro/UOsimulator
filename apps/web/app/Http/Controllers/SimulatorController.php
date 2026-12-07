@@ -52,13 +52,10 @@ class SimulatorController extends Controller
      */
     private function landing()
     {
-        $courses = Course::where('is_active', true)->orderBy('code')
-            ->withCount([
-                'questions as obj' => fn ($q) => $q->where('status', Question::PUBLISHED)->whereNull('issues')->where('type', '!=', 'essay'),
-                'questions as es' => fn ($q) => $q->where('status', Question::PUBLISHED)->whereNull('issues')->where('type', 'essay'),
-            ])->get()
-            ->map(fn (Course $c) => ['code' => $c->code, 'libCode' => $c->code, 'name' => $c->name, 'n' => $c->exam_n, 'minutes' => $c->exam_minutes, 'obj' => $c->obj, 'es' => $c->es]);
-        $cfg = ['courses' => $courses->values(), 'links' => ['register' => url('/daftar'), 'login' => url('/masuk')]];
+        $cfg = \App\Support\PublicCatalog::landing() + [
+            'csrf' => csrf_token(),
+            'links' => ['register' => url('/daftar'), 'login' => url('/masuk'), 'terms' => url('/syarat'), 'contribute' => url('/kontribusi'), 'miss' => url('/cari-kosong')],
+        ];
 
         return $this->inject('UO_PUBLIC', $cfg);
     }

@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Route;
 
 // Tamu: landing page publik; sudah login: simulator.
 Route::get('/', [SimulatorController::class, 'page'])->middleware('device');
+// Beranda publik (PRD §4.14): indeks MK berversi dan sinyal pencarian tanpa hasil.
+Route::get('/mk-indeks.json', [\App\Http\Controllers\CatalogController::class, 'index'])->middleware('throttle:60,1');
+Route::post('/cari-kosong', [\App\Http\Controllers\CatalogController::class, 'miss'])->middleware('throttle:20,1');
 Route::get('/syarat', [ContributorController::class, 'doc'])->defaults('which', 'syarat');
 Route::get('/perjanjian-kontributor', [ContributorController::class, 'doc'])->defaults('which', 'perjanjian');
 

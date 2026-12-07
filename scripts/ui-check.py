@@ -60,6 +60,7 @@ with sync_playwright() as pw:
             ctx = b.new_context(viewport={'width': w, 'height': h}, color_scheme=scheme, is_mobile=sz != 'laptop', has_touch=sz != 'laptop')
             p = ctx.new_page(); watch(p, tag)
             p.goto(BASE + '/'); p.wait_for_selector('h1'); check(p, 'beranda-tamu', tag)
+            p.fill('#q', 'bisnis'); p.wait_for_selector('#res [role=option]'); check(p, 'beranda-cari', tag)
             p.goto(BASE + '/masuk'); check(p, 'masuk', tag)
             register(p, f'ui-{sz}-{scheme}-{int(time.time()*1000)}@contoh.id'); check(p, 'beranda', tag)
             p.goto(BASE + '/mata-kuliah'); check(p, 'mata-kuliah', tag)
