@@ -19,7 +19,10 @@ STAGE="$D/stage"; rm -rf "$STAGE"; mkdir -p "$STAGE"
 
 FIRST=0; [ -f "$APP/.env" ] || FIRST=1
 mkdir -p "$APP"
-[ $FIRST = 0 ] && art down --retry=15
+# --render wajib: tanpa halaman yang sudah dirender, berkas pemeliharaan Laravel tetap meneruskan permintaan ke framework,
+# padahal vendor/ sedang disalin, sehingga pengunjung mendapat HTTP 500 selama penyalinan (insiden 9 Des 2026 05.23:
+# unduhan ekstensi gagal 500 saat deploy hapus akun uji). Dengan --render, pengunjung mendapat halaman 503 errors/503.
+[ $FIRST = 0 ] && art down --retry=15 --render=errors::503
 # Salin rilis, pertahankan .env dan isi storage/
 if command -v rsync >/dev/null; then rsync -a --delete --exclude='/.env' --exclude='/storage/' "$STAGE/" "$APP/"; mkdir -p "$APP/storage"; rsync -a --ignore-existing "$STAGE/storage/" "$APP/storage/"
 else find "$APP" -mindepth 1 -maxdepth 1 ! -name .env ! -name storage -exec rm -rf {} +; (cd "$STAGE" && find . -mindepth 1 -maxdepth 1 ! -name storage -exec cp -a {} "$APP/" \;); cp -an "$STAGE/storage" "$APP/" 2>/dev/null || true; fi
