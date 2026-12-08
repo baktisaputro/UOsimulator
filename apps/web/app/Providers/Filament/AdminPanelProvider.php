@@ -50,7 +50,9 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogoHeight('2rem')
             ->favicon(asset('favicon.ico'))
             ->navigationItems([
-                \Filament\Navigation\NavigationItem::make('Buka simulator')->url('/')->icon('heroicon-o-play')->sort(99),
+                // Paling atas: panel hanya alat kerja; beranda pengguna tetap simulator (tab Kontribusi, unduh ekstensi).
+                \Filament\Navigation\NavigationItem::make('Beranda simulator')->url('/')->icon('heroicon-o-home')->sort(-20),
+                \Filament\Navigation\NavigationItem::make('Unduh ekstensi & panduan')->url('/kontribusi/ekstensi')->icon('heroicon-o-arrow-down-tray')->sort(-19),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

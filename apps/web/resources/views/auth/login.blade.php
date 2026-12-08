@@ -3,6 +3,10 @@
 @section('content')
 <h1>Masuk</h1>
 <p class="lead">Gunakan akun UO Simulator Anda. Ini <b>bukan</b> akun UT: jangan pakai password SSO/myUT di sini.</p>
+@if (session('mfa_login'))
+  <div class="card"><p style="margin-top:0">Untuk akun dengan 2FA, masuk dilakukan di halaman verifikasi: isi email dan password lagi, lalu kode dari aplikasi autentikator.</p>
+    <a class="btn" href="/admin/login">Lanjut ke halaman verifikasi 2FA</a></div>
+@endif
 <form class="card" method="post" action="/masuk">@csrf
   <label>Email<input type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="email"></label>
   <label>Password<input type="password" name="password" required autocomplete="current-password"></label>

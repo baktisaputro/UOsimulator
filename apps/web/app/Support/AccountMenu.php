@@ -22,7 +22,9 @@ class AccountMenu
             ['label' => 'Undang teman', 'href' => url('/undang'), 'nav' => false],
             ['label' => 'Pengaturan pemberitahuan', 'href' => url('/pengaturan/notifikasi'), 'nav' => false],
             ['label' => 'Ganti kata sandi', 'href' => url('/pengaturan/kata-sandi'), 'nav' => false],
-            $user->isAuthor() ? ['label' => 'Panel admin', 'href' => url('/admin'), 'nav' => false] : null,
+            $user->isAuthor() ? ['label' => 'Unduh ekstensi', 'href' => url('/kontribusi/ekstensi'), 'nav' => false] : null,
+            $user->isAdmin() ? ['label' => 'Panel admin', 'href' => url('/admin'), 'nav' => false] : null,
+            $user->isAuthor() && ! $user->isAdmin() ? ['label' => 'Susun soal', 'href' => url('/admin/questions'), 'nav' => false] : null,
         ]));
     }
 }
