@@ -33,11 +33,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex San
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-.top{background:var(--blueBg);color:var(--onBlue);padding:12px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top{background:var(--blueBg);color:var(--onBlue);padding:10px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 /* Header melayang (sticky): tetap terlihat saat menggulir, termasuk pewaktu ujian. Latar agak tembus + blur;
    bayangan tipis hanya setelah digulir. Tinggi aktual disimpan di --hdr (bilah progres & lembar jawaban menempel di bawahnya). */
 .top{position:sticky;top:0;z-index:30;background:rgba(22,63,148,.94);-webkit-backdrop-filter:saturate(160%) blur(12px);backdrop-filter:saturate(160%) blur(12px);
-  padding-top:max(12px,env(safe-area-inset-top));transition:box-shadow .2s ease}
+  padding-top:max(10px,env(safe-area-inset-top));transition:box-shadow .2s ease}
 body.scrolled .top{box-shadow:0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(8,20,60,.22)}
 html{scroll-padding-top:calc(var(--hdr,60px) + 12px)}
 .top .brand{font-weight:700;font-size:18px;letter-spacing:.2px;background:none;border:0;color:inherit;padding:6px 0;display:inline-flex;align-items:center;gap:10px;font-family:inherit;cursor:pointer}
@@ -69,7 +69,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .sync.off{background:var(--yellow);color:#1b1b1b;font-weight:600}
 @media(max-width:520px){.sync .lbl{display:none}.sync .s{display:inline}.sync:not(.off) .s{display:none}.tmsg{font-size:13px}}
 main{max-width:1180px;margin:0 auto;padding:24px max(4vw,16px) 64px}
-h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+h1{font-size:clamp(28px,3.2vw,36px);line-height:1.12;margin:0 0 8px;text-wrap:balance}
 h2{font-size:21px;margin:28px 0 12px}
 .lead{color:var(--mute);max-width:68ch;margin:0 0 20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
@@ -101,10 +101,10 @@ h2{font-size:21px;margin:28px 0 12px}
 .form{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:16px}
 label.f{display:flex;flex-direction:column;gap:6px;font-weight:500}
 label.f small{color:var(--mute);font-weight:400}
-select,input[type=number]{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);font-size:16px}
+select,input[type=number]{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);font-size:16px}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:6px}
 .chk{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;background:var(--card)}
-.chk input{width:18px;height:18px}
+.chk input{width:20px;height:20px;flex:none;accent-color:var(--blueBg)}
 .exam{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) 300px;align-items:start}
 .qhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:14px;margin-bottom:10px}
 .qtext{font-size:18px;margin:0 0 16px}
@@ -319,6 +319,11 @@ body.examing .acct .bell{display:none}
 .menu .dd a,.menu .dd button{display:block;text-align:left;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none;background:none;border:0;opacity:1;font:inherit;font-size:15px;font-weight:400;line-height:1.55}
 .menu .dd a:hover,.menu .dd button:hover{background:var(--bg);text-decoration:none}
 .menu .dd hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+/* tautan header sama dengan halaman situs (sumber: AccountMenu 'nav'); di HP dan saat ujian hanya di menu */
+.top .nv{display:flex;gap:14px;align-items:center;margin-right:4px}.top .nv a{color:inherit;text-decoration:none;font-size:15px;font-weight:500;opacity:.9}.top .nv a:hover{opacity:1;text-decoration:underline}
+.menu .dd .only-hp{display:none}
+@media (max-width:640px){.top .nv{display:none}.menu .dd .only-hp{display:block}}
+body.examing .top .nv{display:none}body.examing .menu .dd .only-hp{display:block}
 /* beranda */
 .hello{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .cov{display:grid;gap:4px;font-size:13px;color:var(--mute)}
@@ -990,7 +995,8 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id)||(S.trial&&S.tri
 /* ---------- akun (mode server) ---------- */
 if(API){const n=$('#acct');n.hidden=false;const L2=API.links||{};
   const nm=API.user.name||'Akun';
-  n.innerHTML=`${L2.notices?`<a class="bell" id="bell" href="${esc(L2.notices)}"></a>`:''}<details class="menu"><summary aria-label="Menu akun"><span class="av">${esc(nm.trim().charAt(0).toUpperCase())}</span><span class="nm">${esc(nm)}</span></summary><div class="dd">${(API.menu||[]).map(m=>`<a href="${esc(m.href)}">${esc(m.label)}</a>`).join('')}${L2.logout?`<hr>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}</div></details>`;
+  const MN=API.menu||[];
+  n.innerHTML=`<span class="nv">${MN.filter(m=>m.nav).map(m=>`<a href="${esc(m.href)}">${esc(m.short||m.label)}</a>`).join('')}</span>${L2.notices?`<a class="bell" id="bell" href="${esc(L2.notices)}"></a>`:''}<details class="menu"><summary aria-label="Menu akun"><span class="av">${esc(nm.trim().charAt(0).toUpperCase())}</span><span class="nm">${esc(nm)}</span></summary><div class="dd">${MN.map(m=>`<a${m.nav?' class="only-hp"':''} href="${esc(m.href)}">${esc(m.label)}</a>`).join('')}${L2.logout?`<hr>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}</div></details>`;
   NT.paint();const m=n.querySelector('.menu');document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))m.open=false})}
 
 {const top=document.querySelector('.top'),root=document.documentElement;let tk=0;
