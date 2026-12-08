@@ -23,22 +23,19 @@ class AuthController extends Controller
             'email' => ['required', 'email'],
             'password' => ['required', 'string'],
         ]);
+        // Akun panel ber-2FA tidak boleh masuk lewat sini: halaman ini tidak memeriksa kode 2FA (celah: lewat /masuk
+        // admin ber-2FA bisa langsung membuka panel tanpa kode). Kata sandi diperiksa dulu tanpa membuat sesi.
+        if (Auth::validate($cred) && \App\Support\Landing::needsPanelChallenge(Auth::getLastAttempted())) {
+            return back()->withErrors(['email' => 'Akun ini memakai verifikasi dua langkah (2FA). Lanjutkan di halaman verifikasi agar kode 2FA Anda diperiksa.'])
+                ->with('mfa_login', true)->onlyInput('email');
+        }
         if (! Auth::attempt($cred, $request->boolean('remember'))) {
             return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
         }
         $request->session()->regenerate();
 
-        // Admin & penyusun langsung ke panel; mahasiswa ke simulator. Tujuan lain yang diminta (mis. /admin/questions) tetap dihormati.
-        $home = Auth::user()->isAuthor() ? '/admin' : '/';
-        $intended = $request->session()->pull('url.intended');
-        $path = $intended ? (parse_url($intended, PHP_URL_PATH) ?: '/') : '/';
-
-        // Tujuan di /admin hanya untuk admin & penyusun; mahasiswa selalu ke simulator.
-        if ($path === '/' || (str_starts_with($path, '/admin') && ! Auth::user()->isAuthor())) {
-            return redirect($home);
-        }
-
-        return redirect($intended);
+        // Admin ke panel; penyusun & mahasiswa ke beranda simulator. Tujuan yang diminta tetap dihormati (lihat Landing).
+        return redirect(\App\Support\Landing::afterLogin($request));
     }
 
     public function showRegister(Request $request)
