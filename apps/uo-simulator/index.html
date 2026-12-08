@@ -379,6 +379,19 @@ body.examing .top .nv{display:none}body.examing .menu .dd .only-hp{display:block
   .mkc.fav .favtab{background:#ffc928;border-color:#ffc928;color:#1b1b1b}.mkc.fav .favtab svg{fill:#1b1b1b;stroke:#1b1b1b}}
 @media (max-width:520px){.mkc-body{padding:16px 16px 14px}.mkc .name{font-size:19px}.mkc-stats div{padding:0 10px}.mkc-stats dd{font-size:14px}.mkc-foot{padding:12px 16px}.mkc-head{padding-right:120px}}
 @media (prefers-reduced-motion: reduce){.mkc:hover{transform:none}}
+/* Aksi yang memulai simulasi = tombol kuning bercahaya (kartu MK, halaman hasil) */
+.btn.ylw{border:0;border-radius:99px;background:linear-gradient(180deg,#ffd75a,#ffc928);color:#1b1b1b;font-weight:700;box-shadow:0 3px 0 #c99a00,0 8px 22px rgba(255,201,40,.42)}
+.btn.ylw:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #c99a00,0 4px 12px rgba(255,201,40,.35)}
+/* Panel nilai = bahasa visual kartu MK: biru tua bergradasi + cahaya, sudut 20, tile kode, statistik bergaris pemisah */
+.result-top .score{border-radius:20px;padding:20px;gap:2px;color:#fff;
+  background:radial-gradient(120% 90% at 0% 0%,rgba(126,166,255,.38),rgba(126,166,255,0) 55%),linear-gradient(160deg,#1f4fb5 0%,#163f94 45%,#0d2560 100%);
+  box-shadow:0 1px 2px rgba(10,20,50,.12),0 14px 32px rgba(13,37,96,.22);justify-content:flex-start}
+.result-top .score .mkc-head{padding-right:0;margin-bottom:14px}
+.result-top .score .code{font:500 14px "IBM Plex Mono",monospace;color:#fff}
+.result-top .score .s{color:#c9d6f5;opacity:1}
+.result-top .score .mkc-stats{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:repeat(3,auto);justify-content:start}
+.result-top .score .mkc-stats dd{font-size:24px;font-weight:700}
+@media (prefers-color-scheme: dark){.result-top .score{background:radial-gradient(120% 90% at 0% 0%,rgba(126,166,255,.26),rgba(126,166,255,0) 55%),linear-gradient(160deg,#1c428f 0%,#14336f 50%,#0b1d48 100%);box-shadow:0 0 0 1px rgba(255,255,255,.07),0 14px 32px rgba(0,0,0,.35)}}
 .chip-score{font:600 13px "IBM Plex Mono",monospace;padding:2px 9px;border-radius:99px;background:var(--grey)}
 .chip-score.ok{background:var(--greenBg);color:var(--green)}.chip-score.mid{background:var(--yellowBg);color:var(--yellowInk)}.chip-score.low{background:var(--redBg);color:var(--red)}
 /* HP: header satu baris, navigasi soal menempel di bawah */
@@ -846,12 +859,12 @@ function vHome(){crumb.textContent='';setTimeout(()=>NT.refresh(),0);
     <p class="mkc-desc">${minOf(c.code)!==MIN_UAS?`Batas minimum <b>${minOf(c.code)}%</b>. `:''}${F.calc?'Banyak soal hitungan. ':''}${last?`Terakhir ${esc(MODES[last.mode].t)}, ${new Date(last.at).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}.`:'Belum pernah disimulasikan.'}</p>
     ${st?`<div class="cov"><span>Sudah muncul <b>${st.seenCount}/${st.objTotal}</b> soal${st.review.length?` · <b class="rv">${st.review.length} perlu diulang</b>`:''}</span><div class="track"><div style="width:${pct}%"></div></div></div>`:''}${st&&st.review.length?`<div><button class="btn mkc-rem" data-rem="${esc(c.code)}">Ulangi soal yang salah (${st.review.length})</button></div>`:''}`:'<p class="mkc-desc">Bank soal mata kuliah ini sedang disusun. Anda akan diberi tahu saat siap.</p>'}
     </div>
-    <div class="mkc-foot">${B?`<span class="mkc-big">${F.minutes}<small> menit · ${F.n} soal</small></span><button class="btn mkc-go" data-start="${esc(c.code)}">Mulai simulasi</button>`:'<span class="pill">Menyusul</span>'}</div></article>`}).join('');
+    <div class="mkc-foot">${B?`<span class="mkc-big">${F.minutes}<small> menit · ${F.n} soal</small></span><button class="btn mkc-go ylw" data-start="${esc(c.code)}">Mulai simulasi</button>`:'<span class="pill">Menyusul</span>'}</div></article>`}).join('');
   const hist=S.history.slice(0,8);
   const first=API&&API.user&&API.user.name?API.user.name.trim().split(/\s+/)[0]:'';
   app.innerHTML=`${banner}<h1>${first?`Halo, ${esc(first)}. Siap latihan?`:'Simulasi ujian dari BMP Anda'}</h1><p class="lead">Pilih mata kuliah, lalu kerjakan dalam mode Ujian, Belajar, atau Evaluasi. Setiap pembahasan menunjuk ke modul, kegiatan belajar, dan halaman BMP sumbernya.</p>
   ${sessions}
-  ${!a&&!S.history.length&&!(S.others||[]).length&&S.courses.length?`<div class="banner ses"><div><b>Pertama kali?</b><br><span class="note">Coba dulu 5 soal selama 5 menit untuk mengenal tampilan ujian. Hasilnya tidak dicatat.</span></div><div class="acts"><button class="btn pri" id="trialHome">Coba dulu</button></div></div>`:''}
+  ${!a&&!S.history.length&&!(S.others||[]).length&&S.courses.length?`<div class="banner ses"><div><b>Pertama kali?</b><br><span class="note">Coba dulu 5 soal selama 5 menit untuk mengenal tampilan ujian. Hasilnya tidak dicatat.</span></div><div class="acts"><button class="btn ylw" id="trialHome">Coba dulu</button></div></div>`:''}
   ${S.history.length?AJ.html('beranda'):''}
   ${S.courses.length?`<div class="grid">${cards}</div>`:`<div class="empty">Belum ada mata kuliah yang Anda pilih. ${API&&API.links.courses?`<a href="${esc(API.links.courses)}">Pilih mata kuliah</a>`:''}</div>`}
   <h2>Batas minimum nilai</h2><div class="card rise"><div class="form" style="margin-top:0;align-items:end">
@@ -896,7 +909,7 @@ function vSetup(){const code=S.route.code,B=bank(code);crumb.textContent=B.code+
   </div>
   ${c.mode==='evaluasi'?'<p class="note" style="margin:16px 0 0">Mode Evaluasi memilih soal yang paling sering salah dan modul terlemah Anda.</p>':`<div style="margin-top:16px"><b>Pilihan soal</b><div class="modes" style="margin-top:6px">${Object.entries(SRC).map(([k,v])=>`<button class="mode" data-src="${k}" aria-pressed="${c.src===k}" ${k==='remedial'&&!st.review.length?'disabled':''}><b>${esc(v.t)}</b><span>${esc(v.d)}</span></button>`).join('')}</div></div>`}
   <div style="margin-top:16px"><b>Modul yang dilatih</b><div class="mods">${mods.map(m=>`<label class="chk"><input type="checkbox" value="${m}" ${c.mods.includes(m)?'checked':''}> M${m} · ${esc(B.modules[m])}</label>`).join('')}</div></div>
-  <div class="qnav"><button class="btn" id="back">Kembali</button><span class="sp"></span>${S.active&&!S.active.trial?'':'<button class="btn" id="trial">Coba dulu (5 soal, tidak dicatat)</button>'}<button class="btn pri" id="go">Mulai ${esc(MODES[c.mode].t)}</button></div></div>`;
+  <div class="qnav"><button class="btn" id="back">Kembali</button><span class="sp"></span>${S.active&&!S.active.trial?'':'<button class="btn" id="trial">Coba dulu (5 soal, tidak dicatat)</button>'}<button class="btn ylw" id="go">Mulai ${esc(MODES[c.mode].t)}</button></div></div>`;
   {const t=$('#trial');if(t)t.onclick=()=>startTrial(code)}
   $('#diff').value=c.diff;{const w=$('#warn');if(w){const v=local.get('timerWarn');w.value=v==null?'10,1':v;w.onchange=()=>local.set('timerWarn',w.value)}}
   const upd=()=>{c.n=+$('#n').value||0;c.minutes=+$('#min').value||0;c.diff=$('#diff').value;
@@ -1024,8 +1037,9 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id)||(S.trial&&S.tri
   app.innerHTML=`${h.trial?'<div class="banner ses"><div><b>Ini percobaan.</b><br><span class="note">Hasilnya tidak dicatat di riwayat dan tidak memengaruhi rekomendasi. Saat siap, mulai simulasi dengan format penuh.</span></div></div>':''}<h1>Anda menjawab benar ${h.correct} dari ${h.total} soal</h1>
   <p class="lead">${prev?(delta>0?`Naik ${delta} poin dari simulasi sebelumnya (${prev.score}). `:delta===0?`Sama dengan simulasi sebelumnya (${prev.score}). `:`Simulasi sebelumnya ${prev.score}; hasil tiap simulasi wajar naik turun. `):''}${strong.length?`Paling dikuasai: ${strong.map(([m,v])=>`M${m} ${esc(B.modules[m])} (${Math.round(v.c/v.t*100)}%)`).join(', ')}.`:''}</p>
   <p class="note" style="margin-top:-6px">${esc(B.name)} · ${esc(MODES[h.mode].t)} · ${new Date(h.at).toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short'})} · durasi ${fmt(h.durationSec*1000)}</p>
-  <div class="result-top"><div class="score"><span class="s">Nilai objektif</span><span class="n" id="scoreN">0</span><span class="s">${h.correct} benar dari ${h.total} soal</span>
-   <div class="tri"><div><b>${h.correct}</b>Benar</div><div><b>${h.wrong}</b>Salah</div><div><b>${h.blank}</b>Kosong</div></div>
+  <div class="result-top"><div class="score"><div class="mkc-head"><span class="mkc-ic" aria-hidden="true">${esc(h.code.slice(0,4))}<small>${esc(h.code.slice(4))}</small></span><span class="mkc-sub"><span class="code">${esc(h.code)}</span><span>${esc(MODES[h.mode].t)}</span></span></div>
+   <span class="s">Nilai objektif</span><span class="n" id="scoreN">0</span><span class="s">${h.correct} benar dari ${h.total} soal</span>
+   <dl class="mkc-stats"><div><dt>Benar</dt><dd>${h.correct}</dd></div><div><dt>Salah</dt><dd>${h.wrong}</dd></div><div><dt>Kosong</dt><dd>${h.blank}</dd></div></dl>
    ${es.length?`<p class="s" style="margin:12px 0 0">Esai (penilaian mandiri): ${esGot}/${esMax} poin rubrik. Dipisah dari nilai objektif.</p>`:''}</div>
    <div class="card"><h2 style="margin-top:0">Penguasaan per modul</h2><div class="bars">${mods.map(([m,v])=>{const p=v.t?Math.round(v.c/v.t*100):0;return`<div class="bar"><span>M${m} · ${esc(B.modules[m])}</span><span class="v">${v.c}/${v.t} · ${p}%</span><div class="track"><div class="fill ${p<60?'weak':''}" data-w="${p}" style="width:0"></div></div></div>`}).join('')}</div>
    ${weak.length?`<p class="note" style="margin-top:14px">Rekomendasi: ulangi Rangkuman dan Tes Formatif modul ${weak.join(', ')} di BMP, lalu pilih Ulangi soal yang salah.</p>`:`<p class="note" style="margin-top:14px">Semua modul di atas 60%. Coba mode Ujian penuh ${fmtOf(h.code).n} soal.</p>`}</div></div>
@@ -1033,7 +1047,7 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id)||(S.trial&&S.tri
    <div class="meter"><div class="fill ${lvl==='ok'?'':lvl}" data-w="${h.score}" style="width:0"></div><span class="mk" style="left:${M}%">Batas ${M}%</span><span class="mk" style="left:${T}%">Target ${T}</span></div>
    <p class="note" style="margin:0">${lvl==='low'?`Hasil ini bahan belajar, bukan nilai akhir. Di UAS, bila jawaban benar di bawah ${M}%, nilai tutorial tidak ikut dihitung. Langkah berikutnya: ulangi soal yang salah, lalu pelajari modul dengan penguasaan di bawah 60%.`:lvl==='mid'?`Nilai tutorial sudah ikut dihitung pada kondisi ini. Butuh sekitar ${Math.max(1,Math.ceil(T/100*h.total)-h.correct)} jawaban benar lagi untuk mencapai target.`:'Pertahankan dengan simulasi mode Ujian penuh dan ulangi soal yang salah secara berkala.'}</p>
    <h2 style="font-size:17px;margin:18px 0 10px">Akurasi per jenis soal</h2><div class="bars">${Object.entries(byType).map(([t,v])=>{const p=Math.round(v.c/v.t*100);return`<div class="bar t-${t}"><span>${chip(t)}</span><span class="v">${v.c}/${v.t} · ${p}%</span><div class="track"><div class="fill" data-w="${p}" style="width:0;background:var(--tc)"></div></div></div>`}).join('')}</div></div>
-  <div class="qnav">${h.trial?'<button class="btn pri" id="again">Mulai simulasi</button>':h.wrongIds.length?`<button class="btn pri" id="rem">Ulangi soal yang salah (${h.wrongIds.length})</button><button class="btn" id="again">Simulasi baru</button>`:'<button class="btn pri" id="again">Simulasi baru</button>'}<span class="sp"></span><button class="btn" id="hm">Beranda</button></div>
+  <div class="qnav">${h.trial?'<button class="btn ylw" id="again">Mulai simulasi</button>':h.wrongIds.length?`<button class="btn ylw" id="rem">Ulangi soal yang salah (${h.wrongIds.length})</button><button class="btn" id="again">Simulasi baru</button>`:'<button class="btn ylw" id="again">Simulasi baru</button>'}<span class="sp"></span><button class="btn" id="hm">Beranda</button></div>
   <p class="note" style="margin:6px 0 0">Terima kasih sudah berlatih. Pembahasan setiap soal ada di bawah.</p>
   ${API&&!h.trial&&!local.get('ease:'+h.id)&&Date.now()-h.at<864e5?`<div class="card ease" id="ease" style="margin-top:16px"><b>Seberapa mudah simulasi ini bagi Anda?</b> <span class="note">(opsional)</span>
    <div class="easeRow" role="group" aria-label="Skala 1 sangat sulit sampai 5 sangat mudah">${[1,2,3,4,5].map(v=>`<button class="btn" data-ease="${v}" aria-label="${v}${v===1?', sangat sulit':v===5?', sangat mudah':''}">${v}</button>`).join('')}</div>
