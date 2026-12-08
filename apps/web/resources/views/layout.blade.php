@@ -100,9 +100,14 @@ main h2{font-size:21px}
 .card h2{font-size:19px}
 .chk input{width:20px;height:20px;accent-color:var(--blueBg)}
 .top a.brand{letter-spacing:.2px}
+/* header tamu = header beranda tamu: Masuk + tombol putih Daftar (target sentuh 44 px) */
+.top .nv.gst{display:flex;align-items:center;gap:12px}
+.top .nv.gst a.lk{font-size:15px;font-weight:500;opacity:1;padding:10px 8px;min-height:44px;display:inline-flex;align-items:center}
+.top .nv.gst a.cta{background:#fff;color:#163f94;font-size:15px;font-weight:600;border-radius:10px;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;gap:.3em;opacity:1}
+@media (max-width:480px){.top .nv.gst .xs{display:none}}
 .btn{padding-left:16px;padding-right:16px}.btn:disabled{box-shadow:none}
 .menu summary{font-size:15px}
-@media (max-width:520px){.top{padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));min-height:56px}.top a.brand{font-size:17px}
+@media (max-width:520px){.top{padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));min-height:60px}.top a.brand{font-size:17px}
   main{margin-top:16px;padding:0 14px}.card{padding:16px}main>h1,main>div>h1,main>section>h1{font-size:25px;line-height:1.15}main h2{font-size:19px}.card h2{font-size:18px}}
 </style>
 </head>
@@ -111,7 +116,7 @@ main h2{font-size:21px}
 @auth<nav class="nv">@foreach (\App\Support\AccountMenu::items(auth()->user()) as $mi)@if ($mi['nav'])<a href="{{ $mi['href'] }}">{{ $mi['short'] }}</a>@endif @endforeach</nav>@php $uoUnread = \App\Http\Controllers\NotificationController::unread(auth()->user()); @endphp<a class="bell" href="/pemberitahuan" aria-label="Pemberitahuan{{ $uoUnread ? ", $uoUnread belum dibaca" : '' }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>@if ($uoUnread)<span class="bc">{{ $uoUnread > 9 ? '9+' : $uoUnread }}</span>@endif</a><details class="menu"><summary aria-label="Menu akun"><span class="av" aria-hidden="true">{{ mb_strtoupper(mb_substr(trim(auth()->user()->name) ?: 'A', 0, 1)) }}</span><span class="nm">{{ auth()->user()->name }}</span></summary>
 <div class="dd">@foreach (\App\Support\AccountMenu::items(auth()->user()) as $mi)<a @if ($mi['nav']) class="only-hp" @endif href="{{ $mi['href'] }}">{{ $mi['label'] }}</a>@endforeach
 <hr><form method="post" action="/keluar" style="margin:0">@csrf<button>Keluar</button></form></div></details>@endauth
-@guest<nav class="nv" style="display:flex"><a href="/masuk">Masuk</a><a href="/daftar">Daftar</a></nav>@endguest
+@guest<nav class="nv gst"><a class="lk" href="/masuk">Masuk</a><a class="cta" href="/daftar">Daftar<span class="xs">gratis</span></a></nav>@endguest
 </header>
 <main>
 @if ($errors->any())<div class="err">{{ $errors->first() }}</div>@endif
