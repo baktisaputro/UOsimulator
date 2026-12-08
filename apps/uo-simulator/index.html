@@ -315,9 +315,10 @@ body.examing .acct .bell{display:none}
 .menu summary::-webkit-details-marker{display:none}
 .menu .av{width:32px;height:32px;border-radius:50%;background:var(--yellow);color:#1b1b1b;display:grid;place-items:center;font-weight:700}
 .menu .nm{font-size:15px;max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.menu .dd{position:absolute;right:0;top:calc(100% + 8px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px;min-width:200px;box-shadow:0 14px 34px rgba(10,20,50,.18);z-index:20;display:grid}
-.menu .dd a,.menu .dd button{display:block;text-align:left;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none;background:none;border:0;opacity:1}
+.menu .dd{position:absolute;right:0;top:calc(100% + 8px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px;min-width:220px;box-shadow:0 14px 34px rgba(10,20,50,.18);z-index:20;display:grid}
+.menu .dd a,.menu .dd button{display:block;text-align:left;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none;background:none;border:0;opacity:1;font:inherit;font-size:15px;font-weight:400;line-height:1.55}
 .menu .dd a:hover,.menu .dd button:hover{background:var(--bg);text-decoration:none}
+.menu .dd hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
 /* beranda */
 .hello{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .cov{display:grid;gap:4px;font-size:13px;color:var(--mute)}
@@ -989,7 +990,7 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id)||(S.trial&&S.tri
 /* ---------- akun (mode server) ---------- */
 if(API){const n=$('#acct');n.hidden=false;const L2=API.links||{};
   const nm=API.user.name||'Akun';
-  n.innerHTML=`${L2.notices?`<a class="bell" id="bell" href="${esc(L2.notices)}"></a>`:''}<details class="menu"><summary aria-label="Menu akun"><span class="av">${esc(nm.trim().charAt(0).toUpperCase())}</span><span class="nm">${esc(nm)}</span></summary><div class="dd">${L2.courses?`<a href="${esc(L2.courses)}">Pilih mata kuliah</a>`:''}${L2.profile?`<a href="${esc(L2.profile)}">Profil</a>`:''}${L2.notifSettings?`<a href="${esc(L2.notifSettings)}">Pengaturan pemberitahuan</a>`:''}${L2.password?`<a href="${esc(L2.password)}">Ganti kata sandi</a>`:''}${L2.invite?`<a href="${esc(L2.invite)}">Undang teman</a>`:''}${L2.contribute?`<a href="${esc(L2.contribute)}">Kontribusi soal</a>`:''}${L2.admin?`<a href="${esc(L2.admin)}">Panel admin</a>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}</div></details>`;
+  n.innerHTML=`${L2.notices?`<a class="bell" id="bell" href="${esc(L2.notices)}"></a>`:''}<details class="menu"><summary aria-label="Menu akun"><span class="av">${esc(nm.trim().charAt(0).toUpperCase())}</span><span class="nm">${esc(nm)}</span></summary><div class="dd">${(API.menu||[]).map(m=>`<a href="${esc(m.href)}">${esc(m.label)}</a>`).join('')}${L2.logout?`<hr>`:''}${L2.logout?`<form method="post" action="${esc(L2.logout)}" style="margin:0"><input type="hidden" name="_token" value="${esc(API.csrf)}"><button>Keluar</button></form>`:''}</div></details>`;
   NT.paint();const m=n.querySelector('.menu');document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))m.open=false})}
 
 {const top=document.querySelector('.top'),root=document.documentElement;let tk=0;
