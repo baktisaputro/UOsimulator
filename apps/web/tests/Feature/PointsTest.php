@@ -209,9 +209,10 @@ class PointsTest extends TestCase
         $this->publish($this->draft());
         $other = tap(User::factory()->create(), fn ($u) => $u->forceFill(['role' => 'penyusun'])->save());
         $mhs = User::factory()->create();
-        $this->actingAs($this->k)->get('/kontribusi')->assertOk()->assertSee('Poin kontribusi')->assertSee('+10');
-        $this->actingAs($other)->get('/kontribusi')->assertOk()->assertSee('Poin kontribusi')->assertDontSee('+10');
-        $this->actingAs($mhs)->get('/kontribusi')->assertOk()->assertDontSee('Poin kontribusi');
+        $this->actingAs($this->k)->get('/kontribusi')->assertOk()->assertSee('class="card pts"', false)->assertSee('+10');
+        $this->actingAs($other)->get('/kontribusi')->assertOk()->assertSee('class="card pts"', false)->assertDontSee('+10');
+        // Periksa kartu poinnya, bukan frasa: teks Perjanjian Kontributor (tampil untuk calon kontributor) juga memuat judul "Poin kontribusi".
+        $this->actingAs($mhs)->get('/kontribusi')->assertOk()->assertDontSee('class="card pts"', false);
         $this->actingAs($this->k)->get('/admin/poin')->assertForbidden();
         $this->actingAs($this->admin)->get('/admin/poin')->assertOk();
     }
