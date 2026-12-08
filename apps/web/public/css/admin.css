@@ -1,0 +1,26 @@
+/* Panel admin: satu tampilan dengan situs & simulator. Semua aset lokal (tanpa fonts.bunny.net / ui-avatars.com). */
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/plex-sans-v23.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/plex-mono-500-v23.woff2) format("woff2")}
+
+/* Bilah atas biru seperti header situs (terang #163f94, gelap #1f3a80) */
+.fi-topbar{background-color:#163f94!important;--tw-ring-color:transparent!important;box-shadow:0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(8,20,60,.18)!important}
+.fi-topbar:where(.dark,.dark *){background-color:#1f3a80!important}
+.fi-topbar .fi-icon-btn{color:rgba(255,255,255,.88)!important}
+.fi-topbar .fi-icon-btn:hover,.fi-topbar .fi-icon-btn:focus-visible{color:#fff!important;background-color:rgba(255,255,255,.14)!important}
+.fi-topbar .fi-icon-btn .fi-badge{--tw-ring-color:#163f94}
+
+/* Logo: tanda empat titik + nama, sama dengan situs */
+.uo-brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.2px;line-height:1;white-space:nowrap;color:inherit}
+.fi-topbar .uo-brand{color:#fff}
+.uo-brand .mark{width:28px;height:28px;flex:none;border-radius:8px;background:#fff;display:inline-grid;grid-template-columns:repeat(2,8px);gap:3px;place-content:center;box-shadow:inset 0 0 0 1px rgba(22,63,148,.18)}
+.uo-brand .mark i{width:8px;height:8px;border-radius:50%;border:1.6px solid #163f94;box-sizing:border-box}
+.uo-brand .mark i.f{background:#163f94}
+.uo-brand .mark i.y{background:#ffc928;border-color:#ffc928}
+.uo-brand .tag{font-size:12px;font-weight:600;letter-spacing:0;padding:3px 8px;border-radius:99px;background:rgba(22,63,148,.1)}
+.fi-topbar .uo-brand .tag{background:rgba(255,255,255,.16)}
+
+/* Tombol bertepi 3D seperti situs & simulator */
+.fi-btn{border-radius:12px;font-weight:600}
+.fi-btn.fi-color-primary:not(.fi-outlined):not([disabled]){box-shadow:0 3px 0 #0c2a66}
+.fi-btn.fi-color-primary:not(.fi-outlined):not([disabled]):active{transform:translateY(2px);box-shadow:0 1px 0 #0c2a66}
+@media (prefers-reduced-motion: reduce){.fi-btn:active{transform:none!important}}
