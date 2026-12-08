@@ -2,7 +2,7 @@
 @section('title', 'Profil')
 @section('width', '520px')
 @section('content')
-<h1>{{ $onboarding ? 'Kenalan dulu, yuk' : 'Profil belajar' }}</h1>
+<h1>{{ $onboarding ? 'Lengkapi profil belajar' : 'Profil belajar' }}</h1>
 <p class="lead">Dipakai hanya untuk menampilkan mata kuliah yang relevan lebih dulu. Semua mata kuliah tetap bisa Anda pilih. Kami tidak meminta NIM atau data akun UT.</p>
 @if (session('status'))<div class="ok" role="status">{{ session('status') }}</div>@endif
 <form class="card" method="post" action="/profil">@csrf

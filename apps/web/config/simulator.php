@@ -20,7 +20,7 @@ return [
 
     // PRD §4.9 B: ajakan "Belajar bersama?". Teks manfaat dari konfigurasi; selama (K) belum aktif, netral tanpa janji.
     'invite' => [
-        'benefit_copy' => env('UO_REFERRAL_BENEFIT_COPY', 'Teman yang mendaftar lewat tautanmu tercatat sebagai undanganmu. Manfaat untuk kalian berdua akan diumumkan.'),
+        'benefit_copy' => env('UO_REFERRAL_BENEFIT_COPY', 'Teman yang mendaftar lewat tautan Anda tercatat sebagai undangan Anda. Bila kelak ada manfaatnya, kami umumkan lebih dulu.'),
         'snooze_days' => (int) env('UO_INVITE_SNOOZE_DAYS', 14),
     ],
 

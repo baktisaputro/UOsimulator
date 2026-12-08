@@ -70,6 +70,11 @@ jobs:
           UO_AXE: package/axe.min.js
           UO_SHOTS: ui-shots
         run: python scripts/ui-check.py
+      - name: Periksa tumpang-tindih (tombol melayang tidak tertutup)
+        if: always()
+        env:
+          UO_BASE: http://127.0.0.1:8188
+        run: python scripts/overlap-check.py
       - name: Log server bila gagal
         if: failure()
         run: tail -n 80 /tmp/serve.log; tail -n 80 apps/web/storage/logs/laravel.log || true

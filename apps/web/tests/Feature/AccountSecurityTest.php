@@ -157,7 +157,7 @@ class AccountSecurityTest extends TestCase
         $code = \App\Models\ReferralCode::where('user_id', $this->u->id)->value('code');
         $this->assertStringContainsString(json_encode(url('/r/'.$code)), str_replace('\/', '/', json_encode($html)) ? json_encode(url('/r/'.$code)) : '');
         $this->assertStringContainsString('/r/'.$code, str_replace('\/', '/', $html));
-        $this->assertStringContainsString('Manfaat untuk kalian berdua akan diumumkan', $html);
+        $this->assertStringContainsString('tercatat sebagai undangan Anda', $html);
         config(['simulator.invite.benefit_copy' => 'Teks uji manfaat.']);
         $this->assertStringContainsString('Teks uji manfaat.', $this->dev($this->u, 'a')->get('/')->getContent());
         // statistik agregat, tanpa identitas
