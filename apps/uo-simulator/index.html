@@ -469,6 +469,15 @@ body .qcard{border-radius:20px}
 @media (prefers-color-scheme: dark){body .card{background:radial-gradient(120% 80% at 0% 0%,rgba(126,166,255,.08),rgba(126,166,255,0) 50%),var(--card);box-shadow:0 0 0 1px rgba(255,255,255,.03),0 10px 26px rgba(0,0,0,.25)}
   body .banner.notice{background:radial-gradient(120% 80% at 0% 0%,rgba(126,166,255,.10),rgba(126,166,255,0) 55%),var(--card)}}
 @media (max-width:520px){body .card{border-radius:18px}}
+/* Kartu status hasil: badge status di takik kanan atas (bahasa visual kartu MK) */
+.card.vcard{--sock:var(--bg);position:relative;padding-top:2px}
+.vcard .tabsock{position:absolute;top:-1px;right:-1px;z-index:1;padding:0 0 8px 8px;background:var(--sock);border-bottom-left-radius:22px}
+.vcard .tabsock::before,.vcard .tabsock::after{content:"";position:absolute;width:20px;height:20px;background:radial-gradient(circle at 0 100%,transparent 19.5px,var(--sock) 20px)}
+.vcard .tabsock::before{top:0;left:-20px}
+.vcard .tabsock::after{bottom:-20px;right:0}
+.vcard .tabsock .verdict{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;font-size:14px;box-shadow:0 1px 2px rgba(10,20,50,.06)}
+.vcard .vtitle{margin:0 0 26px;font-size:18px;line-height:40px}
+@media (max-width:380px){.vcard .tabsock .verdict{font-size:12.5px;padding:0 11px;gap:4px}.vcard .vtitle{font-size:17px}}
 /* Pilihan aktif (mode, pilihan soal) = mini kartu MK: biru tua bergradasi + cahaya, teks putih */
 body .mode[aria-pressed=true]{color:#fff;border-color:#0d2560;
   background:radial-gradient(120% 90% at 0% 0%,rgba(126,166,255,.38),rgba(126,166,255,0) 55%),linear-gradient(160deg,#1f4fb5 0%,#163f94 45%,#0d2560 100%);
@@ -1066,7 +1075,7 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id)||(S.trial&&S.tri
    ${es.length?`<p class="s" style="margin:12px 0 0">Esai (penilaian mandiri): ${esGot}/${esMax} poin rubrik. Dipisah dari nilai objektif.</p>`:''}</div>
    <div class="card"><h2 style="margin-top:0">Penguasaan per modul</h2><div class="bars">${mods.map(([m,v])=>{const p=v.t?Math.round(v.c/v.t*100):0;return`<div class="bar"><span>M${m} · ${esc(B.modules[m])}</span><span class="v">${v.c}/${v.t} · ${p}%</span><div class="track"><div class="fill ${p<60?'weak':''}" data-w="${p}" style="width:0"></div></div></div>`}).join('')}</div>
    ${weak.length?`<p class="note" style="margin-top:14px">Rekomendasi: ulangi Rangkuman dan Tes Formatif modul ${weak.join(', ')} di BMP, lalu pilih Ulangi soal yang salah.</p>`:`<p class="note" style="margin-top:14px">Semua modul di atas 60%. Coba mode Ujian penuh ${fmtOf(h.code).n} soal.</p>`}</div></div>
-  <div class="card" style="margin-top:16px"><span class="verdict ${lvl}">${lvl==='ok'?ic('circleCheck',2)+' Di atas target':lvl==='mid'?ic('circleCheck',2)+' Lewat batas minimum':ic('circleAlert',2)+' Di bawah batas minimum'}</span>
+  <div class="card vcard" style="margin-top:16px"><span class="tabsock"><span class="verdict ${lvl}">${lvl==='ok'?ic('circleCheck',2)+' Di atas target':lvl==='mid'?ic('circleCheck',2)+' Lewat batas minimum':ic('circleAlert',2)+' Di bawah batas minimum'}</span></span><h2 class="vtitle">Posisi nilai</h2>
    <div class="meter"><div class="fill ${lvl==='ok'?'':lvl}" data-w="${h.score}" style="width:0"></div><span class="mk" style="left:${M}%">Batas ${M}%</span><span class="mk" style="left:${T}%">Target ${T}</span></div>
    <p class="note" style="margin:0">${lvl==='low'?`Hasil ini bahan belajar, bukan nilai akhir. Di UAS, bila jawaban benar di bawah ${M}%, nilai tutorial tidak ikut dihitung. Langkah berikutnya: ulangi soal yang salah, lalu pelajari modul dengan penguasaan di bawah 60%.`:lvl==='mid'?`Nilai tutorial sudah ikut dihitung pada kondisi ini. Butuh sekitar ${Math.max(1,Math.ceil(T/100*h.total)-h.correct)} jawaban benar lagi untuk mencapai target.`:'Pertahankan dengan simulasi mode Ujian penuh dan ulangi soal yang salah secara berkala.'}</p>
    <h2 style="font-size:17px;margin:18px 0 10px">Akurasi per jenis soal</h2><div class="bars">${Object.entries(byType).map(([t,v])=>{const p=Math.round(v.c/v.t*100);return`<div class="bar t-${t}"><span>${chip(t)}</span><span class="v">${v.c}/${v.t} · ${p}%</span><div class="track"><div class="fill" data-w="${p}" style="width:0;background:var(--tc)"></div></div></div>`}).join('')}</div></div>
