@@ -57,7 +57,7 @@ a{color:var(--blue)}:focus-visible{outline:3px solid var(--yellow);outline-offse
 .mark i{width:8px;height:8px;border-radius:50%;border:1.6px solid var(--blueBg)}.mark i.f{background:var(--blueBg)}.mark i.y{background:var(--yellow);border-color:var(--yellow)}
 .mast .sp{flex:1}
 .mast a.lk{color:#fff;text-decoration:none;font-weight:500;padding:10px 6px;min-height:44px;display:inline-flex;align-items:center}
-.mast a.cta{background:#fff;color:#163f94;text-decoration:none;font-weight:600;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center}
+.mast a.cta{background:#fff;color:#163f94;text-decoration:none;font-weight:600;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;gap:.3em}
 .hgrid{display:grid;gap:32px;padding:16px 0 40px}
 .hero h1{font-size:clamp(31px,7.6vw,50px);line-height:1.08;letter-spacing:-.025em;margin:0 0 14px;max-width:17ch;font-weight:700;text-wrap:balance}
 .hero .lead{color:var(--heroMute);font-size:clamp(16px,2.2vw,19px);margin:0 0 26px;max-width:46ch}
@@ -143,7 +143,7 @@ select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12p
       <a class="brand" href="/"><span class="mark" aria-hidden="true"><i class="f"></i><i></i><i></i><i class="y"></i></span>UO Simulator</a>
       <span class="sp"></span>
       <a class="lk" id="navLogin" href="{{ $L['login'] }}">Masuk</a>
-      <a class="cta" href="{{ $L['register'] }}">Daftar<span class="xs"> gratis</span></a>
+      <a class="cta" href="{{ $L['register'] }}">Daftar<span class="xs">gratis</span></a>
     </nav>
 </div></div>
 <header class="hero">
