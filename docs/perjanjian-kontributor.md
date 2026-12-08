@@ -52,7 +52,7 @@ Bila pernyataan ini tidak benar dan menimbulkan keberatan, soal akan ditarik (ba
 
 ### 5.5 Keberatan dari pihak ketiga
 
-Pemegang hak (misalnya Universitas Terbuka, penulis modul, atau pihak lain) yang merasa suatu soal melanggar haknya dapat melapor ke **[[PERLU DIISI pemilik produk: alamat email untuk laporan keberatan dan permintaan penarikan]]** dengan menyebut soal yang dimaksud (kode soal atau tautan) dan alasan keberatannya. Prosesnya:
+Pemegang hak (misalnya Universitas Terbuka, penulis modul, atau pihak lain) yang merasa suatu soal melanggar haknya dapat melapor ke **untukqukerja@gmail.com** dengan menyebut soal yang dimaksud (kode soal atau tautan) dan alasan keberatannya. Prosesnya:
 1. UO Simulator **mengonfirmasi penerimaan dalam 3 hari kerja**.
 2. Soal yang dilaporkan **disembunyikan sementara** dari simulasi baru selama ditinjau.
 3. Kontributor **diberi tahu** dan dapat memberi tanggapan.
@@ -66,7 +66,7 @@ UO Simulator berhak **menolak atau menarik** soal kapan saja, termasuk karena ke
 
 ### 5.7 Penarikan oleh kontributor
 
-Anda dapat meminta soal Anda ditarik kapan saja lewat halaman Kontribusi atau **[[PERLU DIISI pemilik produk: alamat email untuk laporan keberatan dan permintaan penarikan]]**. Permintaan diproses dalam **14 hari**. Soal ditarik dari simulasi baru dan poinnya dibatalkan. Riwayat simulasi mahasiswa yang sudah berjalan, termasuk statistik tanpa identitas, tetap tersimpan dan tidak memuat nama Anda.
+Anda dapat meminta soal Anda ditarik kapan saja lewat halaman Kontribusi atau **untukqukerja@gmail.com**. Permintaan diproses dalam **14 hari**. Soal ditarik dari simulasi baru dan poinnya dibatalkan. Riwayat simulasi mahasiswa yang sudah berjalan, termasuk statistik tanpa identitas, tetap tersimpan dan tidak memuat nama Anda.
 
 ## 6. Poin kontribusi
 
