@@ -135,6 +135,21 @@ select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12p
 .lfoot{background:var(--deep);color:#c3cde3;margin-top:48px;padding:28px 0 36px;font-size:15px}
 .lfoot nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:10px}.lfoot a{color:#fff;min-height:44px;display:inline-flex;align-items:center}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}.shot-hero{transform:none!important}}
+/* Header & komponen disamakan dengan halaman situs (layout.blade.php): header selebar layar, tinggi 60, logo
+   17/18 px, Masuk 15 px + tombol putih Daftar, warna header gelap #1f3a80; kartu sudut 16; tombol bertepi 3D. */
+.mastbar>.wrap{max-width:none;padding:0 max(4vw,16px)}
+.brand{letter-spacing:.2px;white-space:nowrap}
+.mast a.lk{font-size:15px;font-weight:500;padding:10px 8px}
+.mast a.cta{font-size:15px;min-height:40px;padding:0 14px}
+@media (prefers-color-scheme: dark){.mastbar{background:#1f3a80}body.scrolled .mastbar{background:rgba(31,58,128,.92)}}
+body.scrolled .mastbar{background:rgba(22,63,148,.94)}
+.mk,.modes div,.note{border-radius:16px}
+@media (min-width:521px){.mk{padding:18px}}
+.final a{box-shadow:0 4px 0 rgba(8,20,60,.35)}.final a:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(8,20,60,.35)}
+@media (max-width:520px){.mastbar>.wrap{padding:0 14px}.brand{font-size:17px}}
+@media (max-width:480px){.mast .xs{display:none}}
+@media (min-width:521px){.mast{min-height:64px}}
+@media (prefers-color-scheme: dark){body.scrolled .mastbar{background:rgba(31,58,128,.92)}}
 </style>
 </head>
 <body>
