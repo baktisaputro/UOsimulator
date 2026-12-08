@@ -82,6 +82,8 @@ h2{font-size:21px;margin:28px 0 12px}
 .btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:500}
 @media(hover:hover){.btn:hover{border-color:var(--blue)}}
 .btn.pri{background:var(--blueBg);border-color:var(--blueBg);color:var(--onBlue)}
+/* aksi per kartu (mis. Mulai simulasi di tiap MK): bergaris biru, bukan biru penuh, agar tetap satu aksi utama per layar (PRD §4.11 B5) */
+.btn.go{border-color:var(--blue);color:var(--blue);background:var(--card)}
 .btn.warn{background:var(--yellow);border-color:var(--yellow);color:#1b1b1b}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .pill{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--grey);color:var(--mute)}
@@ -100,7 +102,7 @@ h2{font-size:21px;margin:28px 0 12px}
 label.f{display:flex;flex-direction:column;gap:6px;font-weight:500}
 label.f small{color:var(--mute);font-weight:400}
 select,input[type=number]{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);font-size:16px}
-.mods{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:6px}
 .chk{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;background:var(--card)}
 .chk input{width:18px;height:18px}
 .exam{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) 300px;align-items:start}
@@ -181,6 +183,10 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
 .t-analysis{--tc:#1f5a73;--tb:#e2eff5}
 .t-essay{--tc:#3d4a63;--tb:#eceff5}
 .qcard{border-top:6px solid var(--tc)}
+/* Animasi masuk kartu (.enter, fill both) menjadikan kartu konteks tumpukan; bilah navigasi soal yang melayang (.qnav, fixed,
+   di dalam kartu) ikut terkurung di situ, sehingga lembar jawaban sesudahnya tergambar DI ATAS tombol Berikutnya.
+   Kartu diberi lapisan sendiri: di atas lembar jawaban, di bawah bilah progres (z 5) dan header (z 30). */
+.exam .qcard{position:relative;z-index:1}
 .tbadge{display:inline-flex;align-items:center;gap:8px;background:var(--tc);color:#fff;font-weight:600;font-size:14px;padding:5px 12px 5px 6px;border-radius:99px}
 .tbadge i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);font-size:12px}
 .how{display:flex;gap:10px;align-items:flex-start;background:var(--tb);color:var(--ink);border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:15px}
@@ -754,7 +760,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-ajak
 /* ---------- beranda ---------- */
 function vHome(){crumb.textContent='';setTimeout(()=>NT.refresh(),0);
   const a=S.active;
-  const notes=(S.notices||[]).map(n=>`<div class="banner notice"><div><b>${esc(n.title)}</b><br><span class="note">${esc(n.body)}</span></div><span class="sp"></span>${n.url?`<a class="btn pri" href="${esc(n.url)}">Buka</a>`:''}<button class="btn" data-notice="${esc(n.id)}" aria-label="Tutup pemberitahuan">Tutup</button></div>`).join('');
+  const notes=(S.notices||[]).map(n=>`<div class="banner notice"><div><b>${esc(n.title)}</b><br><span class="note">${esc(n.body)}</span></div><span class="sp"></span>${n.url?`<a class="btn" href="${esc(n.url)}">Buka</a>`:''}<button class="btn" data-notice="${esc(n.id)}" aria-label="Tutup pemberitahuan">Tutup</button></div>`).join('');
   const sesRow=(x,mine)=>`<div class="banner ses"><div><b>${esc(x.code)} · ${esc((MODES[x.mode]||{t:x.mode}).t)}</b> <span class="pill">${mine?'Perangkat ini':'Perangkat lain'}</span><br><span class="note">${x.answered} dari ${x.total} soal terjawab${x.deadlineAt?(Date.now()>=x.deadlineAt?' · waktu habis, akan dinilai saat dibuka':' · sisa waktu tetap berjalan'):''}${!mine&&x.updatedAt?' · terakhir aktif '+new Date(x.updatedAt).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):''}</span></div><div class="acts">${mine?'<button class="btn quiet" id="delMine">Hapus</button><span class="sp"></span><button class="btn pri" id="resume">Lanjutkan</button>':`<button class="btn quiet" data-del="${x.id}">Hapus</button><span class="sp"></span><button class="btn pri" data-take="${x.id}">Lanjutkan di sini</button>`}</div></div>`;
   const others=S.others||[];
   const sessions=(a||others.length)?`<h2>Simulasi yang belum selesai</h2>${a?sesRow({code:a.code,mode:a.mode,answered:Object.keys(a.answers).length,total:a.qids.length,deadlineAt:a.deadlineAt},true):''}${others.map(x=>sesRow(x,false)).join('')}`:'';
@@ -769,7 +775,7 @@ function vHome(){crumb.textContent='';setTimeout(()=>NT.refresh(),0);
     ${last?`<span class="meta">Terakhir: <b>${last.score}</b> (${esc(MODES[last.mode].t)}, ${new Date(last.at).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})})</span>`:''}
     ${st?`<div class="cov"><span>Sudah muncul <b>${st.seenCount}/${st.objTotal}</b> soal${st.review.length?` · <b style="color:var(--red)">${st.review.length} perlu diulang</b>`:''}</span><div class="track"><div style="width:${st.objTotal?Math.round(st.seenCount/st.objTotal*100):0}%"></div></div></div>`:''}
     ${B?'':'<span><span class="pill">Menyusul</span></span>'}
-    <div class="act">${B?`<button class="btn pri" data-start="${esc(c.code)}">Mulai simulasi</button>`:''}${st&&st.review.length?`<button class="btn" data-rem="${esc(c.code)}">Ulangi soal yang salah (${st.review.length})</button>`:''}</div></article>`}).join('');
+    <div class="act">${B?`<button class="btn go" data-start="${esc(c.code)}">Mulai simulasi</button>`:''}${st&&st.review.length?`<button class="btn" data-rem="${esc(c.code)}">Ulangi soal yang salah (${st.review.length})</button>`:''}</div></article>`}).join('');
   const hist=S.history.slice(0,8);
   const first=API&&API.user&&API.user.name?API.user.name.trim().split(/\s+/)[0]:'';
   app.innerHTML=`${banner}<h1>${first?`Halo, ${esc(first)}. Siap latihan?`:'Simulasi ujian dari BMP Anda'}</h1><p class="lead">Pilih mata kuliah, lalu kerjakan dalam mode Ujian, Belajar, atau Evaluasi. Setiap pembahasan menunjuk ke modul, kegiatan belajar, dan halaman BMP sumbernya.</p>

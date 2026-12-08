@@ -18,7 +18,7 @@
     <span style="font-size:14px">Permintaan Anda membantu admin memutuskan bank soal mana yang disusun berikutnya. Sementara itu, Anda tetap bisa memakai mata kuliah lain di bawah.</span>
     <form method="post" action="/permintaan" style="margin-top:10px">@csrf
       @if (in_array(0, $requested, true))<button class="btn sm ghost" disabled>✓ Anda akan diberi tahu</button>
-      @else<button class="btn sm">Beri tahu saya saat siap</button>@endif
+      @else<button class="btn sm ghost">Beri tahu saya saat siap</button>@endif
     </form>
     <p style="margin:10px 0 0;font-size:14px">Punya akses ke modul program studi ini? <a href="/kontribusi?prodi={{ $user->program_id }}#apply">Bantu susun soalnya</a>.</p>
   </div>
