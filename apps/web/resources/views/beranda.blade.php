@@ -150,6 +150,11 @@ body.scrolled .mastbar{background:rgba(22,63,148,.94)}
 @media (max-width:480px){.mast .xs{display:none}}
 @media (min-width:521px){.mast{min-height:64px}}
 @media (prefers-color-scheme: dark){body.scrolled .mastbar{background:rgba(31,58,128,.92)}}
+/* Selaras dengan kartu MK: kartu sudut 20 + bayangan lembut + cahaya biru tipis; tombol pil. */
+.mk,.modes div,.note{border-radius:20px;box-shadow:0 1px 2px rgba(10,20,50,.05),0 8px 24px rgba(13,37,96,.07)}
+.mk,.modes div{background:radial-gradient(120% 80% at 0% 0%,rgba(126,166,255,.10),rgba(126,166,255,0) 50%),var(--card)}
+.mast a.cta,.final a{border-radius:99px}
+@media (prefers-color-scheme: dark){.mk,.modes div,.note{box-shadow:0 0 0 1px rgba(255,255,255,.03),0 10px 26px rgba(0,0,0,.25)}.mk,.modes div{background:radial-gradient(120% 80% at 0% 0%,rgba(126,166,255,.08),rgba(126,166,255,0) 50%),var(--card)}}
 </style>
 </head>
 <body>
