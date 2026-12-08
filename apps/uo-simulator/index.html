@@ -492,6 +492,25 @@ body .card.navy{--ink:#fff;--mute:#c9d6f5;--line:rgba(255,255,255,.16);--grey:rg
 @media (prefers-color-scheme: dark){.card.navy .tabsock{--green:#4cc58a;--greenBg:#173a2a}}
 .card.navy .meter .mk{color:#c9d6f5;border-color:rgba(255,255,255,.7)}
 @media (prefers-color-scheme: dark){body .card.navy{border-color:#2b4fa8;background:radial-gradient(120% 90% at 0% 0%,rgba(126,166,255,.26),rgba(126,166,255,0) 55%),linear-gradient(160deg,#1c428f 0%,#14336f 50%,#0b1d48 100%);box-shadow:0 0 0 1px rgba(255,255,255,.07),0 14px 32px rgba(0,0,0,.35)}}
+/* Riwayat di HP: tabel menjadi daftar bertumpuk (tanpa geser ke samping).
+   Baris 1: kode MK · tanggal · nilai besar. Baris 2: mode · jumlah benar · tombol Lihat. */
+table.hist .hl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:640px){
+  .card.scroll:has(table.hist){overflow-x:visible;padding:6px 16px}
+  table.hist,table.hist tbody{display:block}
+  table.hist thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.hist tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"code date nilai" "mode benar btn";column-gap:10px;row-gap:6px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  table.hist tr:last-child{border-bottom:0}
+  table.hist td{padding:0;border:0;text-align:left}
+  table.hist td:nth-child(1){grid-area:date;color:var(--mute);font-size:13px}
+  table.hist td:nth-child(2){grid-area:code;font:600 15px "IBM Plex Mono",monospace}
+  table.hist td:nth-child(3){grid-area:mode;color:var(--mute);font-size:14px}
+  table.hist td:nth-child(4){grid-area:benar;font-size:14px}
+  table.hist td:nth-child(5){grid-area:nilai;text-align:right;font-size:22px}
+  table.hist td:nth-child(6){grid-area:btn;justify-self:end}
+  table.hist td:nth-child(6) .btn{min-height:40px;padding:6px 16px}
+  table.hist .hl{position:static;width:auto;height:auto;overflow:visible;clip:auto;color:var(--mute)}
+}
 /* Kartu status hasil: badge status di takik kanan atas (bahasa visual kartu MK) */
 .card.vcard{--sock:var(--bg);position:relative;padding-top:2px}
 .vcard .tabsock{position:absolute;top:-1px;right:-1px;z-index:1;padding:0 0 8px 8px;background:var(--sock);border-bottom-left-radius:22px}
@@ -925,7 +944,7 @@ function vHome(){crumb.textContent='';setTimeout(()=>NT.refresh(),0);
   <h2>Batas minimum nilai</h2><div class="card rise navy"><div class="form" style="margin-top:0;align-items:end">
    <div><b>Batas minimum UAS: 30% benar</b> (kecuali MK yang menampilkan batas lain).<br><span class="note">Nilai tutorial (Tuton/TTM/tugas) baru ikut dihitung ke nilai akhir jika jawaban UAS minimal 30% benar. Di bawah itu, nilai akhir hanya dari UAS.</span></div>
    <label class="f">Target nilai pribadi<input type="number" id="tgt" min="31" max="100" value="${target()}"><small>Dipakai sebagai garis "aman" di halaman hasil. Ubah sesuai target Anda.</small></label></div></div>
-  <h2>Riwayat</h2>${hist.length?`<div class="card scroll navy"><table><thead><tr><th>Tanggal</th><th>Mata kuliah</th><th>Mode</th><th class="num">Benar</th><th class="num">Nilai</th><th></th></tr></thead><tbody>${hist.map(h=>`<tr><td>${new Date(h.at).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}</td><td>${esc(h.code)}</td><td>${esc(MODES[h.mode].t)}</td><td class="num">${h.correct}/${h.total}</td><td class="num"><b>${h.score}</b></td><td><button class="btn" data-res="${esc(h.id)}">Lihat</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Belum ada simulasi. Hasil setiap simulasi akan muncul di sini.</div>'}
+  <h2>Riwayat</h2>${hist.length?`<div class="card scroll navy"><table class="hist"><thead><tr><th>Tanggal</th><th>Mata kuliah</th><th>Mode</th><th class="num">Benar</th><th class="num">Nilai</th><th></th></tr></thead><tbody>${hist.map(h=>`<tr><td>${new Date(h.at).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}</td><td>${esc(h.code)}</td><td>${esc(MODES[h.mode].t)}</td><td class="num"><span class="hl">Benar </span>${h.correct}/${h.total}</td><td class="num"><b>${h.score}</b></td><td><button class="btn" data-res="${esc(h.id)}">Lihat</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Belum ada simulasi. Hasil setiap simulasi akan muncul di sini.</div>'}
   <p class="note" id="storeNote">${esc(storeNote)}</p>`;
   const tg=$('#tgt');tg.onchange=()=>{const v=Math.max(31,Math.min(100,+tg.value||60));tg.value=v;local.set('target',v)};
   if(!S.quiet)app.querySelectorAll('.course').forEach((e,i)=>{e.classList.add('rise');e.style.animationDelay=(i*40)+'ms'});S.quiet=false;
