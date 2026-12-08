@@ -26,12 +26,16 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            // PRD §4.9 E: 2FA (aplikasi autentikator + kode pemulihan) wajib untuk semua pengguna panel (admin & penyusun).
+            // PRD §4.9 E: 2FA (aplikasi autentikator + kode pemulihan) untuk pengguna panel. Setelah login, pengguna tanpa 2FA
+            // diarahkan ke halaman pemasangan dan boleh memilih "Lewati untuk sekarang" (berlaku per sesi; keputusan pemilik 2026-12-08).
+            // Yang sudah memasang 2FA tetap diminta kodenya saat login.
             ->profile(isSimple: false)
             ->multiFactorAuthentication(
                 [\Filament\Auth\MultiFactor\App\AppAuthentication::make()->recoverable()->brandName('UO Simulator')],
+                setUpRequiredAction: \App\Filament\Auth\SetUpMultiFactorOrSkip::class,
                 isRequired: fn () => (bool) config('simulator.mfa_required'),
             )
+            ->multiFactorAuthenticationRequiredMiddlewareName(\App\Http\Middleware\EnsureMfaEnabledOrSkipped::class)
             ->brandName('UO Simulator · Admin')
             ->databaseNotifications()
             // PRD §4.11 E: menu dikelompokkan per alur kerja.
