@@ -331,6 +331,54 @@ body.examing .top .nv{display:none}body.examing .menu .dd .only-hp{display:block
 .cov .track{height:8px;border-radius:6px;background:var(--grey);overflow:hidden}
 .cov .track>div{height:100%;background:var(--blue);border-radius:6px}
 .course .top2{display:flex;align-items:center;gap:8px;justify-content:space-between}
+/* ---- Kartu MK (pola kartu gelap bertakik; warna merek): biru tua bergradasi, takik kanan atas = tombol Favorit,
+   statistik bergaris pemisah, kaki lebih gelap dengan tombol kuning bercahaya ---- */
+.card.mkc{--r:20px;--sock:var(--bg);position:relative;display:flex;flex-direction:column;gap:0;padding:0;border:0;border-radius:var(--r);color:#fff;overflow:visible;
+  background:radial-gradient(120% 90% at 0% 0%,rgba(126,166,255,.38),rgba(126,166,255,0) 55%),linear-gradient(160deg,#1f4fb5 0%,#163f94 45%,#0d2560 100%);
+  box-shadow:0 1px 2px rgba(10,20,50,.12),0 14px 32px rgba(13,37,96,.22)}
+.mkc:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(10,20,50,.12),0 20px 40px rgba(13,37,96,.3)}
+.mkc.soon{background:linear-gradient(160deg,#3a4a6d,#26324d)}
+.mkc .tabsock{position:absolute;top:0;right:0;z-index:1;padding:0 0 8px 8px;background:var(--sock);border-bottom-left-radius:22px}
+.mkc .tabsock::before,.mkc .tabsock::after{content:"";position:absolute;width:20px;height:20px;background:radial-gradient(circle at 0 100%,transparent 19.5px,var(--sock) 20px)}
+.mkc .tabsock::before{top:0;left:-20px;background:radial-gradient(circle at 0 100%,transparent 19.5px,var(--sock) 20px)}
+.mkc .tabsock::after{bottom:-20px;right:0;background:radial-gradient(circle at 0 100%,transparent 19.5px,var(--sock) 20px)}
+.favtab{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px/1 inherit;letter-spacing:.3px;cursor:pointer}
+.favtab svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.favtab:hover{border-color:var(--blue)}
+.mkc.fav .favtab{background:#0d2560;border-color:#0d2560;color:#fff}
+.mkc.fav .favtab svg{fill:#ffc928;stroke:#ffc928}
+.mkc-body{padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.mkc-head{display:flex;align-items:center;gap:12px;padding-right:128px;min-height:44px}
+.mkc-ic{width:44px;height:44px;flex:none;border-radius:12px;background:#ffc928;color:#1b1b1b;display:grid;place-content:center;text-align:center;font:600 12px/1.05 "IBM Plex Mono",monospace;box-shadow:0 6px 16px rgba(255,201,40,.28)}
+.mkc-ic small{font-size:11px;opacity:.75}
+.mkc-sub{display:flex;flex-direction:column;gap:2px;font-size:13px;color:#c9d6f5;min-width:0}
+.mkc .code{font:500 14px "IBM Plex Mono",monospace;color:#fff}
+.mkc .name{margin:0;font-size:21px;line-height:1.25;font-weight:700;color:#fff;text-wrap:balance;overflow-wrap:anywhere}
+.mkc-stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin:0}
+.mkc-stats div{padding:0 16px;border-left:1px solid rgba(255,255,255,.22)}
+.mkc-stats div:first-child{padding-left:0;border-left:0}
+.mkc-stats dt{font-size:12.5px;color:#b9c8ec}
+.mkc-stats dd{margin:2px 0 0;font-weight:600;font-size:15px;white-space:nowrap}
+.mkc .chip-score{font:600 14px "IBM Plex Mono",monospace;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.12)}
+.mkc .chip-score.ok{color:#8af0b8;background:rgba(138,240,184,.12)}.mkc .chip-score.mid{color:#ffd66b;background:rgba(255,214,107,.12)}.mkc .chip-score.low{color:#ffb3ad;background:rgba(255,179,173,.12)}
+.mkc-desc{margin:0;font-size:14px;line-height:1.55;color:#c9d6f5}
+.mkc-desc b{color:#fff}
+.mkc .cov{font-size:13px;color:#c9d6f5;display:flex;flex-direction:column;gap:6px}
+.mkc .cov b{color:#fff}.mkc .cov b.rv{color:#ffb3ad}
+.mkc .track{background:rgba(255,255,255,.16);height:6px;border-radius:99px;overflow:hidden}
+.mkc .track>div{height:100%;background:#ffc928;border-radius:99px}
+.mkc-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;padding:14px 18px;border-radius:0 0 var(--r) var(--r);background:rgba(5,14,40,.32);border-top:1px solid rgba(255,255,255,.08)}
+.mkc-big{font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1}
+.mkc-big small{font-size:14px;font-weight:500;color:#c9d6f5}
+.mkc .btn.mkc-go{flex:0 0 auto;min-height:46px;padding:0 22px;border-radius:99px;border:0;background:linear-gradient(180deg,#ffd75a,#ffc928);color:#1b1b1b;font-weight:700;box-shadow:0 3px 0 #c99a00,0 8px 22px rgba(255,201,40,.42)}
+.mkc .btn.mkc-go:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #c99a00,0 4px 12px rgba(255,201,40,.35)}
+.mkc .btn.mkc-rem{display:inline-flex;align-items:center;justify-content:center;line-height:1.2;width:auto;flex:0 0 auto;min-height:40px;padding:0 14px;font-size:14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;box-shadow:none}
+.mkc .btn.mkc-rem:not(:disabled):active{box-shadow:none}
+.mkc .pill{background:rgba(255,255,255,.14);color:#fff}
+@media (prefers-color-scheme: dark){.mkc{background:radial-gradient(120% 90% at 0% 0%,rgba(126,166,255,.26),rgba(126,166,255,0) 55%),linear-gradient(160deg,#1c428f 0%,#14336f 50%,#0b1d48 100%);box-shadow:0 0 0 1px rgba(255,255,255,.07),0 14px 32px rgba(0,0,0,.35)}
+  .mkc.fav .favtab{background:#ffc928;border-color:#ffc928;color:#1b1b1b}.mkc.fav .favtab svg{fill:#1b1b1b;stroke:#1b1b1b}}
+@media (max-width:520px){.mkc-body{padding:16px 16px 14px}.mkc .name{font-size:19px}.mkc-stats div{padding:0 10px}.mkc-stats dd{font-size:14px}.mkc-foot{padding:12px 16px}.mkc-head{padding-right:120px}}
+@media (prefers-reduced-motion: reduce){.mkc:hover{transform:none}}
 .chip-score{font:600 13px "IBM Plex Mono",monospace;padding:2px 9px;border-radius:99px;background:var(--grey)}
 .chip-score.ok{background:var(--greenBg);color:var(--green)}.chip-score.mid{background:var(--yellowBg);color:var(--yellowInk)}.chip-score.low{background:var(--redBg);color:var(--red)}
 /* HP: header satu baris, navigasi soal menempel di bawah */
@@ -766,6 +814,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-ajak
   if(ev==='tutup'){local.set(AJ.key(),Date.now());const box=b.closest('.ajak');if(box)box.remove()}
   else if(ev==='salin'){try{await navigator.clipboard.writeText(AJ.text());b.textContent='Tersalin'}catch(_){b.textContent='Gagal menyalin'}}});
 
+/* ---------- MK favorit: server (enrolments.favorite_at) bila login, localStorage bila mode lokal ---------- */
+function isFav(c){return API?!!c.fav:(local.get('fav')||[]).includes(c.code)}
+async function toggleFav(code){const c=S.courses.find(x=>x.code===code);if(!c)return;const on=!isFav(c);
+  S.quiet=true;if(!API){const l=new Set(local.get('fav')||[]);on?l.add(code):l.delete(code);local.set('fav',[...l]);vHome();return}
+  c.fav=on;vHome();
+  try{await api('PUT','/favorit/'+encodeURIComponent(code),{on})}catch(e){c.fav=!on;S.quiet=true;vHome();alertBox('Favorit belum tersimpan','Periksa koneksi lalu coba lagi. ('+e.message+')')}
+  const t=app.querySelector(`[data-fav="${CSS.escape(code)}"]`);if(t)t.focus()}
+
 /* ---------- beranda ---------- */
 function vHome(){crumb.textContent='';setTimeout(()=>NT.refresh(),0);
   const a=S.active;
@@ -774,17 +830,23 @@ function vHome(){crumb.textContent='';setTimeout(()=>NT.refresh(),0);
   const others=S.others||[];
   const sessions=(a||others.length)?`<h2>Simulasi yang belum selesai</h2>${a?sesRow({code:a.code,mode:a.mode,answered:Object.keys(a.answers).length,total:a.qids.length,deadlineAt:a.deadlineAt},true):''}${others.map(x=>sesRow(x,false)).join('')}`:'';
   const banner=notes;
-  const cards=S.courses.map(c=>{const FB=bank(c.code),Sm=c.sum;const h=S.history.filter(x=>x.code===c.code);const last=h[0];const st=FB?qStats(c.code):null;
+  const favs=new Set(S.courses.filter(isFav).map(c=>c.code));
+  const order=[...S.courses].sort((x,y)=>(favs.has(y.code)-favs.has(x.code))||0);
+  const cards=order.map(c=>{const FB=bank(c.code),Sm=c.sum;const h=S.history.filter(x=>x.code===c.code);const last=h[0];const st=FB?qStats(c.code):null;
     const B=FB?{name:FB.name,mods:Object.keys(FB.modules).length,types:[...new Set(FB.questions.map(q=>q.type))]}:Sm;
     const nObj=FB?FB.questions.filter(q=>q.type!=='essay').length:Sm?Sm.obj:0,nEs=FB?FB.questions.length-nObj:Sm?Sm.es:0;
     const lv=last?(last.score>=target()?'ok':last.score>=minOf(c.code)?'mid':'low'):'';
-    return `<article class="card course"><div class="top2"><span class="code">${esc(c.code)}</span>${last?`<span class="chip-score ${lv}" title="Nilai terakhir">${last.score}</span>`:''}</div><span class="name">${esc(B?B.name:(c.name||'Bank soal sedang disusun'))}</span>
-    <span class="meta">${B?`${nObj} soal objektif · ${nEs} esai · ${B.mods} modul`:'BMP tersedia di Perpustakaan Digital UT'}</span>
-    ${B?`<span class="meta">Format simulasi: <b>${fmtOf(c.code).n} soal · ${fmtOf(c.code).minutes} menit</b>${fmtOf(c.code).calc?' · banyak hitungan':''}${minOf(c.code)!==MIN_UAS?` · batas minimum <b>${minOf(c.code)}%</b>`:''}</span><span class="typemix">${B.types.map(chip).join('')}</span>`:''}
-    ${last?`<span class="meta">Terakhir: <b>${last.score}</b> (${esc(MODES[last.mode].t)}, ${new Date(last.at).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})})</span>`:''}
-    ${st?`<div class="cov"><span>Sudah muncul <b>${st.seenCount}/${st.objTotal}</b> soal${st.review.length?` · <b style="color:var(--red)">${st.review.length} perlu diulang</b>`:''}</span><div class="track"><div style="width:${st.objTotal?Math.round(st.seenCount/st.objTotal*100):0}%"></div></div></div>`:''}
-    ${B?'':'<span><span class="pill">Menyusul</span></span>'}
-    <div class="act">${B?`<button class="btn go" data-start="${esc(c.code)}">Mulai simulasi</button>`:''}${st&&st.review.length?`<button class="btn" data-rem="${esc(c.code)}">Ulangi soal yang salah (${st.review.length})</button>`:''}</div></article>`}).join('');
+    const F=B?fmtOf(c.code):null,fav=favs.has(c.code),nm=B?B.name:(c.name||'Bank soal sedang disusun');
+    const pct=st&&st.objTotal?Math.round(st.seenCount/st.objTotal*100):0;
+    return `<article class="card course mkc${fav?' fav':''}${B?'':' soon'}">
+    <span class="tabsock"><button class="favtab" data-fav="${esc(c.code)}" aria-pressed="${fav}" aria-label="${fav?'Hapus':'Tandai'} ${esc(c.code)} ${fav?'dari':'sebagai'} favorit"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>${fav?'Favorit':'Favoritkan'}</button></span>
+    <div class="mkc-body"><div class="mkc-head"><span class="mkc-ic" aria-hidden="true">${esc(c.code.slice(0,4))}<small>${esc(c.code.slice(4))}</small></span><span class="mkc-sub"><span class="code">${esc(c.code)}</span>${B?`<span>${B.mods} modul</span>`:'<span>BMP di Perpustakaan Digital UT</span>'}</span></div>
+    <h3 class="name">${esc(nm)}</h3>
+    ${B?`<dl class="mkc-stats"><div><dt>Soal objektif</dt><dd>${nObj}</dd></div><div><dt>Esai</dt><dd>${nEs}</dd></div><div><dt>Terakhir</dt><dd>${last?`<b class="chip-score ${lv}" title="Nilai terakhir">${last.score}</b>`:'—'}</dd></div></dl>
+    <p class="mkc-desc">${minOf(c.code)!==MIN_UAS?`Batas minimum <b>${minOf(c.code)}%</b>. `:''}${F.calc?'Banyak soal hitungan. ':''}${last?`Terakhir ${esc(MODES[last.mode].t)}, ${new Date(last.at).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}.`:'Belum pernah disimulasikan.'}</p>
+    ${st?`<div class="cov"><span>Sudah muncul <b>${st.seenCount}/${st.objTotal}</b> soal${st.review.length?` · <b class="rv">${st.review.length} perlu diulang</b>`:''}</span><div class="track"><div style="width:${pct}%"></div></div></div>`:''}${st&&st.review.length?`<div><button class="btn mkc-rem" data-rem="${esc(c.code)}">Ulangi soal yang salah (${st.review.length})</button></div>`:''}`:'<p class="mkc-desc">Bank soal mata kuliah ini sedang disusun. Anda akan diberi tahu saat siap.</p>'}
+    </div>
+    <div class="mkc-foot">${B?`<span class="mkc-big">${F.minutes}<small> menit · ${F.n} soal</small></span><button class="btn mkc-go" data-start="${esc(c.code)}">Mulai simulasi</button>`:'<span class="pill">Menyusul</span>'}</div></article>`}).join('');
   const hist=S.history.slice(0,8);
   const first=API&&API.user&&API.user.name?API.user.name.trim().split(/\s+/)[0]:'';
   app.innerHTML=`${banner}<h1>${first?`Halo, ${esc(first)}. Siap latihan?`:'Simulasi ujian dari BMP Anda'}</h1><p class="lead">Pilih mata kuliah, lalu kerjakan dalam mode Ujian, Belajar, atau Evaluasi. Setiap pembahasan menunjuk ke modul, kegiatan belajar, dan halaman BMP sumbernya.</p>
@@ -798,9 +860,10 @@ function vHome(){crumb.textContent='';setTimeout(()=>NT.refresh(),0);
   <h2>Riwayat</h2>${hist.length?`<div class="card scroll"><table><thead><tr><th>Tanggal</th><th>Mata kuliah</th><th>Mode</th><th class="num">Benar</th><th class="num">Nilai</th><th></th></tr></thead><tbody>${hist.map(h=>`<tr><td>${new Date(h.at).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}</td><td>${esc(h.code)}</td><td>${esc(MODES[h.mode].t)}</td><td class="num">${h.correct}/${h.total}</td><td class="num"><b>${h.score}</b></td><td><button class="btn" data-res="${esc(h.id)}">Lihat</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Belum ada simulasi. Hasil setiap simulasi akan muncul di sini.</div>'}
   <p class="note" id="storeNote">${esc(storeNote)}</p>`;
   const tg=$('#tgt');tg.onchange=()=>{const v=Math.max(31,Math.min(100,+tg.value||60));tg.value=v;local.set('target',v)};
-  app.querySelectorAll('.course').forEach((e,i)=>{e.classList.add('rise');e.style.animationDelay=(i*40)+'ms'});
+  if(!S.quiet)app.querySelectorAll('.course').forEach((e,i)=>{e.classList.add('rise');e.style.animationDelay=(i*40)+'ms'});S.quiet=false;
   app.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>go({v:'setup',code:b.dataset.start}));
   {const t=$('#trialHome');if(t)t.onclick=()=>{const c=(S.courses.find(x=>bank(x.code)||sumOf(x.code))||S.courses[0]).code;t.disabled=true;t.textContent='Menyiapkan…';ensureBank(c).then(()=>startTrial(c),()=>{t.disabled=false;t.textContent='Coba dulu';alertBox('Soal belum bisa dimuat','Periksa koneksi internet Anda, lalu coba lagi.')})}}
+  app.querySelectorAll('[data-fav]').forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFav(b.dataset.fav)});
   app.querySelectorAll('[data-rem]').forEach(b=>b.onclick=()=>{cfgMem.mode='belajar';cfgMem.minutes=0;go({v:'setup',code:b.dataset.rem,src:'remedial'})});
   app.querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>go({v:'result',id:b.dataset.res}));
   const r=$('#resume');if(r)r.onclick=()=>go({v:'exam'});

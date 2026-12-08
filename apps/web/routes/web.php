@@ -79,6 +79,7 @@ Route::middleware('auth')->group(function () {
         Route::delete('/active', [SimulatorController::class, 'deleteActive']);
         Route::delete('/active/{id}', [SimulatorController::class, 'deleteSession'])->whereNumber('id');
         Route::post('/active/{id}/ambil', [SimulatorController::class, 'takeSession'])->whereNumber('id')->middleware('throttle:30,1');
+        Route::put('/favorit/{code}', [SimulatorController::class, 'putFavorite'])->middleware('throttle:60,1');
         Route::post('/client-log', [SimulatorController::class, 'clientLog'])->middleware('throttle:20,1');
     });
 });
