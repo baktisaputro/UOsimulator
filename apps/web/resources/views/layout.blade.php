@@ -86,11 +86,29 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 /* mode gelap: @media alih-alih light-dark() agar jalan di browser lama */
 @media (prefers-color-scheme: dark){.top{background:rgba(31,58,128,.92)}}
 @media (prefers-color-scheme: dark){:root{--bg:#0f1522;--card:#172033;--ink:#e7ecf5;--mute:#9aa6bd;--line:#2a3550;--blue:#7ea6ff;--blueBg:#2b4fa8;--red:#ff8a80;--redBg:#3d1d1b;--green:#4cc58a;--greenBg:#173a2a}}
+/* Satu sistem visual dengan simulator (apps/uo-simulator/index.html): tombol bertepi 3D, kartu, judul, header, kontrol. */
+:root{--press:#0c2a66}
+.btn{font-weight:600;border-radius:12px;box-shadow:0 4px 0 var(--press)}
+.btn.ghost{box-shadow:0 3px 0 var(--line)}
+.btn:not(:disabled):active{transform:translateY(2px);box-shadow:0 2px 0 var(--press)}
+.btn.ghost:not(:disabled):active{box-shadow:0 1px 0 var(--line)}
+@media (prefers-reduced-motion: reduce){.btn:not(:disabled):active{transform:none}}
+.card{border-radius:16px;padding:18px}
+main>h1,main>div>h1,main>section>h1{font-size:clamp(28px,3.2vw,36px);line-height:1.12}
+main{margin-top:24px}
+main h2{font-size:21px}
+.card h2{font-size:19px}
+.chk input{width:20px;height:20px;accent-color:var(--blueBg)}
+.top a.brand{letter-spacing:.2px}
+.btn{padding-left:16px;padding-right:16px}.btn:disabled{box-shadow:none}
+.menu summary{font-size:15px}
+@media (max-width:520px){.top{padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));min-height:56px}.top a.brand{font-size:17px}
+  main{margin-top:16px;padding:0 14px}.card{padding:16px}main>h1,main>div>h1,main>section>h1{font-size:25px;line-height:1.15}main h2{font-size:19px}.card h2{font-size:18px}}
 </style>
 </head>
 <body>
 <header class="top"><a class="brand" href="/"><span class="mark" aria-hidden="true"><i class="f"></i><i></i><i></i><i class="y"></i></span>UO Simulator</a><span class="sp"></span>
-@auth<nav class="nv"><a href="/mata-kuliah">Mata kuliah</a><a href="/profil">Profil</a><a href="/kontribusi">Kontribusi</a></nav>@php $uoUnread = \App\Http\Controllers\NotificationController::unread(auth()->user()); @endphp<a class="bell" href="/pemberitahuan" aria-label="Pemberitahuan{{ $uoUnread ? ", $uoUnread belum dibaca" : '' }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>@if ($uoUnread)<span class="bc">{{ $uoUnread > 9 ? '9+' : $uoUnread }}</span>@endif</a><details class="menu"><summary aria-label="Menu akun"><span class="av" aria-hidden="true">{{ mb_strtoupper(mb_substr(trim(auth()->user()->name) ?: 'A', 0, 1)) }}</span><span class="nm">{{ auth()->user()->name }}</span></summary>
+@auth<nav class="nv">@foreach (\App\Support\AccountMenu::items(auth()->user()) as $mi)@if ($mi['nav'])<a href="{{ $mi['href'] }}">{{ $mi['short'] }}</a>@endif @endforeach</nav>@php $uoUnread = \App\Http\Controllers\NotificationController::unread(auth()->user()); @endphp<a class="bell" href="/pemberitahuan" aria-label="Pemberitahuan{{ $uoUnread ? ", $uoUnread belum dibaca" : '' }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>@if ($uoUnread)<span class="bc">{{ $uoUnread > 9 ? '9+' : $uoUnread }}</span>@endif</a><details class="menu"><summary aria-label="Menu akun"><span class="av" aria-hidden="true">{{ mb_strtoupper(mb_substr(trim(auth()->user()->name) ?: 'A', 0, 1)) }}</span><span class="nm">{{ auth()->user()->name }}</span></summary>
 <div class="dd">@foreach (\App\Support\AccountMenu::items(auth()->user()) as $mi)<a @if ($mi['nav']) class="only-hp" @endif href="{{ $mi['href'] }}">{{ $mi['label'] }}</a>@endforeach
 <hr><form method="post" action="/keluar" style="margin:0">@csrf<button>Keluar</button></form></div></details>@endauth
 @guest<nav class="nv" style="display:flex"><a href="/masuk">Masuk</a><a href="/daftar">Daftar</a></nav>@endguest

@@ -37,6 +37,10 @@ class AccountMenuTest extends TestCase
             }
             $this->assertSame(['Beranda simulator', 'Pilih mata kuliah', 'Profil', 'Kontribusi soal', 'Undang teman',
                 'Pengaturan pemberitahuan', 'Ganti kata sandi'], array_slice($sim, 0, 7));
+            $nav = fn ($html) => preg_match('#<nav class="nv">(.*?)</nav>#s', $html, $m) ? array_map('trim', preg_split('#<[^>]+>#', $m[1], -1, PREG_SPLIT_NO_EMPTY)) : [];
+            $this->assertSame(['Mata kuliah', 'Profil', 'Kontribusi'], array_values(array_filter($nav($this->actingAs($u)->get('/profil')->getContent()))));
+            $sj = json_decode(preg_match('#window\.UO_API=(\{.*?\});?</script>#s', $this->actingAs($u)->get('/')->getContent(), $mm) ? $mm[1] : '{}', true);
+            $this->assertSame(['Mata kuliah', 'Profil', 'Kontribusi'], array_column(array_filter($sj['menu'], fn ($i) => $i['nav']), 'short'));
             $this->assertSame($role === 'admin', in_array('Panel admin', $sim, true));
         }
     }
