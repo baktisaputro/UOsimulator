@@ -42,6 +42,7 @@ class SimulatorController extends Controller
                 'admin' => $user->isAuthor() ? url('/admin') : null,
                 'logout' => url('/keluar'),
             ]),
+            'menu' => \App\Support\AccountMenu::items($user),
             // Beranda dirender langsung dari data ini (tanpa menunggu bank soal); bank per MK diambil di latar.
             'boot' => $this->bootData($user, false, self::device($request)),
             // PRD §4.9 B: ajakan "Belajar bersama?" membawa tautan /r/KODE milik pengguna; teks manfaat dari konfigurasi.

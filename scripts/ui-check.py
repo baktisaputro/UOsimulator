@@ -35,6 +35,19 @@ def check(page, name, tag):
         for v in res: problems.append(f'{tag} {name}: axe {v["id"]} ({v["n"]} elemen) — ' + ' | '.join(v['ex']))
     page.screenshot(path=f'{SHOTS}/{tag}-{name}.png', full_page=True)
 
+def level_badges(page, sel, name, tag):
+    """Chip/label bertingkat (ok/mid/low) hanya muncul dengan riwayat tertentu, jadi tiap tingkat dipaksa satu per satu
+    lalu kontrasnya diperiksa axe. Dulu chip nilai 'mid' di mode gelap hanya 1,91:1 dan lolos karena tak pernah tampil."""
+    if not AXE or not page.locator(sel).count(): problems.append(f'{tag} {name}: {sel} tidak ditemukan'); return
+    if not page.evaluate('() => !!window.axe'): page.add_script_tag(content=AXE)
+    base = sel.lstrip('.')
+    page.wait_for_timeout(700); page.evaluate('() => document.getAnimations().forEach(a => a.finish())')  # warna akhir, bukan di tengah animasi masuk
+    for lv in ('ok', 'mid', 'low'):
+        page.evaluate("([s, c]) => document.querySelectorAll(s).forEach(e => e.className = c)", [sel, f'{base} {lv}'])
+        bad = page.evaluate("s => axe.run({include: [...document.querySelectorAll(s)].map(e => [e])}, {runOnly: ['color-contrast']}).then(r => r.violations.flatMap(v => v.nodes.map(n => (n.any[0] || {}).message || v.id)))", sel)
+        for m in bad[:1]: problems.append(f'{tag} {name}: {sel}.{lv} kontras kurang — {m[:120]}')
+
+
 def watch(page, tag):
     page.on('pageerror', lambda e: problems.append(f'{tag} galat JS: {e}'))
     page.on('console', lambda m: m.type == 'error' and 'Failed to load resource' not in m.text and problems.append(f'{tag} konsol: {m.text[:200]}'))
@@ -75,7 +88,8 @@ with sync_playwright() as pw:
             if p.locator('.opt').count(): p.locator('.opt').first.click()
             p.click('#flag'); check(p, 'ujian', tag)
             p.click('#submit'); p.wait_for_selector('#dlg[open]'); check(p, 'kumpulkan', tag)
-            p.click('#dyes'); p.wait_for_selector('#scoreN'); check(p, 'hasil', tag)
+            p.click('#dyes'); p.wait_for_selector('#scoreN'); check(p, 'hasil', tag); level_badges(p, '.verdict', 'hasil', tag)
+            p.goto(BASE + '/'); p.wait_for_selector('.chip-score'); level_badges(p, '.chip-score', 'beranda-riwayat', tag)
             ctx.close()
         if scheme == 'light':
             # Regresi pewaktu: setelah beberapa jawaban, "Waktu habis" muncul sekali dan bisa ditutup (dulu terbuka lagi tiap detik).
