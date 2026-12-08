@@ -148,6 +148,17 @@ class SimulatorController extends Controller
         return substr(hash('sha256', json_encode($bank)), 0, 16);
     }
 
+    /** Tandai/lepas MK favorit (hanya MK yang diikuti pengguna). PUT /api/favorit/{code} {on: bool} */
+    public function putFavorite(Request $request, string $code)
+    {
+        $on = $request->validate(['on' => ['required', 'boolean']])['on'];
+        $course = $request->user()->courses()->where('code', $code)->first();
+        abort_unless($course, 404);
+        $request->user()->courses()->updateExistingPivot($course->id, ['favorite_at' => $on ? now() : null]);
+
+        return response()->json(['code' => $code, 'fav' => (bool) $on]);
+    }
+
     /**
      * Data awal simulator: MK yang diikuti (+ ringkasan & versi bank), riwayat, sesi aktif, pemberitahuan.
      * $withBanks: sertakan isi bank (endpoint lama /api/bootstrap); halaman memakai false.
@@ -159,7 +170,7 @@ class SimulatorController extends Controller
         $list = [];
         foreach ($courses as $c) {
             $bank = $c->toBank();
-            $row = ['code' => $c->code, 'libCode' => $c->lib_code, 'name' => $c->name];
+            $row = ['code' => $c->code, 'libCode' => $c->lib_code, 'name' => $c->name, 'fav' => (bool) $c->pivot?->favorite_at];
             if ($qs = $bank['questions']) {
                 $types = array_column($qs, 'type');
                 $obj = count(array_filter($types, fn ($t) => $t !== 'essay'));

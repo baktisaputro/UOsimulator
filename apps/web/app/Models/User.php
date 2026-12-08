@@ -93,7 +93,7 @@ class User extends Authenticatable implements FilamentUser, \Filament\Auth\Multi
 
     public function courses(): BelongsToMany
     {
-        return $this->belongsToMany(Course::class, 'enrolments')->withTimestamps();
+        return $this->belongsToMany(Course::class, 'enrolments')->withPivot('favorite_at')->withTimestamps();
     }
 
     /** MK yang boleh dikontribusikan (PRD §4.5). Admin tidak dibatasi. */
