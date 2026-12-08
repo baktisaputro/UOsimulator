@@ -109,6 +109,14 @@ main h2{font-size:21px}
 .menu summary{font-size:15px}
 @media (max-width:520px){.top{padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));min-height:60px}.top a.brand{font-size:17px}
   main{margin-top:16px;padding:0 14px}.card{padding:16px}main>h1,main>div>h1,main>section>h1{font-size:25px;line-height:1.15}main h2{font-size:19px}.card h2{font-size:18px}}
+/* Selaras dengan kartu MK simulator: kartu sudut 20 + bayangan lembut + cahaya biru tipis; tombol pil; kontrol sudut 12. */
+.card{border-radius:20px;background:radial-gradient(120% 80% at 0% 0%,rgba(126,166,255,.10),rgba(126,166,255,0) 50%),var(--card);box-shadow:0 1px 2px rgba(10,20,50,.05),0 8px 24px rgba(13,37,96,.07)}
+.btn{border-radius:99px}
+input[type=email],input[type=password],input[type=text],input[type=tel],select,textarea{border-radius:12px}
+.notice,.ok,.err{border-radius:16px}
+.top .nv.gst a.cta{border-radius:99px}
+@media (prefers-color-scheme: dark){.card{background:radial-gradient(120% 80% at 0% 0%,rgba(126,166,255,.08),rgba(126,166,255,0) 50%),var(--card);box-shadow:0 0 0 1px rgba(255,255,255,.03),0 10px 26px rgba(0,0,0,.25)}}
+@media (max-width:520px){.card{border-radius:18px}}
 </style>
 </head>
 <body>
