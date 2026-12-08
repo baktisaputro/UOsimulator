@@ -18,6 +18,8 @@
     ];
     $ic = fn ($n, $s = 20) => '<svg class="ic" viewBox="0 0 24 24" width="'.$s.'" height="'.$s.'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'.$icons[$n].'</svg>';
     $shots = is_file(public_path('img/beranda/simulasi.webp')) && is_file(public_path('img/beranda/hasil.webp'));
+    // ?v=<waktu ubah berkas>: gambar baru langsung terlihat walau versi lama tersimpan di cache browser
+    $img = fn ($n) => '/img/beranda/'.$n.'.webp?v='.(@filemtime(public_path('img/beranda/'.$n.'.webp')) ?: 0);
 @endphp
 <!DOCTYPE html>
 <html lang="id">
@@ -30,7 +32,7 @@
 <meta property="og:description" content="Soal latihan disusun dari BMP, lengkap dengan pembahasan dan rujukan halaman. Gratis.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UO Simulator">
-@if ($shots)<meta property="og:image" content="{{ url('/img/beranda/simulasi.webp') }}">@endif
+@if ($shots)<meta property="og:image" content="{{ url($img('simulasi')) }}">@endif
 <meta name="theme-color" content="#163f94">
 <style id="uofont" media="print">@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/plex-sans-v23.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/plex-mono-500-v23.woff2) format("woff2")}</style>
@@ -165,7 +167,7 @@ select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12p
         </ul>
       </div>
       @if ($shots)
-      <figure class="phone shot-hero"><img src="/img/beranda/simulasi.webp" width="360" height="740" loading="lazy" decoding="async" alt="Layar simulasi UO Simulator di HP: soal pilihan ganda, pewaktu, dan nomor soal"></figure>
+      <figure class="phone shot-hero"><img src="{{ $img('simulasi') }}" width="360" height="740" loading="lazy" decoding="async" alt="Layar simulasi UO Simulator di HP: soal pilihan ganda, pewaktu, dan nomor soal"></figure>
       @endif
     </div>
   </div>
@@ -209,9 +211,9 @@ select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12p
     <h2 id="lct">Seperti ini latihannya</h2>
     <p class="sec-lead">Tangkapan layar asli dari simulator, di layar HP.</p>
     <div class="shots">
-      <figure><div class="phone"><img src="/img/beranda/simulasi.webp" width="360" height="740" loading="lazy" decoding="async" alt="Layar simulasi: soal, pilihan jawaban, pewaktu, dan tombol Ragu-ragu"></div>
+      <figure><div class="phone"><img src="{{ $img('simulasi') }}" width="360" height="740" loading="lazy" decoding="async" alt="Layar simulasi: soal, pilihan jawaban, pewaktu, dan tombol Ragu-ragu"></div>
         <figcaption><b>Layar simulasi</b>Pewaktu, nomor soal seperti lembar jawaban, dan penanda Ragu-ragu.</figcaption></figure>
-      <figure><div class="phone"><img src="/img/beranda/hasil.webp" width="360" height="740" loading="lazy" decoding="async" alt="Halaman hasil: nilai, batas minimum, dan hasil per modul"></div>
+      <figure><div class="phone"><img src="{{ $img('hasil') }}" width="360" height="740" loading="lazy" decoding="async" alt="Halaman hasil: nilai, batas minimum, dan hasil per modul"></div>
         <figcaption><b>Halaman hasil</b>Nilai, perbandingan dengan batas minimum, dan modul yang perlu diulang.</figcaption></figure>
     </div>
   </section>
