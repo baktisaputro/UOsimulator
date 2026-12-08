@@ -48,6 +48,20 @@ def level_badges(page, sel, name, tag):
         for m in bad[:1]: problems.append(f'{tag} {name}: {sel}.{lv} kontras kurang — {m[:120]}')
 
 
+def type_badges(page, tag):
+    """Lencana jenis soal: warnanya tergantung jenis soal yang kebetulan keluar, jadi setiap kelas .t-* dipasang
+    bergantian lalu kontrasnya diperiksa (dulu nomor di lencana Kombinasi pernyataan hanya 3,59:1).
+    Nomor diisi '1+2' karena axe melewati teks satu karakter."""
+    if not AXE or not page.locator('.tbadge').count(): return
+    if not page.evaluate('() => !!window.axe'): page.add_script_tag(content=AXE)
+    page.evaluate('() => document.getAnimations().forEach(a => a.finish())')
+    kinds = page.evaluate("() => [...new Set([...document.styleSheets].flatMap(s => { try { return [...s.cssRules] } catch { return [] } }).flatMap(r => r.cssRules ? [...r.cssRules] : [r]).map(r => r.selectorText || '').filter(t => /^\\.t-[a-z]+$/.test(t)).map(t => t.slice(1)))]")
+    for k in kinds:
+        bad = page.evaluate("k => { const b = document.querySelector('.tbadge'); b.className = 'tbadge ' + k; const i = b.querySelector('i'); if (i) i.textContent = '1+2'; return axe.run(b, {runOnly: ['color-contrast']}).then(r => r.violations.flatMap(v => v.nodes.map(n => (n.any[0] || {}).message || v.id))) }", k)
+        for m in bad[:1]: problems.append(f'{tag} ujian: lencana .{k} kontras kurang — {m[:120]}')
+    if not kinds: problems.append(f'{tag} ujian: kelas jenis soal .t-* tidak ditemukan')
+
+
 def watch(page, tag):
     page.on('pageerror', lambda e: problems.append(f'{tag} galat JS: {e}'))
     page.on('console', lambda m: m.type == 'error' and 'Failed to load resource' not in m.text and problems.append(f'{tag} konsol: {m.text[:200]}'))
@@ -87,6 +101,7 @@ with sync_playwright() as pw:
             p.locator('[data-mode="ujian"]').click(); p.fill('#n', '5'); p.dispatch_event('#n', 'input'); p.click('#go'); p.wait_for_selector('.qcard')
             if p.locator('.opt').count(): p.locator('.opt').first.click()
             p.click('#flag'); check(p, 'ujian', tag)
+            type_badges(p, tag)
             p.click('#submit'); p.wait_for_selector('#dlg[open]'); check(p, 'kumpulkan', tag)
             p.click('#dyes'); p.wait_for_selector('#scoreN'); check(p, 'hasil', tag); level_badges(p, '.verdict', 'hasil', tag)
             p.goto(BASE + '/'); p.wait_for_selector('.chip-score'); level_badges(p, '.chip-score', 'beranda-riwayat', tag)
