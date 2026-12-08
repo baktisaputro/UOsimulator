@@ -35,13 +35,14 @@ class UserNotice extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
-        $m = (new MailMessage)->subject($this->title.' · UO Simulator')->greeting('Halo, '.$notifiable->name)->line($this->body);
+        // Judul pemberitahuan jadi judul email (sama dengan lonceng & /pemberitahuan), lalu sapaan dan isi.
+        $m = (new MailMessage)->subject($this->title.' · UO Simulator')->greeting($this->title)->line('Halo, '.$notifiable->name.'.')->line($this->body);
         if ($this->url) {
             $m->action('Buka UO Simulator', url($this->url));
         }
         $cat = $this->typeCode ? (config('notifikasi.types')[$this->typeCode]['category'] ?? null) : null;
         if ($cat && ! Notifier::isMandatory($cat)) {
-            $m->line('Tidak ingin menerima email jenis ini? Berhenti berlangganan: '.URL::signedRoute('notifikasi.berhenti', ['user' => $notifiable->id, 'category' => $cat]));
+            $m->line('Tidak ingin menerima email jenis ini? ['.'Berhenti berlangganan'.']('.URL::signedRoute('notifikasi.berhenti', ['user' => $notifiable->id, 'category' => $cat]).')');
         }
 
         return $m;
