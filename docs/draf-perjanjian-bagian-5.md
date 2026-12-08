@@ -1,6 +1,6 @@
 # Draf Bagian 5 Perjanjian Kontributor (untuk ditinjau pemilik produk)
 
-**Status:** draf, belum berlaku. Teks di `docs/perjanjian-kontributor.md` masih memuat penanda `[[PERLU DIISI`, jadi formulir kontributor tetap tertutup. Setelah Anda menyetujui, ganti seluruh bagian 5 di berkas itu dengan teks di bawah garis, isi semua `[...]`, naikkan `agreement_version` di `apps/web/config/kontributor.php`, lalu deploy. Karena versi naik, kontributor yang sudah ada wajib menyetujui ulang.
+**Status:** disetujui pemilik produk (9 Des 2026) dan diterapkan ke `docs/perjanjian-kontributor.md` (versi 2026-12-09). Satu penanda tersisa: alamat email laporan keberatan. Peninjauan hukum tetap disarankan. Teks di `docs/perjanjian-kontributor.md` masih memuat penanda `[[PERLU DIISI`, jadi formulir kontributor tetap tertutup. Setelah Anda menyetujui, ganti seluruh bagian 5 di berkas itu dengan teks di bawah garis, isi semua `[...]`, naikkan `agreement_version` di `apps/web/config/kontributor.php`, lalu deploy. Karena versi naik, kontributor yang sudah ada wajib menyetujui ulang.
 
 **Catatan penting:** ini draf dari Claude, bukan nasihat hukum. Mohon ditinjau praktisi hukum sebelum berlaku, terutama soal status soal yang diturunkan dari BMP terhadap hak cipta Universitas Terbuka atau penulis modul. Draf ini memakai pendekatan paling hati-hati yang selaras dengan PRD §5 (hanya soal turunan, tanpa teks modul mentah).
 
