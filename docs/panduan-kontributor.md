@@ -34,9 +34,11 @@ Versi panduan mengikuti ekstensi 0.3.0. Perubahan tiap versi ada di catatan rili
 
 **Memeriksa checksum (opsional, disarankan).** Bandingkan hasil perintah ini dengan SHA-256 di halaman unduhan:
 
-- Windows (PowerShell): `Get-FileHash .\ut-modul-loader-0.2.0.zip -Algorithm SHA256`
-- macOS: `shasum -a 256 ut-modul-loader-0.2.0.zip`
-- Linux: `sha256sum ut-modul-loader-0.2.0.zip`
+Ganti `VERSI` dengan versi yang Anda unduh (mis. `0.3.0`).
+
+- Windows (PowerShell): `Get-FileHash .\ut-modul-loader-VERSI.zip -Algorithm SHA256`
+- macOS: `shasum -a 256 ut-modul-loader-VERSI.zip`
+- Linux: `sha256sum ut-modul-loader-VERSI.zip`
 
 **Memperbarui ke versi baru.** Unduh zip terbaru, ekstrak dan **timpa** isi folder lama, lalu klik tombol muat ulang (↻) pada kartu ekstensi di `chrome://extensions`. Bila ada versi yang **ditarik**, segera perbarui.
 

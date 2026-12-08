@@ -67,6 +67,7 @@ class Contributor
      */
     public static function guide(): HtmlString
     {
+        // Judul bagian sudah bernomor sendiri ("1. Prasyarat"): daftar isi pakai <ul> tanpa nomor agar tidak dobel.
         $toc = [];
         $html = preg_replace_callback('#<h2>(.*?)</h2>#s', function ($m) use (&$toc) {
             $text = trim(strip_tags($m[1]));
@@ -75,7 +76,7 @@ class Contributor
 
             return '<h2 id="'.e($id).'">'.$m[1].'</h2>';
         }, (string) self::render(config('kontributor.guide_file')));
-        $nav = $toc ? '<nav class="toc" aria-label="Daftar isi panduan"><b>Daftar isi</b><ol>'.implode('', array_map(fn ($t) => '<li><a href="#'.e($t[0]).'">'.$t[1].'</a></li>', $toc)).'</ol></nav>' : '';
+        $nav = $toc ? '<nav class="toc" aria-label="Daftar isi panduan"><b>Daftar isi</b><ul>'.implode('', array_map(fn ($t) => '<li><a href="#'.e($t[0]).'">'.$t[1].'</a></li>', $toc)).'</ul></nav>' : '';
 
         return new HtmlString($nav.$html);
     }
