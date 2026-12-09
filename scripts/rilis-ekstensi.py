@@ -13,7 +13,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "apps" / "ut-modul-loader"
 DIST = ROOT / "dist"
 PATTERNS = [
-    r"(?i)accesskey", r"(?i)api[_-]?key", r"(?i)secret", r"(?i)bearer\s+[a-z0-9._-]{10,}", r"(?i)authorization\s*[:=]",
+    r"(?i)accesskey", r"(?i)api[_-]?key", r"(?i)secret", r"(?i)bearer\s+[a-z0-9._-]{10,}",
+    # Nilai Authorization literal (kredensial tertanam). Header yang dirakit saat berjalan dari token milik pengguna boleh (0.4.0).
+    r"""(?i)authorization\s*[:=]\s*["'][^"']*[a-z0-9._-]{16,}""", r"uoe_[A-Za-z0-9]{20,}",
     r"""(?i)password\s*[:=]\s*["'][^"']+""", r"(?i)document\.cookie", r"(?i)chrome\.cookies", r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
 ]
 TEXT = {".js", ".json", ".html", ".css", ".md", ".txt"}

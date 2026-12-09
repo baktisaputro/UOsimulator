@@ -52,6 +52,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/kontribusi/cakupan', [ContributorController::class, 'requestScope'])->middleware('throttle:20,1');
     Route::post('/kontribusi/perjanjian', [ContributorController::class, 'acceptAgreement']);
     Route::get('/kontribusi/ekstensi', [ContributorController::class, 'extension']);
+    Route::get('/kontribusi/sambungkan', [ContributorController::class, 'connectPage']);
+    Route::post('/kontribusi/sambungkan', [ContributorController::class, 'connect'])->middleware('throttle:10,1');
+    Route::post('/kontribusi/sambungan/{id}/putuskan', [ContributorController::class, 'disconnect'])->whereNumber('id');
     Route::get('/kontribusi/ekstensi/unduh/{version}', [ContributorController::class, 'download'])
         ->where('version', '[0-9][0-9A-Za-z.\-]*')->middleware('throttle:20,1');
     // Pusat notifikasi (PRD §4.10). id: uuid notifikasi personal, atau a<angka> untuk pengumuman.

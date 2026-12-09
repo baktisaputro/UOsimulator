@@ -49,7 +49,7 @@ Dua komponen yang saling terhubung dalam satu monorepo:
 
 **Bukan untuk:** dipakai mahasiswa saat ujian, atau untuk mengumpulkan/menyimpan teks modul secara terpusat.
 
-**Distribusi:** ke kontributor yang sudah disetujui, lewat halaman Ekstensi & Panduan di akun mereka (lihat §4.5). Ekstensi tidak berisi kunci atau kredensial apa pun dan tidak mengirim data ke server.
+**Distribusi:** ke kontributor yang sudah disetujui, lewat halaman Ekstensi & Panduan di akun mereka (lihat §4.5). Ekstensi tidak berisi kunci atau kredensial apa pun. Sejak 0.4.0 ekstensi bisa mengirim **soal** (bukan teks modul) ke akun kontributor yang menyambungkannya; lihat §4.5 "Kirim soal dari ekstensi".
 
 **Fitur:** pemilihan modul per buku, progres pengambilan (badge toolbar + ring di popup), penyimpanan lokal per buku, ekspor ke Markdown, tombol pintas ke halaman Library UT.
 
@@ -178,7 +178,12 @@ Fondasinya dari §4.3: peran `penyusun`, impor JSON sebagai draf, antrean review
 **Prinsip:**
 - **Kontributor adalah peran `penyusun` yang sudah ada**, dengan label UI "Kontributor". Tidak ada peran baru dan tidak ada sistem login terpisah. Mahasiswa mengajukan, admin menyetujui. Kontributor tidak bisa menerbitkan soal sendiri (admin menerbitkan, sesuai alur review §4.3) dan tidak melihat data mahasiswa.
 - **Platform tidak memverifikasi akses library UT** dan tidak boleh mencoba, karena itu berarti menyentuh sesi atau kredensial pengguna (§5.1–5.2). Dasar kepercayaan adalah pernyataan diri, ditambah kualitas pekerjaan yang diperiksa peninjau lewat sitasi halaman modul.
-- **Ekstensi tidak pernah mengirim apa pun ke server.** Alurnya selalu: baca di sesi sendiri → ekspor lokal → susun soal dengan kata sendiri → unggah manual lewat Impor JSON sebagai draf. Server hanya menerima skema soal, tidak pernah teks modul mentah (§5.4).
+- **Ekstensi tidak pernah mengirim teks modul ke server.** Alurnya selalu: baca di sesi sendiri → ekspor lokal → susun soal dengan kata sendiri → kirim **soal** sebagai draf, lewat tab Kontribusi di ekstensi (sejak 0.4.0) atau Impor JSON / Soal baru di panel. Server hanya menerima skema soal, tidak pernah teks modul mentah (§5.4).
+- **Kirim soal dari ekstensi (0.4.0, keputusan pemilik produk 2026-12-09).** Tujuannya: kontributor non-teknis tidak perlu membuka panel, memasang 2FA, dan mengunggah berkas lewat dialog. Aturannya:
+  - *Sambungan sekali klik.* Kontributor yang sudah menyetujui perjanjian menekan **Sambungkan ekstensi** di `/kontribusi/sambungkan` (POST + CSRF). Server membuat kode acak `uoe_…` dan hanya menyimpan hash SHA-256-nya (tabel `extension_tokens`). Skrip ekstensi yang hanya aktif di halaman itu menyimpan kode ke penyimpanan lokal, lalu menghapusnya dari halaman. Cara manual: salin kode. Kode berlaku 90 hari, maksimal 5 sambungan aktif per akun, dan bisa diputus dari ekstensi atau dari `/kontribusi`.
+  - *API tanpa sesi.* `GET /api/ekstensi/saya`, `POST /api/ekstensi/soal`, `DELETE /api/ekstensi/sambungan`, dengan Bearer, tanpa cookie, sesi, atau CSRF, dan dibatasi laju. Kode langsung tak berlaku bila peran kontributor dicabut. Kiriman ditolak bila perjanjian versi terbaru belum disetujui atau MK di luar cakupan.
+  - *Hanya skema soal.* Ekstensi hanya mengirim `{code, review, questions}`. Server menolak per soal bila ada kolom di luar skema atau teks melebihi batas panjang (mis. pertanyaan 2000, pembahasan 3000 karakter), agar tempelan modul tidak lolos. Maksimal 200 soal / 1 MB per kiriman. Soal masuk sebagai draf milik pengirim. Bila "Langsung ajukan tinjauan" dicentang, soal yang strukturnya lengkap langsung berstatus Perlu ditinjau; terbit tetap keputusan admin. Respons per soal: masuk / dilewati (ID sudah ada) / ditolak, beserta alasan dalam bahasa awam. ID kosong dibuat otomatis.
+  - *Pemeriksaan rilis.* Paket tetap ditolak bila ada kredensial tertanam (nilai Authorization literal, kode `uoe_` literal, `document.cookie`, `chrome.cookies`). Header yang dirakit saat berjalan dari kode milik pengguna diperbolehkan.
 - **Pembatasan unduhan adalah tata kelola, bukan keamanan.** Ekstensi tidak berisi rahasia (tidak ada kunci API, token, atau accesskey, §5.3), jadi tujuan membatasi unduhan adalah memastikan pengguna sudah menyetujui Perjanjian Kontributor dan mendapat versi yang benar, bukan menyembunyikan kode.
 
 **Alur pendaftaran** (dua tahap: registrasi pengguna biasa, lalu permohonan kontributor):
@@ -385,9 +390,9 @@ Dasar spesifikasi: tinjauan kode ekstensi v0.2.0 (7 Des 2026).
 **Tujuan:** kontributor selalu tahu langkah berikutnya dari dalam popup, bisa menjangkau panduan dan dasbor dalam satu klik, dan tahu bila versinya perlu diperbarui, tanpa mengubah sifat ekstensi sebagai alat baca lokal.
 
 **Prinsip (selaras §5, §4.5, §4.6):**
-- Ekstensi tetap **alat baca lokal**. Tidak mengirim teks modul atau aktivitas baca ke server.
+- Ekstensi tetap **alat baca lokal**. Tidak mengirim teks modul atau aktivitas baca ke server. Satu-satunya data pengguna yang dikirim adalah soal yang dipilih kontributor sendiri (§4.5, 0.4.0).
 - **Tidak ada poin dari aktivitas ekstensi.** Jumlah modul diambil, halaman dibaca, atau waktu pemakaian tidak pernah dikirim dan tidak pernah dihitung.
-- **Tidak menyimpan atau membaca token, cookie, atau kredensial** apa pun. Skrip rilis tetap menolak paket yang mengandung pola kunci, token, `document.cookie`, atau `chrome.cookies`.
+- **Tidak menyimpan atau membaca cookie atau kredensial UT** apa pun. Satu-satunya kunci yang disimpan adalah kode sambungan UO Simulator yang dibuat kontributor sendiri (§4.5, 0.4.0). Skrip rilis tetap menolak paket yang mengandung kunci tertanam, kode `uoe_` literal, `document.cookie`, atau `chrome.cookies`.
 - **Izin seminimal mungkin.** Setiap izin baru wajib dijustifikasi dan dicatat di changelog.
 
 **Tahap 1 — Tab Kontribusi dan Bantuan (tanpa izin baru):**

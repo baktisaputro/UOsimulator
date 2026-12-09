@@ -59,7 +59,7 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8
 @media (prefers-color-scheme: dark){.notice{background:#2e2810;border-color:#8a6d1a;color:var(--ink)}.notice a{color:var(--blue)}}
 .search{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:inherit;font:inherit;margin-bottom:6px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}.btns .btn{flex:1}@media (max-width:480px){.btns .btn{flex:1 1 100%}}
-.h2{font-size:18px;margin:0 0 10px}.plain{margin:0;padding-left:18px}.plain li{margin:4px 0}
+.h2{font-size:18px;margin:0 0 10px}.plain{margin:0;padding-left:18px}.plain li{margin:4px 0}.conn{list-style:none;padding:0}.conn li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.conn li:first-child{border-top:0}
 .pick{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 12px;margin-bottom:18px}.pick .chk{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}.pick .chk:last-child{border-bottom:0}
 .chk input{width:20px;height:20px;flex:none;margin-top:2px}.chk{align-items:flex-start}
 .doc{margin:14px 0;line-height:1.6}.doc summary{cursor:pointer;font-weight:600;color:var(--blue)}.doc h1{font-size:22px;margin:24px 0 8px}.doc h2{font-size:19px;margin:22px 0 8px}.doc h3{font-size:16px;margin:18px 0 6px}
