@@ -90,16 +90,19 @@ class LoginFlowTest extends TestCase
         }
     }
 
-    public function test_menu_akun_penyusun_punya_ekstensi_dan_susun_soal(): void
+    public function test_fitur_kontributor_satu_pintu_di_menu_kontribusi(): void
     {
         $labels = fn (User $u) => array_column(AccountMenu::items($u), 'label');
-        $p = $labels($this->user('penyusun'));
-        $this->assertContains('Unduh ekstensi', $p);
-        $this->assertContains('Susun soal', $p);
-        $this->assertNotContains('Panel admin', $p);
-        $a = $labels($this->user('admin'));
-        $this->assertContains('Panel admin', $a);
-        $this->assertNotContains('Susun soal', $a);
-        $this->assertNotContains('Unduh ekstensi', $labels($this->user('mahasiswa')));
+        foreach (['mahasiswa', 'penyusun', 'admin'] as $role) {
+            $l = $labels($this->user($role));
+            $this->assertSame(1, count(array_filter($l, fn ($x) => str_contains($x, 'Kontribusi'))), $role);
+            foreach (['Unduh ekstensi', 'Susun soal', 'Kontribusi soal'] as $gone) {
+                $this->assertNotContains($gone, $l, "$role: $gone");
+            }
+            $this->assertSame($role === 'admin', in_array('Panel admin', $l, true), $role);
+        }
+        // Dari halaman Kontribusi, kontributor menjangkau ekstensi, panel Susun soal, dan sambungan ekstensi.
+        $this->actingAs($this->user('penyusun'))->get('/kontribusi')->assertOk()
+            ->assertSee('/kontribusi/ekstensi', false)->assertSee('/admin/questions', false)->assertSee('/kontribusi/sambungkan', false);
     }
 }

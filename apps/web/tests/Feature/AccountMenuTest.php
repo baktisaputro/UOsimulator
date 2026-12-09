@@ -35,7 +35,7 @@ class AccountMenuTest extends TestCase
             foreach (['/pengaturan/kata-sandi', '/profil', '/kontribusi', '/undang'] as $page) {
                 $this->assertSame($sim, $this->siteMenu($this->actingAs($u)->get($page)->assertOk()->getContent()), "$role $page");
             }
-            $this->assertSame(['Beranda simulator', 'Pilih mata kuliah', 'Profil', 'Kontribusi soal', 'Undang teman',
+            $this->assertSame(['Beranda simulator', 'Pilih mata kuliah', 'Profil', 'Kontribusi', 'Undang teman',
                 'Pengaturan pemberitahuan', 'Ganti kata sandi'], array_slice($sim, 0, 7));
             $nav = fn ($html) => preg_match('#<nav class="nv">(.*?)</nav>#s', $html, $m) ? array_map('trim', preg_split('#<[^>]+>#', $m[1], -1, PREG_SPLIT_NO_EMPTY)) : [];
             $this->assertSame(['Mata kuliah', 'Profil', 'Kontribusi'], array_values(array_filter($nav($this->actingAs($u)->get('/profil')->getContent()))));
