@@ -2,7 +2,7 @@
 @section('title', 'Kontribusi')
 @section('width', '680px')
 @section('content')
-<h1>Kontribusi soal</h1>
+<h1>Kontribusi</h1>
 
 @foreach ($notices as $n)
   <div class="ok notice-row"><div><b>{{ $n['title'] }}</b><br><span>{{ $n['body'] }}</span></div>

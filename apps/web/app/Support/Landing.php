@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 /**
  * Satu aturan tujuan setelah login, untuk login situs (/masuk) dan login panel (/admin/login):
  * - admin -> panel admin;
- * - penyusun & mahasiswa -> beranda simulator (penyusun punya tab Kontribusi + tautan Susun soal di menu);
+ * - penyusun & mahasiswa -> beranda simulator (fitur kontributor ada di satu pintu: menu Kontribusi);
  * - tujuan yang diminta (url.intended) tetap dihormati, kecuali /admin untuk yang bukan penyusun/admin.
  */
 class Landing
