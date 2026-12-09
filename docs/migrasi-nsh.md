@@ -125,6 +125,8 @@ Paket `.apk` diuji di emulator Android kelas bawah (2 GB RAM, Android 8–10).
 **Gerbang:** semua tes lolos, tanpa perubahan perilaku untuk web.
 
 ### Fase 2: Ekstrak `uo-core` (±1–2 minggu)
+**Status 9 Desember 2026: tahap pertama selesai.** Penilaian, paket soal, statistik, format, dan pencarian sudah di `packages/uo-core`, dengan golden identik untuk 297 soal. Skrip web naik +2,6% gzip. Belum dipindah: antrean sinkron/offline dan rekap hasil untuk layar (bergantung pada `localStorage` dan DOM), yang dikerjakan saat Fase 3.
+
 - Pindahkan logika dari `index.html` ke `packages/uo-core` (TypeScript), dengan **uji golden**: hasil penilaian dan ringkasan untuk 297 soal sekarang harus identik.
 - Simulator web memakai `uo-core` lewat build kecil (esbuild), dengan ukuran tetap dijaga sekitar 40 KB gzip.
 

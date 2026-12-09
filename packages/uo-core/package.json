@@ -1,0 +1,19 @@
+{
+  "name": "@uo/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Logika simulator UO tanpa DOM (penilaian, paket soal, statistik, format, pencarian). Dipakai web dan aplikasi NSH.",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "node build.mjs",
+    "check": "npm run typecheck && npm test && node build.mjs --check"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "engines": { "node": ">=22.18" }
+}
