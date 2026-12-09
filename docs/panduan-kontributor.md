@@ -54,10 +54,11 @@ Ganti `VERSI` dengan versi yang Anda unduh (mis. `0.3.0`).
 
 - Gunakan teks modul **hanya sebagai bahan**. Tulis soal, pilihan, dan pembahasan dengan kata-kata Anda sendiri. Jangan menyalin kalimat modul.
 - Setiap soal wajib punya rujukan, mis. `"src": "Modul 2 KB 1 (hlm. 2.14)"`.
-- Unggah lewat **Panel → Bank soal → Impor JSON**. Soal masuk sebagai draf, lalu klik **Ajukan tinjauan**. Anda juga bisa menyusun soal langsung lewat **Soal baru**.
+- **Cara termudah: kirim dari ekstensi.** Buka tab **Kontribusi** di ekstensi, klik **Sambungkan akun UO Simulator** (sekali saja), lalu klik **Sambungkan ekstensi ke akun saya** di halaman yang terbuka. Setelah tersambung, pilih mata kuliah, pilih atau jatuhkan berkas soal (atau tempel isinya), centang **Langsung ajukan tinjauan** bila soal sudah lengkap, lalu klik **Kirim soal**. Ekstensi menampilkan soal mana yang masuk, dilewati, atau ditolak beserta alasannya. Yang dikirim hanya soal, tidak pernah teks modul.
+- Cara lain di panel: **Bank soal → Soal baru** (isi form, tanpa JSON) atau **Bank soal → Impor JSON**. Soal masuk sebagai draf, lalu klik **Ajukan tinjauan**.
 - Anda hanya bisa mengimpor soal untuk mata kuliah yang disetujui untuk Anda.
 
-Contoh berkas impor (satu soal pilihan ganda):
+Contoh berkas soal (satu soal pilihan ganda). Bila dikirim dari ekstensi, `code` dan `name` boleh dihapus (mata kuliah dipilih di ekstensi), dan `id` boleh dikosongkan agar dibuat otomatis:
 
 ```json
 {

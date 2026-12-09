@@ -285,7 +285,9 @@ class Contributor
 
     /** Pola yang tidak boleh ada di paket ekstensi (§5.3). Dipakai juga oleh scripts/rilis-ekstensi.py. */
     public const SECRET_PATTERNS = [
-        '/accesskey/i', '/api[_-]?key/i', '/secret/i', '/bearer\s+[a-z0-9._-]{10,}/i', '/authorization\s*[:=]/i',
+        '/accesskey/i', '/api[_-]?key/i', '/secret/i', '/bearer\s+[a-z0-9._-]{10,}/i',
+        // Nilai Authorization literal = kredensial tertanam; header yang dirakit dari token pengguna saat berjalan boleh (ekstensi 0.4.0).
+        '/authorization\s*[:=]\s*["\'][^"\']*[a-z0-9._-]{16,}/i', '/uoe_[A-Za-z0-9]{20,}/',
         '/password\s*[:=]\s*["\'][^"\']+/i', '/document\.cookie/i', '/chrome\.cookies/i', '/-----BEGIN [A-Z ]*PRIVATE KEY-----/',
     ];
 

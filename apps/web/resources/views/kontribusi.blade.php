@@ -53,6 +53,20 @@
       <a class="btn ghost" href="/admin/questions">Susun &amp; impor soal</a>
     </div>
   </div>
+  <div class="card" id="sambungan">
+    <h2 class="h2">Kirim soal dari ekstensi</h2>
+    @if ($connections->isEmpty())
+      <p class="note">Sambungkan ekstensi UT Modul Loader ke akun Anda agar soal bisa dikirim langsung dari ekstensi, tanpa membuka panel. Ekstensi hanya mengirim soal yang Anda pilih, tidak pernah teks modul.</p>
+      <a class="btn ghost" href="/kontribusi/sambungkan">Sambungkan ekstensi</a>
+    @else
+      <ul class="plain conn">
+        @foreach ($connections as $t)
+          <li><span><b>Tersambung</b> {{ $t->created_at->translatedFormat('j M Y') }} · {{ $t->last_used_at ? 'terakhir dipakai '.$t->last_used_at->diffForHumans() : 'belum dipakai' }}<br><span class="note">Berlaku sampai {{ $t->expires_at->translatedFormat('j M Y') }}</span></span>
+            <form method="post" action="/kontribusi/sambungan/{{ $t->id }}/putuskan">@csrf<button class="btn sm ghost">Putuskan</button></form></li>
+        @endforeach
+      </ul>
+    @endif
+  </div>
 @else
   <p class="lead">Punya akses ke modul UT dan ingin membantu menyusun soal latihan untuk mata kuliah Anda? Daftar jadi kontributor. Setelah disetujui admin, Anda mendapat ekstensi pembaca modul beserta panduannya.</p>
 

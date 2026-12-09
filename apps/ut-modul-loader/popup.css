@@ -104,3 +104,15 @@ td.url{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
 .next .steps li{font-size:13px}
 @media(max-width:340px){.two{grid-template-columns:1fr}}
 .steps li.now{text-align:left;margin:0}
+/* 0.4.0: kirim soal dari ekstensi */
+.inp{width:100%;min-height:38px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--card);color:var(--ink);font:inherit;margin-top:4px}
+.drop{display:block;position:relative;border:1.5px dashed var(--line);border-radius:10px;padding:12px;text-align:center;font-size:13px;color:var(--mute);cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--blue);color:var(--ink)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop:focus-within{outline:3px solid var(--yellow);outline-offset:2px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:10px 0}.chk input{margin-top:3px;accent-color:var(--blueBg)}
+.res{margin-top:12px}.res .good{color:var(--green)}.res .warnp{color:var(--red)}
+.rl{list-style:none;padding:0;margin:8px 0 10px;max-height:200px;overflow:auto;font-size:12px}
+.rl>li{padding:6px 0 6px 10px;border-left:3px solid var(--grey);margin-bottom:4px}
+.rl>li.ok{border-color:var(--green)}.rl>li.draft{border-color:var(--yellow)}.rl>li.bad{border-color:var(--red)}
+.rl ul{margin:2px 0 0;padding-left:16px;color:var(--mute)}

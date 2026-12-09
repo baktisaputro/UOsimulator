@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Course;
 use App\Models\ExtensionDownload;
 use App\Models\ExtensionRelease;
+use App\Models\ExtensionToken;
 use App\Models\PointEntry;
 use App\Models\PointRule;
 use App\Support\Points;
@@ -53,6 +54,7 @@ class ContributorController extends Controller
             'board' => Opportunities::board(),
             'hasConsent' => $user->contributorApplications()->where('allow_recontact', true)->whereNull('contact_purged_at')->exists(),
             'balance' => $user->isAuthor() ? Points::balance($user) : null,
+            'connections' => $user->isAuthor() ? ExtensionToken::active()->where('user_id', $user->id)->latest('id')->get() : collect(),
             'entries' => $user->isAuthor() ? PointEntry::where('user_id', $user->id)->with('question.course')->latest('id')->limit(50)->get() : collect(),
             'pointRules' => $user->isAuthor() ? ['tunda' => PointRule::value('tunda_hari', null, 14)] : null,
             'notices' => collect(NotificationController::feed($user, 20))->where('read', false)->where('priority', 'penting')->take(3)->values(),
@@ -152,6 +154,37 @@ class ContributorController extends Controller
             'agreementVersion' => Contributor::agreementVersion(),
             'guide' => Contributor::guide(),
         ]);
+    }
+
+    /** Sambungkan ekstensi (kirim soal dari ekstensi). GET: penjelasan; POST: buat token dan serahkan ke ekstensi. */
+    public function connectPage(Request $request)
+    {
+        $user = $request->user();
+        if (! $user->isAuthor()) {
+            return redirect('/kontribusi')->with('status', 'Sambungan ekstensi tersedia untuk kontributor.');
+        }
+
+        return view('kontribusi-sambungkan', ['accepted' => $user->isAdmin() || Contributor::hasAcceptedAgreement($user)]);
+    }
+
+    public function connect(Request $request)
+    {
+        $user = $request->user();
+        abort_unless($user->isAuthor(), 403);
+        if (! $user->isAdmin() && ! Contributor::hasAcceptedAgreement($user)) {
+            return redirect('/kontribusi')->with('status', 'Setujui Perjanjian Kontributor dulu, lalu sambungkan ekstensi.');
+        }
+        [, $raw] = ExtensionToken::issue($user, \Illuminate\Support\Str::limit((string) $request->userAgent(), 76));
+
+        return response()->view('kontribusi-sambungkan', ['token' => $raw, 'name' => $user->name])
+            ->header('Cache-Control', 'no-store, private')->header('Referrer-Policy', 'no-referrer');
+    }
+
+    public function disconnect(Request $request, int $id)
+    {
+        ExtensionToken::where('user_id', $request->user()->id)->whereKey($id)->whereNull('revoked_at')->update(['revoked_at' => now()]);
+
+        return redirect('/kontribusi#sambungan')->with('status', 'Sambungan ekstensi diputus.');
     }
 
     public function acceptAgreement(Request $request)

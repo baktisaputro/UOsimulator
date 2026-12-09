@@ -9,13 +9,18 @@ return Application::configure(basePath: dirname(__DIR__))
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        then: function () {
+            \Illuminate\Support\Facades\Route::prefix('api/ekstensi')
+                ->middleware([\Illuminate\Routing\Middleware\SubstituteBindings::class])
+                ->group(base_path('routes/ekstensi.php'));
+        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectGuestsTo('/masuk');
         $middleware->redirectUsersTo('/');
         // Pengenal perangkat belajar (PRD §4.9 A) bukan rahasia; tidak dienkripsi agar tetap stabil.
         $middleware->encryptCookies(except: [\App\Http\Middleware\DeviceId::COOKIE]);
-        $middleware->alias(['device' => \App\Http\Middleware\DeviceId::class]);
+        $middleware->alias(['device' => \App\Http\Middleware\DeviceId::class, 'extension.auth' => \App\Http\Middleware\ExtensionAuth::class]);
         // PRD §4.9 E: ganti kata sandi mencabut sesi lain (hash kata sandi di sesi diperiksa tiap permintaan).
         $middleware->web(append: [\Illuminate\Session\Middleware\AuthenticateSession::class]);
     })

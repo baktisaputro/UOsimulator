@@ -4,7 +4,7 @@
 @section('content')
 <p class="note"><a href="/kontribusi">‹ Kontribusi</a></p>
 <h1>Ekstensi &amp; panduan</h1>
-<p class="lead">UT Modul Loader membaca modul yang Anda buka di reader Perpustakaan Digital UT, lewat sesi login Anda sendiri, dan menyimpannya hanya di komputer Anda. Ekstensi tidak mengirim apa pun ke server ini.</p>
+<p class="lead">UT Modul Loader membaca modul yang Anda buka di reader Perpustakaan Digital UT, lewat sesi login Anda sendiri, dan menyimpannya hanya di komputer Anda. Teks modul tidak pernah dikirim ke server ini; yang bisa dikirim hanya soal yang Anda susun sendiri, lewat <a href="/kontribusi/sambungkan">sambungan ekstensi</a>.</p>
 
 <div class="card" id="unduh">
   @if (! $latest)

@@ -45,7 +45,7 @@ class ExtensionStageOneTest extends TestCase
         $this->get('/privasi-ekstensi')->assertOk()->assertSee('Tujuan tunggal')->assertSee('tidak pernah dikirim', false);
     }
 
-    public function test_manifest_tidak_menambah_izin_dan_paket_bebas_pola_kredensial(): void
+    public function test_izin_manifest_tetap_sempit_dan_paket_bebas_pola_kredensial(): void
     {
         $dir = base_path('../ut-modul-loader');
         if (! is_dir($dir)) {
@@ -56,7 +56,11 @@ class ExtensionStageOneTest extends TestCase
         }
         $m = json_decode(file_get_contents("$dir/manifest.json"), true);
         $this->assertSame(['storage', 'unlimitedStorage', 'webNavigation'], $m['permissions']);
-        $this->assertSame(['https://univterbuka.kotobee.com/*'], $m['host_permissions']);
+        // 0.4.0: host UO Simulator hanya untuk kirim soal & menerima kode sambungan di satu halaman.
+        $this->assertSame(['https://univterbuka.kotobee.com/*', 'https://uo.glogor.com/*'], $m['host_permissions']);
+        $uoScripts = array_values(array_filter($m['content_scripts'], fn ($c) => str_contains(implode(' ', $c['matches']), 'uo.glogor.com')));
+        $this->assertSame([['https://uo.glogor.com/kontribusi/sambungkan*']], array_map(fn ($c) => $c['matches'], $uoScripts));
+        $this->assertSame(['sambung.js'], $uoScripts[0]['js']);
         foreach (glob("$dir/*.{js,html,json}", GLOB_BRACE) as $f) {
             foreach (\App\Support\Contributor::SECRET_PATTERNS as $p) {
                 $this->assertDoesNotMatchRegularExpression($p, file_get_contents($f), basename($f));
@@ -65,5 +69,21 @@ class ExtensionStageOneTest extends TestCase
         $js = file_get_contents("$dir/popup.js");
         $this->assertStringContainsString('role=tab', file_get_contents("$dir/popup.html").' '.$js);
         $this->assertStringContainsString('credentials: "omit"', $js, 'cek versi tanpa cookie');
+        $this->assertSame(2, substr_count($js, 'credentials: "omit"'), 'cek versi & API kirim soal tanpa cookie');
+        // Jalur kirim soal tidak menyentuh data modul tersimpan.
+        $send = substr($js, strpos($js, 'kirim soal ke akun sendiri'), strpos($js, '/* ---------- bantuan') - strpos($js, 'kirim soal ke akun sendiri'));
+        $this->assertStringNotContainsString('utx_book_', str_replace('Data modul tersimpan (utx_book_*) tidak pernah dibaca', '', $send));
+        $this->assertStringContainsString('{ code: p.code || chosen, review: $("#kreview").checked, questions: p.questions }', $send);
+    }
+
+    public function test_pola_kredensial_tetap_menangkap_nilai_tertanam(): void
+    {
+        $bad = ['headers: { Authorization: "Bearer abcdefghijklmnop1234" }', "authorization='Token 0123456789abcdef0123'", 'const t = "uoe_'.str_repeat('a', 48).'";', 'document.cookie'];
+        foreach ($bad as $text) {
+            $hit = array_filter(\App\Support\Contributor::SECRET_PATTERNS, fn ($p) => preg_match($p, $text));
+            $this->assertNotEmpty($hit, $text);
+        }
+        $ok = 'headers: { Authorization: "Bearer " + l.token }';
+        $this->assertEmpty(array_filter(\App\Support\Contributor::SECRET_PATTERNS, fn ($p) => preg_match($p, $ok)));
     }
 }

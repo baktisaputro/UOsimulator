@@ -28,7 +28,7 @@ Tahap 1 (0.3.0) **tidak menambah izin**. Cek pembaruan memakai `versi.json` publ
 
 - **Nama:** "UT Modul Loader" berisiko disangka alat resmi UT. Usulan nama independen yang menunggu keputusan pemilik produk: "Pembaca Modul untuk Kontributor UO Simulator" atau "UO Simulator Modul Reader".
 - **Ringkasan (≤132 karakter):** Baca modul BMP yang Anda buka sendiri di Perpustakaan Digital UT, simpan lokal sebagai bahan belajar.
-- **Deskripsi:** alat baca lokal untuk kontributor soal UO Simulator. Teks tersimpan hanya di komputer Anda. Ekstensi tidak mengirim teks modul atau aktivitas baca ke mana pun, dan tidak menyentuh kata sandi atau cookie. UO Simulator bukan layanan resmi UT.
+- **Deskripsi:** alat baca lokal untuk kontributor soal UO Simulator. Teks tersimpan hanya di komputer Anda. Ekstensi tidak mengirim teks modul atau aktivitas baca ke mana pun, dan tidak menyentuh kata sandi atau cookie. Bila Anda menyambungkannya ke akun kontributor, ekstensi bisa mengirim soal yang Anda susun sendiri ke akun itu. UO Simulator bukan layanan resmi UT.
 - **Kategori:** Pendidikan.
 - **Ikon:** `apps/ut-modul-loader/icons/icon128.png`.
 - **Tangkapan layar (1280×800):** belum dibuat. Perlu tampilan nyata dari akun kontributor: popup tab Modul di reader, progres, tab Tersimpan, tab Kontribusi, dan tab Bantuan. Teks modul di tangkapan layar harus disamarkan.

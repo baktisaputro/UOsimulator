@@ -1,5 +1,12 @@
 # Changelog UT Modul Loader
 
+## 0.4.0
+
+- **Kirim soal langsung dari ekstensi.** Di tab **Kontribusi**, sambungkan ekstensi ke akun kontributor Anda sekali saja (tombol **Sambungkan akun UO Simulator**). Setelah itu pilih atau jatuhkan berkas soal (.json), atau tempel isinya, lalu klik **Kirim soal**. Soal masuk sebagai draf di Bank Soal Anda; centang **Langsung ajukan tinjauan** agar soal yang lengkap langsung diajukan. Hasilnya ditampilkan per soal: masuk, dilewati, atau ditolak beserta alasannya.
+- **Yang dikirim hanya soal** (`code`, `review`, `questions`). Teks modul, hasil ekspor, dan aktivitas baca tidak pernah dikirim. Server menolak kolom di luar skema soal dan teks yang terlalu panjang.
+- Sambungan berlaku 90 hari dan bisa diputus dari ekstensi atau dari halaman Kontribusi.
+- **Izin bertambah:** host `https://uo.glogor.com/*` (untuk mengirim soal dan menerima kode sambungan di halaman Sambungkan ekstensi). Chrome akan meminta persetujuan saat pembaruan.
+
 ## 0.3.0
 
 - Tab baru **Kontribusi**: dasbor kontribusi, susun & impor soal, panduan lengkap, dan unduh versi terbaru (dibuka di tab baru).

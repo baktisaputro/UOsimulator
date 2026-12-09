@@ -1,7 +1,8 @@
 "use strict";
 const HOST = "univterbuka.kotobee.com";
-/* Alamat platform UO Simulator: satu konstanta agar domain mudah diganti (PRD §4.7). Hanya untuk membuka tab
-   dan membaca versi.json publik; ekstensi tidak mengirim teks modul atau aktivitas baca ke mana pun. */
+/* Alamat platform UO Simulator: satu konstanta agar domain mudah diganti (PRD §4.7). Dipakai untuk membuka tab,
+   membaca versi.json publik, dan (sejak 0.4.0) mengirim SOAL yang dipilih kontributor ke akunnya sendiri.
+   Ekstensi tidak pernah mengirim teks modul, hasil ekspor, atau aktivitas baca ke mana pun. */
 const PLATFORM = "https://uo.glogor.com";
 const LINKS = {
   dashboard: PLATFORM + "/kontribusi",
@@ -11,7 +12,9 @@ const LINKS = {
   trouble: PLATFORM + "/kontribusi/ekstensi#pemecahan-masalah",
   download: PLATFORM + "/kontribusi/ekstensi#unduh",
   versions: PLATFORM + "/ekstensi/versi.json",
+  connect: PLATFORM + "/kontribusi/sambungkan",
 };
+const API = PLATFORM + "/api/ekstensi";
 const VERSION = chrome.runtime.getManifest().version;
 const $ = (s) => document.querySelector(s);
 const view = $("#view");
@@ -229,24 +232,149 @@ function download(book, keys) {
 /* ---------- langkah berikut (setelah ekspor) ---------- */
 function nextSteps() {
   return `<div class="card fade next"><h2>Langkah berikut</h2>
-   <ol class="steps"><li>Tulis soal dengan kata-kata Anda sendiri, sertakan rujukan modul dan halaman</li><li>Impor sebagai draf di panel UO Simulator</li><li>Ajukan tinjauan</li></ol>
-   <div class="two" style="margin-top:12px"><button class="btn pri" data-open="compose">Susun &amp; impor soal</button><button class="btn" data-open="guide">Baca panduan</button></div>
+   <ol class="steps"><li>Tulis soal dengan kata-kata Anda sendiri, sertakan rujukan modul dan halaman</li><li>Kirim soal dari tab <b>Kontribusi</b> (atau susun di panel)</li><li>Admin meninjau, lalu soal terbit</li></ol>
+   <div class="two" style="margin-top:12px"><button class="btn pri" data-go="kontrib">Kirim soal</button><button class="btn" data-open="guide">Baca panduan</button></div>
    <p class="note">Teks modul hanya bahan belajar Anda. Jangan unggah atau bagikan hasil ekspor.</p></div>`;
 }
-function bindNext() { view.querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => openPage(LINKS[b.dataset.open]))); }
+function bindNext() { view.querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => openPage(LINKS[b.dataset.open]))); view.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => { S.tab_ = b.dataset.go; render(); })); }
 
-/* ---------- kontribusi ---------- */
-function vKontrib() {
+/* ---------- kontribusi: kirim soal ke akun sendiri (0.4.0) ---------- */
+/* Yang dikirim hanya { code, review, questions } dari berkas/teks yang dipilih kontributor.
+   Data modul tersimpan (utx_book_*) tidak pernah dibaca di jalur ini. */
+const K = { me: null, err: "", result: null, busy: false };
+async function link() { return (await chrome.storage.local.get("utx_link")).utx_link || null; }
+async function api(method, path, body) {
+  const l = await link();
+  if (!l) throw Object.assign(new Error("Belum tersambung"), { code: 401 });
+  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const r = await fetch(API + path, { method, credentials: "omit", cache: "no-store", signal: ctl.signal,
+      headers: { Authorization: "Bearer " + l.token, Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}) },
+      body: body ? JSON.stringify(body) : undefined });
+    let d = {}; try { d = await r.json(); } catch (e) {}
+    if (r.status === 401) await chrome.storage.local.remove("utx_link");
+    if (!r.ok) throw Object.assign(new Error(d.message || "Server menolak kiriman (kode " + r.status + ")."), { code: r.status });
+    return d;
+  } catch (e) {
+    if (e.name === "AbortError" || e instanceof TypeError) throw new Error("Tidak bisa menghubungi UO Simulator. Periksa koneksi internet, lalu coba lagi.");
+    throw e;
+  } finally { clearTimeout(tm); }
+}
+/* Terima: { code?, questions: [...] } atau langsung daftar soal [...]. Hanya kolom ini yang diteruskan. */
+function parseQuestions(text) {
+  let d;
+  try { d = JSON.parse(text); } catch (e) {
+    const m = String(e.message).match(/position (\d+)/); let where = "";
+    if (m) { const upto = text.slice(0, +m[1]); where = " (sekitar baris " + (upto.split("\n").length) + ")"; }
+    throw new Error("Isi belum berbentuk JSON yang benar" + where + ". Periksa tanda kutip, koma, dan kurung.");
+  }
+  const qs = Array.isArray(d) ? d : d && Array.isArray(d.questions) ? d.questions : null;
+  if (!qs || !qs.length) throw new Error('Tidak ada soal. Isi harus daftar soal, atau objek dengan "questions": [...].');
+  return { code: !Array.isArray(d) && typeof d.code === "string" ? d.code.trim().toUpperCase() : "", questions: qs };
+}
+
+async function vKontrib() {
   setHeader("Kontribusi soal", "");
-  view.innerHTML = `<div class="card fade"><h2>Kontribusi di UO Simulator</h2>
+  const l = await link();
+  if (S.tab_ !== "kontrib") return;
+  if (!l) { K.me = null; return paintKontrib(null); }
+  if (!K.me) {
+    view.innerHTML = `<div class="card fade"><p class="mute">Memeriksa sambungan akun…</p></div>`;
+    try { K.me = await api("GET", "/saya"); K.err = ""; } catch (e) { K.me = null; K.err = e.message; }
+    if (S.tab_ !== "kontrib") return;
+  }
+  paintKontrib(await link());
+}
+
+function paintKontrib(l) {
+  const me = K.me;
+  let top;
+  if (!l) {
+    top = `<div class="card fade"><h2>Kirim soal dari ekstensi</h2>
+      <p class="mute small" style="margin-top:0">Sambungkan ekstensi ke akun kontributor Anda sekali saja. Setelah itu soal bisa dikirim dari sini dan masuk sebagai draf di Bank Soal Anda, tanpa membuka panel.</p>
+      ${K.err ? `<p class="note" role="alert">${esc(K.err)}</p>` : ""}
+      <button class="btn pri block" data-open="connect">Sambungkan akun UO Simulator</button>
+      <p class="note">Yang dikirim hanya soal yang Anda pilih. Teks modul dan hasil ekspor tidak pernah dikirim.</p>
+      <details class="diag"><summary>Punya kode sambungan?</summary>
+        <label class="small" for="kcode">Kode sambungan dari halaman Sambungkan ekstensi</label>
+        <input id="kcode" class="inp" autocomplete="off" spellcheck="false" placeholder="uoe_…">
+        <button class="btn block" id="ksave" style="margin-top:8px">Simpan kode</button></details></div>`;
+  } else if (!me) {
+    top = `<div class="card fade"><h2>Kirim soal dari ekstensi</h2><p class="note" role="alert">${esc(K.err || "Sambungan belum bisa diperiksa.")}</p>
+      <div class="two"><button class="btn" id="kretry">Coba lagi</button><button class="btn" id="kunlink">Putuskan</button></div></div>`;
+  } else {
+    const courses = me.courses; // null = admin (semua MK)
+    const opts = courses ? courses.map((c) => `<option value="${esc(c.code)}">${esc(c.code)} · ${esc(c.name)}</option>`).join("") : "";
+    top = `<div class="card fade"><div class="row"><div><h2 style="margin:0">Kirim soal</h2><div class="mute small">Tersambung sebagai <b>${esc(me.name)}</b></div></div><span class="sp"></span><button class="link" id="kunlink">Putuskan</button></div>
+      ${!me.agreement ? `<p class="note" role="alert">Setujui Perjanjian Kontributor versi terbaru dulu di halaman Kontribusi, lalu kembali ke sini.</p><button class="btn block" data-open="dashboard">Buka halaman Kontribusi</button>` :
+      courses && !courses.length ? `<p class="note">Belum ada mata kuliah yang boleh Anda susun. Ajukan Permintaan Tambah MK di halaman Kontribusi.</p><button class="btn block" data-open="dashboard">Buka halaman Kontribusi</button>` : `
+      <label class="small" for="kmk">Mata kuliah</label>
+      ${courses ? `<select id="kmk" class="inp">${opts}</select>` : `<input id="kmk" class="inp" placeholder="Kode MK, mis. EKMA4483">`}
+      <p class="mute small" style="margin:8px 0 4px">Pilih berkas soal (.json) atau tempel isinya:</p>
+      <label class="drop" id="kdrop"><input type="file" id="kfile" accept=".json,application/json,text/plain"><span id="kfname">Pilih atau jatuhkan berkas di sini</span></label>
+      <textarea id="ktext" aria-label="Tempel soal (JSON)" placeholder='{"questions": [ { "type": "single", "mod": 1, "q": "…", "opts": ["…","…"], "ans": 0, "exp": "…", "src": "Modul 1 KB 1 (hlm. 1.5)" } ]}' style="height:110px;margin-top:8px"></textarea>
+      <label class="chk"><input type="checkbox" id="kreview" checked> Langsung ajukan tinjauan (soal yang sudah lengkap)</label>
+      <button class="btn pri block" id="ksend"${K.busy ? " disabled" : ""}>${K.busy ? "Mengirim…" : "Kirim soal"}</button>
+      <div id="kout" aria-live="polite">${K.result ? resultHtml(K.result) : ""}</div>`}</div>`;
+  }
+  view.innerHTML = top + `<div class="card"><h2>Kontribusi di UO Simulator</h2>
    <p class="mute small" style="margin-top:0">Status permohonan, poin, dan statistik soal Anda ada di dasbor kontribusi. Halaman dibuka di tab baru dan perlu login UO Simulator.</p>
    <div class="links">
-    <button class="btn pri block" data-open="dashboard">Dasbor kontribusi</button>
-    <button class="btn block" data-open="compose">Susun &amp; impor soal</button>
+    <button class="btn block" data-open="dashboard">Dasbor kontribusi</button>
+    <button class="btn block" data-open="compose">Susun soal di panel</button>
     <button class="btn block" data-open="guide">Panduan lengkap</button>
     <button class="btn block" data-open="download">Unduh versi terbaru</button>
-   </div></div>${nextSteps()}`;
+   </div></div>`;
   bindNext();
+  bindKontrib();
+}
+
+function resultHtml(r) {
+  const row = (x, cls, txt) => `<li class="${cls}"><b>${esc(x.id)}</b> ${txt}${x.reasons || (x.issues && x.issues.length) ? `<ul>${(x.reasons || x.issues).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}</li>`;
+  const created = r.created || [], skipped = r.skipped || [], rejected = r.rejected || [];
+  return `<div class="res">
+    <p class="${created.length ? "good" : "warnp"}"><b>${created.length} soal masuk</b> ke ${esc(r.course)}${r.review ? `, ${r.review} langsung diajukan untuk ditinjau` : ""}.${skipped.length ? ` ${skipped.length} dilewati.` : ""}${rejected.length ? ` ${rejected.length} ditolak.` : ""}</p>
+    <ul class="rl">${created.map((x) => row(x, x.status === "review" ? "ok" : "draft", x.status === "review" ? "· diajukan" : x.issues && x.issues.length ? "· draf, perlu dilengkapi:" : "· draf")).join("")}
+    ${skipped.map((x) => row(x, "skip", "· dilewati:")).join("")}${rejected.map((x) => row(x, "bad", "· ditolak:")).join("")}</ul>
+    <button class="btn block" data-open="compose">Lihat di Bank Soal</button></div>`;
+}
+
+function bindKontrib() {
+  const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el[ev] = fn; };
+  on("ksave", "onclick", async () => {
+    const v = ($("#kcode").value || "").trim();
+    if (!/^uoe_[A-Za-z0-9]{48}$/.test(v)) return toast("Kode sambungan tidak dikenali");
+    await chrome.storage.local.set({ utx_link: { token: v, name: "", at: Date.now() } }); K.me = null; K.err = ""; vKontrib();
+  });
+  on("kretry", "onclick", () => { K.me = null; vKontrib(); });
+  on("kunlink", "onclick", async () => {
+    try { await api("DELETE", "/sambungan"); } catch (e) {} // tetap lupakan di sisi ekstensi walau jaringan gagal
+    await chrome.storage.local.remove("utx_link"); K.me = null; K.result = null; K.err = ""; toast("Sambungan diputus"); vKontrib();
+  });
+  const file = $("#kfile"), drop = $("#kdrop");
+  if (file) {
+    const take = async (f) => { if (!f) return; if (f.size > 1024 * 1024) return toast("Berkas terlalu besar (maks. 1 MB)"); $("#ktext").value = await f.text(); $("#kfname").textContent = f.name; };
+    file.onchange = () => take(file.files[0]);
+    drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+    drop.ondragleave = () => drop.classList.remove("over");
+    drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); take(e.dataTransfer.files[0]); };
+  }
+  on("ksend", "onclick", async () => {
+    const out = $("#kout");
+    let p;
+    try { p = parseQuestions($("#ktext").value.trim()); } catch (e) { out.innerHTML = `<p class="note" role="alert">${esc(e.message)}</p>`; return; }
+    const chosen = ($("#kmk").value || "").trim().toUpperCase();
+    if (p.code && chosen && p.code !== chosen && !confirm(`Berkas ini untuk ${p.code}, tetapi Anda memilih ${chosen}. Kirim ke ${p.code}?`)) return;
+    K.busy = true; const b = $("#ksend"); b.disabled = true; b.textContent = "Mengirim…";
+    try {
+      K.result = await api("POST", "/soal", { code: p.code || chosen, review: $("#kreview").checked, questions: p.questions });
+      out.innerHTML = resultHtml(K.result); bindNext();
+      if ((K.result.created || []).length) { $("#ktext").value = ""; $("#kfname").textContent = "Pilih atau jatuhkan berkas di sini"; }
+    } catch (e) {
+      out.innerHTML = `<p class="note" role="alert">${esc(e.message)}</p>`;
+      if (e.code === 401) { K.me = null; K.err = e.message; return vKontrib(); }
+    } finally { K.busy = false; if (document.body.contains(b)) { b.disabled = false; b.textContent = "Kirim soal"; } }
+  });
 }
 
 /* ---------- bantuan ---------- */
