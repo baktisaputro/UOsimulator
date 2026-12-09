@@ -30,9 +30,10 @@ class SimulatorController extends Controller
         $cfg = [
             'api' => url('/api'),
             'csrf' => csrf_token(),
-            'user' => ['id' => $user->id, 'name' => $user->name],
+            'user' => ['id' => $user->id, 'name' => $user->name, 'hasProgram' => (bool) $user->program_id],
             'links' => array_filter([
                 'courses' => url('/mata-kuliah'),
+                'addCourse' => url('/mata-kuliah/tambah'),
                 'profile' => url('/profil'),
                 'contribute' => url('/kontribusi'),
                 'notices' => url('/pemberitahuan'),
@@ -43,6 +44,9 @@ class SimulatorController extends Controller
                 'logout' => url('/keluar'),
             ]),
             'menu' => \App\Support\AccountMenu::items($user),
+            // Pencarian MK di beranda mahasiswa: katalog yang sama dengan beranda tamu (semua MK bila sedikit, atau URL indeks berversi).
+            'flash' => session('status'),
+            'catalog' => array_intersect_key(\App\Support\PublicCatalog::landing(), ['all' => 1, 'idx' => 1]),
             // Beranda dirender langsung dari data ini (tanpa menunggu bank soal); bank per MK diambil di latar.
             'boot' => $this->bootData($user, false, self::device($request)),
             // PRD §4.9 B: ajakan "Belajar bersama?" membawa tautan /r/KODE milik pengguna; teks manfaat dari konfigurasi.

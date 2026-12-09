@@ -160,6 +160,7 @@ select,summary,label[for],label:has(> input[type=checkbox]),label:has(> input[ty
 <main>
 @if ($errors->any())<div class="err">{{ $errors->first() }}</div>@endif
 @if (session('status'))<div class="ok">{{ session('status') }}</div>@endif
+@if (session('info'))<div class="info" role="status">{{ session('info') }}</div>@endif
 @yield('content')
 </main>
 <script>(function(){var t=0;function f(){t=0;document.body.classList.toggle('scrolled',scrollY>4)}addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(f)},{passive:true});f();

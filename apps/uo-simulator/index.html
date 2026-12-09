@@ -546,6 +546,17 @@ select,summary,label[for],label:has(> input[type=checkbox]),label:has(> input[ty
 @media (prefers-color-scheme: dark){:focus-visible{outline-color:#ffc928}}
 .top .btn,.tabs button,.mkc-rem,.hist .btn,.btn{min-height:44px}
 .top a.brand{display:inline-flex;align-items:center;min-height:44px}
+/* Cari MK di beranda mahasiswa: kolom lebih ringkas dari beranda tamu (bukan aksi utama di sini), hasil dengan satu tombol per baris. */
+.mkhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mkhead a{min-height:44px;display:inline-flex;align-items:center}
+.hsearch{margin:0 0 16px}
+.hsearch input{height:48px;font-size:16px}
+.hres li{grid-template-columns:auto 1fr auto;align-items:center}
+.hres .nm small.meta{display:block;font-weight:400;text-align:left;margin-top:2px}
+.hres .act form{margin:0}
+.hres .act .btn{white-space:nowrap}
+@media(max-width:520px){.hres li{grid-template-columns:1fr auto}.hres .code{grid-column:1/-1}}
+.flash{background:var(--greenBg);color:var(--green);border-radius:12px;padding:12px 16px;margin:0 0 14px;font-weight:600}
 </style>
 </head>
 <body>
@@ -759,6 +770,28 @@ function render(){const v=S.route.v;document.body.classList.toggle('examing',v==
   if(v==='result'){const h=S.history.find(x=>x.id===S.route.id);if(h&&(needBank(h.code)||needAttempt(h)))return}
   if(v==='landing')return vLanding();if(v==='home')return vHome();if(v==='setup')return vSetup();if(v==='exam')return vExam();if(v==='result')return vResult()}
 
+/* Cari MK di beranda mahasiswa (PRD §4.4: semua MK tetap bisa dicari). Satu aksi per hasil:
+   sudah di daftar = Mulai simulasi, siap = Tambahkan (POST /mata-kuliah/tambah), belum siap = Beri tahu saya di /mata-kuliah. */
+function homeSearch(keep){const q=$('#hq');if(!q)return;const res=$('#hres'),live=$('#hlive'),mine=new Set(S.courses.map(c=>c.code));
+  const act=r=>mine.has(r.code)?`<button class="btn" type="button" data-hstart="${esc(r.code)}">Mulai simulasi</button>`
+    :r.ready?`<form method="post" action="${esc(API.links.addCourse)}"><input type="hidden" name="_token" value="${esc(API.csrf)}"><input type="hidden" name="code" value="${esc(r.code)}"><button class="btn">Tambahkan</button></form>`
+    :API.user.hasProgram?`<a class="btn" href="${esc(API.links.courses)}?q=${encodeURIComponent(r.code)}">Beri tahu saya</a>`
+    :`<a class="btn" href="${esc(API.links.profile)}">Isi program studi</a>`;
+  /* permintaan "beri tahu saya" dicatat per program studi, jadi tanpa program studi arahkan ke profil dulu */
+  const meta=r=>mine.has(r.code)?'Sudah di daftar Anda':r.ready?lxMeta(r):API.user.hasProgram?'Bank soal belum tersedia':'Bank soal belum tersedia. Isi program studi agar bisa dikabari saat siap.';
+  const draw=()=>{const t=q.value.trim();if(!t){res.hidden=true;res.innerHTML='';live.textContent='';return}
+    if(!LX.rows){res.innerHTML='<li class="ask">Memuat daftar mata kuliah…</li>';res.hidden=false;return}
+    const items=lxFind(t),shown=items.slice(0,8);
+    res.innerHTML=shown.map(r=>`<li><span class="code">${esc(r.code)}</span><span class="nm">${esc(r.name)}<small class="meta">${meta(r)}</small></span><span class="act">${act(r)}</span></li>`).join('')
+      +(items.length>shown.length?`<li class="ask">${items.length-shown.length} mata kuliah lain cocok. Persempit kata kunci.</li>`:'')
+      +(items.length?'':`<li class="ask">Tidak ada mata kuliah yang cocok dengan “${esc(t)}”. <a href="${esc(API.links.courses)}">Lihat semua mata kuliah</a></li>`);
+    res.hidden=false;live.textContent=items.length?`${items.length} mata kuliah ditemukan`:'Tidak ada hasil';
+    res.querySelectorAll('[data-hstart]').forEach(b=>b.onclick=()=>go({v:'setup',code:b.dataset.hstart}))};
+  const run=()=>{if(LX.rows)return draw();draw();lxLoad().then(draw,()=>{if(q.value.trim()){res.innerHTML='<li class="ask">Daftar mata kuliah belum bisa dimuat. Periksa koneksi, lalu ketik lagi.</li>';res.hidden=false;live.textContent='Daftar mata kuliah belum bisa dimuat'}})};
+  q.addEventListener('input',run);
+  if(keep&&keep.v){q.value=keep.v;run()}
+  if(keep&&keep.f){q.focus({preventScroll:true});try{q.setSelectionRange(keep.s,keep.s)}catch(e){}}}
+
 /* ---------- landing ---------- */
 /* ---------- beranda publik (PRD §4.14) ----------
    Satu aksi utama: cari MK. ≤ 12 MK: semuanya tampil sebagai baris ringkas. Lebih dari itu: indeks ringkas
@@ -768,8 +801,9 @@ function near(a,b){return UOCore.near(a,b)}
 const LX={rows:null,progs:[],loading:null};
 function lxRow(r){return UOCore.courseRow(r)}
 function lxLoad(){if(LX.rows)return Promise.resolve(LX.rows);if(LX.loading)return LX.loading;
-  if(!PUB||!PUB.idx){LX.rows=landStandaloneRows();return Promise.resolve(LX.rows)}
-  return LX.loading=fetch(PUB.idx,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{LX.rows=d.c.map(lxRow);LX.progs=d.p;return LX.rows}).catch(e=>{LX.loading=null;throw e})}
+  const CAT=PUB||(API&&API.catalog)||null; /* tamu: UO_PUBLIC; pengguna masuk: katalog yang sama dari UO_API */
+  if(!CAT||!CAT.idx){LX.rows=CAT&&CAT.all?CAT.all.map(lxRow):landStandaloneRows();return Promise.resolve(LX.rows)}
+  return LX.loading=fetch(CAT.idx,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{LX.rows=d.c.map(lxRow);LX.progs=d.p;return LX.rows}).catch(e=>{LX.loading=null;throw e})}
 function landStandaloneRows(){return S.courses.map(c=>{const I=landInfo(c);return lxRow([c.code,I.name||c.name||c.code,I.ready?1:0,I.n,I.minutes,[],0])})}
 function lxScore(r,t){return UOCore.scoreRow(r,t)}
 function lxFind(q){return UOCore.findCourses(LX.rows,q)}
@@ -904,10 +938,16 @@ function vHome(){crumb.textContent='';setTimeout(()=>NT.refresh(),0);
     <div class="mkc-foot">${B?`<span class="mkc-big">${F.minutes}<small> menit · ${F.n} soal</small></span><button class="btn mkc-go ylw" data-start="${esc(c.code)}">Mulai simulasi</button>`:'<span class="pill">Menyusul</span>'}</div></article>`}).join('');
   const hist=S.history.slice(0,8);
   const first=API&&API.user&&API.user.name?API.user.name.trim().split(/\s+/)[0]:'';
-  app.innerHTML=`${banner}<h1>${first?`Halo, ${esc(first)}. Siap latihan?`:'Simulasi ujian dari BMP Anda'}</h1><p class="lead">Pilih mata kuliah, lalu kerjakan dalam mode Ujian, Belajar, atau Evaluasi. Setiap pembahasan menunjuk ke modul, kegiatan belajar, dan halaman BMP sumbernya.</p>
+  if(API&&API.flash){S.flash={t:API.flash,r:S.route};API.flash=null}
+  const flash=S.flash&&S.flash.r===S.route?S.flash.t:'';
+  /* render ulang di latar (bank tiba, pemberitahuan baru) tidak boleh menghapus yang sedang diketik di kolom cari */
+  const hqOld=$('#hq'),hqKeep=hqOld?{v:hqOld.value,f:document.activeElement===hqOld,s:hqOld.selectionStart}:null;
+  app.innerHTML=`${flash?`<p class="flash" role="status">✓ ${esc(flash)}</p>`:''}${banner}<h1>${first?`Halo, ${esc(first)}. Siap latihan?`:'Simulasi ujian dari BMP Anda'}</h1><p class="lead">Pilih mata kuliah, lalu kerjakan dalam mode Ujian, Belajar, atau Evaluasi. Setiap pembahasan menunjuk ke modul, kegiatan belajar, dan halaman BMP sumbernya.</p>
   ${sessions}
   ${!a&&!S.history.length&&!(S.others||[]).length&&S.courses.length?`<div class="banner ses"><div><b>Pertama kali?</b><br><span class="note">Coba dulu 5 soal selama 5 menit untuk mengenal tampilan ujian. Hasilnya tidak dicatat.</span></div><div class="acts"><button class="btn" id="trialHome">Coba dulu</button></div></div>`:''}
-  ${S.courses.length?`<h2>Mata kuliah Anda</h2><div class="grid">${cards}</div>`:`<div class="empty">Belum ada mata kuliah yang Anda pilih. ${API&&API.links.courses?`<a href="${esc(API.links.courses)}">Pilih mata kuliah</a>`:''}</div>`}
+  <div class="mkhead"><h2 id="mkh">Mata kuliah Anda</h2>${API&&API.links.courses&&S.courses.length?`<a href="${esc(API.links.courses)}">Ubah daftar</a>`:''}</div>
+  ${API&&API.catalog?`<div class="lsearch hsearch"><label for="hq">Cari mata kuliah lain</label><input id="hq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="hlive" placeholder="Ketik nama atau kode, mis. EKMA4483"><p class="vh" id="hlive" aria-live="polite"></p><ul id="hres" class="res hres" aria-label="Hasil pencarian mata kuliah" hidden></ul></div>`:''}
+  ${S.courses.length?`<div class="grid">${cards}</div>`:`<div class="empty">Belum ada mata kuliah yang Anda pilih. Cari di atas, atau ${API&&API.links.courses?`<a href="${esc(API.links.courses)}">lihat daftar mata kuliah yang disarankan</a>`:'pilih dari daftar'}.</div>`}
   ${S.history.length?AJ.html('beranda'):''}
   <h2>Batas minimum nilai</h2><div class="card rise"><div class="form" style="margin-top:0;align-items:end">
    <div><b>Batas minimum UAS: 30% benar</b> (kecuali MK yang menampilkan batas lain).<br><span class="note">Nilai tutorial (Tuton/TTM/tugas) baru ikut dihitung ke nilai akhir jika jawaban UAS minimal 30% benar. Di bawah itu, nilai akhir hanya dari UAS.</span></div>
@@ -919,6 +959,7 @@ function vHome(){crumb.textContent='';setTimeout(()=>NT.refresh(),0);
   app.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>go({v:'setup',code:b.dataset.start}));
   {const t=$('#trialHome');if(t)t.onclick=()=>{const c=(S.courses.find(x=>bank(x.code)||sumOf(x.code))||S.courses[0]).code;t.disabled=true;t.textContent='Menyiapkan…';ensureBank(c).then(()=>startTrial(c),()=>{t.disabled=false;t.textContent='Coba dulu';alertBox('Soal belum bisa dimuat','Periksa koneksi internet Anda, lalu coba lagi.')})}}
   app.querySelectorAll('[data-fav]').forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFav(b.dataset.fav)});
+  homeSearch(hqKeep);
   app.querySelectorAll('[data-rem]').forEach(b=>b.onclick=()=>{cfgMem.mode='belajar';cfgMem.minutes=0;go({v:'setup',code:b.dataset.rem,src:'remedial'})});
   app.querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>go({v:'result',id:b.dataset.res}));
   const r=$('#resume');if(r)r.onclick=()=>go({v:'exam'});
