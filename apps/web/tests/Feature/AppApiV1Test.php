@@ -172,4 +172,22 @@ class AppApiV1Test extends TestCase
         $this->assertSame(AppToken::MAX_ACTIVE, AppToken::active()->count());
         $this->assertSame('P'.(AppToken::MAX_ACTIVE + 2), AppToken::active()->latest('id')->value('label'));
     }
+
+    public function test_batas_laju_per_pengguna_dan_per_endpoint(): void
+    {
+        config(['simulator.auth_per_minute' => 6]);
+        $this->user();
+        $t = $this->login();
+        // Panggilan bertoken dihitung per pengguna, bukan per IP: tidak menghabiskan kuota masuk/daftar dari IP yang sama.
+        foreach (range(1, 12) as $_) {
+            $this->api($t)->getJson('/api/v1/saya')->assertOk();
+        }
+        $this->api(null)->postJson('/api/v1/masuk', ['email' => 'a@contoh.id', 'password' => 'rahasia-uji-123'])->assertOk();
+        // Tiap endpoint punya kuota sendiri: banyak simpan sesi (240/menit) tidak memblokir bootstrap (60/menit).
+        $s = ['s' => ['id' => 's1', 'code' => 'EKMA4483', 'pos' => 0, 'answers' => [], 'qids' => ['a']]];
+        foreach (range(1, 70) as $_) {
+            $this->api($t)->putJson('/api/v1/active', $s)->assertNoContent();
+        }
+        $this->api($t)->getJson('/api/v1/bootstrap')->assertOk();
+    }
 }

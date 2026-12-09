@@ -23,7 +23,12 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo('/');
         // Pengenal perangkat belajar (PRD §4.9 A) bukan rahasia; tidak dienkripsi agar tetap stabil.
         $middleware->encryptCookies(except: [\App\Http\Middleware\DeviceId::COOKIE]);
-        $middleware->alias(['device' => \App\Http\Middleware\DeviceId::class, 'extension.auth' => \App\Http\Middleware\ExtensionAuth::class, 'app.auth' => \App\Http\Middleware\AppAuth::class]);
+        $middleware->alias(['device' => \App\Http\Middleware\DeviceId::class, 'extension.auth' => \App\Http\Middleware\ExtensionAuth::class, 'app.auth' => \App\Http\Middleware\AppAuth::class,
+            'throttle' => \App\Http\Middleware\RouteThrottle::class]);
+        // Token API (aplikasi, ekstensi) diperiksa sebelum pembatas laju, agar kuota dihitung per pengguna, bukan per IP.
+        $middleware->prependToPriorityList(\Illuminate\Routing\Middleware\ThrottleRequests::class, \App\Http\Middleware\AppAuth::class);
+        $middleware->prependToPriorityList(\Illuminate\Routing\Middleware\ThrottleRequests::class, \App\Http\Middleware\ExtensionAuth::class);
+        $middleware->prependToPriorityList(\Illuminate\Routing\Middleware\ThrottleRequests::class, \App\Http\Middleware\RouteThrottle::class);
         // PRD §4.9 E: ganti kata sandi mencabut sesi lain (hash kata sandi di sesi diperiksa tiap permintaan).
         $middleware->web(append: [\Illuminate\Session\Middleware\AuthenticateSession::class]);
     })
