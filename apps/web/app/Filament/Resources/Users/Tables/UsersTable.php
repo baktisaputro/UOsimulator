@@ -33,7 +33,7 @@ class UsersTable
                 EditAction::make(),
                 Action::make('revokeContributor')->label('Cabut kontributor')->icon('heroicon-o-user-minus')->color('warning')
                     ->visible(fn (User $record) => $record->role === 'penyusun')->requiresConfirmation()
-                    ->modalDescription('Akses ke panel, ekstensi, dan unduhan langsung tertutup. Soal yang sudah terbit dan atribusinya tetap.')
+                    ->modalDescription('Akses ke panel, ekstensi, dan unduhan langsung tertutup. Soal yang sudah terbit tetap tampil dengan nama penyusunnya.')
                     ->action(function (User $record) {
                         Contributor::revoke($record, auth()->user());
                         Notification::make()->title("Peran kontributor {$record->name} dicabut")->success()->send();

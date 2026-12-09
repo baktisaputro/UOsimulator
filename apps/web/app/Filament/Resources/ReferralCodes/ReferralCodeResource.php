@@ -27,7 +27,7 @@ class ReferralCodeResource extends Resource
 {
     protected static ?string $model = ReferralCode::class;
 
-    protected static ?string $navigationLabel = 'Afiliasi: Kode';
+    protected static ?string $navigationLabel = 'Kode undangan';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTicket;
 

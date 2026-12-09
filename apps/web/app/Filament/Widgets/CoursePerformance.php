@@ -35,10 +35,10 @@ class CoursePerformance extends TableWidget
                 TextColumn::make('students')->label('Terdaftar')->state($s('students'))->numeric(),
                 TextColumn::make('active')->label('Aktif')->state($s('active'))->numeric(),
                 TextColumn::make('sessions')->label('Simulasi')->state($s('sessions'))->numeric(),
-                TextColumn::make('avg')->label('Rata-rata')->state($s('avg_score'))->placeholder('–')
+                TextColumn::make('avg')->label('Rata-rata')->state($s('avg_score'))->placeholder('Belum ada')
                     ->badge()->color(fn ($state) => $state === null ? 'gray' : ($state >= 60 ? 'success' : ($state >= Reports::PASS ? 'warning' : 'danger'))),
-                TextColumn::make('pass')->label('Mencapai batas minimum')->state($s('pass_rate'))->placeholder('–')->suffix('%'),
-                TextColumn::make('weakest')->label('Modul terlemah')->state($s('weakest'))->placeholder('–')->wrap(),
+                TextColumn::make('pass')->label('Mencapai batas minimum')->state($s('pass_rate'))->placeholder('Belum ada')->suffix('%'),
+                TextColumn::make('weakest')->label('Modul terlemah')->state($s('weakest'))->placeholder('Belum ada')->wrap(),
             ])
             ->recordActions([
                 Action::make('report')->label('Laporan')->icon('heroicon-o-document-chart-bar')

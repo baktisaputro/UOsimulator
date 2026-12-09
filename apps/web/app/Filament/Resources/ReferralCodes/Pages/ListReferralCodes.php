@@ -28,6 +28,6 @@ class ListReferralCodes extends ListRecords
 
     public function getSubheading(): ?string
     {
-        return 'Kode undangan dan angka pendaftarnya. Hanya atribusi: undangan belum memberi manfaat apa pun.';
+        return 'Kode undangan dan jumlah pendaftarnya. Undangan hanya dicatat dan belum memberi manfaat apa pun.';
     }
 }

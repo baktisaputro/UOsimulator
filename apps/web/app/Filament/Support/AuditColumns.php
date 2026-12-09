@@ -21,7 +21,7 @@ class AuditColumns
                 ->formatStateUsing(fn ($state) => QuestionAudit::ACTIONS[$state] ?? $state)
                 ->color(fn ($state) => ['created' => 'success', 'imported' => 'info', 'duplicated' => 'info', 'status' => 'warning', 'deleted' => 'danger'][$state] ?? 'gray'),
             TextColumn::make('summary')->label('Perubahan')->wrap()
-                ->state(fn (QuestionAudit $record) => $record->summary() ?: '–')
+                ->state(fn (QuestionAudit $record) => $record->summary() ?: 'Tanpa rincian')
                 ->description(fn (QuestionAudit $record) => $record->note),
         ]));
     }

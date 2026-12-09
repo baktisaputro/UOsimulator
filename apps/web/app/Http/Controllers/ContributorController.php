@@ -45,7 +45,7 @@ class ContributorController extends Controller
             'programs' => Program::where('is_active', true)->orderBy('faculty')->orderBy('name')->get()->groupBy(fn ($p) => $p->faculty ?: 'Lainnya'),
             'courses' => Course::where('is_active', true)->orderBy('code')->get(['id', 'code', 'name']),
             'prefill' => $prefill,
-            'agreement' => Contributor::agreement(),
+            'agreement' => Contributor::embedded(Contributor::agreement()),
             'agreementVersion' => Contributor::agreementVersion(),
             'tosVersion' => Contributor::tosVersion(),
             'agreementAccepted' => Contributor::hasAcceptedAgreement($user),
@@ -150,7 +150,7 @@ class ContributorController extends Controller
             'latest' => ExtensionRelease::latest(),
             'releases' => ExtensionRelease::orderByDesc('released_at')->orderByDesc('id')->get(),
             'accepted' => Contributor::hasAcceptedAgreement($user),
-            'agreement' => Contributor::agreement(),
+            'agreement' => Contributor::embedded(Contributor::agreement()),
             'agreementVersion' => Contributor::agreementVersion(),
             'guide' => Contributor::guide(),
         ]);

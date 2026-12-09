@@ -111,6 +111,6 @@ Format: **gejala**, lalu penyebab yang paling mungkin, lalu langkahnya.
   Langkah: unduh zip terbaru di halaman ini, ekstrak dan timpa folder lama, lalu klik muat ulang (↻) pada kartu ekstensi di `chrome://extensions`.
 - **Impor soal ditolak.**
   Penyebab: kode MK belum disetujui untuk Anda, atau berkas JSON tidak sesuai contoh.
-  Langkah: baca pesan galatnya. Ajukan *Tambah MK* di halaman Kontribusi bila MK belum ada di cakupan Anda.
+  Langkah: baca pesan galatnya. Ajukan *Tambah MK* di halaman Kontribusi bila MK itu belum termasuk MK yang boleh Anda susun.
 - **Lapor ke admin.**
   Sertakan versi ekstensi (tombol **Salin info versi** di tab Bantuan), versi Chrome, dan langkah yang Anda lakukan. Jangan kirim teks modul atau tangkapan layar halaman modul.

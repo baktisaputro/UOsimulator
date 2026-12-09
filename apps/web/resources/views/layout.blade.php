@@ -117,6 +117,37 @@ input[type=email],input[type=password],input[type=text],input[type=tel],select,t
 .top .nv.gst a.cta{border-radius:99px}
 @media (prefers-color-scheme: dark){.card{background:radial-gradient(120% 80% at 0% 0%,rgba(126,166,255,.08),rgba(126,166,255,0) 50%),var(--card);box-shadow:0 0 0 1px rgba(255,255,255,.03),0 10px 26px rgba(0,0,0,.25)}}
 @media (max-width:520px){.card{border-radius:18px}}
+/* Audit antislop 001 (anti-slop/audit-001-2026-12-09.md). */
+/* #13 Aksi utama kuning, sama dengan simulator (keputusan pemilik 9 Des 2026). Aksi sekunder: .btn.ghost. */
+:root{--primary:#ffc928;--primaryInk:#1b1b1b;--primaryPress:#c99a00}
+.btn{background:var(--primary);border-color:var(--primary);color:var(--primaryInk);box-shadow:0 4px 0 var(--primaryPress)}
+.btn:not(:disabled):active{box-shadow:0 2px 0 var(--primaryPress)}
+.btn:not(:disabled):hover{filter:brightness(1.04)}.btn.ghost:not(:disabled):hover{filter:none;background:var(--bg)}
+.btn:disabled{background:var(--line);border-color:var(--line);color:var(--mute);cursor:not-allowed}
+/* Cincin fokus: biru tua di latar terang (kuning hanya 1,5:1 di sana), kuning di header biru dan mode gelap. */
+:focus-visible{outline:3px solid #163f94;outline-offset:2px}
+.top :focus-visible{outline-color:var(--yellow)}
+@media (prefers-color-scheme: dark){:focus-visible{outline-color:var(--yellow)}}
+/* #5 Kursor tangan untuk semua kontrol yang bisa diklik; kontrol nonaktif tidak. */
+select,summary,label[for],label:has(> input[type=checkbox]),label:has(> input[type=radio]),input[type=checkbox],input[type=radio]{cursor:pointer}
+:disabled,label:has(> input:disabled){cursor:not-allowed}
+/* #2 Target sentuh minimal 44 px. */
+.top a.brand{min-height:44px}
+.top .nv.gst a.cta{min-height:44px}
+  .top .nv a{min-height:44px;display:inline-flex;align-items:center}
+.top .bell{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+.top .menu .dd a,.top .menu .dd button{min-height:44px;display:flex;align-items:center}
+.btn.sm{min-height:44px}
+.notice-row .x{min-width:44px;min-height:44px;margin:-10px -10px 0 0;border-radius:12px;display:inline-grid;place-items:center}
+.notice-row .x:hover{background:rgba(0,0,0,.06)}
+/* #11 Pemberitahuan netral memakai biru (informasi), bukan hijau (berhasil). */
+.info{background:#e8eefb;color:#14306f;border:1px solid #c7d5f3;border-radius:16px;padding:12px 16px;margin-bottom:14px}
+@media (prefers-color-scheme: dark){.info{background:#18264a;color:#dbe5ff;border-color:#2d4479}}
+/* #3 Blok kode yang bisa digulir dapat dijangkau keyboard (tabindex di Contributor::markdown). */
+.doc pre:focus-visible{outline-offset:0}
+.doc .doc-title{font-size:22px;margin:24px 0 8px}.legal .doc-title{font-size:18px;margin:12px 0 6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.doc .task{list-style:none;margin-left:-18px}.doc .task .st{display:inline-block;min-width:1.4em;font-weight:700}
 </style>
 </head>
 <body>

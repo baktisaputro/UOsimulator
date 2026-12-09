@@ -155,6 +155,11 @@ body.scrolled .mastbar{background:rgba(22,63,148,.94)}
 .mk,.modes div{background:radial-gradient(120% 80% at 0% 0%,rgba(126,166,255,.10),rgba(126,166,255,0) 50%),var(--card)}
 .mast a.cta,.final a{border-radius:99px}
 @media (prefers-color-scheme: dark){.mk,.modes div,.note{box-shadow:0 0 0 1px rgba(255,255,255,.03),0 10px 26px rgba(0,0,0,.25)}.mk,.modes div{background:radial-gradient(120% 80% at 0% 0%,rgba(126,166,255,.08),rgba(126,166,255,0) 50%),var(--card)}}
+/* Audit antislop 001: target sentuh 44 px (#2) dan aksi utama kuning (#13). */
+.mast a.cta{min-height:44px;background:#ffc928;color:#1b1b1b;box-shadow:0 3px 0 #c99a00}
+.mast a.brand{min-height:44px;display:inline-flex;align-items:center}
+.final a{background:#ffc928;color:#1b1b1b;box-shadow:0 4px 0 #c99a00}
+label[for],select,summary{cursor:pointer}
 </style>
 </head>
 <body>

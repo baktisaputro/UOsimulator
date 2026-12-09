@@ -24,3 +24,38 @@
 .fi-btn.fi-color-primary:not(.fi-outlined):not([disabled]){box-shadow:0 3px 0 #0c2a66}
 .fi-btn.fi-color-primary:not(.fi-outlined):not([disabled]):active{transform:translateY(2px);box-shadow:0 1px 0 #0c2a66}
 @media (prefers-reduced-motion: reduce){.fi-btn:active{transform:none!important}}
+
+/* Audit antislop 001 (anti-slop/audit-001-2026-12-09.md) */
+/* #13 Aksi utama kuning, sama dengan situs dan simulator (keputusan pemilik 9 Des 2026). Tautan, tab aktif,
+   dan kotak centang tetap biru: biru = informasi dan navigasi. */
+.fi-btn.fi-color-primary:not(.fi-outlined):not(.fi-link){background-color:#ffc928!important;color:#1b1b1b!important;box-shadow:0 3px 0 #c99a00}
+.fi-btn.fi-color-primary:not(.fi-outlined):not(.fi-link) .fi-icon{color:#1b1b1b!important}
+.fi-btn.fi-color-primary:not(.fi-outlined):not(.fi-link):not([disabled]):hover{background-color:#ffd75a!important}
+.fi-btn.fi-color-primary:not(.fi-outlined):not([disabled]):active{box-shadow:0 1px 0 #c99a00}
+/* #2 Target sentuh 44 px untuk tombol bilah atas dan menu pengguna. */
+.fi-topbar .fi-icon-btn,.fi-user-menu-trigger{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+/* #5 Kursor tangan untuk select, label, dan kotak centang. */
+select,label[for],label:has(input[type=checkbox]),label:has(input[type=radio]),input[type=checkbox],input[type=radio]{cursor:pointer}
+:disabled{cursor:not-allowed}
+/* #6 Label awalan isian (mis. filter periode) memenuhi 4,5:1 di mode gelap. */
+.fi-input-wrp-label:where(.dark,.dark *){color:#c4ccdb}
+/* #16 Avatar inisial berukuran tetap agar tidak menggeser tata letak. */
+.fi-avatar{aspect-ratio:1/1}
+/* #2 Di HP dan layar sentuh: tombol, grup menu, select, dan logo setinggi minimal 44 px. */
+@media (max-width:1024px),(pointer:coarse){
+  .fi-btn,.fi-sidebar-group-collapse-btn,.fi-sidebar-group-btn,.fi-icon-btn{min-height:44px}
+  .fi-sidebar-group-collapse-btn,.fi-icon-btn{min-width:44px}
+  .fi-input-wrp,.fi-select-input{min-height:44px}
+  .fi-logo,.fi-topbar a:has(.uo-brand){min-height:44px;display:inline-flex;align-items:center}
+}
+/* Teks pengganti nilai kosong ("Belum ada") memenuhi 4,5:1. */
+.fi-ta-placeholder{color:#5d6982}
+.fi-ta-placeholder:where(.dark,.dark *){color:#9aa6bd}
+@media (max-width:1024px),(pointer:coarse){
+  .fi-input-wrp,.fi-input-wrp .fi-input{min-height:44px}
+  .fi-topbar a:has(.uo-brand),.fi-sidebar-header a:has(.uo-brand){min-height:44px;display:inline-flex;align-items:center}
+  .fi-badge-delete-btn{min-width:44px;min-height:44px;margin:-12px -12px -12px 0;display:inline-flex;align-items:center;justify-content:center}
+}
+/* Toggle tampil 24 px, tetapi area sentuhnya diperluas menjadi 44 px. */
+.fi-toggle{position:relative}
+.fi-toggle::after{content:"";position:absolute;inset:-10px 0}

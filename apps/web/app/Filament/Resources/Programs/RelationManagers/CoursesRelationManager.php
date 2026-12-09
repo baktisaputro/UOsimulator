@@ -41,7 +41,7 @@ class CoursesRelationManager extends RelationManager
             ->columns([
                 TextColumn::make('code')->label('Kode')->fontFamily('mono')->searchable(),
                 TextColumn::make('name')->label('Nama')->searchable(),
-                TextColumn::make('suggested_semester')->label('Semester saran')->placeholder('–')->sortable(),
+                TextColumn::make('suggested_semester')->label('Semester saran')->placeholder('Belum diisi')->sortable(),
                 TextColumn::make('is_general')->label('Jenis')->badge()->formatStateUsing(fn ($state) => $state ? 'MK umum' : 'Prodi')->color(fn ($state) => $state ? 'info' : 'gray'),
             ])
             ->headerActions([
