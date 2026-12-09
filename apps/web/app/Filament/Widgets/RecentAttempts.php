@@ -23,8 +23,10 @@ class RecentAttempts extends TableWidget
     {
         return $table
             ->heading('Simulasi terbaru')
-            ->query(Attempt::query()->with(['user', 'course'])->latest('finished_at'))
-            ->defaultPaginationPageOption(10)
+            ->description('10 simulasi terakhir. Riwayat lengkap ada di menu Riwayat Simulasi.')
+            // Tanpa paginasi: dasbor cukup punya satu navigasi halaman (axe landmark-unique, audit antislop 001).
+            ->query(Attempt::query()->with(['user', 'course'])->latest('finished_at')->limit(10))
+            ->paginated(false)
             ->columns([
                 TextColumn::make('finished_at')->label('Waktu')->since()->tooltip(fn (Attempt $record) => $record->finished_at->translatedFormat('d M Y H:i')),
                 TextColumn::make('user.name')->label('Mahasiswa')->description(fn (Attempt $record) => $record->user?->email),

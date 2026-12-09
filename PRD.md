@@ -716,11 +716,11 @@ Masalah saat ini: sesi latihan yang sedang berjalan disimpan satu baris per akun
 9. **Istilah baru wajib masuk glosarium di bawah sebelum dipakai di UI.** Pull request yang menambah istilah ikut memperbarui glosarium.
 
 **B. Warna dan simbol**
-1. **Warna punya arti tetap dan konsisten:** hijau = benar, aman, atau berhasil; merah = salah, bahaya, atau kritis; kuning atau oranye = waspada atau perlu perhatian; biru = aksi utama dan informasi netral; abu-abu = nonaktif atau belum. Arti ini tidak boleh dipakai untuk hal lain.
+1. **Warna punya arti tetap dan konsisten:** hijau = benar, aman, atau berhasil; merah = salah, bahaya, atau kritis; kuning atau oranye dengan ikon ⚠ = waspada atau perlu perhatian; biru = informasi netral dan navigasi; abu-abu = nonaktif atau belum. **Tombol kuning penuh = aksi utama** (keputusan pemilik 9 Des 2026): kuning sebagai tombol tidak berarti waspada, karena penanda waspada selalu disertai ikon ⚠ dan teks. Arti ini tidak boleh dipakai untuk hal lain.
 2. **Warna kategori tidak boleh memakai warna makna.** Penanda jenis soal, status, atau kategori memakai warna yang tidak bertabrakan dengan hijau dan merah makna, dan selalu disertai ikon atau teks. *Temuan awal:* di beranda produksi, jenis soal "Benar / Salah" berwarna merah muda dan "Sebab-akibat" oranye, yang bisa terbaca sebagai kesalahan atau peringatan.
 3. **Warna tidak pernah menjadi satu-satunya penanda.** Selalu ada teks atau ikon pendamping. Kontras teks minimal 4,5:1 dan komponen antarmuka minimal 3:1, di mode terang maupun gelap.
 4. **Simbol yang dikenal umum, dengan label.** Gunakan simbol yang maknanya universal (✓ berhasil, ✕ tutup atau hapus, ⚠ peringatan, ⓘ informasi, ikon lonceng untuk pemberitahuan, ikon cari, ↻ muat ulang), dan sertakan label teks. Ikon tanpa label hanya untuk simbol yang benar-benar universal. Satu set ikon dengan satu gaya.
-5. **Tombol.** Satu aksi utama per layar (biru penuh), aksi sekunder berupa garis tepi, aksi merusak berwarna merah dengan konfirmasi. Urutan tombol konsisten. Target sentuh minimal 44 px di HP (batas bawah WCAG 2.2 adalah 24 px).
+5. **Tombol.** Satu aksi utama per layar (kuning penuh dengan teks gelap, keputusan pemilik 9 Des 2026), aksi sekunder berupa garis tepi, aksi merusak berwarna merah dengan konfirmasi. Urutan tombol konsisten. Target sentuh minimal 44 px di HP (batas bawah WCAG 2.2 adalah 24 px).
 6. **Hierarki dan tata letak.** Satu tugas utama per layar, judul yang jelas, ruang kosong yang cukup, teks dasar minimal 16 px di HP. Simulator dirancang HP lebih dulu (sudah ada preseden: bar navigasi soal yang menutupi pilihan jawaban di HP sudah diperbaiki).
 7. **Umpan balik atas setiap aksi.** Ada keadaan memuat, berhasil, dan gagal dengan bahasa yang jelas. Tidak boleh ada layar kosong atau macet tanpa penjelasan (preseden: "Memuat bank soal…" yang macet di HP sudah diperbaiki).
 8. **Gerak hormat pada `prefers-reduced-motion`** (sudah berlaku di simulator).
@@ -1027,7 +1027,7 @@ Ciri umum yang membuatnya terasa "buatan AI": tujuh bagian berurutan masing-masi
 7. **Hapus:** label kecil, deretan angka, kolom Tanpa/Dengan, kartu fitur, langkah bernomor, kartu privasi, pita ajakan, daftar semua MK, kartu pewaktu hiasan, animasi kartu bergiliran dan efek terangkat.
 
 **D. Tampilan**
-- Rata kiri, kolom teks sempit (sekitar 65 karakter), satu warna aksen (biru) hanya untuk aksi utama. Tidak ada gradien, bayangan tebal, kartu di dalam kartu, atau simbol hiasan. Tanpa merah atau hijau pemasaran.
+- Rata kiri, kolom teks sempit (sekitar 65 karakter), satu warna aksen (kuning, keputusan pemilik 9 Des 2026; lihat §4.11 B1) hanya untuk aksi utama. Tidak ada gradien, bayangan tebal, kartu di dalam kartu, atau simbol hiasan. Tanpa merah atau hijau pemasaran.
 - Tipografi: satu pasangan huruf yang sudah dipakai, ukuran judul wajar (tidak raksasa), teks dasar minimal 16 px di HP.
 - Ikon hanya bila memberi arti dan selalu berlabel (set ikon dari §4.13 A9).
 - Gerak: hanya perubahan warna pada fokus dan sorot. Patuh pada `prefers-reduced-motion`. Mode gelap tetap didukung.

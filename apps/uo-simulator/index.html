@@ -133,7 +133,7 @@ textarea{width:100%;min-height:160px;border:1px solid var(--line);border-radius:
 .qnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .qnav .sp{flex:1}
 .lju{position:sticky;top:calc(var(--hdr,60px) + 16px)}
-.lju h3{margin:0 0 10px;font-size:15px}
+.lju h3,.lju .ljh{margin:0 0 10px;font-size:15px}
 .bubbles{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
 /* lingkaran tetap bulat: lebar = tinggi, rata tengah di kolom (kolom 1fr bisa lebih lebar dari 40 px) */
 .bub{width:40px;height:40px;justify-self:center;padding:0;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--grey);font:500 13px "IBM Plex Mono",monospace;position:relative}
@@ -178,8 +178,8 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
 /* warna per jenis soal */
 .t-single{--tc:#4338a0;--tb:#ecebfb}
 .t-multiple{--tc:#7a3fc4;--tb:#f1e9ff}
-.t-combo{--tc:#0b6f6a;--tb:#e0f5f3}
-.t-cause{--tc:#76512a;--tb:#f5ece1}
+.t-combo{--tc:#2f5fa8;--tb:#e6edf9}
+.t-cause{--tc:#5b4a6e;--tb:#efeaf4}
 .t-analysis{--tc:#1f5a73;--tb:#e2eff5}
 .t-essay{--tc:#3d4a63;--tb:#eceff5}
 .qcard{border-top:6px solid var(--tc)}
@@ -230,7 +230,7 @@ dialog::backdrop{background:rgba(10,15,30,.5)}
 /* teks kuning di atas latar kuning: tua di mode terang, terang di mode gelap (kontras ≥ 4,5:1) */
 :root{--yellowInk:#7a5600}@media (prefers-color-scheme: dark){:root{--yellowInk:#f5cf5b}}
 @media (prefers-color-scheme: dark){:root{--bg:#0f1522;--card:#172033;--ink:#e7ecf5;--mute:#9aa6bd;--line:#2a3550;--blue:#7ea6ff;--blueBg:#2b4fa8;--green:#4cc58a;--greenBg:#173a2a;--red:#ff8a80;--redBg:#3d1d1b;--yellowBg:#3a3214;--grey:#26304a}
-.t-single{--tc:#aaa4ff;--tb:#24224a}.t-multiple{--tc:#c39bff;--tb:#2e2148}.t-combo{--tc:#5fd6cf;--tb:#15363a}.t-cause{--tc:#e2b98a;--tb:#352a1d}.t-analysis{--tc:#8cc8e0;--tb:#16303c}.t-essay{--tc:#b8c3d9;--tb:#262f42}.tbadge i{background:rgba(255,255,255,.3)}.tbadge{color:#10151f}.verdict.mid,.verdict.low{color:#ffd666}
+.t-single{--tc:#aaa4ff;--tb:#24224a}.t-multiple{--tc:#c39bff;--tb:#2e2148}.t-combo{--tc:#9db8f0;--tb:#1b2742}.t-cause{--tc:#c3b2d9;--tb:#2a2335}.t-analysis{--tc:#8cc8e0;--tb:#16303c}.t-essay{--tc:#b8c3d9;--tb:#262f42}.tbadge i{background:rgba(255,255,255,.3)}.tbadge{color:#10151f}.verdict.mid,.verdict.low{color:#ffd666}
 }
 /* beranda publik (PRD §4.14): satu kolom, pencarian MK sebagai aksi utama, tanpa hiasan */
 .land2{max-width:720px}
@@ -266,7 +266,7 @@ ul.res[hidden]{display:none}
 .vh{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 /* ===== Penyegaran UI (pola dari kuis interaktif: tombol "bisa ditekan", warna per pilihan, aksi utama jelas) ===== */
-:root{--press:#0c2a66;--o0:#1f5fd1;--o1:#0b8a7f;--o2:#c77700;--o3:#c0306b;--o4:#7a3fc4}
+:root{--press:#0c2a66;--o0:var(--blueBg);--o1:var(--blueBg);--o2:var(--blueBg);--o3:var(--blueBg);--o4:var(--blueBg)} /* audit #8: huruf A-E satu warna netral; hijau/oranye/merah hanya untuk makna (PRD 4.11 B1) */
 .btn{font-weight:600;border-radius:12px;box-shadow:0 3px 0 var(--line)}
 .btn.pri{box-shadow:0 4px 0 var(--press)}
 .btn.warn{box-shadow:0 3px 0 #c99a00}
@@ -372,7 +372,7 @@ body.examing .top .nv{display:none}body.examing .menu .dd .only-hp{display:block
 .mkc-big small{font-size:14px;font-weight:500;color:#c9d6f5}
 .mkc .btn.mkc-go{flex:0 0 auto;min-height:46px;padding:0 22px;border-radius:99px;border:0;background:linear-gradient(180deg,#ffd75a,#ffc928);color:#1b1b1b;font-weight:700;box-shadow:0 3px 0 #c99a00,0 8px 22px rgba(255,201,40,.42)}
 .mkc .btn.mkc-go:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #c99a00,0 4px 12px rgba(255,201,40,.35)}
-.mkc .btn.mkc-rem{display:inline-flex;align-items:center;justify-content:center;line-height:1.2;width:auto;flex:0 0 auto;min-height:40px;padding:0 14px;font-size:14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;box-shadow:none}
+.mkc .btn.mkc-rem{display:inline-flex;align-items:center;justify-content:center;line-height:1.2;width:auto;flex:0 0 auto;min-height:44px;padding:0 14px;font-size:14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;box-shadow:none}
 .mkc .btn.mkc-rem:not(:disabled):active{box-shadow:none}
 .mkc .pill{background:rgba(255,255,255,.14);color:#fff}
 @media (prefers-color-scheme: dark){.mkc{background:radial-gradient(120% 90% at 0% 0%,rgba(126,166,255,.26),rgba(126,166,255,0) 55%),linear-gradient(160deg,#1c428f 0%,#14336f 50%,#0b1d48 100%);box-shadow:0 0 0 1px rgba(255,255,255,.07),0 14px 32px rgba(0,0,0,.35)}
@@ -508,7 +508,7 @@ table.hist .hl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(
   table.hist td:nth-child(4){grid-area:benar;font-size:14px}
   table.hist td:nth-child(5){grid-area:nilai;text-align:right;font-size:22px}
   table.hist td:nth-child(6){grid-area:btn;justify-self:end}
-  table.hist td:nth-child(6) .btn{min-height:40px;padding:6px 16px}
+  table.hist td:nth-child(6) .btn{min-height:44px;padding:6px 16px}
   table.hist .hl{position:static;width:auto;height:auto;overflow:visible;clip:auto;color:var(--mute)}
 }
 /* Kartu status hasil: badge status di takik kanan atas (bahasa visual kartu MK) */
@@ -526,6 +526,26 @@ body .mode[aria-pressed=true]{color:#fff;border-color:#0d2560;
   box-shadow:0 3px 0 #0a1d4d,0 8px 20px rgba(13,37,96,.22)}
 body .mode[aria-pressed=true] span{color:#c9d6f5}
 @media (prefers-color-scheme: dark){body .mode[aria-pressed=true]{border-color:#2b4fa8;background:radial-gradient(120% 90% at 0% 0%,rgba(126,166,255,.26),rgba(126,166,255,0) 55%),linear-gradient(160deg,#1c428f 0%,#14336f 50%,#0b1d48 100%);box-shadow:0 3px 0 #08163a,0 8px 20px rgba(0,0,0,.35)}}
+
+/* Audit antislop 001: target sentuh 44 px (#2) dan kursor (#5). */
+.top .brand{min-height:44px;min-width:44px;justify-content:center}
+.timer{min-height:44px}
+.acct .bell{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+.menu .dd a,.menu .dd button{min-height:44px;display:flex;align-items:center}
+.ajak .x{min-width:44px;min-height:44px}
+.acct a{min-height:44px;display:inline-flex;align-items:center}
+select,summary,label[for],label:has(> input[type=checkbox]),label:has(> input[type=radio]),input[type=checkbox],input[type=radio]{cursor:pointer}
+:disabled{cursor:not-allowed}
+/* #13 Aksi utama kuning di seluruh produk (keputusan pemilik 9 Des 2026): .btn.pri sama dengan .btn.ylw. */
+.btn.pri,.top .btn.pri,.card.navy .btn.pri{border:0;background:linear-gradient(180deg,#ffd75a,#ffc928);color:#1b1b1b;font-weight:700;box-shadow:0 3px 0 #c99a00}
+.btn.pri:not(:disabled):active,.card.navy .btn.pri:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #c99a00}
+.btn.pri:disabled{background:var(--line);color:var(--mute);box-shadow:none}
+/* Cincin fokus: biru tua di latar terang (kuning hanya 1,5:1 di sana), kuning di header biru, kartu biru, dan mode gelap. */
+:focus-visible{outline:3px solid #163f94;outline-offset:2px}
+.top :focus-visible,.card.navy :focus-visible,.mkc :focus-visible,.score :focus-visible{outline-color:#ffc928}
+@media (prefers-color-scheme: dark){:focus-visible{outline-color:#ffc928}}
+.top .btn,.tabs button,.mkc-rem,.hist .btn,.btn{min-height:44px}
+.top a.brand{display:inline-flex;align-items:center;min-height:44px}
 </style>
 </head>
 <body>
@@ -538,7 +558,7 @@ body .mode[aria-pressed=true] span{color:#c9d6f5}
   <span class="sync" id="sync" hidden role="status" aria-live="polite"></span><span class="tmsg" id="tmsg" role="status" aria-live="polite"></span><button class="timer" id="timer" type="button" hidden></button>
   <nav class="acct" id="acct" hidden></nav>
 </header>
-<div class="prog" id="prog" hidden><div></div></div>
+<section class="prog" id="prog" aria-label="Kemajuan ujian" hidden><div role="progressbar" aria-label="Soal terjawab" aria-valuemin="0"></div></section>
 <main id="app"><p class="lead">Menyiapkan beranda…</p></main>
 <dialog id="dlg"></dialog>
 <script>
@@ -861,9 +881,9 @@ const AJ={key(){return 'ajak:'+(API&&API.user?API.user.id:'')},
   ping(p,e){if(!API)return;fetch(API.api+'/ajakan',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':API.csrf,'X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({p,e})}).catch(()=>{})},
   text(){return 'Latihan UAS UT bareng, yuk. Bikin akun sendiri di UO Simulator supaya progres dan riwayat kita tidak tercampur: '+API.invite.link},
   html(p){if(!AJ.on())return '';setTimeout(()=>AJ.ping(p,'tampil'),0);const I=API.invite;
-    return `<div class="card ajak navy" data-ajak-box="${p}"><div class="ajh"><b>Belajar bersama?</b><button class="x" data-ajak="tutup" data-p="${p}" aria-label="Tutup ajakan">${ic('x',2)}</button></div>
+    return `<div class="card ajak" data-ajak-box="${p}"><div class="ajh"><b>Belajar bersama?</b><button class="x" data-ajak="tutup" data-p="${p}" aria-label="Tutup ajakan">${ic('x',2)}</button></div>
     <p class="note" style="margin:4px 0 10px">Ajak teman membuat akun sendiri lewat tautan Anda. Tiap orang punya progres, riwayat, dan latihan ulang sendiri. ${esc(I.copy||'')}</p>
-    <div class="acts"><a class="btn pri" data-ajak="bagikan" data-p="${p}" href="https://wa.me/?text=${encodeURIComponent(AJ.text())}" target="_blank" rel="noopener noreferrer">Bagikan</a><button class="btn" data-ajak="salin" data-p="${p}">Salin teks</button></div></div>`}};
+    <div class="acts"><a class="btn" data-ajak="bagikan" data-p="${p}" href="https://wa.me/?text=${encodeURIComponent(AJ.text())}" target="_blank" rel="noopener noreferrer">Bagikan</a><button class="btn" data-ajak="salin" data-p="${p}">Salin teks</button></div></div>`}};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-ajak]');if(!b)return;const ev=b.dataset.ajak,p=b.dataset.p;AJ.ping(p,ev);
   if(ev==='tutup'){local.set(AJ.key(),Date.now());const box=b.closest('.ajak');if(box)box.remove()}
   else if(ev==='salin'){try{await navigator.clipboard.writeText(AJ.text());b.textContent='Tersalin'}catch(_){b.textContent='Gagal menyalin'}}});
@@ -896,7 +916,7 @@ function vHome(){crumb.textContent='';setTimeout(()=>NT.refresh(),0);
     <span class="tabsock"><button class="favtab" data-fav="${esc(c.code)}" aria-pressed="${fav}" aria-label="${fav?'Hapus':'Tandai'} ${esc(c.code)} ${fav?'dari':'sebagai'} favorit"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>${fav?'Favorit':'Favoritkan'}</button></span>
     <div class="mkc-body"><div class="mkc-head"><span class="mkc-ic" aria-hidden="true">${esc(c.code.slice(0,4))}<small>${esc(c.code.slice(4))}</small></span><span class="mkc-sub"><span class="code">${esc(c.code)}</span>${B?`<span>${B.mods} modul</span>`:'<span>BMP di Perpustakaan Digital UT</span>'}</span></div>
     <h3 class="name">${esc(nm)}</h3>
-    ${B?`<dl class="mkc-stats"><div><dt>Soal objektif</dt><dd>${nObj}</dd></div><div><dt>Esai</dt><dd>${nEs}</dd></div><div><dt>Terakhir</dt><dd>${last?`<b class="chip-score ${lv}" title="Nilai terakhir">${last.score}</b>`:'—'}</dd></div></dl>
+    ${B?`<dl class="mkc-stats"><div><dt>Soal objektif</dt><dd>${nObj}</dd></div><div><dt>Esai</dt><dd>${nEs}</dd></div><div><dt>Terakhir</dt><dd>${last?`<b class="chip-score ${lv}" title="Nilai terakhir">${last.score}</b>`:'Belum ada'}</dd></div></dl>
     <p class="mkc-desc">${minOf(c.code)!==MIN_UAS?`Batas minimum <b>${minOf(c.code)}%</b>. `:''}${F.calc?'Banyak soal hitungan. ':''}${last?`Terakhir ${esc(MODES[last.mode].t)}, ${new Date(last.at).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}.`:'Belum pernah disimulasikan.'}</p>
     ${st?`<div class="cov"><span>Sudah muncul <b>${st.seenCount}/${st.objTotal}</b> soal${st.review.length?` · <b class="rv">${st.review.length} perlu diulang</b>`:''}</span><div class="track"><div style="width:${pct}%"></div></div></div>`:''}${st&&st.review.length?`<div><button class="btn mkc-rem" data-rem="${esc(c.code)}">Ulangi soal yang salah (${st.review.length})</button></div>`:''}`:'<p class="mkc-desc">Bank soal mata kuliah ini sedang disusun. Anda akan diberi tahu saat siap.</p>'}
     </div>
@@ -905,13 +925,13 @@ function vHome(){crumb.textContent='';setTimeout(()=>NT.refresh(),0);
   const first=API&&API.user&&API.user.name?API.user.name.trim().split(/\s+/)[0]:'';
   app.innerHTML=`${banner}<h1>${first?`Halo, ${esc(first)}. Siap latihan?`:'Simulasi ujian dari BMP Anda'}</h1><p class="lead">Pilih mata kuliah, lalu kerjakan dalam mode Ujian, Belajar, atau Evaluasi. Setiap pembahasan menunjuk ke modul, kegiatan belajar, dan halaman BMP sumbernya.</p>
   ${sessions}
-  ${!a&&!S.history.length&&!(S.others||[]).length&&S.courses.length?`<div class="banner ses"><div><b>Pertama kali?</b><br><span class="note">Coba dulu 5 soal selama 5 menit untuk mengenal tampilan ujian. Hasilnya tidak dicatat.</span></div><div class="acts"><button class="btn ylw" id="trialHome">Coba dulu</button></div></div>`:''}
+  ${!a&&!S.history.length&&!(S.others||[]).length&&S.courses.length?`<div class="banner ses"><div><b>Pertama kali?</b><br><span class="note">Coba dulu 5 soal selama 5 menit untuk mengenal tampilan ujian. Hasilnya tidak dicatat.</span></div><div class="acts"><button class="btn" id="trialHome">Coba dulu</button></div></div>`:''}
+  ${S.courses.length?`<h2>Mata kuliah Anda</h2><div class="grid">${cards}</div>`:`<div class="empty">Belum ada mata kuliah yang Anda pilih. ${API&&API.links.courses?`<a href="${esc(API.links.courses)}">Pilih mata kuliah</a>`:''}</div>`}
   ${S.history.length?AJ.html('beranda'):''}
-  ${S.courses.length?`<div class="grid">${cards}</div>`:`<div class="empty">Belum ada mata kuliah yang Anda pilih. ${API&&API.links.courses?`<a href="${esc(API.links.courses)}">Pilih mata kuliah</a>`:''}</div>`}
-  <h2>Batas minimum nilai</h2><div class="card rise navy"><div class="form" style="margin-top:0;align-items:end">
+  <h2>Batas minimum nilai</h2><div class="card rise"><div class="form" style="margin-top:0;align-items:end">
    <div><b>Batas minimum UAS: 30% benar</b> (kecuali MK yang menampilkan batas lain).<br><span class="note">Nilai tutorial (Tuton/TTM/tugas) baru ikut dihitung ke nilai akhir jika jawaban UAS minimal 30% benar. Di bawah itu, nilai akhir hanya dari UAS.</span></div>
    <label class="f">Target nilai pribadi<input type="number" id="tgt" min="31" max="100" value="${target()}"><small>Dipakai sebagai garis "aman" di halaman hasil. Ubah sesuai target Anda.</small></label></div></div>
-  <h2>Riwayat</h2>${hist.length?`<div class="card scroll navy"><table class="hist"><thead><tr><th>Tanggal</th><th>Mata kuliah</th><th>Mode</th><th class="num">Benar</th><th class="num">Nilai</th><th></th></tr></thead><tbody>${hist.map(h=>`<tr><td>${new Date(h.at).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}</td><td>${esc(h.code)}</td><td>${esc(MODES[h.mode].t)}</td><td class="num"><span class="hl">Benar </span>${h.correct}/${h.total}</td><td class="num"><b>${h.score}</b></td><td><button class="btn" data-res="${esc(h.id)}">Lihat</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Belum ada simulasi. Hasil setiap simulasi akan muncul di sini.</div>'}
+  <h2>Riwayat</h2>${hist.length?`<div class="card scroll"><table class="hist"><thead><tr><th>Tanggal</th><th>Mata kuliah</th><th>Mode</th><th class="num">Benar</th><th class="num">Nilai</th><th></th></tr></thead><tbody>${hist.map(h=>`<tr><td>${new Date(h.at).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}</td><td>${esc(h.code)}</td><td>${esc(MODES[h.mode].t)}</td><td class="num"><span class="hl">Benar </span>${h.correct}/${h.total}</td><td class="num"><b>${h.score}</b></td><td><button class="btn" data-res="${esc(h.id)}">Lihat</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Belum ada simulasi. Hasil setiap simulasi akan muncul di sini.</div>'}
   <p class="note" id="storeNote">${esc(storeNote)}</p>`;
   const tg=$('#tgt');tg.onchange=()=>{const v=Math.max(31,Math.min(100,+tg.value||60));tg.value=v;local.set('target',v)};
   if(!S.quiet)app.querySelectorAll('.course').forEach((e,i)=>{e.classList.add('rise');e.style.animationDelay=(i*40)+'ms'});S.quiet=false;
@@ -1013,8 +1033,8 @@ function vExam(){const s=S.active;if(!s)return go({v:'home'});
     else{const ok=isCorrect(q,a),st=s.streak||0;fb=`<div class="fbx ${ok?'good':'bad'}" role="status"><div class="t"><span class="ic">${ic(ok?'check':'x',2.5)}</span>${ok?'Benar!':isAnswered(q,a)?'Belum tepat':'Belum dijawab'}${ok&&st>=2?`<span class="streak">${st} benar beruntun</span>`:''}</div>${!ok?`<div style="margin-bottom:6px"><b>Kunci:</b> ${esc(keyText(q,s.order[id]))}</div>`:''}${esc(q.exp)}<span class="src">Rujukan: ${esc(q.src)}</span></div>`}}
   const n=s.qids.length,answered=s.qids.filter(x=>isAnswered(qById(s.code,x),s.answers[x])).length,flagged=s.qids.filter(x=>s.flags[x]).length;
   const moved=s.pos!==lastPos,dirBack=s.pos<lastPos;lastPos=s.pos;
-  $('#prog').hidden=false;$('#prog>div').style.width=(answered/n*100)+'%';$('#prog').setAttribute('aria-label',`${answered} dari ${n} soal terjawab`);
-  app.innerHTML=`<div class="exam"><section class="card qcard t-${q.type} ${moved?'enter':''} ${dirBack?'back':''}">
+  $('#prog').hidden=false;const pb=$('#prog>div');pb.style.width=(answered/n*100)+'%';pb.setAttribute('aria-valuemax',n);pb.setAttribute('aria-valuenow',answered);pb.setAttribute('aria-valuetext',`${answered} dari ${n} soal terjawab`);
+  app.innerHTML=`<h1 class="vh">Soal ${s.pos+1} dari ${s.qids.length}, ${esc(B.name)}</h1><div class="exam"><section class="card qcard t-${q.type} ${moved?'enter':''} ${dirBack?'back':''}">
    <div class="qhead"><b style="color:var(--ink);font-size:16px">Soal ${s.pos+1} <span class="note">dari ${n}</span></b>${badge(q.type)}<span class="pill">M${q.mod} KB${q.kb} · ${esc(q.topic)}</span></div>
    <div class="how t-${q.type}"><span>${TYPES[q.type].how}</span></div>
    ${body}${opts}${fb}
@@ -1023,11 +1043,11 @@ function vExam(){const s=S.active;if(!s)return go({v:'home'});
    <span class="sp"></span>
    ${s.mode==='belajar'&&!locked&&!instant?'<button class="btn pri" id="check">Periksa</button>':''}<button class="btn ${s.mode==='belajar'&&!locked&&!instant?'':'pri'}" id="next">${s.pos===n-1?'Selesai':'Berikutnya '+ic('right',2)}</button></div>
   </section>
-  <aside class="card lju"><h3>Lembar jawaban</h3>
+  <aside class="card lju"><h2 class="ljh">Lembar jawaban</h2>
    <div class="counts"><span>Terjawab <b>${answered}</b></span><span>Kosong <b>${n-answered}</b></span><span>Ragu-ragu <b>${flagged}</b></span></div>
    <div class="bubbles">${s.qids.map((x,i)=>{const qq=qById(s.code,x);return`<button class="bub ${i===s.pos?'cur':''} ${isAnswered(qq,s.answers[x])?'ans':''} ${s.flags[x]?'flag':''}" data-j="${i}" aria-label="Soal ${i+1}${isAnswered(qq,s.answers[x])?', terjawab':', kosong'}${s.flags[x]?', ragu-ragu':''}">${i+1}</button>`}).join('')}</div>
    <div class="legend"><span><i class="lg cur"></i>Soal ini</span><span><i class="lg ans"></i>Terjawab</span><span><i class="lg"></i>Kosong</span><span><i class="lg flag"></i>Ragu-ragu</span></div>
-   <button class="btn pri" id="submit" style="width:100%;margin-top:14px">Kumpulkan</button>
+   <button class="btn" id="submit" style="width:100%;margin-top:14px">Kumpulkan</button>
    <p class="note" id="syncNote">${s.trial?'Ini percobaan. Jawaban tidak disimpan dan hasilnya tidak dicatat di riwayat.':API?SY.note():'Jawaban tersimpan otomatis. Muat ulang halaman tidak mengulang pewaktu.'}</p></aside></div>`;
   const markChecked=()=>{showFb=true;s.checked[id]=true;s.streak=isCorrect(q,s.answers[id])?(s.streak||0)+1:0};
   const set=v=>{s.answers[id]=v;if(instant)markChecked();saveActive();vExam()};
@@ -1076,23 +1096,23 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id)||(S.trial&&S.tri
   <p class="lead">${prev?(delta>0?`Naik ${delta} poin dari simulasi sebelumnya (${prev.score}). `:delta===0?`Sama dengan simulasi sebelumnya (${prev.score}). `:`Simulasi sebelumnya ${prev.score}; hasil tiap simulasi wajar naik turun. `):''}${strong.length?`Paling dikuasai: ${strong.map(([m,v])=>`M${m} ${esc(B.modules[m])} (${Math.round(v.c/v.t*100)}%)`).join(', ')}.`:''}</p>
   <p class="note" style="margin-top:-6px">${esc(B.name)} · ${esc(MODES[h.mode].t)} · ${new Date(h.at).toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short'})} · durasi ${fmt(h.durationSec*1000)}</p>
   <div class="result-top"><div class="score"><div class="mkc-head"><span class="mkc-ic" aria-hidden="true">${esc(h.code.slice(0,4))}<small>${esc(h.code.slice(4))}</small></span><span class="mkc-sub"><span class="code">${esc(h.code)}</span><span>${esc(MODES[h.mode].t)}</span></span></div>
-   <span class="s">Nilai objektif</span><span class="n" id="scoreN">0</span><span class="s">${h.correct} benar dari ${h.total} soal</span>
+   <span class="s">Nilai objektif</span><span class="n" id="scoreN">0</span>
    <dl class="mkc-stats"><div><dt>Benar</dt><dd>${h.correct}</dd></div><div><dt>Salah</dt><dd>${h.wrong}</dd></div><div><dt>Kosong</dt><dd>${h.blank}</dd></div></dl>
    ${es.length?`<p class="s" style="margin:12px 0 0">Esai (penilaian mandiri): ${esGot}/${esMax} poin rubrik. Dipisah dari nilai objektif.</p>`:''}</div>
-   <div class="card navy"><h2 style="margin-top:0">Penguasaan per modul</h2><div class="bars">${mods.map(([m,v])=>{const p=v.t?Math.round(v.c/v.t*100):0;return`<div class="bar"><span>M${m} · ${esc(B.modules[m])}</span><span class="v">${v.c}/${v.t} · ${p}%</span><div class="track"><div class="fill ${p<60?'weak':''}" data-w="${p}" style="width:0"></div></div></div>`}).join('')}</div>
+   <div class="card"><h2 style="margin-top:0">Penguasaan per modul</h2><div class="bars">${mods.map(([m,v])=>{const p=v.t?Math.round(v.c/v.t*100):0;return`<div class="bar"><span>M${m} · ${esc(B.modules[m])}</span><span class="v">${v.c}/${v.t} · ${p}%</span><div class="track"><div class="fill ${p<60?'weak':''}" data-w="${p}" style="width:0"></div></div></div>`}).join('')}</div>
    ${weak.length?`<p class="note" style="margin-top:14px">Rekomendasi: ulangi Rangkuman dan Tes Formatif modul ${weak.join(', ')} di BMP, lalu pilih Ulangi soal yang salah.</p>`:`<p class="note" style="margin-top:14px">Semua modul di atas 60%. Coba mode Ujian penuh ${fmtOf(h.code).n} soal.</p>`}</div></div>
-  <div class="card vcard navy" style="margin-top:16px"><span class="tabsock"><span class="verdict ${lvl}">${lvl==='ok'?ic('circleCheck',2)+' Di atas target':lvl==='mid'?ic('circleCheck',2)+' Lewat batas minimum':ic('circleAlert',2)+' Di bawah batas minimum'}</span></span><h2 class="vtitle">Posisi nilai</h2>
+  <div class="card vcard" style="margin-top:16px"><span class="tabsock"><span class="verdict ${lvl}">${lvl==='ok'?ic('circleCheck',2)+' Di atas target':lvl==='mid'?ic('circleCheck',2)+' Lewat batas minimum':ic('circleAlert',2)+' Di bawah batas minimum'}</span></span><h2 class="vtitle">Posisi nilai</h2>
    <div class="meter"><div class="fill ${lvl==='ok'?'':lvl}" data-w="${h.score}" style="width:0"></div><span class="mk" style="left:${M}%">Batas ${M}%</span><span class="mk" style="left:${T}%">Target ${T}</span></div>
    <p class="note" style="margin:0">${lvl==='low'?`Hasil ini bahan belajar, bukan nilai akhir. Di UAS, bila jawaban benar di bawah ${M}%, nilai tutorial tidak ikut dihitung. Langkah berikutnya: ulangi soal yang salah, lalu pelajari modul dengan penguasaan di bawah 60%.`:lvl==='mid'?`Nilai tutorial sudah ikut dihitung pada kondisi ini. Butuh sekitar ${Math.max(1,Math.ceil(T/100*h.total)-h.correct)} jawaban benar lagi untuk mencapai target.`:'Pertahankan dengan simulasi mode Ujian penuh dan ulangi soal yang salah secara berkala.'}</p>
    <h2 style="font-size:17px;margin:18px 0 10px">Akurasi per jenis soal</h2><div class="bars">${Object.entries(byType).map(([t,v])=>{const p=Math.round(v.c/v.t*100);return`<div class="bar t-${t}"><span>${chip(t)}</span><span class="v">${v.c}/${v.t} · ${p}%</span><div class="track"><div class="fill" data-w="${p}" style="width:0;background:var(--tc)"></div></div></div>`}).join('')}</div></div>
   <div class="qnav">${h.trial?'<button class="btn ylw" id="again">Mulai simulasi</button>':h.wrongIds.length?`<button class="btn ylw" id="rem">Ulangi soal yang salah (${h.wrongIds.length})</button><button class="btn" id="again">Simulasi baru</button>`:'<button class="btn ylw" id="again">Simulasi baru</button>'}<span class="sp"></span><button class="btn" id="hm">Beranda</button></div>
   <p class="note" style="margin:6px 0 0">Terima kasih sudah berlatih. Pembahasan setiap soal ada di bawah.</p>
-  ${API&&!h.trial&&!local.get('ease:'+h.id)&&Date.now()-h.at<864e5?`<div class="card ease navy" id="ease" style="margin-top:16px"><b>Seberapa mudah simulasi ini bagi Anda?</b> <span class="note">(opsional)</span>
+  ${API&&!h.trial&&!local.get('ease:'+h.id)&&Date.now()-h.at<864e5?`<div class="card ease" id="ease" style="margin-top:16px"><b>Seberapa mudah simulasi ini bagi Anda?</b> <span class="note">(opsional)</span>
    <div class="easeRow" role="group" aria-label="Skala 1 sangat sulit sampai 5 sangat mudah">${[1,2,3,4,5].map(v=>`<button class="btn" data-ease="${v}" aria-label="${v}${v===1?', sangat sulit':v===5?', sangat mudah':''}">${v}</button>`).join('')}</div>
    <div class="easeLbl note"><span>Sangat sulit</span><span>Sangat mudah</span></div>
    <p class="note" style="margin:6px 0 0">Jawaban disimpan tanpa nama atau akun Anda, untuk memperbaiki simulator.</p></div>`:''}
   ${API&&!h.trial?AJ.html('hasil'):''}
-  ${trend.length>1?`<h2>Perkembangan nilai</h2><div class="card navy"><div class="bars">${trend.map(t=>`<div class="bar"><span>${new Date(t.at).toLocaleDateString('id-ID',{day:'numeric',month:'short'})} · ${esc(MODES[t.mode].t)}</span><span class="v">${t.score}</span><div class="track"><div class="fill ${t.score<T?'weak':''}" data-w="${t.score}" style="width:0"></div></div></div>`).join('')}</div></div>`:''}
+  ${trend.length>1?`<h2>Perkembangan nilai</h2><div class="card"><div class="bars">${trend.map(t=>`<div class="bar"><span>${new Date(t.at).toLocaleDateString('id-ID',{day:'numeric',month:'short'})} · ${esc(MODES[t.mode].t)}</span><span class="v">${t.score}</span><div class="track"><div class="fill ${t.score<T?'weak':''}" data-w="${t.score}" style="width:0"></div></div></div>`).join('')}</div></div>`:''}
   <h2>Pembahasan</h2><div class="tabs">${['salah','kosong','benar','semua'].map(t=>`<button data-tab="${t}" aria-pressed="${revTab===t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
   <div class="card">${list.length?list.map(r=>{const ok=isCorrect(r.q,r.a),an=isAnswered(r.q,r.a);const ord=(h.order||{})[r.q.id];
     return`<div class="rev"><div class="qhead"><span class="st ${ok?'good':an?'bad':'blank'}">No. ${r.i+1} · ${ok?'Benar':an?'Salah':'Kosong'}</span>${chip(r.q.type)}<span class="pill">M${r.q.mod} KB${r.q.kb}</span></div>

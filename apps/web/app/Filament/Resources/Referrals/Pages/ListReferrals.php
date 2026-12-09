@@ -31,13 +31,13 @@ class ListReferrals extends ListRecords
                 ->action(function (array $data) {
                     try {
                         Referrals::adminAssign(User::where('email', $data['email'])->firstOrFail(), ReferralCode::where('code', Referrals::normalize($data['code']))->firstOrFail(), $data['reason'], auth()->user());
-                        Notification::make()->title('Atribusi disimpan')->success()->send();
+                        Notification::make()->title('Undangan disimpan')->success()->send();
                     } catch (\Symfony\Component\HttpKernel\Exception\HttpException $e) {
                         Notification::make()->title('Ditolak')->body($e->getMessage() ?: 'Data tidak valid.')->danger()->send();
                     }
                 }),
             Action::make('csv')->label('Ekspor CSV')->icon('heroicon-o-arrow-down-tray')->color('gray')
-                ->action(fn () => Csv::download('uo-afiliasi-atribusi-'.now()->toDateString().'.csv',
+                ->action(fn () => Csv::download('uo-pendaftar-undangan-'.now()->toDateString().'.csv',
                     ['Waktu', 'Akun diundang', 'Pengundang', 'Kode', 'Kampanye', 'Sumber', 'Status', 'Alasan batal'],
                     Referral::with(['invitee', 'inviter', 'code'])->orderByDesc('attributed_at')->get()->map(fn ($r) => [
                         $r->attributed_at?->toDateTimeString(), $r->invitee?->email, $r->inviter?->email, $r->code?->code, $r->code?->label,

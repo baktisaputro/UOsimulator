@@ -37,7 +37,7 @@ class OverviewStats extends StatsOverviewWidget
             Stat::make('Akun mahasiswa', $o['students'])->description("+{$o['new_students']} baru dalam 30 hari")->descriptionIcon('heroicon-m-user-plus')->icon('heroicon-o-users'),
             Stat::make('Akun aktif', $o['active_students'])->description('mengerjakan minimal 1 simulasi')->icon('heroicon-o-bolt'),
             Stat::make('Simulasi', $o['sessions'])->chart($daily->pluck('sessions')->all())->color('primary')->icon('heroicon-o-play'),
-            Stat::make('Rata-rata nilai', $o['avg_score'] ?? '–')
+            Stat::make('Rata-rata nilai', $o['avg_score'] ?? 'Belum ada')
                 ->description($o['pass_rate'] !== null ? "{$o['pass_rate']}% simulasi mencapai batas minimum MK" : 'belum ada simulasi')
                 ->color($o['avg_score'] === null ? 'gray' : ($o['avg_score'] >= 60 ? 'success' : ($o['avg_score'] >= Reports::PASS ? 'warning' : 'danger')))
                 ->icon('heroicon-o-chart-bar'),
@@ -65,13 +65,13 @@ class OverviewStats extends StatsOverviewWidget
             ->selectRaw('score, count(*) as n')->groupBy('score')->pluck('n', 'score');
         $n = (int) $rows->sum();
         if ($n === 0) {
-            return Stat::make('Kemudahan simulasi', '–')->description('belum ada jawaban (skala 1 sulit – 5 mudah)')->icon('heroicon-o-face-smile');
+            return Stat::make('Kemudahan simulasi', 'Belum ada')->description('belum ada jawaban (skala 1 = sulit, 5 = mudah)')->icon('heroicon-o-face-smile');
         }
         $avg = round($rows->map(fn ($c, $s) => $c * $s)->sum() / $n, 1);
         $dist = collect(range(1, 5))->map(fn ($s) => (int) ($rows[$s] ?? 0));
 
         return Stat::make('Kemudahan simulasi', str_replace('.', ',', (string) $avg).' / 5')
-            ->description("dari {$n} jawaban · 1 sulit – 5 mudah")
+            ->description("dari {$n} jawaban · 1 = sulit, 5 = mudah")
             ->chart($dist->all())->color($avg >= 4 ? 'success' : ($avg >= 3 ? 'warning' : 'danger'))
             ->icon('heroicon-o-face-smile');
     }

@@ -53,7 +53,7 @@ class AttemptResource extends Resource
                 TextColumn::make('result')->label('Benar / salah / kosong')
                     ->state(fn (Attempt $record) => sprintf('%s / %s / %s dari %s', $record->data['correct'] ?? '?', $record->data['wrong'] ?? '?', $record->data['blank'] ?? '?', $record->data['total'] ?? '?')),
                 TextColumn::make('duration')->label('Durasi')
-                    ->state(fn (Attempt $record) => isset($record->data['durationSec']) ? gmdate($record->data['durationSec'] >= 3600 ? 'G:i:s' : 'i:s', (int) $record->data['durationSec']) : '–'),
+                    ->state(fn (Attempt $record) => isset($record->data['durationSec']) ? gmdate($record->data['durationSec'] >= 3600 ? 'G:i:s' : 'i:s', (int) $record->data['durationSec']) : 'Tidak tercatat'),
             ])
             ->filters([
                 SelectFilter::make('course_id')->label('Mata kuliah')->relationship('course', 'code'),

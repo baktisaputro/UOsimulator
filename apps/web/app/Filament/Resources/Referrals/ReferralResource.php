@@ -23,15 +23,15 @@ class ReferralResource extends Resource
 {
     protected static ?string $model = Referral::class;
 
-    protected static ?string $navigationLabel = 'Afiliasi: Atribusi';
+    protected static ?string $navigationLabel = 'Pendaftar lewat undangan';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArrowsRightLeft;
 
     protected static string|\UnitEnum|null $navigationGroup = 'Manajemen';
 
-    protected static ?string $modelLabel = 'atribusi';
+    protected static ?string $modelLabel = 'pendaftar lewat undangan';
 
-    protected static ?string $pluralModelLabel = 'atribusi';
+    protected static ?string $pluralModelLabel = 'pendaftar lewat undangan';
 
     protected static ?string $slug = 'afiliasi-atribusi';
 
@@ -63,16 +63,16 @@ class ReferralResource extends Resource
                         ->when($data['to'] ?? null, fn ($q, $v) => $q->whereDate('attributed_at', '<=', $v))),
             ])
             ->recordActions([
-                Action::make('void')->label('Batalkan atribusi')->icon('heroicon-o-x-circle')->color('danger')
+                Action::make('void')->label('Batalkan undangan ini')->icon('heroicon-o-x-circle')->color('danger')
                     ->visible(fn (Referral $r) => $r->status === 'active')
                     ->schema([Textarea::make('reason')->label('Alasan (wajib, tercatat di audit log)')->required()->minLength(5)->maxLength(255)])
                     ->action(function (Referral $r, array $data) {
                         Referrals::void($r, $data['reason'], auth()->user());
-                        Notification::make()->title('Atribusi dibatalkan')->success()->send();
+                        Notification::make()->title('Undangan dibatalkan')->success()->send();
                     }),
             ])
-            ->emptyStateHeading('Belum ada atribusi')
-            ->emptyStateDescription('Atribusi tercatat saat seseorang mendaftar lewat kode atau tautan undangan.');
+            ->emptyStateHeading('Belum ada pendaftar lewat undangan')
+            ->emptyStateDescription('Tercatat saat seseorang mendaftar lewat kode atau tautan undangan.');
     }
 
     public static function getPages(): array

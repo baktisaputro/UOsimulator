@@ -48,7 +48,21 @@ class Contributor
 
     public static function render(string $file): HtmlString
     {
-        return new HtmlString(Str::markdown(self::doc($file), ['html_input' => 'escape', 'allow_unsafe_links' => false]));
+        $html = Str::markdown(self::doc($file), ['html_input' => 'escape', 'allow_unsafe_links' => false]);
+        // Daftar periksa "- [ ]" jadi penanda teks, bukan kotak centang nonaktif tanpa label (R-39, axe "label").
+        $html = preg_replace_callback('#<li><input( checked="")? disabled="" type="checkbox">\s*#', fn ($m) => ! empty($m[1] ?? '')
+            ? '<li class="task"><span class="st" aria-hidden="true">☑</span><span class="sr-only">Sudah: </span>'
+            : '<li class="task"><span class="st" aria-hidden="true">☐</span><span class="sr-only">Perlu dicek: </span>', $html);
+        // Blok kode yang bisa digulir harus bisa dijangkau keyboard (axe "scrollable-region-focusable").
+        $html = str_replace('<pre>', '<pre tabindex="0">', $html);
+
+        return new HtmlString($html);
+    }
+
+    /** Dokumen yang disisipkan di halaman lain: judul "#" turun jadi h2 agar halaman tetap punya satu h1. */
+    public static function embedded(HtmlString $html): HtmlString
+    {
+        return new HtmlString(preg_replace(['#<h1>#', '#</h1>#'], ['<h2 class="doc-title">', '</h2>'], (string) $html));
     }
 
     public static function tos(): HtmlString
@@ -75,7 +89,7 @@ class Contributor
             $toc[] = [$id, $text];
 
             return '<h2 id="'.e($id).'">'.$m[1].'</h2>';
-        }, (string) self::render(config('kontributor.guide_file')));
+        }, (string) self::embedded(self::render(config('kontributor.guide_file'))));
         $nav = $toc ? '<nav class="toc" aria-label="Daftar isi panduan"><b>Daftar isi</b><ul>'.implode('', array_map(fn ($t) => '<li><a href="#'.e($t[0]).'">'.$t[1].'</a></li>', $toc)).'</ul></nav>' : '';
 
         return new HtmlString($nav.$html);

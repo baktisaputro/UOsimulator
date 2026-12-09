@@ -44,8 +44,8 @@
 <div class="uo-kpis">
   <div class="uo-kpi"><b>{{ $overview['sessions'] }}</b><span>simulasi</span></div>
   <div class="uo-kpi"><b>{{ $overview['active_students'] }}</b><span>akun aktif</span></div>
-  <div class="uo-kpi"><b>{{ $overview['avg_score'] ?? '–' }}</b><span>rata-rata nilai</span></div>
-  <div class="uo-kpi"><b>{{ $overview['pass_rate'] !== null ? $overview['pass_rate'].'%' : '–' }}</b><span>simulasi mencapai batas minimum MK</span></div>
+  <div class="uo-kpi"><b>{{ $overview['avg_score'] ?? 'Belum ada' }}</b><span>rata-rata nilai</span></div>
+  <div class="uo-kpi"><b>{{ $overview['pass_rate'] !== null ? $overview['pass_rate'].'%' : 'Belum ada' }}</b><span>simulasi mencapai batas minimum MK</span></div>
   <div class="uo-kpi"><b>{{ $overview['new_students'] }}</b><span>mahasiswa baru</span></div>
 </div>
 
@@ -58,8 +58,8 @@
         <td><a href="#" wire:click.prevent="$set('course', '{{ $c['id'] }}')" style="font-weight:600">{{ $c['code'] }}</a><div class="uo-mute">{{ $c['name'] }}</div></td>
         <td class="n">{{ $c['students'] }}</td><td class="n">{{ $c['active'] }}</td><td class="n">{{ $c['sessions'] }}</td>
         <td class="n">@if ($c['avg_score'] !== null)<span class="uo-pill {{ $lvl($c['avg_score']) }}">{{ $c['avg_score'] }}</span>@else – @endif</td>
-        <td class="n">{{ $c['pass_rate'] !== null ? $c['pass_rate'].'%' : '–' }} <small style="opacity:.6">(≥{{ $c['min_score'] }}%)</small></td>
-        <td>{{ $c['weakest'] ?? '–' }}</td>
+        <td class="n">{{ $c['pass_rate'] !== null ? $c['pass_rate'].'%' : 'Belum ada' }} <small style="opacity:.6">(≥{{ $c['min_score'] }}%)</small></td>
+        <td>{{ $c['weakest'] ?? 'Belum ada' }}</td>
       </tr>
     @endforeach
     </tbody>
@@ -102,7 +102,7 @@
           <td class="n">{{ $s['sessions'] }}</td>
           <td class="n"><span class="uo-pill {{ $lvl($s['avg_score']) }}">{{ $s['avg_score'] }}</span></td>
           <td class="n">{{ $s['best_score'] }}</td><td class="n">{{ $s['last_score'] }}</td>
-          <td class="n">@if ($s['trend'] === null) – @else <span style="color:{{ $s['trend'] >= 0 ? '#1d7a4c' : '#b3261e' }}">{{ $s['trend'] >= 0 ? '+' : '' }}{{ $s['trend'] }}</span> @endif</td>
+          <td class="n">@if ($s['trend'] === null) Belum ada @else <span style="color:{{ $s['trend'] >= 0 ? '#1d7a4c' : '#b3261e' }}">{{ $s['trend'] >= 0 ? '+' : '' }}{{ $s['trend'] }}</span> @endif</td>
           <td>{{ $s['last_at']->diffForHumans() }}</td></tr>
       @endforeach</tbody>
     </table></div>
