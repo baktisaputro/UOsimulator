@@ -40,6 +40,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/permintaan', [EnrolmentController::class, 'request'])->middleware('throttle:20,1');
     Route::get('/profil', [ProfileController::class, 'edit']);
     Route::post('/profil', [ProfileController::class, 'update']);
+    Route::post('/profil/perangkat/{id}/keluarkan', [ProfileController::class, 'revokeDevice'])->whereNumber('id')->middleware('throttle:20,1');
     Route::get('/undang', [\App\Http\Controllers\ReferralController::class, 'index']);
     Route::get('/pengaturan/kata-sandi', [\App\Http\Controllers\SecurityController::class, 'edit']);
     Route::post('/pengaturan/kata-sandi', [\App\Http\Controllers\SecurityController::class, 'update'])->middleware('throttle:6,1');

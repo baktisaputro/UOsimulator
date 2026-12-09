@@ -19,7 +19,16 @@ class ProfileController extends Controller
             'programs' => Program::where('is_active', true)->orderBy('faculty')->orderBy('name')->get()->groupBy(fn ($p) => $p->faculty ?: 'Lainnya'),
             'onboarding' => ! $request->user()->profiled_at,
             ...ReferralController::profileInfo($request->user()),
+            'devices' => \App\Models\AppToken::active()->where('user_id', $request->user()->id)->orderByDesc('last_used_at')->get(),
         ]);
+    }
+
+    /** Profil > Perangkat: cabut token aplikasi (docs/migrasi-nsh.md §4). */
+    public function revokeDevice(Request $request, int $id)
+    {
+        \App\Models\AppToken::active()->where('user_id', $request->user()->id)->whereKey($id)->firstOrFail()->update(['revoked_at' => now()]);
+
+        return redirect('/profil#perangkat')->with('status', 'Perangkat dikeluarkan. Aplikasi di perangkat itu perlu masuk lagi.');
     }
 
     public function update(Request $request)

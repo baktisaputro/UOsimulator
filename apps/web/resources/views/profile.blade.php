@@ -45,4 +45,16 @@
   <p class="note" style="margin-bottom:0"><a href="/undang">Undang teman belajar</a> · <a href="/pengaturan/kata-sandi">Ganti kata sandi</a> · <a href="/pengaturan/notifikasi">Pengaturan pemberitahuan</a></p>
 </div>
 @endunless
+@if ($devices->isNotEmpty())
+<div class="card" id="perangkat">
+  <h2 class="h2">Perangkat</h2>
+  <p class="note">Aplikasi UO Simulator yang masuk ke akun Anda. Keluarkan perangkat yang tidak Anda kenali. Mengganti kata sandi juga mengeluarkan semuanya.</p>
+  <ul class="plain conn">
+    @foreach ($devices as $d)
+      <li><span><b>{{ $d->label ?: 'Perangkat tanpa nama' }}</b><br><span class="note">Masuk {{ $d->created_at->translatedFormat('j M Y') }} · {{ $d->last_used_at ? 'terakhir aktif '.$d->last_used_at->diffForHumans() : 'belum dipakai' }}</span></span>
+        <form method="post" action="/profil/perangkat/{{ $d->id }}/keluarkan">@csrf<button class="btn sm ghost">Keluarkan</button></form></li>
+    @endforeach
+  </ul>
+</div>
+@endif
 @endsection

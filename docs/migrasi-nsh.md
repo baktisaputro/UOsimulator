@@ -119,6 +119,8 @@ Paket `.apk` diuji di emulator Android kelas bawah (2 GB RAM, Android 8–10).
 **Gerbang:** lanjut bila APK ≤ 25 MB, buka pertama ≤ 3 detik di emulator kelas bawah, tidak ada penghalang untuk token aman dan antrean. Bila gagal, kembali menimbang PWA atau Tauri 2.
 
 ### Fase 1: API v1 berbasis token (±1 minggu)
+**Status 9 Desember 2026: selesai di sisi server.** Endpoint dan aturannya ada di `docs/api-v1.md`, kartu Profil > Perangkat sudah tersedia, dan API v1 dijaga oleh 8 tes fitur. Tidak ada perubahan perilaku untuk web. Profil, pengaturan, dan undangan di aplikasi menyusul di Fase 4.
+
 - Endpoint §4 dengan tes fitur.
 - Halaman Profil > Perangkat untuk mencabut token.
 

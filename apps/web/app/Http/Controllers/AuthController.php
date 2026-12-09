@@ -52,38 +52,62 @@ class AuthController extends Controller
         return view('auth.register', ['mk' => $mk, 'mkReady' => $ready, 'ref' => ReferralController::remembered($request)]);
     }
 
-    public function register(Request $request)
+    /** Aturan dan pesan validasi pendaftaran: sama untuk situs (/daftar) dan API v1 (/api/v1/daftar). */
+    public static function registerRules(): array
     {
-        $data = $request->validate([
+        return [
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:190', 'unique:users,email'],
             'password' => ['required', 'confirmed', SecurityController::passwordRule()],
             'accept_tos' => ['accepted'],
             'ref' => ['nullable', 'string', 'max:32'],
-        ], [
+        ];
+    }
+
+    public static function registerMessages(): array
+    {
+        return [
             'accept_tos.accepted' => 'Setujui Syarat & Ketentuan untuk mendaftar.',
             'email.unique' => 'Email ini sudah terdaftar. Silakan masuk.',
             'password.confirmed' => 'Konfirmasi password tidak sama.',
             'password.min' => 'Password minimal 8 karakter.',
             'password.uncompromised' => 'Password ini pernah bocor di situs lain. Pilih password lain.',
-        ]);
+        ];
+    }
+
+    /**
+     * Buat akun dari data tervalidasi: persetujuan S&K, verifikasi email, MK dari landing, atribusi undangan.
+     *
+     * @return array{0: User, 1: ?string} akun dan pesan undangan (null bila tanpa kode)
+     */
+    public static function createAccount(array $data, ?string $mkCode, string $refVia): array
+    {
         $user = User::create(['name' => $data['name'], 'email' => $data['email'], 'password' => $data['password']]);
         $user->forceFill(['terms_accepted_version' => Contributor::tosVersion(), 'terms_accepted_at' => now()])->save();
         if (config('kontributor.verify_email')) {
             $user->sendEmailVerificationNotification();
         }
         // MK yang dipilih di landing page langsung diikuti; pilihan lain tetap bisa ditambah di halaman berikutnya.
-        if ($mk = Course::where('is_active', true)->where('code', (string) $request->input('mk'))->first()) {
+        if ($mk = Course::where('is_active', true)->where('code', (string) $mkCode)->first()) {
             $user->courses()->attach($mk);
         }
         // Atribusi undangan: kode yang tidak berlaku tidak menggagalkan pendaftaran (PRD §4.8).
         $refMsg = null;
         $ref = \App\Support\Referrals::normalize($data['ref'] ?? '');
         if ($ref !== '') {
-            $via = ReferralController::remembered($request) === $ref ? 'link' : 'form';
-            $err = \App\Support\Referrals::attach($user, $ref, $via);
+            $err = \App\Support\Referrals::attach($user, $ref, $refVia);
             $refMsg = $err ? "$err Akun Anda tetap dibuat, tanpa kode undangan." : 'Anda bergabung lewat undangan.';
         }
+
+        return [$user, $refMsg];
+    }
+
+    public function register(Request $request)
+    {
+        $data = $request->validate(self::registerRules(), self::registerMessages());
+        $ref = \App\Support\Referrals::normalize($data['ref'] ?? '');
+        $via = $ref !== '' && ReferralController::remembered($request) === $ref ? 'link' : 'form';
+        [$user, $refMsg] = self::createAccount($data, $request->input('mk'), $via);
         $request->session()->forget('ref');
         Auth::login($user);
         $request->session()->regenerate();
