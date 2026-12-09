@@ -37,6 +37,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/keluar', [AuthController::class, 'logout']);
     Route::get('/mata-kuliah', [EnrolmentController::class, 'edit']);
     Route::post('/mata-kuliah', [EnrolmentController::class, 'update']);
+    Route::post('/mata-kuliah/tambah', [EnrolmentController::class, 'add'])->middleware('throttle:30,1');
     Route::post('/permintaan', [EnrolmentController::class, 'request'])->middleware('throttle:20,1');
     Route::get('/profil', [ProfileController::class, 'edit']);
     Route::post('/profil', [ProfileController::class, 'update']);

@@ -25,7 +25,7 @@
 @endif
 
 <form class="card" method="post" action="/mata-kuliah" id="mk">@csrf
-  <input class="search" type="search" id="q" placeholder="Cari kode atau nama mata kuliah" aria-label="Cari mata kuliah">
+  <input class="search" type="search" id="q" value="{{ request('q') }}" placeholder="Cari kode atau nama mata kuliah" aria-label="Cari mata kuliah">
   @forelse ($groups as $group => $items)
     <div class="grp" data-grp>{{ \App\Support\Recommender::LABELS[$group] }}</div>
     @foreach ($items as $it)
@@ -51,6 +51,6 @@
 (function(){var q=document.getElementById('q');q.addEventListener('input',function(){var t=q.value.trim().toLowerCase(),any=false;
   document.querySelectorAll('[data-row]').forEach(function(r){var on=!t||r.dataset.text.indexOf(t)>-1;r.hidden=!on;if(on)any=true});
   document.querySelectorAll('[data-grp]').forEach(function(g){var n=g.nextElementSibling,vis=false;while(n&&n.hasAttribute('data-row')){if(!n.hidden)vis=true;n=n.nextElementSibling}g.hidden=!vis});
-  document.getElementById('none').hidden=any})})();
+  document.getElementById('none').hidden=any});if(q.value)q.dispatchEvent(new Event('input'))})();
 </script>
 @endsection
