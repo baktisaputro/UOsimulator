@@ -10,3 +10,7 @@ export { MIN_UAS, examFormat, minScore, mergeHistory } from './exam.ts';
 export { LETTERS, CAUSE, formatDuration, answerText, keyText } from './format.ts';
 export { normalize, near, courseRow, scoreRow, findCourses } from './search.ts';
 export type { CourseRow } from './search.ts';
+export { resultRecap, reviewList } from './recap.ts';
+export type { Recap, RecapInput, ReviewItem, ReviewTab, ScoreLevel } from './recap.ts';
+export { createSyncQueue, isPermanentError, SYNC_RETRY_MIN, SYNC_RETRY_MAX } from './sync.ts';
+export type { SyncQueue, SyncOptions, SyncState, SyncStorage, Pending } from './sync.ts';

@@ -623,31 +623,12 @@ async function api(method,path,body,ms){const ac=window.AbortController?new Abor
    Mode server: setiap perubahan langsung ditulis ke antrean di perangkat (localStorage, per akun),
    lalu dikirim ke server. Bila gagal (offline, server sibuk), dicoba lagi otomatis dan saat koneksi
    kembali; memuat ulang halaman tidak menghilangkan jawaban yang belum terkirim. */
-const SY={st:'ok',t:null,wait:2000,busy:false,back:0,
-  key(){return'pend:'+(API&&API.user&&API.user.id||'x')},
-  get(){return local.get(SY.key())||{a:{}}},
-  put(p){if(p.hasOwnProperty('act')||Object.keys(p.a).length)local.set(SY.key(),p);else local.del(SY.key())},
-  has(){const p=SY.get();return p.hasOwnProperty('act')||Object.keys(p.a).length>0},
-  act(s){const p=SY.get();p.act=s||null;p.actAt=Date.now();SY.put(p)},
-  att(h){const p=SY.get();p.a[h.id]=h;SY.put(p);SY.flush()},
-  dropAct(at){const p=SY.get();if(p.actAt===at){delete p.act;delete p.actAt;SY.put(p)}},
-  permanent(e){return e&&e.status>=400&&e.status<500&&e.status!==408&&e.status!==429},
-  async flush(){if(SY.busy||!API)return;clearTimeout(SY.t);if(!SY.has()){SY.set('ok');return}
-    SY.busy=true;const slow=setTimeout(()=>{if(SY.busy&&SY.st!=='off')SY.set('saving')},700);let fail=null;
-    try{let p=SY.get();
-      for(const id of Object.keys(p.a)){try{await api('POST','/attempts',{h:p.a[id]},20000)}catch(e){if(!SY.permanent(e))throw e;fail=e}
-        p=SY.get();delete p.a[id];SY.put(p)}
-      p=SY.get();if(p.hasOwnProperty('act')){const s=p.act,at=p.actAt;
-        try{await(s?api('PUT','/active',{s},20000):api('DELETE','/active',null,20000))}
-        catch(e){if(e&&e.status===409){SY.dropAct(at);movedAway(s)}else if(SY.permanent(e))fail=e;else throw e}
-        SY.dropAct(at)}
-      SY.busy=false;clearTimeout(slow);
-      if(SY.has())return SY.flush();
-      SY.wait=2000;if(fail)return syncFail();
-      if(SY.st==='off'){SY.set('back');SY.back=setTimeout(()=>{if(SY.st==='back')SY.set('ok')},5000)}else SY.set('ok')}
-    catch(e){SY.busy=false;clearTimeout(slow);if(e&&e.message==='sesi berakhir')return;
-      SY.set('off');SY.t=setTimeout(()=>SY.flush(),SY.wait);SY.wait=Math.min(SY.wait*2,30000)}},
-  set(st){SY.st=st;SY.paint()},
+/* Antrean sinkron offline: logika di packages/uo-core (createSyncQueue), sama dengan aplikasi NSH. Di sini hanya
+   adaptor: penyimpanan browser, API Laravel, dan tampilan status. Kunci 'pend:<id pengguna>' tetap, jadi antrean lama terbaca. */
+const SQ=UOCore.createSyncQueue({key:()=>'pend:'+(API&&API.user&&API.user.id||'x'),storage:local,enabled:()=>!!API,
+  sendAttempt:h=>api('POST','/attempts',{h},20000),sendActive:s=>s?api('PUT','/active',{s},20000):api('DELETE','/active',null,20000),
+  onState:()=>SY.paint(),onMoved:s=>movedAway(s),onRejected:()=>syncFail()});
+const SY={get st(){return SQ.state},get:()=>SQ.get(),has:()=>SQ.has(),act:s=>SQ.active(s),att:h=>SQ.attempt(h),flush:()=>SQ.flush(),
   paint(){const el=document.getElementById('sync');if(!el)return;const st=SY.st,ex=S.route&&S.route.v==='exam';
     el.hidden=!(ex||st==='off'||st==='back');el.className='sync'+(st==='off'?' off':'');
     const tr=ex&&S.active&&S.active.trial;if(tr){el.hidden=false;el.className='sync';el.innerHTML=ic('dashed')+'<span class="lbl">Percobaan · tidak dicatat</span><span class="s" style="display:inline">Percobaan</span>';el.setAttribute('aria-label','Percobaan, tidak dicatat');el.title='';return}
@@ -656,9 +637,9 @@ const SY={st:'ok',t:null,wait:2000,busy:false,back:0,
     el.setAttribute('aria-label',T[1]);el.title=st==='off'?'Koneksi ke server terputus. Jawaban Anda tersimpan di perangkat ini dan akan dikirim otomatis saat koneksi kembali.':'';
     const n=document.getElementById('syncNote');if(n)n.textContent=SY.note()},
   note(){return SY.st==='off'?'Koneksi terputus. Jawaban Anda aman di perangkat ini dan dikirim otomatis saat koneksi kembali. Anda dapat terus mengerjakan.':'Jawaban tersimpan otomatis. Muat ulang halaman tidak mengulang pewaktu.'}};
-addEventListener('online',()=>{SY.wait=2000;SY.flush()});
-addEventListener('offline',()=>{if(API)SY.set('off')});
-function syncFail(){if(API)SY.set('ok');storeNote='Sebagian data tidak diterima server, jadi tidak disimpan di akun. Hubungi admin bila ini terus terjadi.';const n=document.getElementById('storeNote');if(n)n.textContent=storeNote}
+addEventListener('online',()=>SQ.online());
+addEventListener('offline',()=>SQ.offline());
+function syncFail(){storeNote='Sebagian data tidak diterima server, jadi tidak disimpan di akun. Hubungi admin bila ini terus terjadi.';const n=document.getElementById('storeNote');if(n)n.textContent=storeNote}
 const queue={};
 function dbWrite(id,fn){const prev=queue[id]||Promise.resolve();const p=prev.then(fn).catch(()=>{});queue[id]=p;return p}
 async function initDb(){
@@ -1081,17 +1062,10 @@ let revTab='salah';
 function ansText(q,a,order){return UOCore.answerText(q,a,order)}
 function keyText(q,order){return UOCore.keyText(q,order)}
 function vResult(){const h=S.history.find(x=>x.id===S.route.id)||(S.trial&&S.trial.id===S.route.id?S.trial:null);if(!h)return go({v:'home'});const B=bank(h.code);crumb.textContent=`${B.code} · Hasil ${MODES[h.mode].t}`;
-  const prev=h.trial?null:S.history.filter(x=>x.code===h.code&&x.at<h.at)[0];
-  const mods=Object.entries(h.byMod).sort((a,b)=>a[0]-b[0]);
-  const weak=mods.filter(([,v])=>v.t&&v.c/v.t<0.6).map(([m])=>m);
-  const es=h.essays||[];const esGot=es.reduce((a,e)=>a+e.got,0),esMax=es.reduce((a,e)=>a+e.max,0);
-  const list=(h.qids||[]).map((id,i)=>({i,q:qById(h.code,id),a:(h.answers||{})[id]})).filter(r=>r.q&&r.q.type!=='essay').filter(r=>{const ok=isCorrect(r.q,r.a),an=isAnswered(r.q,r.a);return revTab==='semua'||(revTab==='salah'&&an&&!ok)||(revTab==='kosong'&&!an)||(revTab==='benar'&&ok)});
-  const trend=S.history.filter(x=>x.code===h.code).slice(0,10).reverse();
-  const T=target(),M=minOf(h.code),lvl=h.score>=T?'ok':h.score>=M?'mid':'low';
-  const byType={};(h.qids||[]).forEach(id=>{const q=qById(h.code,id);if(!q||q.type==='essay')return;const a=(h.answers||{})[id];const r=byType[q.type]=byType[q.type]||{c:0,t:0};r.t++;if(isCorrect(q,a))r.c++});
-  /* PRD §4.12 A8–A9: kemajuan dan kekuatan dulu, lalu satu langkah berikutnya; bahasa fokus pada soal. */
-  const strong=mods.filter(([,v])=>v.t&&v.c/v.t>=0.6).sort((a,b)=>b[1].c/b[1].t-a[1].c/a[1].t).slice(0,2);
-  const delta=prev?Math.round((h.score-prev.score)*10)/10:null;
+  /* Rekap (sebelumnya, modul kuat/lemah, posisi nilai, akurasi per jenis, tinjauan): packages/uo-core resultRecap/reviewList. */
+  const qOf=id=>qById(h.code,id),RC=UOCore.resultRecap(h,{history:S.history,question:qOf,target:target(),min:minOf(h.code)});
+  const {prev,delta,mods,weak,strong,trend,byType}=RC,es=h.essays||[],esGot=RC.essayGot,esMax=RC.essayMax,T=RC.target,M=RC.min,lvl=RC.level;
+  const list=UOCore.reviewList(h,qOf,revTab);
   app.innerHTML=`${h.trial?'<div class="banner ses"><div><b>Ini percobaan.</b><br><span class="note">Hasilnya tidak dicatat di riwayat dan tidak memengaruhi rekomendasi. Saat siap, mulai simulasi dengan format penuh.</span></div></div>':''}<h1>Anda menjawab benar ${h.correct} dari ${h.total} soal</h1>
   <p class="lead">${prev?(delta>0?`Naik ${delta} poin dari simulasi sebelumnya (${prev.score}). `:delta===0?`Sama dengan simulasi sebelumnya (${prev.score}). `:`Simulasi sebelumnya ${prev.score}; hasil tiap simulasi wajar naik turun. `):''}${strong.length?`Paling dikuasai: ${strong.map(([m,v])=>`M${m} ${esc(B.modules[m])} (${Math.round(v.c/v.t*100)}%)`).join(', ')}.`:''}</p>
   <p class="note" style="margin-top:-6px">${esc(B.name)} · ${esc(MODES[h.mode].t)} · ${new Date(h.at).toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short'})} · durasi ${fmt(h.durationSec*1000)}</p>
@@ -1103,7 +1077,7 @@ function vResult(){const h=S.history.find(x=>x.id===S.route.id)||(S.trial&&S.tri
    ${weak.length?`<p class="note" style="margin-top:14px">Rekomendasi: ulangi Rangkuman dan Tes Formatif modul ${weak.join(', ')} di BMP, lalu pilih Ulangi soal yang salah.</p>`:`<p class="note" style="margin-top:14px">Semua modul di atas 60%. Coba mode Ujian penuh ${fmtOf(h.code).n} soal.</p>`}</div></div>
   <div class="card vcard" style="margin-top:16px"><span class="tabsock"><span class="verdict ${lvl}">${lvl==='ok'?ic('circleCheck',2)+' Di atas target':lvl==='mid'?ic('circleCheck',2)+' Lewat batas minimum':ic('circleAlert',2)+' Di bawah batas minimum'}</span></span><h2 class="vtitle">Posisi nilai</h2>
    <div class="meter"><div class="fill ${lvl==='ok'?'':lvl}" data-w="${h.score}" style="width:0"></div><span class="mk" style="left:${M}%">Batas ${M}%</span><span class="mk" style="left:${T}%">Target ${T}</span></div>
-   <p class="note" style="margin:0">${lvl==='low'?`Hasil ini bahan belajar, bukan nilai akhir. Di UAS, bila jawaban benar di bawah ${M}%, nilai tutorial tidak ikut dihitung. Langkah berikutnya: ulangi soal yang salah, lalu pelajari modul dengan penguasaan di bawah 60%.`:lvl==='mid'?`Nilai tutorial sudah ikut dihitung pada kondisi ini. Butuh sekitar ${Math.max(1,Math.ceil(T/100*h.total)-h.correct)} jawaban benar lagi untuk mencapai target.`:'Pertahankan dengan simulasi mode Ujian penuh dan ulangi soal yang salah secara berkala.'}</p>
+   <p class="note" style="margin:0">${lvl==='low'?`Hasil ini bahan belajar, bukan nilai akhir. Di UAS, bila jawaban benar di bawah ${M}%, nilai tutorial tidak ikut dihitung. Langkah berikutnya: ulangi soal yang salah, lalu pelajari modul dengan penguasaan di bawah 60%.`:lvl==='mid'?`Nilai tutorial sudah ikut dihitung pada kondisi ini. Butuh sekitar ${RC.need} jawaban benar lagi untuk mencapai target.`:'Pertahankan dengan simulasi mode Ujian penuh dan ulangi soal yang salah secara berkala.'}</p>
    <h2 style="font-size:17px;margin:18px 0 10px">Akurasi per jenis soal</h2><div class="bars">${Object.entries(byType).map(([t,v])=>{const p=Math.round(v.c/v.t*100);return`<div class="bar t-${t}"><span>${chip(t)}</span><span class="v">${v.c}/${v.t} · ${p}%</span><div class="track"><div class="fill" data-w="${p}" style="width:0;background:var(--tc)"></div></div></div>`}).join('')}</div></div>
   <div class="qnav">${h.trial?'<button class="btn ylw" id="again">Mulai simulasi</button>':h.wrongIds.length?`<button class="btn ylw" id="rem">Ulangi soal yang salah (${h.wrongIds.length})</button><button class="btn" id="again">Simulasi baru</button>`:'<button class="btn ylw" id="again">Simulasi baru</button>'}<span class="sp"></span><button class="btn" id="hm">Beranda</button></div>
   <p class="note" style="margin:6px 0 0">Terima kasih sudah berlatih. Pembahasan setiap soal ada di bawah.</p>
