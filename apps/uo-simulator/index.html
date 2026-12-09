@@ -546,6 +546,7 @@ body .mode[aria-pressed=true] span{color:#c9d6f5}
 window.__uoBooted=false;setTimeout(function(){if(window.__uoBooted)return;var a=document.getElementById('app');if(!a||a.getAttribute('data-wait'))return;
   a.innerHTML='<div class="empty"><b>Halaman belum termuat.</b><br>Koneksi lambat atau terputus, atau browser ini terlalu lama. Coba muat ulang, atau buka di Chrome/Safari versi terbaru.<br><button class="btn pri" style="margin-top:12px" onclick="location.reload()">Muat ulang</button></div>'},35000);
 </script>
+<script src="uo-core.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -561,8 +562,8 @@ const IC={check:'<path d="M20 6 9 17l-5-5"/>',bell:'<path d="M10.268 21a2 2 0 0 
 const ic=(n,w)=>`<svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||1.75}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${IC[n]}</svg>`;
 const app=$('#app'),crumb=$('#crumb'),timerEl=$('#timer'),dlg=$('#dlg');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const L='ABCDEFGHIJ';
-const CAUSE=['Pernyataan benar, alasan benar, keduanya berhubungan sebab-akibat','Pernyataan benar, alasan benar, tetapi tidak berhubungan sebab-akibat','Pernyataan benar, alasan salah','Pernyataan salah, alasan benar','Pernyataan dan alasan keduanya salah'];
+const L=UOCore.LETTERS;
+const CAUSE=UOCore.CAUSE;
 const TYPES={
  single:{t:'Pilihan ganda',i:'1',how:'Pilih <b>satu</b> jawaban yang paling tepat.'},
  multiple:{t:'Jawaban ganda',i:'✓✓',how:'Pilih <b>semua</b> jawaban yang benar, bisa lebih dari satu. Nilai penuh hanya jika pilihan Anda tepat seluruhnya.'},
@@ -654,7 +655,7 @@ async function initDb(){
     render();
   }catch(e){col=null}
 }
-function mergeHist(a,b){const m=new Map();for(const h of [...a,...b])m.set(h.id,h);return [...m.values()].sort((x,y)=>y.at-x.at)}
+function mergeHist(a,b){return UOCore.mergeHistory(a,b)}
 let saveT=null;
 function saveActive(now){if(S.active&&S.active.trial)return;if(!API)local.set('active',S.active);else SY.act(S.active);clearTimeout(saveT);
   const go=()=>{if(API){SY.flush();return}if(!col)return;const s=S.active;dbWrite('active',()=>s?col.doc('active').set({s}):col.doc('active').delete())};
@@ -716,55 +717,24 @@ function landInfo(c){const B=bank(c.code);
   if(B){const f=fmtOf(c.code);return{ready:true,name:B.name,n:f.n,minutes:f.minutes,obj:B.questions.filter(q=>q.type!=='essay').length,es:B.questions.filter(q=>q.type==='essay').length}}
   if(PUB&&c.obj)return{ready:true,name:c.name,n:Math.min(c.n||50,c.obj),minutes:c.minutes||60,obj:c.obj,es:c.es||0};
   return{ready:false,name:c.name}}
-const minOf=code=>{const b=bank(code)||sumOf(code);return b&&Number.isFinite(+b.minScore)&&b.minScore!==null?+b.minScore:MIN_UAS};
-const MIN_UAS=30;
+const minOf=code=>UOCore.minScore(bank(code)||sumOf(code));
+const MIN_UAS=UOCore.MIN_UAS;
 const target=()=>local.get('target')||60;
-function fmtOf(code){const c=S.courses.find(x=>x.code===code)||{};const B=bank(code)||{};const Sm=c.sum||{};const e=B.exam||Sm.exam||{};const obj=(B.questions?B.questions.filter(q=>q.type!=='essay').length:Sm.obj)||50;const n=e.n||c.n||50;return{n:Math.min(n,obj),target:n,minutes:e.minutes||c.minutes||60,calc:!!(e.calc||c.calc)}}
+function fmtOf(code){return UOCore.examFormat(S.courses.find(x=>x.code===code),bank(code))}
 const qById=(code,id)=>bank(code).questions.find(q=>q.id===id);
-const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const shuffle=a=>UOCore.shuffle(a);
 
-/* ---------- penilaian ---------- */
-function isAnswered(q,a){if(a==null)return false;if(q.type==='multiple')return a.length>0;if(q.type==='analysis')return a.some(x=>x!=null);if(q.type==='essay')return a.trim().length>0;return true}
-function isCorrect(q,a){if(!isAnswered(q,a))return false;
-  if(q.type==='multiple'){const x=[...a].sort().join(),y=[...q.ans].sort().join();return x===y}
-  if(q.type==='analysis')return q.ans.every((v,i)=>a[i]===v);
-  if(q.type==='essay')return null;return a===q.ans}
-function grade(s){const B=bank(s.code);let c=0,w=0,b=0;const byMod={},wrongIds=[],ess=[];
-  for(const id of s.qids){const q=qById(s.code,id);const a=s.answers[id];
-    if(q.type==='essay'){const sc=s.essay[id]||[];ess.push({id,got:sc.filter(Boolean).length,max:q.rubric.length,answered:isAnswered(q,a)});continue}
-    const m=byMod[q.mod]=byMod[q.mod]||{c:0,t:0};m.t++;
-    if(!isAnswered(q,a)){b++;wrongIds.push(id)}else if(isCorrect(q,a)){c++;m.c++}else{w++;wrongIds.push(id)}}
-  const tot=c+w+b;return{id:'h'+Date.now(),sid:s.id,code:s.code,name:B.name,mode:s.mode,at:Date.now(),total:tot,correct:c,wrong:w,blank:b,
-    score:tot?Math.round(c/tot*1000)/10:0,byMod,wrongIds,essays:ess,durationSec:Math.round((Date.now()-s.startedAt)/1000)}}
+/* ---------- penilaian, paket soal, format, pencarian: logika di packages/uo-core (global UOCore, docs/migrasi-nsh.md) ---------- */
+function isAnswered(q,a){return UOCore.isAnswered(q,a)}
+function isCorrect(q,a){return UOCore.isCorrect(q,a)}
+function grade(s){return UOCore.grade(s,bank(s.code))}
 
 /* ---------- membentuk paket ---------- */
 /* statistik per soal dari riwayat: berapa kali muncul, berapa kali salah, dan hasil terakhirnya.
    "Perlu diulang" = soal objektif yang terakhir kali dijawab salah atau kosong; begitu dijawab benar, keluar dari daftar. */
-function qStats(code){const B=bank(code);const seen={},wrong={},last={};
-  const hist=S.history.filter(h=>h.code===code).slice().sort((a,b)=>a.at-b.at);
-  for(const h of hist){const w=new Set(h.wrongIds||[]);
-    for(const id of new Set([...(h.qids||[]),...w])){const q=qById(code,id);if(!q||q.type==='essay')continue;
-      seen[id]=(seen[id]||0)+1;if(w.has(id)){wrong[id]=(wrong[id]||0)+1;last[id]=false}else last[id]=true}}
-  const obj=B.questions.filter(q=>q.type!=='essay');
-  return{seen,wrong,review:obj.filter(q=>last[q.id]===false).map(q=>q.id),objTotal:obj.length,seenCount:obj.filter(q=>seen[q.id]).length,sessions:hist.length}}
-function poolFor(code,c,st){const B=bank(code);
-  let p=B.questions.filter(q=>c.mods.includes(q.mod)&&(c.mode==='belajar'||q.type!=='essay')&&(c.diff==='0'||q.diff===+c.diff));
-  if(c.src==='remedial'&&c.mode!=='evaluasi'){const r=new Set((st||qStats(code)).review);p=p.filter(q=>r.has(q.id))}
-  return p}
-function buildPack(code,cfg){
-  const st=qStats(code);const pool=poolFor(code,cfg,st);
-  const hist=S.history.filter(h=>h.code===code);
-  const modRate={};hist.forEach(h=>Object.entries(h.byMod).forEach(([m,v])=>{const r=modRate[m]=modRate[m]||{c:0,t:0};r.c+=v.c;r.t+=v.t}));
-  const weak=m=>{const r=modRate[m];return r&&r.t?1-r.c/r.t:0.5};
-  const wrongCount=st.wrong,seen=st.seen;
-  let picked;
-  if(cfg.mode==='evaluasi'||cfg.src==='remedial'){picked=shuffle(pool).sort((a,b)=>((wrongCount[b.id]||0)*2+weak(b.mod))-((wrongCount[a.id]||0)*2+weak(a.mod)))}
-  else if(cfg.src==='rotasi'){picked=shuffle(pool).sort((a,b)=>(seen[a.id]||0)-(seen[b.id]||0))}
-  else picked=shuffle(pool);
-  picked=picked.slice(0,cfg.n);
-  picked.sort((a,b)=>a.mod-b.mod||a.kb-b.kb);
-  const order={};for(const q of picked)if(q.type==='single'||q.type==='multiple')order[q.id]=shuffle(q.opts.map((_,i)=>i));
-  return{picked,order}}
+function qStats(code){return UOCore.qStats(bank(code),S.history)}
+function poolFor(code,c,st){const B=bank(code);return UOCore.poolFor(B,c,st||UOCore.qStats(B,S.history))}
+function buildPack(code,cfg){return UOCore.buildPack(bank(code),S.history,cfg)}
 function startSession(code,cfg){const{picked,order}=buildPack(code,cfg);if(!picked.length){alertBox('Tidak ada soal untuk pilihan ini','Pilih modul lain atau ubah pilihan soal, lalu coba lagi.');return}
   const now=Date.now();S.active={id:'s'+now,code,mode:cfg.mode,qids:picked.map(q=>q.id),order,answers:{},flags:{},checked:{},essay:{},pos:0,
     startedAt:now,deadlineAt:cfg.minutes>0?now+cfg.minutes*60000:null,status:'active'};
@@ -792,19 +762,16 @@ function render(){const v=S.route.v;document.body.classList.toggle('examing',v==
 /* ---------- beranda publik (PRD §4.14) ----------
    Satu aksi utama: cari MK. ≤ 12 MK: semuanya tampil sebagai baris ringkas. Lebih dari itu: indeks ringkas
    (URL berversi, disimpan browser) diambil saat kolom pencarian dipakai, plus penelusuran per program studi. */
-const nz=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
-function near(a,b){/* jarak edit ≤ 1 */if(a===b)return true;const la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;let i=0,j=0,d=0;
-  while(i<la&&j<lb){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;if(la>lb)i++;else if(lb>la)j++;else{i++;j++}}return d+(la-i)+(lb-j)<=1}
+const nz=t=>UOCore.normalize(t);
+function near(a,b){return UOCore.near(a,b)}
 const LX={rows:null,progs:[],loading:null};
-function lxRow(r){return{code:r[0],name:r[1],ready:!!r[2],n:r[3],minutes:r[4],progs:r[5]||[],at:r[6]||0,k:r[0].toLowerCase(),nn:nz(r[1]),w:nz(r[1]).split(' ')}}
+function lxRow(r){return UOCore.courseRow(r)}
 function lxLoad(){if(LX.rows)return Promise.resolve(LX.rows);if(LX.loading)return LX.loading;
   if(!PUB||!PUB.idx){LX.rows=landStandaloneRows();return Promise.resolve(LX.rows)}
   return LX.loading=fetch(PUB.idx,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{LX.rows=d.c.map(lxRow);LX.progs=d.p;return LX.rows}).catch(e=>{LX.loading=null;throw e})}
 function landStandaloneRows(){return S.courses.map(c=>{const I=landInfo(c);return lxRow([c.code,I.name||c.name||c.code,I.ready?1:0,I.n,I.minutes,[],0])})}
-function lxScore(r,t){const tc=t.replace(/ /g,'');if(r.k===tc)return 100;if(r.k.startsWith(tc))return 90;
-  let sc=0;for(const w of t.split(' ')){if(r.k.includes(w)){sc+=4;continue}if(r.w.some(x=>x.startsWith(w))){sc+=3;continue}if(r.nn.includes(w)){sc+=2;continue}
-    if(w.length>=4&&r.w.some(x=>near(x,w)||near(x.slice(0,w.length),w))){sc+=1;continue}return 0}return sc}
-function lxFind(q){const t=nz(q);if(!t)return[];return LX.rows.map(r=>[lxScore(r,t),r]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]||b[1].ready-a[1].ready||a[1].code.localeCompare(b[1].code)).map(x=>x[1])}
+function lxScore(r,t){return UOCore.scoreRow(r,t)}
+function lxFind(q){return UOCore.findCourses(LX.rows,q)}
 const lxHref=r=>PUB?PUB.links.register+'?mk='+encodeURIComponent(r.code):null;
 const lxMeta=r=>r.ready?`${r.n} soal · ${r.minutes} menit`:'Bank soal belum tersedia';
 function lxRowHtml(r){const h=lxHref(r);return`<li><span class="code">${esc(r.code)}</span>${h?`<a class="nm" href="${esc(h)}">${esc(r.name)}</a>`:`<a class="nm" href="#" data-start="${esc(r.code)}">${esc(r.name)}</a>`}<span class="meta">${r.ready?lxMeta(r):`Bank soal belum tersedia · ${h?`<a href="${esc(h)}">Minta ditambahkan</a>`:'menyusul'}`}</span></li>`}
@@ -999,7 +966,7 @@ function vSetup(){const code=S.route.code,B=bank(code);crumb.textContent=B.code+
 
 /* ---------- timer ---------- */
 function stopTimer(){if(S.tick){clearInterval(S.tick);S.tick=null}}
-function fmt(ms){const t=Math.max(0,Math.ceil(ms/1000));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function fmt(ms){return UOCore.formatDuration(ms)}
 /* Pewaktu (PRD §4.12 A5, A2): tampil secara baku, ketuk untuk menyembunyikan (pilihan diingat).
    Bilah di bawah angka menyusut: hijau > 50%, kuning 50–20%, merah < 20%. Peringatan 10 dan 1 menit
    berupa teks tenang, tanpa bunyi atau kedip, tetap muncul walau angka disembunyikan. */
@@ -1091,11 +1058,8 @@ function alertBox(t,m){dlg.innerHTML=`<h2 style="margin-top:0">${esc(t)}</h2><p>
 
 /* ---------- hasil ---------- */
 let revTab='salah';
-function ansText(q,a,order){if(!isAnswered(q,a))return'Tidak dijawab';
-  const letter=i=>{if(q.type==='single'||q.type==='multiple'){const k=(order||q.opts.map((_,j)=>j)).indexOf(i);return L[k]+'. '+q.opts[i]}const list=q.type==='combo'?q.comboOpts:CAUSE;return L[i]+'. '+list[i]};
-  if(q.type==='multiple')return a.map(letter).join('; ');if(q.type==='analysis')return a.map((v,i)=>`${i+1}=${v==null?'–':v?'B':'S'}`).join(', ');if(q.type==='essay')return a;return letter(a)}
-function keyText(q,order){if(q.type==='multiple'||q.type==='single'){const arr=q.type==='multiple'?q.ans:[q.ans];const o=order||q.opts.map((_,j)=>j);return arr.map(i=>L[o.indexOf(i)]+'. '+q.opts[i]).join('; ')}
-  if(q.type==='analysis')return q.ans.map((v,i)=>`${i+1}=${v?'B':'S'}`).join(', ');const list=q.type==='combo'?q.comboOpts:CAUSE;return L[q.ans]+'. '+list[q.ans]}
+function ansText(q,a,order){return UOCore.answerText(q,a,order)}
+function keyText(q,order){return UOCore.keyText(q,order)}
 function vResult(){const h=S.history.find(x=>x.id===S.route.id)||(S.trial&&S.trial.id===S.route.id?S.trial:null);if(!h)return go({v:'home'});const B=bank(h.code);crumb.textContent=`${B.code} · Hasil ${MODES[h.mode].t}`;
   const prev=h.trial?null:S.history.filter(x=>x.code===h.code&&x.at<h.at)[0];
   const mods=Object.entries(h.byMod).sort((a,b)=>a[0]-b[0]);

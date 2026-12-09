@@ -85,7 +85,8 @@ class SimulatorController extends Controller
     {
         static $memo = [];
         $src = file_get_contents(self::simulatorPath());
-        $key = md5($src);
+        $corePath = dirname(self::simulatorPath()).'/uo-core.js';
+        $key = md5($src.(is_file($corePath) ? md5_file($corePath) : ''));
         if (isset($memo[$key])) {
             return $memo[$key];
         }
@@ -97,12 +98,18 @@ class SimulatorController extends Controller
         $js = $biggest('script');
         $css = $biggest('style');
         $out = ['js' => substr($js[0], 8, -9), 'css' => substr($css[0], 7, -8)];
+        // Logika bersama (packages/uo-core, docs/migrasi-nsh.md): disisipkan di depan skrip utama agar tetap satu berkas ber-hash.
+        $core = dirname(self::simulatorPath()).'/uo-core.js';
+        if (str_contains($src, '<script src="uo-core.js"></script>')) {
+            $out['js'] = (is_file($core) ? file_get_contents($core) : throw new \RuntimeException('uo-core.js tidak ada di samping simulator')).";\n".$out['js'];
+        }
         $out['hash'] = ['js' => substr(hash('sha256', $out['js']), 0, 12), 'css' => substr(hash('sha256', $out['css']), 0, 12)];
         // hapus dari belakang dulu agar posisi yang lain tetap benar
         $html = $src;
         foreach (collect([$js, $css])->sortByDesc(fn ($x) => $x[1]) as $b) {
             $html = substr_replace($html, '', $b[1], strlen($b[0]));
         }
+        $html = str_replace('<script src="uo-core.js"></script>', '', $html);
         // Paling atas di <head>: pemindai pramuat browser langsung mengunduh keduanya; skrip jalan setelah HTML diurai.
         $html = preg_replace('/(<meta name="viewport"[^>]*>)/', '$1'."\n"
             .'<link rel="stylesheet" href="/aset/simulator-'.$out['hash']['css'].'.css">'."\n"
