@@ -21,6 +21,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Panel dipakai kontributor dari HP: tabel jadi daftar bertumpuk di layar sempit, bukan tabel lebar yang terpotong.
+        \Filament\Tables\Table::configureUsing(fn (\Filament\Tables\Table $table) => $table->stackedOnMobile());
+
         // PRD §4.10: salin kode tipe, kunci duplikat, dan kedaluwarsa dari muatan notifikasi ke kolomnya (untuk kueri).
         \Illuminate\Notifications\DatabaseNotification::creating(function ($n) {
             $d = $n->data ?? [];

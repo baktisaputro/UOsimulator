@@ -46,7 +46,7 @@ class AdminPanelProvider extends PanelProvider
             ->font('IBM Plex Sans', url: asset('css/admin.css').'?v='.@filemtime(public_path('css/admin.css')), provider: \Filament\FontProviders\LocalFontProvider::class)
             ->monoFont('IBM Plex Mono', provider: \Filament\FontProviders\LocalFontProvider::class)
             ->defaultAvatarProvider(\App\Filament\Support\LocalAvatarProvider::class)
-            ->brandLogo(fn () => new \Illuminate\Support\HtmlString('<span class="uo-brand"><span class="mark" aria-hidden="true"><i class="f"></i><i></i><i></i><i class="y"></i></span><span class="tx">UO Simulator</span><span class="tag">Admin</span></span>'))
+            ->brandLogo(fn () => new \Illuminate\Support\HtmlString('<span class="uo-brand"><span class="mark" aria-hidden="true"><i class="f"></i><i></i><i></i><i class="y"></i></span><span class="tx">UO Simulator</span><span class="tag">'.(auth()->user()?->isAdmin() === false ? 'Kontributor' : 'Admin').'</span></span>'))
             ->brandLogoHeight('2rem')
             ->favicon(asset('favicon.ico'))
             ->navigationItems([
