@@ -27,15 +27,15 @@ class AuthController extends Controller
         // admin ber-2FA bisa langsung membuka panel tanpa kode). Kata sandi diperiksa dulu tanpa membuat sesi.
         if (Auth::validate($cred) && \App\Support\Landing::needsPanelChallenge(Auth::getLastAttempted())) {
             return back()->withErrors(['email' => 'Akun ini memakai verifikasi dua langkah (2FA). Lanjutkan di halaman verifikasi agar kode 2FA Anda diperiksa.'])
-                ->with('mfa_login', true)->onlyInput('email');
+                ->with('mfa_login', true)->onlyInput('email', 'fragmen');
         }
         if (! Auth::attempt($cred, $request->boolean('remember'))) {
-            return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
+            return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email', 'fragmen');
         }
         $request->session()->regenerate();
 
         // Admin ke panel; penyusun & mahasiswa ke beranda simulator. Tujuan yang diminta tetap dihormati (lihat Landing).
-        return redirect(\App\Support\Landing::afterLogin($request));
+        return redirect(\App\Support\Landing::afterLogin($request, \App\Support\Landing::fragment($request->input('fragmen'))));
     }
 
     public function showRegister(Request $request)

@@ -42,6 +42,27 @@ class LoginFlowTest extends TestCase
         $this->masuk($this->user('admin'))->assertRedirect('/admin');
     }
 
+    public function test_bagian_halaman_ikut_setelah_login(): void
+    {
+        $u = $this->user('penyusun');
+        // Tautan ekstensi /kontribusi/ekstensi#unduh: server hanya melihat jalurnya, #unduh dikirim formulir /masuk.
+        $this->get('/kontribusi/ekstensi')->assertRedirect('/masuk');
+        $this->get('/masuk')->assertSee('name="fragmen"', false);
+        // salah kata sandi: #bagian tetap terbawa ke percobaan berikutnya
+        $this->post('/masuk', ['email' => $u->email, 'password' => 'salah', 'fragmen' => 'unduh'])->assertRedirect();
+        $this->assertSame('unduh', session()->getOldInput('fragmen'));
+        $this->post('/masuk', ['email' => $u->email, 'password' => 'kata-sandi-uji-1', 'fragmen' => 'unduh'])
+            ->assertRedirect(url('/kontribusi/ekstensi').'#unduh');
+        auth()->logout();
+        // nilai aneh diabaikan; tanpa tujuan tersimpan tidak ada #bagian
+        $this->get('/profil');
+        $this->post('/masuk', ['email' => $u->email, 'password' => 'kata-sandi-uji-1', 'fragmen' => '"><script>'])->assertRedirect(url('/profil'));
+        auth()->logout();
+        $this->masuk($u)->assertRedirect('/');
+        auth()->logout();
+        $this->post('/masuk', ['email' => $u->email, 'password' => 'kata-sandi-uji-1', 'fragmen' => 'unduh'])->assertRedirect('/');
+    }
+
     public function test_tujuan_yang_diminta_tetap_dihormati(): void
     {
         $this->withSession(['url.intended' => url('/admin/questions')]);

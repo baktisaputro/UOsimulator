@@ -25,6 +25,9 @@ class ExtensionStageOneTest extends TestCase
         $r = $this->getJson('/ekstensi/versi.json')->assertOk()->assertHeader('Access-Control-Allow-Origin', '*');
         $this->assertSame(['latest' => '0.3.0', 'revoked' => ['0.2.1'], 'download' => url('/kontribusi/ekstensi')], $r->json());
         $this->assertStringContainsString('public', $r->headers->get('Cache-Control'));
+        // boleh di-cache publik, jadi tidak boleh membuat sesi atau memasang cookie
+        $this->assertSame([], $r->headers->getCookies());
+        $this->assertNull($r->headers->get('Set-Cookie'));
         $this->assertNull($this->get('/syarat')->headers->get('Access-Control-Allow-Origin'));
         $this->assertNull($this->get('/')->headers->get('Access-Control-Allow-Origin'));
         // pengguna login pun mendapat isi yang sama (tanpa identitas)

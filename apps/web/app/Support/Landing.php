@@ -18,7 +18,13 @@ class Landing
         return $user->isAdmin() ? '/admin' : '/';
     }
 
-    public static function afterLogin(Request $request): string
+    /** Bagian halaman (#unduh, #pemecahan-masalah) dari tautan sebelum login. Hanya slug pendek; selain itu diabaikan. */
+    public static function fragment(mixed $v): ?string
+    {
+        return is_string($v) && preg_match('/^[a-z0-9][a-z0-9-]{0,63}$/', $v) ? $v : null;
+    }
+
+    public static function afterLogin(Request $request, ?string $fragment = null): string
     {
         $user = $request->user();
         $intended = $request->session()->pull('url.intended');
@@ -28,7 +34,8 @@ class Landing
             return self::home($user);
         }
 
-        return $intended;
+        // Peramban tidak mengirim #bagian ke server, jadi tujuan tersimpan tanpa itu; formulir /masuk mengirimnya terpisah.
+        return $fragment && ! str_contains($intended, '#') ? $intended.'#'.$fragment : $intended;
     }
 
     /** Akun panel dengan 2FA aktif wajib login lewat halaman panel, yang memeriksa kode 2FA. */
