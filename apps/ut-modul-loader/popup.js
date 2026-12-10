@@ -27,6 +27,9 @@ function toast(msg) {
   const t = $("#toast"); // role=status + aria-live: dibacakan pembaca layar
   t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200);
 }
+/* Pesan galat & peringatan: ikon ⚠ + teks, tidak hanya warna (PRD §4.11 B5). */
+const errNote = (m) => `<p class="note err" role="alert"><span aria-hidden="true">⚠ </span>${esc(m)}</p>`;
+const warnNote = (m) => `<p class="note warn" role="alert"><span aria-hidden="true">⚠ </span>${m}</p>`;
 const DOT_LABEL = { "": "tidak aktif", on: "siap", busy: "sedang mengambil" };
 function setHeader(sub, state) { $("#sub").textContent = sub; const d = $("#dot"); d.className = "dot " + (state || ""); d.setAttribute("aria-label", "Status: " + (DOT_LABEL[state || ""] || "")); }
 function openPage(url) { chrome.tabs.create({ url }); window.close(); }
@@ -134,11 +137,11 @@ function vReader() {
    <div class="mods">${I.modules.map((m) => { const s = saved[m.key];
      return `<label class="mod"><input type="checkbox" value="${esc(m.key)}" ${S.selected.has(m.key) ? "checked" : ""}>
       <div><div class="t">${esc(m.label)}</div><div class="s">${esc(m.title || "")}${m.title ? " · " : ""}${m.pages} hlm</div></div>
-      ${s ? `<span class="chip ${s.missing > 2 ? "warn" : "ok"}">${s.missing > 2 ? "Sebagian" : "Tersimpan"} · ${fmtNum(s.words)} kata</span>` : `<span class="chip">Belum</span>`}</label>`; }).join("")}</div>
+      ${s ? `<span class="chip ${s.missing > 2 ? "warn" : "ok"}">${s.missing > 2 ? "⚠ Sebagian" : "Tersimpan"} · ${fmtNum(s.words)} kata</span>` : `<span class="chip">Belum</span>`}</label>`; }).join("")}</div>
    <button class="btn pri block" id="go" ${sel.length ? "" : "disabled"}>Ambil ${sel.length} modul · ${pages} hlm</button>
    <p class="mute small" style="margin:8px 0 0;text-align:center">Perkiraan ${fmtDur(pages * 1300)}. Reader akan membalik halaman sendiri; jangan pindah tab sampai selesai.</p></div>
    <button class="btn block" id="other" style="margin-top:10px">Pilih buku lain di Library</button>
-   <div class="card"><div class="row"><div><b>Halaman yang sedang dibuka</b><div class="mute small">Ambil teks satu halaman saja</div></div><span class="sp"></span><button class="btn" id="one">Ambil</button></div><div id="oneOut"></div></div>`;
+   <div class="card"><div class="row"><div><b>Halaman yang sedang dibuka</b><div class="mute small">Ambil teks satu halaman saja</div></div><span class="sp"></span><button class="btn" id="one">Ambil halaman ini</button></div><div id="oneOut"></div></div>`;
   view.querySelectorAll(".mods input").forEach((c) => (c.onchange = () => { c.checked ? S.selected.add(c.value) : S.selected.delete(c.value); vReader(); }));
   $("#other").onclick = openLibrary;
   $("#all").onclick = () => { S.selected = new Set(I.modules.map((m) => m.key)); vReader(); };
@@ -190,7 +193,7 @@ async function vDone() {
      return `<div class="srow"><div><b>${esc(m.label)}</b><div class="mute small">${fmtNum(s.words)} kata${s.missing ? ` · ${s.missing} hlm tanpa teks` : ""}</div></div><div class="acts"><button class="btn" data-dl="${esc(m.key)}">Unduh</button></div></div>`; }).join("") || `<p class="mute">Belum ada modul yang lengkap tersimpan.</p>`}</div>
    ${mods.length > 1 ? `<button class="btn pri block" id="dlall" style="margin-top:10px">Unduh semua (.md)</button>` : ""}
    <button class="btn block" id="back" style="margin-top:8px">Kembali ke daftar modul</button></div>
-   ${mods.length ? nextSteps() : ""}`;
+   ${mods.length ? nextSteps(mods.length < 2) : ""}`;
   bindNext();
   view.querySelectorAll("[data-dl]").forEach((b) => (b.onclick = () => download(book, [b.dataset.dl])));
   const da = $("#dlall"); if (da) da.onclick = () => download(book, mods.map((m) => m.key));
@@ -203,7 +206,7 @@ async function vSaved() {
   const all = await chrome.storage.local.get(null);
   const books = Object.entries(all).filter(([k]) => k.startsWith("utx_book_")).map(([, v]) => v);
   view.innerHTML = books.length ? books.map((b) => { const ks = Object.keys(b.modules).sort((a, c) => +a - +c);
-    return `<div class="card fade"><div class="row"><code style="font-weight:600;color:var(--blue)">${esc(b.libCode)}</code><span class="sp"></span><button class="btn" data-all="${esc(b.bookId)}" style="min-height:32px;font-size:12px">Unduh semua</button></div>
+    return `<div class="card fade"><div class="row"><code style="font-weight:600;color:var(--blue)">${esc(b.libCode)}</code><span class="sp"></span><button class="btn" data-all="${esc(b.bookId)}" style="font-size:12px">Unduh semua</button></div>
      <div class="saved" style="margin-top:8px">${ks.map((k) => { const m = b.modules[k];
        return `<div class="srow"><div><b>${esc(m.label)}</b><div class="mute small">${fmtNum(m.words)} kata · ${new Date(m.savedAt).toLocaleDateString("id-ID")}</div></div><div class="acts"><button class="btn" data-b="${esc(b.bookId)}" data-k="${esc(k)}" data-act="copy">Salin</button><button class="btn" data-b="${esc(b.bookId)}" data-k="${esc(k)}" data-act="dl">Unduh</button><button class="btn danger" data-b="${esc(b.bookId)}" data-k="${esc(k)}" data-act="del" title="Hapus dari ekstensi" aria-label="Hapus ${esc(m.label)} dari ekstensi">✕</button></div></div>`; }).join("")}</div></div>`; }).join("")
     : `<div class="card fade"><h2>Belum ada modul</h2><p class="mute">Modul yang Anda ambil tersimpan di browser ini dan bisa diunduh sebagai file Markdown untuk bahan belajar.</p></div>`;
@@ -212,13 +215,13 @@ async function vSaved() {
     const bk = await loadBook(b.dataset.b), k = b.dataset.k;
     if (b.dataset.act === "dl") download(bk, [k]);
     if (b.dataset.act === "copy") navigator.clipboard.writeText(toMd(bk, [k])).then(() => toast("Teks modul disalin"));
-    if (b.dataset.act === "del") { if (b.dataset.armed) { delete bk.modules[k]; await chrome.storage.local.set({ ["utx_book_" + bk.bookId]: bk }); vSaved(); toast("Modul dihapus"); } else { b.dataset.armed = "1"; b.textContent = "Hapus?"; } }
+    if (b.dataset.act === "del") { if (b.dataset.armed) { delete bk.modules[k]; await chrome.storage.local.set({ ["utx_book_" + bk.bookId]: bk }); vSaved(); toast("Modul dihapus"); } else { b.dataset.armed = "1"; b.textContent = "Hapus?"; b.setAttribute("aria-label", "Yakin hapus " + bk.modules[k].label + "? Tekan lagi untuk menghapus"); } }
   }));
 }
 
 function toMd(book, keys) {
   return keys.map((k) => { const m = book.modules[k];
-    return `# ${book.libCode} — ${m.label}${m.title ? ": " + m.title : ""}\n\n` + m.pages.map((p) => `### ${p.label || "Bab " + p.ch}\n\n${p.text}`).join("\n\n");
+    return `# ${book.libCode} · ${m.label}${m.title ? ": " + m.title : ""}\n\n` + m.pages.map((p) => `### ${p.label || "Bab " + p.ch}\n\n${p.text}`).join("\n\n");
   }).join("\n\n---\n\n");
 }
 function download(book, keys) {
@@ -230,10 +233,11 @@ function download(book, keys) {
 }
 
 /* ---------- langkah berikut (setelah ekspor) ---------- */
-function nextSteps() {
+/* primary=false bila layar sudah punya aksi kuning (Unduh semua): satu aksi utama per layar. */
+function nextSteps(primary) {
   return `<div class="card fade next"><h2>Langkah berikut</h2>
    <ol class="steps"><li>Tulis soal dengan kata-kata Anda sendiri, sertakan rujukan modul dan halaman</li><li>Kirim soal dari tab <b>Kontribusi</b> (atau susun di panel)</li><li>Admin meninjau, lalu soal terbit</li></ol>
-   <div class="two" style="margin-top:12px"><button class="btn pri" data-go="kontrib">Kirim soal</button><button class="btn" data-open="guide">Baca panduan</button></div>
+   <div class="two" style="margin-top:12px"><button class="btn${primary ? " pri" : ""}" data-go="kontrib">Kirim soal</button><button class="btn" data-open="guide">Baca panduan</button></div>
    <p class="note">Teks modul hanya bahan belajar Anda. Jangan unggah atau bagikan hasil ekspor.</p></div>`;
 }
 function bindNext() { view.querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => openPage(LINKS[b.dataset.open]))); view.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => { S.tab_ = b.dataset.go; render(); })); }
@@ -292,27 +296,27 @@ function paintKontrib(l) {
   if (!l) {
     top = `<div class="card fade"><h2>Kirim soal dari ekstensi</h2>
       <p class="mute small" style="margin-top:0">Sambungkan ekstensi ke akun kontributor Anda sekali saja. Setelah itu soal bisa dikirim dari sini dan masuk sebagai draf di Bank Soal Anda, tanpa membuka panel.</p>
-      ${K.err ? `<p class="note" role="alert">${esc(K.err)}</p>` : ""}
+      ${K.err ? errNote(K.err) : ""}
       <button class="btn pri block" data-open="connect">Sambungkan akun UO Simulator</button>
       <p class="note">Yang dikirim hanya soal yang Anda pilih. Teks modul dan hasil ekspor tidak pernah dikirim.</p>
       <details class="diag"><summary>Punya kode sambungan?</summary>
-        <label class="small" for="kcode">Kode sambungan dari halaman Sambungkan ekstensi</label>
+        <label class="lbl" for="kcode">Kode sambungan dari halaman Sambungkan ekstensi</label>
         <input id="kcode" class="inp" autocomplete="off" spellcheck="false" placeholder="uoe_…">
         <button class="btn block" id="ksave" style="margin-top:8px">Simpan kode</button></details></div>`;
   } else if (!me) {
-    top = `<div class="card fade"><h2>Kirim soal dari ekstensi</h2><p class="note" role="alert">${esc(K.err || "Sambungan belum bisa diperiksa.")}</p>
+    top = `<div class="card fade"><h2>Kirim soal dari ekstensi</h2>${errNote(K.err || "Sambungan belum bisa diperiksa.")}
       <div class="two"><button class="btn" id="kretry">Coba lagi</button><button class="btn" id="kunlink">Putuskan</button></div></div>`;
   } else {
     const courses = me.courses; // null = admin (semua MK)
     const opts = courses ? courses.map((c) => `<option value="${esc(c.code)}">${esc(c.code)} · ${esc(c.name)}</option>`).join("") : "";
     top = `<div class="card fade"><div class="row"><div><h2 style="margin:0">Kirim soal</h2><div class="mute small">Tersambung sebagai <b>${esc(me.name)}</b></div></div><span class="sp"></span><button class="link" id="kunlink">Putuskan</button></div>
-      ${!me.agreement ? `<p class="note" role="alert">Setujui Perjanjian Kontributor versi terbaru dulu di halaman Kontribusi, lalu kembali ke sini.</p><button class="btn block" data-open="dashboard">Buka halaman Kontribusi</button>` :
+      ${!me.agreement ? `${warnNote("Setujui Perjanjian Kontributor versi terbaru dulu di halaman Kontribusi, lalu kembali ke sini.")}<button class="btn block" data-open="dashboard">Buka halaman Kontribusi</button>` :
       courses && !courses.length ? `<p class="note">Belum ada mata kuliah yang boleh Anda susun. Ajukan Permintaan Tambah MK di halaman Kontribusi.</p><button class="btn block" data-open="dashboard">Buka halaman Kontribusi</button>` : `
-      <label class="small" for="kmk">Mata kuliah</label>
+      <label class="lbl" for="kmk">Mata kuliah</label>
       ${courses ? `<select id="kmk" class="inp">${opts}</select>` : `<input id="kmk" class="inp" placeholder="Kode MK, mis. EKMA4483">`}
-      <p class="mute small" style="margin:8px 0 4px">Pilih berkas soal (.json) atau tempel isinya:</p>
+      <p class="mute small" style="margin:10px 0 4px">Pilih berkas soal (.json), atau tempel isinya di kolom bawahnya.</p>
       <label class="drop" id="kdrop"><input type="file" id="kfile" accept=".json,application/json,text/plain"><span id="kfname">Pilih atau jatuhkan berkas di sini</span></label>
-      <textarea id="ktext" aria-label="Tempel soal (JSON)" placeholder='{"questions": [ { "type": "single", "mod": 1, "q": "…", "opts": ["…","…"], "ans": 0, "exp": "…", "src": "Modul 1 KB 1 (hlm. 1.5)" } ]}' style="height:110px;margin-top:8px"></textarea>
+      <label class="lbl" for="ktext">Isi soal (JSON)</label><textarea id="ktext" placeholder='{"questions": [ { "type": "single", "mod": 1, "q": "…", "opts": ["…","…"], "ans": 0, "exp": "…", "src": "Modul 1 KB 1 (hlm. 1.5)" } ]}' style="height:110px;margin-top:4px"></textarea>
       <label class="chk"><input type="checkbox" id="kreview" checked> Langsung ajukan tinjauan (soal yang sudah lengkap)</label>
       <button class="btn pri block" id="ksend"${K.busy ? " disabled" : ""}>${K.busy ? "Mengirim…" : "Kirim soal"}</button>
       <div id="kout" aria-live="polite">${K.result ? resultHtml(K.result) : ""}</div>`}</div>`;
@@ -330,12 +334,12 @@ function paintKontrib(l) {
 }
 
 function resultHtml(r) {
-  const row = (x, cls, txt) => `<li class="${cls}"><b>${esc(x.id)}</b> ${txt}${x.reasons || (x.issues && x.issues.length) ? `<ul>${(x.reasons || x.issues).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}</li>`;
+  const row = (x, cls, txt) => `<li><b>${esc(x.id)}</b><span class="chip ${cls}">${txt}</span>${x.reasons || (x.issues && x.issues.length) ? `<ul>${(x.reasons || x.issues).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}</li>`;
   const created = r.created || [], skipped = r.skipped || [], rejected = r.rejected || [];
   return `<div class="res">
-    <p class="${created.length ? "good" : "warnp"}"><b>${created.length} soal masuk</b> ke ${esc(r.course)}${r.review ? `, ${r.review} langsung diajukan untuk ditinjau` : ""}.${skipped.length ? ` ${skipped.length} dilewati.` : ""}${rejected.length ? ` ${rejected.length} ditolak.` : ""}</p>
-    <ul class="rl">${created.map((x) => row(x, x.status === "review" ? "ok" : "draft", x.status === "review" ? "· diajukan" : x.issues && x.issues.length ? "· draf, perlu dilengkapi:" : "· draf")).join("")}
-    ${skipped.map((x) => row(x, "skip", "· dilewati:")).join("")}${rejected.map((x) => row(x, "bad", "· ditolak:")).join("")}</ul>
+    <p class="${created.length ? "good" : "warnp"}">${created.length ? "" : '<span aria-hidden="true">⚠ </span>'}<b>${created.length} soal masuk</b> ke ${esc(r.course)}${r.review ? `, ${r.review} langsung diajukan untuk ditinjau` : ""}.${skipped.length ? ` ${skipped.length} dilewati.` : ""}${rejected.length ? ` ${rejected.length} ditolak.` : ""}</p>
+    <ul class="rl">${created.map((x) => row(x, x.status === "review" ? "ok" : x.issues && x.issues.length ? "warn" : "", x.status === "review" ? "Diajukan" : x.issues && x.issues.length ? "⚠ Draf, perlu dilengkapi" : "Draf")).join("")}
+    ${skipped.map((x) => row(x, "", "Dilewati")).join("")}${rejected.map((x) => row(x, "bad", "⚠ Ditolak")).join("")}</ul>
     <button class="btn block" data-open="compose">Lihat di Bank Soal</button></div>`;
 }
 
@@ -362,7 +366,7 @@ function bindKontrib() {
   on("ksend", "onclick", async () => {
     const out = $("#kout");
     let p;
-    try { p = parseQuestions($("#ktext").value.trim()); } catch (e) { out.innerHTML = `<p class="note" role="alert">${esc(e.message)}</p>`; return; }
+    try { p = parseQuestions($("#ktext").value.trim()); } catch (e) { out.innerHTML = errNote(e.message); return; }
     const chosen = ($("#kmk").value || "").trim().toUpperCase();
     if (p.code && chosen && p.code !== chosen && !confirm(`Berkas ini untuk ${p.code}, tetapi Anda memilih ${chosen}. Kirim ke ${p.code}?`)) return;
     K.busy = true; const b = $("#ksend"); b.disabled = true; b.textContent = "Mengirim…";
@@ -371,7 +375,7 @@ function bindKontrib() {
       out.innerHTML = resultHtml(K.result); bindNext();
       if ((K.result.created || []).length) { $("#ktext").value = ""; $("#kfname").textContent = "Pilih atau jatuhkan berkas di sini"; }
     } catch (e) {
-      out.innerHTML = `<p class="note" role="alert">${esc(e.message)}</p>`;
+      out.innerHTML = errNote(e.message);
       if (e.code === 401) { K.me = null; K.err = e.message; return vKontrib(); }
     } finally { K.busy = false; if (document.body.contains(b)) { b.disabled = false; b.textContent = "Kirim soal"; } }
   });
@@ -424,7 +428,7 @@ function paintUpdate() {
   const box = $("#upd"), c = S.ver;
   if (!c || !c.ok) { box.innerHTML = ""; return; }
   if ((c.revoked || []).includes(VERSION)) {
-    box.innerHTML = `<div class="upd bad" role="alert"><b>Versi ini ditarik, segera perbarui.</b><button class="btn" data-open="download">Unduh versi terbaru</button></div>`;
+    box.innerHTML = `<div class="upd bad" role="alert"><b><span aria-hidden="true">⚠ </span>Versi ini ditarik, segera perbarui.</b><button class="btn" data-open="download">Unduh versi terbaru</button></div>`;
   } else if (c.latest && cmpVer(c.latest, VERSION) > 0) {
     box.innerHTML = `<div class="upd info" role="status"><span>Versi ${esc(c.latest)} tersedia.</span><button class="btn" data-open="download">Unduh</button></div>`;
   } else box.innerHTML = "";
@@ -437,7 +441,7 @@ function diagBind() {
     if (!S.tab || !S.tab.url || new URL(S.tab.url).hostname !== HOST) return toast("Buka tab Perpustakaan Digital UT dulu");
     const frames = await chrome.webNavigation.getAllFrames({ tabId: S.tab.id });
     const rows = await Promise.all(frames.map(async (f) => ({ f, r: await send({ type: "UTPOC_EXTRACT" }, f.frameId) })));
-    $("#dout").innerHTML = `<table style="margin-top:10px"><thead><tr><th>#</th><th>Frame</th><th>Script</th><th>Kata</th></tr></thead><tbody>${rows.map(({ f, r }) => `<tr><td>${f.frameId}</td><td class="url" title="${esc(f.url)}">${esc(f.url)}</td><td class="${r.ok ? "yes" : "no"}">${r.ok ? "✓" : "✗"}</td><td>${r.ok && r.result.stats ? r.result.stats.words : "–"}</td></tr>`).join("")}</tbody></table>
+    $("#dout").innerHTML = `<table style="margin-top:10px"><thead><tr><th>#</th><th>Frame</th><th>Skrip</th><th>Kata</th></tr></thead><tbody>${rows.map(({ f, r }) => `<tr><td>${f.frameId}</td><td class="url" title="${esc(f.url)}">${esc(f.url)}</td><td class="${r.ok ? "yes" : "no"}">${r.ok ? "✓" : "✗"}</td><td>${r.ok && r.result.stats ? r.result.stats.words : "–"}</td></tr>`).join("")}</tbody></table>
      <button class="btn block" id="dj" style="margin-top:8px">Salin laporan JSON</button>`;
     $("#dj").onclick = () => navigator.clipboard.writeText(JSON.stringify(rows.map(({ f, r }) => ({ frameId: f.frameId, url: f.url, ok: r.ok, error: r.error, result: r.result && { ...r.result, text: (r.result.text || "").slice(0, 400) } })), null, 2)).then(() => toast("Laporan disalin"));
   };

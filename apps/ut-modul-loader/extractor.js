@@ -1,5 +1,5 @@
 /*
- * extractor.js — mengambil teks yang SUDAH tampil di DOM reader.
+ * extractor.js: mengambil teks yang SUDAH tampil di DOM reader.
  * Dipakai bersama oleh content script (ekstensi) dan tools/headless-test.mjs.
  * Tidak membaca cookie/token, tidak memanggil jaringan, tidak menyentuh backend.
  */
