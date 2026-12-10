@@ -21,7 +21,6 @@ Route::get('/berhenti-langganan/{user}/{category}', [\App\Http\Controllers\Notif
 Route::get('/syarat', [ContributorController::class, 'doc'])->defaults('which', 'syarat');
 Route::get('/perjanjian-kontributor', [ContributorController::class, 'doc'])->defaults('which', 'perjanjian');
 Route::get('/privasi-ekstensi', [ContributorController::class, 'doc'])->defaults('which', 'privasi-ekstensi');
-Route::get('/ekstensi/versi.json', [ContributorController::class, 'extensionVersions'])->middleware('throttle:60,1');
 
 // PRD §4.8: tautan undangan pendek
 Route::get('/r/{code}', [\App\Http\Controllers\ReferralController::class, 'link'])->where('code', '[A-Za-z0-9\-]{3,32}')->middleware('throttle:30,1');

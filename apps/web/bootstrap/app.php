@@ -10,6 +10,9 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function () {
+            // Cek pembaruan ekstensi: berkas publik ber-Cache-Control public, jadi tanpa grup web (tanpa sesi & cookie).
+            \Illuminate\Support\Facades\Route::middleware('throttle:60,1')
+                ->get('/ekstensi/versi.json', [\App\Http\Controllers\ContributorController::class, 'extensionVersions']);
             \Illuminate\Support\Facades\Route::prefix('api/ekstensi')
                 ->middleware([\Illuminate\Routing\Middleware\SubstituteBindings::class])
                 ->group(base_path('routes/ekstensi.php'));

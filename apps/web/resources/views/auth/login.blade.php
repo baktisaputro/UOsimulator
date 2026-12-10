@@ -11,7 +11,10 @@
   <label>Email<input type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="email"></label>
   <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
   <label class="chk"><input type="checkbox" name="remember" value="1"> Ingat saya di perangkat ini</label>
+  <input type="hidden" name="fragmen" id="fragmen" value="{{ old('fragmen') }}">
   <button class="btn">Masuk</button>
 </form>
+{{-- Tautan seperti /kontribusi/ekstensi#unduh dialihkan ke /masuk#unduh; bagian itu dibawa agar setelah masuk halaman terbuka di tempat yang sama. --}}
+<script>(function(){var h=location.hash.slice(1);if(/^[a-z0-9][a-z0-9-]{0,63}$/.test(h))document.getElementById('fragmen').value=h})()</script>
 <p class="note">Belum punya akun? <a href="/daftar">Daftar</a>. Lupa password? Hubungi admin.</p>
 @endsection
