@@ -1,5 +1,5 @@
 /*
- * content.js — berjalan di setiap frame yang cocok (termasuk about:srcdoc
+ * content.js: berjalan di setiap frame yang cocok (termasuk about:srcdoc
  * berkat match_origin_as_fallback). Hanya menjawab permintaan dari popup.
  */
 (function () {

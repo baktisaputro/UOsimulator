@@ -1,5 +1,5 @@
 /*
- * crawler.js — berjalan HANYA di frame atas tab reader.
+ * crawler.js: berjalan HANYA di frame atas tab reader.
  * Membaca daftar isi reader, lalu membuka halaman modul satu per satu memakai
  * navigasi bab milik reader sendiri dan mengambil teks yang tampil di layar.
  * Tidak membaca cookie/token dan tidak memanggil endpoint apa pun.

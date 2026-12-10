@@ -1,5 +1,5 @@
 /*
- * sambung.js — hanya aktif di halaman Sambungkan ekstensi UO Simulator (/kontribusi/sambungkan).
+ * sambung.js: hanya aktif di halaman Sambungkan ekstensi UO Simulator (/kontribusi/sambungkan).
  * Menyimpan kunci sambungan yang diserahkan halaman itu, lalu memberi tahu halaman bahwa ekstensi tersambung.
  * Skrip ini tidak membaca halaman lain dan tidak mengirim apa pun.
  */

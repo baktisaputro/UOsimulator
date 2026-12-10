@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "UT Modul Loader",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Ambil teks modul BMP dari reader Perpustakaan Digital UT untuk bahan belajar, lalu kirim soal susunan Anda ke UO Simulator.",
   "permissions": [
     "storage",
